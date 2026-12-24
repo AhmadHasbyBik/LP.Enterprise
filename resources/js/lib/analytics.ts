@@ -5,6 +5,7 @@
 export type Consent = 'granted' | 'denied' | null;
 
 const COOKIE = 'saka_consent';
+const CONSENT_EVENT = 'saka:consent';
 let loaded = false;
 let config: { ga4: string | null; pixel: string | null } = { ga4: null, pixel: null };
 const queue: [string, Record<string, unknown>][] = [];
@@ -23,7 +24,7 @@ export function setConsent(value: Exclude<Consent, null>): void {
     const maxAge = 60 * 60 * 24 * 180;
     const secure = location.protocol === 'https:' ? '; Secure' : '';
     document.cookie = `${COOKIE}=${value}; Max-Age=${maxAge}; Path=/; SameSite=Lax${secure}`;
-    window.dispatchEvent(new CustomEvent('saka:consent', { detail: value }));
+    window.dispatchEvent(new CustomEvent(CONSENT_EVENT, { detail: value }));
 
     if (value === 'granted') {
         loadAnalytics();
@@ -153,4 +154,12 @@ export function installClickTracking(): () => void {
     document.addEventListener('click', handler, { capture: true });
 
     return () => document.removeEventListener('click', handler, { capture: true });
+}
+
+/** Dipanggil setiap kali pengunjung mengubah pilihan cookie; mengembalikan fungsi pelepas. */
+export function onConsentChange(callback: (value: Consent) => void): () => void {
+    const handler = (event: Event) => callback((event as CustomEvent<Consent>).detail);
+    window.addEventListener(CONSENT_EVENT, handler);
+
+    return () => window.removeEventListener(CONSENT_EVENT, handler);
 }
