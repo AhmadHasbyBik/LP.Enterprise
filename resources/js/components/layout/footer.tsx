@@ -127,7 +127,7 @@ export function Footer() {
                 <Logo withWordmark={false} className="sr-only" />
                 <span
                     className="display block bg-gradient-to-b from-steel-500/45 via-steel-700/20 to-transparent bg-clip-text text-[22vw] leading-[0.82] tracking-[-0.01em] text-transparent uppercase"
-                    style={{ WebkitTextStroke: '1px rgb(236 235 230 / 0.12)', fontStretch: '72%', fontWeight: 800 }}
+                    style={{ WebkitTextStroke: '1px rgb(243 244 246 / 0.12)', fontStretch: '72%', fontWeight: 800 }}
                 >
                     Rangka
                 </span>

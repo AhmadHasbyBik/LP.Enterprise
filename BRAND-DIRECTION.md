@@ -82,7 +82,7 @@ Brief tidak menyebut pesaing. Analisis memakai empat **kategori** pesaing di pas
 
 ### Arah A — "Gambar Kerja" (*Working Drawing*)
 - **Mood:** lembar gambar teknik dan cetak biru: presisi, tenang, terukur.
-- **Palet:** Beton `#ECEBE6`, Tinta arang `#101214`, Biru baja `#264F78`, aksen Oranye keselamatan `#F26A0F`.
+- **Palet:** Beton `#f3f4f6`, Tinta arang `#0a0c10`, Biru baja `#2753d8`, aksen Oranye keselamatan `#ff6114`.
 - **Font:** *Archivo* (display, sumbu lebar dipersempit ±75–78 %) + *IBM Plex Sans* (UI & isi) + *JetBrains Mono* (angka & label).
 - **Treatment hero:** headline tebal-sempit "Dibangun tepat, diserahkan tuntas." muncul per baris di atas grid kertas gambar yang tergambar dari kiri ke kanan. Di sisi kanan, rangka gedung bertingkat tergambar lantai demi lantai dengan pengaku silang oranye dan garis ukur.
 - **Kekuatan:** kredibel untuk pemilik dan pengadaan, langsung terbaca sebagai "konstruksi" tanpa klise, memberi ruang bagi angka besar.

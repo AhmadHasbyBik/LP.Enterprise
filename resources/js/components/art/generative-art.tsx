@@ -13,10 +13,10 @@ function rng(seed: number) {
 }
 
 const palettes = [
-    { bg: '#15304b', line: '#d7e2ee', soft: '#5a84ac', c: '#ff8a35' },
-    { bg: '#101214', line: '#cbc8bf', soft: '#3a4047', c: '#f26a0f' },
-    { bg: '#ecebe6', line: '#15304b', soft: '#afc5dc', c: '#f26a0f' },
-    { bg: '#091726', line: '#afc5dc', soft: '#264f78', c: '#ffa766' },
+    { bg: '#121c38', line: '#dbe6fe', soft: '#5d87f7', c: '#ff7f3a' },
+    { bg: '#0a0c10', line: '#d1d5db', soft: '#353b47', c: '#ff6114' },
+    { bg: '#f3f4f6', line: '#121c38', soft: '#bcd0fd', c: '#ff6114' },
+    { bg: '#070c1c', line: '#bcd0fd', soft: '#2753d8', c: '#ffa66d' },
 ];
 
 type Variant = 'frame' | 'truss' | 'plan' | 'grid';

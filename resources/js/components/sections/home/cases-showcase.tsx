@@ -15,7 +15,7 @@ function FeaturedCase({ item }: { item: CaseCardType }) {
     const t = useT();
 
     return (
-        <Link href={item.url} data-cursor={t('common.view')} className="group grid overflow-hidden rounded-[var(--radius-2xl)] bg-paper-50 shadow-e2 ring-1 ring-ink-950/[0.06] transition-shadow duration-500 hover:shadow-e4 lg:grid-cols-12">
+        <Link href={item.url} data-cursor={t('common.view')} className="spotlight group grid overflow-hidden rounded-[var(--radius-2xl)] bg-paper-50 shadow-e2 ring-1 ring-ink-950/[0.06] transition-shadow duration-500 hover:shadow-e4 lg:grid-cols-12">
             <div className="relative lg:col-span-7">
                 <Picture image={item.image} seed={item.id + 3} sizes="(min-width:1024px) 55vw, 92vw" className="aspect-[16/10] h-full lg:aspect-auto lg:min-h-[30rem]" imgClassName="transition-transform duration-[1.4s] ease-[var(--ease-brand-out)] group-hover:scale-[1.04]" alt={item.title} />
                 <span className="absolute top-5 left-5 rounded-full bg-paper-50/95 px-3 py-1.5 font-mono text-[0.68rem] tracking-[0.12em] text-ink-950 uppercase shadow-e2 backdrop-blur">{t('home.featured_case')}</span>

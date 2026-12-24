@@ -5,54 +5,54 @@
 @theme {
     /* ---------- Warna merek ---------- */
     /* Tinta arang dingin */
-    --color-ink-950: #101214;
-    --color-ink-900: #16191c;
-    --color-ink-800: #1f2327;
-    --color-ink-700: #2b3035;
-    --color-ink-600: #3a4047;
+    --color-ink-950: #0a0c10;
+    --color-ink-900: #11141a;
+    --color-ink-800: #1a1e26;
+    --color-ink-700: #262b35;
+    --color-ink-600: #353b47;
 
     /* Beton: latar "kertas" bernada semen */
-    --color-paper-50: #f8f7f4;
-    --color-paper-100: #ecebe6;
-    --color-paper-200: #dfddd6;
-    --color-paper-300: #cbc8bf;
+    --color-paper-50: #ffffff;
+    --color-paper-100: #f3f4f6;
+    --color-paper-200: #e5e7eb;
+    --color-paper-300: #d1d5db;
 
     /* Biru baja / cetak biru: warna merek */
-    --color-steel-50: #eef3f8;
-    --color-steel-100: #d7e2ee;
-    --color-steel-200: #afc5dc;
-    --color-steel-300: #84a5c6;
-    --color-steel-400: #5a84ac;
-    --color-steel-500: #3a6690;
-    --color-steel-600: #264f78;
-    --color-steel-700: #1d3f60;
-    --color-steel-800: #15304b;
-    --color-steel-900: #0f2438;
-    --color-steel-950: #091726;
+    --color-steel-50: #eef4ff;
+    --color-steel-100: #dbe6fe;
+    --color-steel-200: #bcd0fd;
+    --color-steel-300: #8eb0fb;
+    --color-steel-400: #5d87f7;
+    --color-steel-500: #3a6cf5;
+    --color-steel-600: #2753d8;
+    --color-steel-700: #1f42ad;
+    --color-steel-800: #121c38;
+    --color-steel-900: #0c142b;
+    --color-steel-950: #070c1c;
 
     /* Oranye keselamatan: aksen */
-    --color-signal-50: #fff4ec;
-    --color-signal-100: #ffe4cf;
-    --color-signal-200: #ffc89f;
-    --color-signal-300: #ffa766;
-    --color-signal-400: #ff8a35;
-    --color-signal-500: #f26a0f;
-    --color-signal-600: #a94400; /* teks aksen: ≥ 4,9:1 di atas beton (WCAG AA) */
-    --color-signal-700: #933b00;
-    --color-signal-800: #763104;
-    --color-signal-900: #5c2707;
+    --color-signal-50: #fff5ed;
+    --color-signal-100: #ffe8d4;
+    --color-signal-200: #ffcba6;
+    --color-signal-300: #ffa66d;
+    --color-signal-400: #ff7f3a;
+    --color-signal-500: #ff6114;
+    --color-signal-600: #c24700; /* teks aksen: ≥ 4,9:1 di atas beton (WCAG AA) */
+    --color-signal-700: #a33c00;
+    --color-signal-800: #7f2f02;
+    --color-signal-900: #632605;
 
     /* Netral abu beton (sedikit dingin) */
-    --color-stone-50: #f6f6f5;
-    --color-stone-100: #ebebe9;
-    --color-stone-200: #d8d8d5;
-    --color-stone-300: #bcbdb9;
-    --color-stone-400: #999a96;
-    --color-stone-500: #787975;
-    --color-stone-600: #5b5c59;
-    --color-stone-700: #474845;
-    --color-stone-800: #313230;
-    --color-stone-900: #1e1f1d;
+    --color-stone-50: #f9fafb;
+    --color-stone-100: #f3f4f6;
+    --color-stone-200: #e5e7eb;
+    --color-stone-300: #d1d5db;
+    --color-stone-400: #9ca3af;
+    --color-stone-500: #6b7280;
+    --color-stone-600: #4b5563;
+    --color-stone-700: #374151;
+    --color-stone-800: #1f2937;
+    --color-stone-900: #111827;
 
     /* ---------- Tipografi ---------- */
     --font-display: 'Archivo Variable', 'Archivo', ui-sans-serif, 'Arial Narrow', system-ui, sans-serif;
@@ -100,11 +100,11 @@
     --radius-2xl: 16px;
 
     /* ---------- Elevasi ---------- */
-    --shadow-e1: 0 1px 2px rgb(16 18 20 / 0.06), 0 1px 1px rgb(16 18 20 / 0.04);
-    --shadow-e2: 0 4px 12px -2px rgb(16 18 20 / 0.08), 0 2px 4px -2px rgb(16 18 20 / 0.06);
-    --shadow-e3: 0 18px 40px -12px rgb(16 18 20 / 0.18), 0 6px 12px -6px rgb(16 18 20 / 0.08);
-    --shadow-e4: 0 40px 80px -24px rgb(16 18 20 / 0.32);
-    --shadow-ring: 0 0 0 1px rgb(16 18 20 / 0.08);
+    --shadow-e1: 0 1px 2px rgb(10 12 16 / 0.06), 0 1px 1px rgb(10 12 16 / 0.04);
+    --shadow-e2: 0 4px 12px -2px rgb(10 12 16 / 0.08), 0 2px 4px -2px rgb(10 12 16 / 0.06);
+    --shadow-e3: 0 18px 40px -12px rgb(10 12 16 / 0.18), 0 6px 12px -6px rgb(10 12 16 / 0.08);
+    --shadow-e4: 0 40px 80px -24px rgb(10 12 16 / 0.32);
+    --shadow-ring: 0 0 0 1px rgb(10 12 16 / 0.08);
 
     /* ---------- Motion ---------- */
     --ease-brand-out: cubic-bezier(0.16, 1, 0.3, 1);

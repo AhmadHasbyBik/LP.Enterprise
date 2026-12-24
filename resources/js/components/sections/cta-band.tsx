@@ -27,8 +27,8 @@ export function CtaBand({ eyebrow, title, text, button, href, location, whatsapp
             <div className="container-site">
                 <div data-tone="steel" className="grain relative overflow-hidden rounded-[var(--radius-2xl)] bg-steel-800 text-paper-50">
                     <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-                        <div className="absolute -right-1/4 -bottom-1/2 h-[140%] w-[80%] rounded-full bg-steel-500/45 blur-[110px]" />
-                        <div className="absolute inset-0 opacity-70 [background-image:linear-gradient(to_bottom,rgb(236_235_230/0.07)_1px,transparent_1px),linear-gradient(to_right,rgb(236_235_230/0.07)_1px,transparent_1px)] [background-size:3rem_3rem] [mask-image:linear-gradient(to_left,#000,transparent_75%)]" />
+                        <div className="aurora absolute -right-1/4 -bottom-1/2 h-[140%] w-[80%] rounded-full bg-steel-500/45 blur-[110px]" />
+                        <div className="absolute inset-0 opacity-70 [background-image:linear-gradient(to_bottom,rgb(243_244_246/0.07)_1px,transparent_1px),linear-gradient(to_right,rgb(243_244_246/0.07)_1px,transparent_1px)] [background-size:3rem_3rem] [mask-image:linear-gradient(to_left,#000,transparent_75%)]" />
                     </div>
                     {/* Tiga kolom setinggi lantai bangunan: kolom tengah oranye keselamatan, dengan garis ukur */}
                     <div aria-hidden="true" className="absolute inset-y-0 right-[7%] hidden w-[22%] gap-[12%] md:flex">

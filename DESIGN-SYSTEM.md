@@ -14,20 +14,20 @@ Sistem desain untuk situs publik dan panel admin. Arah visual ada di [BRAND-DIRE
 
 | Token | Hex | Peran |
 |---|---|---|
-| `ink-950` | `#101214` | Teks utama, latar section gelap, tombol primer |
-| `paper-100` | `#ECEBE6` | Latar utama ("beton") |
-| `paper-50` | `#F8F7F4` | Kartu, permukaan terangkat |
-| `paper-200` | `#DFDDD6` | Blok sekunder, placeholder gambar |
-| `steel-600` | `#264F78` | Biru baja merek (hover tombol primer, grafik, primary admin) |
-| `steel-800` | `#15304B` | Latar section biru baja (statistik, CTA, bukti layanan), tirai transisi |
-| `steel-900` | `#0F2438` | Latar visual hero (gambar rangka) |
-| `signal-500` | `#F26A0F` | Oranye keselamatan: pengaku logo, fokus, seleksi teks, preloader, elemen grafis besar |
-| `signal-600` | `#A94400` | **Aksen untuk teks kecil** di atas beton (≥ 5:1) dan tombol aksen |
-| `signal-400/300` | `#FF8A35` / `#FFA766` | Aksen di section gelap dan biru baja |
+| `ink-950` | `#0a0c10` | Teks utama, latar section gelap, tombol primer |
+| `paper-100` | `#f3f4f6` | Latar utama ("beton") |
+| `paper-50` | `#ffffff` | Kartu, permukaan terangkat |
+| `paper-200` | `#e5e7eb` | Blok sekunder, placeholder gambar |
+| `steel-600` | `#2753d8` | Biru kobalt merek (hover tombol primer, grafik, primary admin) |
+| `steel-800` | `#121c38` | Latar section navy (statistik, CTA, bukti layanan), tirai transisi |
+| `steel-900` | `#0c142b` | Latar visual hero (gambar rangka) |
+| `signal-500` | `#ff6114` | Oranye keselamatan: pengaku logo, fokus, seleksi teks, preloader, elemen grafis besar |
+| `signal-600` | `#c24700` | **Aksen untuk teks kecil** di atas beton (≥ 5:1) dan tombol aksen |
+| `signal-400/300` | `#ff7f3a` / `#ffa66d` | Aksen di section gelap dan biru baja |
 
 ### Netral
 
-Skala `stone-50…900` adalah abu beton yang sedikit dingin. `stone-600` (`#5B5C59`) dipakai untuk teks sekunder di atas beton (±5,6:1). `stone-300` dipakai untuk teks sekunder di section gelap (±9,9:1). Skala `ink-600…950` (arang) dipakai untuk permukaan gelap bertingkat.
+Skala `stone-50…900` adalah abu dingin modern. `stone-600` (`#4b5563`) dipakai untuk teks sekunder di atas beton (±5,6:1). `stone-300` dipakai untuk teks sekunder di section gelap (±9,9:1). Skala `ink-600…950` (arang) dipakai untuk permukaan gelap bertingkat.
 
 ### Nada section (`data-tone`)
 
@@ -106,7 +106,7 @@ Sudut dibuat tajam karena bahasa visualnya pelat baja dan gambar teknik. Elevasi
 - **Logo:** portal baja (dua kolom + balok) dengan satu pengaku diagonal oranye (`components/ui/logo.tsx`), wordmark "RANGKA" huruf besar sempit. Pengaku mengikuti `--site-accent`.
 - **Visual hero:** `FrameVisual` di `sections/home/hero.tsx`: rangka gedung bertingkat tergambar lantai demi lantai di atas grid cetak biru, pengaku silang oranye, simpul, dan garis ukur (`+22.400`).
 - **Seni generatif:** `components/art/generative-art.tsx`, varian `frame` (rangka portal), `truss` (rangka batang atap), `plan` (denah kolom), `grid`; empat palet dari token. Dipakai saat gambar konten belum diunggah.
-- **Ilustrasi contoh:** `database/seeders/assets/*.jpg` adalah adegan konstruksi vektor datar (biru baja, abu beton, oranye keselamatan). Ini **placeholder** bertanda **GANTI**: ganti dengan foto proyek nyata.
+- **Ilustrasi contoh:** `database/seeders/assets/*.jpg` adalah adegan konstruksi vektor datar (biru kobalt, abu dingin, oranye keselamatan). Ini **placeholder** bertanda **GANTI**: ganti dengan foto proyek nyata.
 - **Foto:** proyek dan tim nyata, cahaya alami, APD lengkap di setiap foto lokasi. **Hindari** foto stok helm & jabat tangan, render 3D mengilap, dan foto yang memperlihatkan pelanggaran K3.
 - Semua gambar unggahan otomatis dikonversi ke **WebP** (sm/md/lg/og) dan **wajib alt text** (divalidasi di admin).
 
@@ -114,7 +114,7 @@ Sudut dibuat tajam karena bahasa visualnya pelat baja dan gambar teknik. Elevasi
 
 | Komponen | Berkas | Catatan |
 |---|---|---|
-| Tombol / tautan tombol | `components/ui/button.tsx` | Varian `primary` (tinta → biru baja saat hover), `accent` (`signal-600`), `outline`, `ghost`, `light`; ukuran `md` (44 px) / `lg` (56 px); ikon panah bergeser saat hover; `cta="lokasi"` → event `cta_click` |
+| Tombol / tautan tombol | `components/ui/button.tsx` | Varian `primary` (tinta → biru baja saat hover), `accent` (`signal-500`, teks tinta), `outline`, `ghost`, `light`; ukuran `md` (44 px) / `lg` (56 px); ikon panah bergeser saat hover; `cta="lokasi"` → event `cta_click` |
 | Eyebrow | `.eyebrow` / `.eyebrow-dot` | Selalu di atas judul section; titik memakai `--site-accent` |
 | Kartu layanan, kasus, artikel | `components/sections/cards.tsx` | Tilt 3D halus (desktop saja) |
 | Page hero | `components/sections/page-hero.tsx` | Judul split-reveal + panel seni generatif opsional |
@@ -189,3 +189,12 @@ Tema admin mengikuti sistem yang sama dengan nada yang lebih tenang (variabel `-
 ## 9. Suara & penulisan
 
 Lihat bagian 6 di [BRAND-DIRECTION.md](BRAND-DIRECTION.md). Ringkasnya: "Anda", lugas dan teknis, angka lebih dulu, istilah teknik dijelaskan singkat, tanpa janji mutlak, dan CTA spesifik ("Jadwalkan survei lokasi"). Situs dwibahasa ID/EN; bahasa Inggris ditulis natural, bukan terjemahan kaku.
+
+## Animasi (pembaruan visual)
+
+- `.aurora` / `.aurora-slow`: cahaya latar yang bergeser perlahan (hero, CTA, page hero, testimoni, proses).
+- `.beam`: garis cahaya oranye berputar di tepi dasbor proyek hero dan kartu tahap aktif.
+- `.spotlight`: sorotan kobalt mengikuti kursor di kartu (alasan, layanan, studi kasus); dipasang lewat `lib/spotlight.ts`.
+- `.btn-shine`: kilau menyapu tombol saat hover. `.float-y`: chip metrik melayang. `.grow-x`: garis aksen angka hero.
+- Hero: paralaks halus saat digulir dan progres proyek yang terus bergerak.
+- Semua animasi mati otomatis untuk `prefers-reduced-motion` dan perangkat lemah.

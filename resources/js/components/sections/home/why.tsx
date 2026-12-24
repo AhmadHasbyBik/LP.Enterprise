@@ -86,7 +86,7 @@ function SCurveVisual() {
                     <path key={y} d={`M0 ${y}H240`} stroke="currentColor" strokeOpacity={0.12} strokeWidth={1} vectorEffect="non-scaling-stroke" />
                 ))}
                 <path d="M4 104 C 70 102, 100 70, 130 50 S 200 8, 236 6" stroke="currentColor" strokeOpacity={0.55} strokeWidth={1.5} strokeDasharray="4 5" vectorEffect="non-scaling-stroke" />
-                <path d="M4 104 C 70 101, 98 74, 126 54 S 160 34, 168 30" stroke="#ff8a35" strokeWidth={2.5} vectorEffect="non-scaling-stroke" />
+                <path d="M4 104 C 70 101, 98 74, 126 54 S 160 34, 168 30" stroke="#ff7f3a" strokeWidth={2.5} vectorEffect="non-scaling-stroke" />
             </svg>
             <span className="absolute top-[24%] left-[68%] h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-signal-400 ring-4 ring-signal-400/25" />
             <div className="absolute right-0 bottom-0 flex gap-3 font-mono text-[0.6rem] tracking-[0.08em] text-paper-100/70 uppercase">
@@ -152,8 +152,8 @@ export function Why({ eyebrow, title, text, props }: WhyProps) {
                                 variants={staggerItem}
                                 data-tone={steel ? 'steel' : undefined}
                                 className={cn(
-                                    'group relative flex flex-col overflow-hidden rounded-[var(--radius-2xl)] p-7 transition-[transform,box-shadow] duration-500 ease-[var(--ease-brand-out)] hover:-translate-y-1 md:p-8',
-                                    steel ? 'bg-steel-800 text-paper-50 shadow-[0_30px_60px_-30px_rgb(21_48_75/0.7)]' : 'bg-paper-50 shadow-e1 ring-1 ring-ink-950/[0.06] hover:shadow-e3',
+                                    'spotlight group relative flex flex-col overflow-hidden rounded-[var(--radius-2xl)] p-7 transition-[transform,box-shadow] duration-500 ease-[var(--ease-brand-out)] hover:-translate-y-1 md:p-8',
+                                    steel ? 'bg-steel-800 text-paper-50 shadow-[0_30px_60px_-30px_rgb(18_28_56/0.7)]' : 'bg-paper-50 shadow-e1 ring-1 ring-ink-950/[0.06] hover:shadow-e3',
                                 )}
                             >
                                 <div className={cn('rounded-[var(--radius-xl)] p-5', steel ? 'bg-steel-900/60 ring-1 ring-paper-100/10' : 'bg-paper-100 text-ink-950')}>

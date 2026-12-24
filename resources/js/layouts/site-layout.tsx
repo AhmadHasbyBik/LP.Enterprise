@@ -13,6 +13,7 @@ import { Deferred } from '@/components/motion/deferred';
 import { useMotion } from '@/components/motion/motion-context';
 import { configureAnalytics, installClickTracking } from '@/lib/analytics';
 import { useT } from '@/lib/i18n';
+import { installSpotlight } from '@/lib/spotlight';
 import { startSmoothScroll } from '@/lib/smooth-scroll';
 import type { SharedProps } from '@/types';
 
@@ -22,6 +23,8 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
     const { reduced } = useMotion();
     const t = useT();
     const appearance = site?.appearance ?? ({} as SharedProps['site']['appearance']);
+
+    useEffect(() => installSpotlight(), []);
 
     useEffect(() => {
         document.documentElement.lang = locale;

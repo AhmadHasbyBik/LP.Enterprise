@@ -1,5 +1,6 @@
 import { usePage } from '@inertiajs/react';
-import { m } from 'framer-motion';
+import { m, useScroll, useTransform } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
 import { Counter } from '@/components/motion/counter';
 import { useMotion } from '@/components/motion/motion-context';
 import { SplitReveal } from '@/components/motion/split-reveal';
@@ -49,7 +50,7 @@ function FrameDrawing({ still, introReady }: { still: boolean; introReady: boole
                     y={LEVELS[i + 1]}
                     width={right - left}
                     height={y - LEVELS[i + 1]}
-                    fill="#3a6690"
+                    fill="#3a6cf5"
                     fillOpacity={0.28}
                     initial={still ? false : { opacity: 0 }}
                     animate={introReady ? { opacity: 1 } : undefined}
@@ -66,7 +67,7 @@ function FrameDrawing({ still, introReady }: { still: boolean; introReady: boole
             {/* pengaku silang di bentang tengah */}
             {LEVELS.slice(0, -1).map((y, i) =>
                 i % 2 === 0 ? (
-                    <m.path key={`x${y}`} d={`M${COLS[1]} ${y}L${COLS[2]} ${LEVELS[i + 1]}M${COLS[2]} ${y}L${COLS[1]} ${LEVELS[i + 1]}`} stroke="#ff8a35" strokeWidth={1.8} {...draw(1.1 + i * 0.1, 0.6)} />
+                    <m.path key={`x${y}`} d={`M${COLS[1]} ${y}L${COLS[2]} ${LEVELS[i + 1]}M${COLS[2]} ${y}L${COLS[1]} ${LEVELS[i + 1]}`} stroke="#ff7f3a" strokeWidth={1.8} {...draw(1.1 + i * 0.1, 0.6)} />
                 ) : null,
             )}
             {/* garis ukur */}
@@ -91,7 +92,7 @@ function FrameDrawing({ still, introReady }: { still: boolean; introReady: boole
             <m.g initial={still ? false : { opacity: 0 }} animate={introReady ? { opacity: 1 } : undefined} transition={{ delay: 1.7, duration: 0.5 }}>
                 <g className={still ? undefined : 'motion-safe:animate-[crane-hook_6s_var(--ease-brand-in-out)_infinite]'}>
                     <path d="M330 41V96" stroke="currentColor" strokeOpacity={0.6} strokeWidth={1} />
-                    <rect x={316} y={96} width={28} height={10} fill="#ff8a35" />
+                    <rect x={316} y={96} width={28} height={10} fill="#ff7f3a" />
                 </g>
                 <rect x={454} y={38} width={12} height={10} fill="currentColor" fillOpacity={0.5} />
             </m.g>
@@ -102,7 +103,7 @@ function FrameDrawing({ still, introReady }: { still: boolean; introReady: boole
                     cx={COLS[1]}
                     cy={y}
                     r={3.5}
-                    fill="#0f2438"
+                    fill="#0c142b"
                     stroke="#ffad6e"
                     strokeWidth={1.8}
                     initial={still ? false : { scale: 0 }}
@@ -120,6 +121,20 @@ function ProjectDashboard({ metric }: { metric?: Metric }) {
     const t = useT();
     const sites = useTRaw<string[]>('home.sites') ?? [];
     const still = reduced || lowEnd;
+    // Progres proyek yang belum selesai terus bergerak pelan agar dasbor terasa hidup.
+    const [tick, setTick] = useState(0);
+
+    useEffect(() => {
+        if (still || !introReady) {
+            return;
+        }
+
+        const id = window.setInterval(() => setTick((v) => (v + 1) % 8), 2600);
+
+        return () => window.clearInterval(id);
+    }, [still, introReady]);
+
+    const live = (p: number) => (p >= 100 ? 100 : Math.min(96, p + tick * 2));
 
     const statusCls: Record<string, string> = {
         on_track: 'bg-signal-400 text-ink-950',
@@ -129,13 +144,13 @@ function ProjectDashboard({ metric }: { metric?: Metric }) {
 
     return (
         <div className="relative" aria-hidden="true">
-            <div className="absolute -inset-10 -z-10 rounded-full bg-steel-500/25 blur-3xl" />
+            <div className="aurora absolute -inset-10 -z-10 rounded-full bg-steel-500/25 blur-3xl" />
 
             <m.div
                 initial={still ? false : { opacity: 0, y: 28 }}
                 animate={introReady ? { opacity: 1, y: 0 } : undefined}
                 transition={{ duration: 1, ease: ease.out, delay: 0.35 }}
-                className="overflow-hidden rounded-[var(--radius-2xl)] bg-ink-900/85 shadow-[0_40px_120px_-40px_rgb(58_102_144/0.7)] ring-1 ring-paper-100/10 backdrop-blur"
+                className="beam overflow-hidden rounded-[var(--radius-2xl)] bg-ink-900/85 shadow-[0_40px_120px_-40px_rgb(58_108_245/0.7)] ring-1 ring-paper-100/10 backdrop-blur"
             >
                 <div className="flex items-center justify-end gap-4 border-b border-paper-100/[0.08] px-5 py-3.5">
                     <span className="hidden font-mono text-[0.65rem] tracking-[0.14em] text-paper-100/55 uppercase sm:inline">{t('home.dashboard')}</span>
@@ -148,8 +163,8 @@ function ProjectDashboard({ metric }: { metric?: Metric }) {
                     </span>
                 </div>
 
-                <div className="relative aspect-[16/10] bg-[radial-gradient(ellipse_at_40%_60%,rgb(38_79_120/0.45),transparent_70%)]">
-                    <div className="absolute inset-0 opacity-70 [background-image:linear-gradient(to_bottom,rgb(236_235_230/0.07)_1px,transparent_1px),linear-gradient(to_right,rgb(236_235_230/0.07)_1px,transparent_1px)] [background-size:1.5rem_1.5rem]" />
+                <div className="relative aspect-[16/10] bg-[radial-gradient(ellipse_at_40%_60%,rgb(39_83_216/0.45),transparent_70%)]">
+                    <div className="absolute inset-0 opacity-70 [background-image:linear-gradient(to_bottom,rgb(243_244_246/0.07)_1px,transparent_1px),linear-gradient(to_right,rgb(243_244_246/0.07)_1px,transparent_1px)] [background-size:1.5rem_1.5rem]" />
                     <FrameDrawing still={still} introReady={introReady} />
                 </div>
 
@@ -172,12 +187,12 @@ function ProjectDashboard({ metric }: { metric?: Metric }) {
                                     <m.div
                                         className={cn('h-full rounded-full', p.progress === 100 ? 'bg-emerald-400' : 'bg-gradient-to-r from-steel-400 to-signal-400')}
                                         initial={still ? false : { width: '6%' }}
-                                        animate={introReady ? { width: `${p.progress}%` } : undefined}
-                                        transition={{ duration: 2, ease: ease.out, delay: 1.4 + i * 0.15 }}
+                                        animate={introReady ? { width: `${live(p.progress)}%` } : undefined}
+                                        transition={{ duration: tick ? 1.6 : 2, ease: ease.out, delay: tick ? 0 : 1.4 + i * 0.15 }}
                                         style={{ width: still ? `${p.progress}%` : undefined }}
                                     />
                                 </div>
-                                <span className="num w-9 text-right text-[0.7rem] text-paper-100/55">{p.progress}%</span>
+                                <span className="num w-9 text-right text-[0.7rem] text-paper-100/55">{live(p.progress)}%</span>
                             </div>
                         </m.li>
                     ))}
@@ -189,7 +204,7 @@ function ProjectDashboard({ metric }: { metric?: Metric }) {
                     initial={still ? false : { opacity: 0, y: 20 }}
                     animate={introReady ? { opacity: 1, y: 0 } : undefined}
                     transition={{ duration: 0.9, ease: ease.out, delay: 1.1 }}
-                    className="absolute -top-8 -left-2 rounded-[var(--radius-lg)] bg-signal-400 px-4 py-3 text-ink-950 shadow-e4 sm:-top-6 sm:-left-4 sm:px-5 sm:py-4 md:-left-10"
+                    className="float-y absolute -top-8 -left-2 rounded-[var(--radius-lg)] bg-signal-400 px-4 py-3 text-ink-950 shadow-e4 sm:-top-6 sm:-left-4 sm:px-5 sm:py-4 md:-left-10"
                 >
                     <span aria-hidden="true" className="hazard absolute inset-x-0 top-0 h-1.5 rounded-t-[var(--radius-lg)]" />
                     <Counter value={metric.value} decimals={metric.decimals} prefix={metric.prefix} suffix={metric.suffix} className="mt-1 block text-3xl font-medium" />
@@ -205,20 +220,24 @@ export function Hero({ content, stats }: { content: HeroContent; stats: Metric[]
     const { reduced, lowEnd, introReady } = useMotion();
     const video = site.appearance?.hero_video;
     const poster = site.appearance?.hero_poster;
+    const section = useRef<HTMLElement>(null);
+    const { scrollYProgress } = useScroll({ target: section, offset: ['start start', 'end start'] });
+    const panelY = useTransform(scrollYProgress, [0, 1], [0, reduced || lowEnd ? 0 : -90]);
+    const copyY = useTransform(scrollYProgress, [0, 1], [0, reduced || lowEnd ? 0 : 50]);
     const lastWord = content.headline[content.headline.length - 1]?.replace(/[.,]/g, '').split(' ').pop() ?? '';
 
     return (
-        <section data-tone="dark" data-section="hero" className="grain relative overflow-hidden bg-ink-950 text-paper-100">
+        <section ref={section} data-tone="dark" data-section="hero" className="grain relative overflow-hidden bg-ink-950 text-paper-100">
             {/* Latar: cahaya baja dan grid kertas gambar yang memudar ke bawah */}
             <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-                <div className="absolute -top-1/3 right-[-10%] h-[85vh] w-[70vw] rounded-full bg-steel-600/40 blur-[120px]" />
-                <div className="absolute bottom-[-30%] left-[-15%] h-[60vh] w-[50vw] rounded-full bg-steel-800/50 blur-[120px]" />
-                <div className="absolute inset-0 opacity-60 [background-image:linear-gradient(to_bottom,rgb(236_235_230/0.05)_1px,transparent_1px),linear-gradient(to_right,rgb(236_235_230/0.05)_1px,transparent_1px)] [background-size:4rem_4rem] [mask-image:linear-gradient(to_bottom,#000_30%,transparent_95%)]" />
+                <div className="absolute -top-1/3 right-[-10%] h-[85vh] w-[70vw] rounded-full bg-steel-600/40 blur-[120px] aurora" />
+                <div className="absolute bottom-[-30%] left-[-15%] h-[60vh] w-[50vw] rounded-full bg-signal-500/10 blur-[120px] aurora-slow" />
+                <div className="absolute inset-0 opacity-60 [background-image:linear-gradient(to_bottom,rgb(243_244_246/0.05)_1px,transparent_1px),linear-gradient(to_right,rgb(243_244_246/0.05)_1px,transparent_1px)] [background-size:4rem_4rem] [mask-image:linear-gradient(to_bottom,#000_30%,transparent_95%)]" />
             </div>
 
             <div className="container-site relative z-[2] pt-[calc(var(--header-h)+clamp(2.5rem,6vw,5rem))]">
                 <div className="grid items-center gap-x-10 gap-y-16 lg:grid-cols-12">
-                    <div className="lg:col-span-7">
+                    <m.div style={{ y: copyY }} className="lg:col-span-7">
                         {/* Eyebrow & lead tidak diberi opacity 0: tampil sejak render pertama agar LCP tidak menunggu animasi. */}
                         <m.p
                             className="mb-8 inline-flex items-center gap-2.5 rounded-[var(--radius-md)] bg-paper-100/[0.06] py-2 pr-4 pl-3 font-mono text-[0.7rem] tracking-[0.12em] text-paper-100/80 uppercase ring-1 ring-paper-100/10"
@@ -244,8 +263,8 @@ export function Hero({ content, stats }: { content: HeroContent; stats: Metric[]
                                 </ButtonLink>
                             </div>
                         </m.div>
-                    </div>
-                    <div className="lg:col-span-5">
+                    </m.div>
+                    <m.div style={{ y: panelY }} className="lg:col-span-5">
                         {video && !reduced && !lowEnd ? (
                             <video className="aspect-[4/5] w-full rounded-[var(--radius-2xl)] object-cover ring-1 ring-paper-100/10" src={video} poster={poster ?? undefined} autoPlay muted loop playsInline preload="none" aria-hidden="true" />
                         ) : poster ? (
@@ -253,7 +272,7 @@ export function Hero({ content, stats }: { content: HeroContent; stats: Metric[]
                         ) : (
                             <ProjectDashboard metric={stats[1]} />
                         )}
-                    </div>
+                    </m.div>
                 </div>
 
                 {/* Angka pencapaian menempel di kaki hero */}
@@ -269,6 +288,7 @@ export function Hero({ content, stats }: { content: HeroContent; stats: Metric[]
                             >
                                 <dt className="sr-only">{s.label}</dt>
                                 <dd>
+                                    <span aria-hidden="true" className="grow-x mb-5 block h-[3px] w-10 bg-gradient-to-r from-signal-400 to-steel-400" style={{ animationDelay: `${0.9 + i * 0.12}s` }} />
                                     <Counter value={s.value} decimals={s.decimals} prefix={s.prefix} suffix={s.suffix} className="text-[clamp(1.75rem,3.4vw,3rem)] leading-none text-paper-50" />
                                     <p aria-hidden="true" className="mt-3 max-w-[22ch] text-sm text-paper-100/55">
                                         {s.label}

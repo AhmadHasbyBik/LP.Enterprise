@@ -7,5 +7,5 @@ export function PreviewBanner({ show }: { show?: boolean }) {
         return null;
     }
 
-    return <div className="fixed inset-x-0 top-0 z-[80] bg-signal-600 py-1.5 text-center font-mono text-xs text-white">{t('common.preview')}</div>;
+    return <div className="fixed inset-x-0 top-0 z-[80] bg-signal-500 py-1.5 text-center font-mono text-xs text-ink-950">{t('common.preview')}</div>;
 }
