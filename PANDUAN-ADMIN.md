@@ -1,4 +1,4 @@
-# Panduan Admin — Situs Saka Fiskal
+# Panduan Admin — Situs Arus Logistik Nusantara
 
 Panduan ini untuk tim pemasaran, editor konten, dan sales. Tidak perlu pengetahuan teknis.
 
@@ -90,14 +90,14 @@ Di daftar **Layanan, Studi Kasus, Kategori Artikel, Tim, Klien & Mitra, Testimon
 | **Layanan** | Halaman layanan dan detailnya | Isi ringkasan, masalah yang diselesaikan, pendekatan, tahapan, FAQ, dan industri |
 | **Studi Kasus** | Cerita klien: tantangan, solusi, hasil (angka) | Hasil berupa angka paling meyakinkan. Pastikan ada izin klien |
 | **Artikel** + **Kategori Artikel** | Wawasan/blog | Daftar isi dibuat otomatis dari subjudul (H2/H3) |
-| **Tim** | Profil partner & konsultan | Foto potret 4:5 terlihat paling rapi |
+| **Tim** | Profil direksi, manajer operasi & spesialis | Foto potret 4:5 terlihat paling rapi |
 | **Klien & Mitra** | Logo di beranda | Logo SVG/PNG transparan. Tanpa logo, nama klien ditampilkan sebagai teks |
 | **Testimoni** | Kutipan klien | Sertakan nama, jabatan, perusahaan, dan izin tertulis |
 | **FAQ** | Pertanyaan umum (Kontak & layanan) | |
 
 ### Gambar & Pustaka Media
 - Unggah JPG/PNG/WebP/AVIF, maks. 6 MB. Sistem otomatis membuat versi **WebP** berbagai ukuran (±1 menit).
-- **Teks alternatif (alt) wajib diisi** untuk setiap gambar, ID dan EN. Tulis apa yang tampak di gambar, mis. *"Tim Saka meninjau laporan keuangan klien di ruang rapat Jakarta"*. Teks alt membantu pengguna tunanetra dan SEO.
+- **Teks alternatif (alt) wajib diisi** untuk setiap gambar, ID dan EN. Tulis apa yang tampak di gambar, mis. *"Supervisor gudang Arus memindai palet di hub Cikarang"*. Teks alt membantu pengguna tunanetra dan SEO.
 - **Media → Pustaka Media** menampilkan semua berkas. Dari sini Anda bisa memperbaiki alt text dan melihat di mana gambar dipakai.
 
 ### SEO per halaman

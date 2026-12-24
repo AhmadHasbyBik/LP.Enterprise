@@ -4,105 +4,105 @@
 // Ganti dengan data tim asli dari panel admin sebelum situs dipublikasikan.
 
 return [
-    // GANTI: orang fiktif — Managing Partner & salah satu pendiri.
+    // GANTI: orang fiktif — Direktur Utama & pendiri.
     [
-        'name' => 'Ratna Kusumawardhani',
+        'name' => 'Andreas Halim',
         'position' => [
-            'id' => 'Managing Partner & Pendiri',
-            'en' => 'Managing Partner & Co-founder',
+            'id' => 'Direktur Utama',
+            'en' => 'President Director',
         ],
         'bio' => [
-            'id' => 'Ratna mendirikan Saka pada 2012 setelah 10 tahun menangani klien korporasi di sebuah firma global. Ia memimpin perikatan kepatuhan dan perencanaan pajak untuk grup manufaktur dan distribusi, dan memastikan setiap klien ditangani langsung oleh partner. Lebih dari 22 tahun pengalaman di pajak korporat.',
-            'en' => 'Ratna co-founded Saka in 2012 after a decade advising corporate clients at a global firm. She leads compliance and tax planning engagements for manufacturing and distribution groups, and makes sure every client is served by a partner, not just sold to by one. She brings more than 22 years of corporate tax experience.',
+            'id' => 'Andreas mendirikan Arus pada 2006 dengan lima truk dan satu gudang sewaan di Cakung. Sebelumnya ia sepuluh tahun mengelola distribusi nasional di perusahaan barang konsumsi, sehingga ia tahu rasanya menunggu kiriman tanpa kabar. Karena itu ia menetapkan satu aturan sejak hari pertama: setiap pelanggan berhak tahu posisi barangnya tanpa harus menelepon.',
+            'en' => 'Andreas founded Arus in 2006 with five trucks and one rented warehouse in Cakung. He had spent ten years running national distribution for a consumer goods company, so he knew what it was like to wait for a shipment with no news. That is why he set one rule from day one: every customer has the right to know where their goods are without having to pick up the phone.',
         ],
-        'credentials' => 'Konsultan Pajak Tingkat C · CA · CPA',
+        'credentials' => 'MBA Manajemen Operasi · S.T. Teknik Industri',
         'linkedin_url' => 'https://www.linkedin.com/',
-        'email' => 'ratna@sakafiskal.co.id',
+        'email' => 'andreas@aruslogistik.co.id',
         'is_leadership' => true,
     ],
 
-    // GANTI: orang fiktif — Partner Transfer Pricing.
+    // GANTI: orang fiktif — Direktur Operasi.
     [
-        'name' => 'Ayu Laksmi Pradnyani',
+        'name' => 'Siti Rahmawati, M.Log.',
         'position' => [
-            'id' => 'Partner, Transfer Pricing',
-            'en' => 'Partner, Transfer Pricing',
+            'id' => 'Direktur Operasi',
+            'en' => 'Operations Director',
         ],
         'bio' => [
-            'id' => 'Ayu bergabung pada 2016 untuk membangun praktik transfer pricing Saka. Ia menyusun Master File dan Local File untuk grup usaha di sektor farmasi, consumer goods, dan agribisnis, serta mendampingi klien saat pemeriksaan transaksi afiliasi. Berpengalaman 16 tahun, termasuk di tim transfer pricing firma internasional di Singapura.',
-            'en' => 'Ayu joined in 2016 to build Saka\'s transfer pricing practice. She prepares Master Files and Local Files for groups in pharmaceuticals, consumer goods and agribusiness, and defends related-party positions when the tax office comes asking. She has 16 years of experience, including time with an international firm\'s transfer pricing team in Singapore.',
+            'id' => 'Siti memimpin seluruh operasi angkutan, pergudangan, dan rantai dingin Arus di tiga hub dan 34 kota tujuan. Ia bergabung pada 2009 sebagai kepala gudang, lalu membangun standar operasi yang kini dipakai di 142.000 m² gudang Arus. Ia memulai setiap pagi dengan membaca daftar pesanan yang gagal OTIF kemarin, bukan angka rata-ratanya.',
+            'en' => 'Siti runs all of Arus\'s road freight, warehousing and cold chain operations across three hubs and 34 destination cities. She joined in 2009 as a warehouse manager and went on to build the operating standards now used across Arus\'s 142,000 m² of warehouse space. She starts every morning by reading yesterday\'s list of orders that missed OTIF, not the average.',
         ],
-        'credentials' => 'Konsultan Pajak Tingkat C · ACCA · Ekonom (M.Ec.)',
+        'credentials' => 'M.Log. Manajemen Logistik · Certified Supply Chain Professional (CSCP)',
         'linkedin_url' => 'https://www.linkedin.com/',
-        'email' => 'ayu@sakafiskal.co.id',
+        'email' => 'siti@aruslogistik.co.id',
         'is_leadership' => true,
     ],
 
-    // GANTI: orang fiktif — Partner Sengketa Pajak & salah satu pendiri.
+    // GANTI: orang fiktif — Direktur Komersial.
     [
-        'name' => 'Benedictus Tarigan',
+        'name' => 'Yudistira Pranoto',
         'position' => [
-            'id' => 'Partner, Sengketa Pajak & Pendiri',
-            'en' => 'Partner, Tax Disputes & Co-founder',
+            'id' => 'Direktur Komersial',
+            'en' => 'Commercial Director',
         ],
         'bio' => [
-            'id' => 'Benedictus menghabiskan 9 tahun sebagai pemeriksa pajak di Direktorat Jenderal Pajak sebelum ikut mendirikan Saka. Kini ia memimpin pendampingan SP2DK, pemeriksaan, keberatan, dan banding di Pengadilan Pajak. Ia tahu pertanyaan apa yang akan diajukan pemeriksa, dan menyiapkan klien sebelum pertanyaan itu datang.',
-            'en' => 'Benedictus spent nine years as a tax auditor at the Directorate General of Taxes before co-founding Saka. He now leads the firm\'s work on SP2DK letters, tax audits, objections and Tax Court appeals. He knows what an auditor will ask, and prepares clients before the question arrives.',
+            'id' => 'Yudistira memimpin tim penjualan dan manajer akun yang melayani pelanggan manufaktur, FMCG, dan e-commerce Arus. Ia 15 tahun berkarier di pengadaan dan logistik sebelum bergabung pada 2014, jadi ia terbiasa duduk di sisi meja pelanggan. Setiap penawaran dari timnya disertai rincian biaya per rute, bukan satu angka total.',
+            'en' => 'Yudistira leads the sales and account management team serving Arus\'s manufacturing, FMCG and e-commerce customers. He spent 15 years in procurement and logistics before joining in 2014, so he is used to sitting on the customer\'s side of the table. Every proposal his team sends includes a cost breakdown per lane, not a single total.',
         ],
-        'credentials' => 'Kuasa Hukum Pengadilan Pajak · Konsultan Pajak Tingkat C · S.H., M.Ak.',
+        'credentials' => 'S.E. Manajemen · Sertifikasi Manajemen Pengadaan',
         'linkedin_url' => 'https://www.linkedin.com/',
-        'email' => 'benedictus@sakafiskal.co.id',
+        'email' => 'yudistira@aruslogistik.co.id',
         'is_leadership' => true,
     ],
 
-    // GANTI: orang fiktif — Direktur Teknologi Pajak.
+    // GANTI: orang fiktif — Kepala Teknologi & Data.
     [
-        'name' => 'Teuku Fikri Ramadhan',
+        'name' => 'Meiliana Tan, M.Sc.',
         'position' => [
-            'id' => 'Direktur, Teknologi Pajak',
-            'en' => 'Director, Tax Technology',
+            'id' => 'Kepala Teknologi & Data',
+            'en' => 'Head of Technology & Data',
         ],
         'bio' => [
-            'id' => 'Fikri memimpin praktik Coretax dan teknologi pajak Saka. Sebelum bergabung pada 2021, ia 8 tahun mengimplementasikan modul keuangan ERP untuk perusahaan manufaktur dan ritel. Ia menjembatani tim pajak, tim TI, dan vendor ERP agar data transaksi sampai ke Coretax tanpa diketik ulang.',
-            'en' => 'Fikri leads Saka\'s Coretax and tax technology practice. Before joining in 2021, he spent eight years implementing ERP finance modules for manufacturers and retailers. He gets tax, IT and ERP vendors working from the same data, so transactions reach Coretax without being rekeyed.',
+            'id' => 'Meiliana memimpin tim yang membangun dasbor pelacakan, integrasi TMS dan WMS, serta pelaporan OTIF Arus. Ia sebelumnya merancang model optimasi rute untuk perusahaan distribusi dan bergabung dengan Arus pada 2017. Baginya, data logistik baru berguna jika pelanggan bisa membacanya sendiri tanpa penjelasan tambahan.',
+            'en' => 'Meiliana leads the team behind Arus\'s tracking dashboard, its TMS and WMS integrations, and its OTIF reporting. She previously designed route optimisation models for a distribution company and joined Arus in 2017. In her view, logistics data is only useful when customers can read it on their own, without a walkthrough.',
         ],
-        'credentials' => 'Konsultan Pajak Tingkat B · CISA · SAP FI Certified',
+        'credentials' => 'M.Sc. Riset Operasi · S.Kom. Ilmu Komputer',
         'linkedin_url' => 'https://www.linkedin.com/',
-        'email' => 'fikri@sakafiskal.co.id',
+        'email' => 'meiliana@aruslogistik.co.id',
         'is_leadership' => true,
     ],
 
-    // GANTI: orang fiktif — Senior Manager.
+    // GANTI: orang fiktif — Manajer Pusat Kendali.
     [
-        'name' => 'Yohana Wenas',
+        'name' => 'Fajar Nugroho',
         'position' => [
-            'id' => 'Senior Manager, PPN & Restitusi',
-            'en' => 'Senior Manager, VAT & Refunds',
+            'id' => 'Manajer Pusat Kendali (Control Tower)',
+            'en' => 'Control Tower Manager',
         ],
         'bio' => [
-            'id' => 'Yohana menangani restitusi PPN untuk eksportir dan perusahaan dengan lebih bayar berulang, dari rekonsiliasi faktur hingga pemeriksaan restitusi selesai. Ia telah 11 tahun berkarier di pajak tidak langsung, 6 di antaranya di Saka. Spesialisasinya: industri otomotif, kemasan, dan makanan olahan.',
-            'en' => 'Yohana runs VAT refund engagements for exporters and companies in a recurring overpayment position, from invoice reconciliation through to the close of the refund audit. She has 11 years in indirect tax, six of them at Saka, with particular depth in automotive, packaging and processed food.',
+            'id' => 'Fajar memimpin pusat kendali Arus yang memantau setiap kiriman aktif 24 jam sehari, 7 hari seminggu. Ia memulai karier sebagai dispatcher armada pada 2011 dan tahu bahwa masalah di jalan hampir selalu bisa diatasi jika diketahui lebih awal. Timnya punya target sederhana: pelanggan mendengar kabar keterlambatan dari Arus, bukan dari penerima barang.',
+            'en' => 'Fajar runs the Arus control tower, which monitors every live shipment 24 hours a day, seven days a week. He started as a fleet dispatcher in 2011 and learned that problems on the road can almost always be handled if they are spotted early. His team has a simple target: customers hear about a delay from Arus, not from the person waiting for the goods.',
         ],
-        'credentials' => 'Konsultan Pajak Tingkat B · Ak., CA',
+        'credentials' => 'S.T. Teknik Industri · Sertifikasi Manajemen Transportasi',
         'linkedin_url' => 'https://www.linkedin.com/',
-        'email' => 'yohana@sakafiskal.co.id',
+        'email' => 'fajar@aruslogistik.co.id',
         'is_leadership' => false,
     ],
 
-    // GANTI: orang fiktif — Manager.
+    // GANTI: orang fiktif — Manajer Kepabeanan.
     [
-        'name' => 'Gilang Pratama Hidayat',
+        'name' => 'Ruth Sihombing',
         'position' => [
-            'id' => 'Manager, Kepatuhan Korporat',
-            'en' => 'Manager, Corporate Compliance',
+            'id' => 'Manajer Kepabeanan',
+            'en' => 'Customs Manager',
         ],
         'bio' => [
-            'id' => 'Gilang mengelola kalender kepatuhan bulanan dan tahunan untuk lebih dari 30 entitas klien, termasuk review SPT Masa PPh dan PPN serta SPT Tahunan Badan. Ia bergabung dengan Saka sebagai associate pada 2017 dan kini memimpin tim kepatuhan di kantor Surabaya.',
-            'en' => 'Gilang runs the monthly and annual compliance calendar for more than 30 client entities, including reviews of monthly withholding and VAT returns and annual corporate income tax returns. He joined Saka as an associate in 2017 and now leads the compliance team in Surabaya.',
+            'id' => 'Ruth memimpin tim PPJK Arus yang mengurus kepabeanan impor dan ekspor di Tanjung Priok, Tanjung Perak, dan bandara utama. Ia 12 tahun menangani dokumen kepabeanan, 8 di antaranya di Arus. Kebiasaannya sudah dikenal pelanggan: semua dokumen diperiksa silang sebelum kapal berangkat, bukan setelah barang tiba.',
+            'en' => 'Ruth leads Arus\'s customs brokerage team, handling import and export clearance at Tanjung Priok, Tanjung Perak and the main airports. She has 12 years of customs documentation behind her, eight of them at Arus. Customers know her habit: every document is cross-checked before the vessel sails, not after the cargo lands.',
         ],
-        'credentials' => 'Konsultan Pajak Tingkat B · S.Ak.',
+        'credentials' => 'Sertifikat Ahli Kepabeanan · S.H.',
         'linkedin_url' => 'https://www.linkedin.com/',
-        'email' => 'gilang@sakafiskal.co.id',
+        'email' => 'ruth@aruslogistik.co.id',
         'is_leadership' => false,
     ],
 ];

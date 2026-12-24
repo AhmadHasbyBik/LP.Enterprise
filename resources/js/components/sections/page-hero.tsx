@@ -10,7 +10,7 @@ interface PageHeroProps {
     eyebrow?: string;
     title: string;
     lead?: string | null;
-    tone?: 'light' | 'dark' | 'green';
+    tone?: 'light' | 'dark' | 'ocean';
     children?: ReactNode;
     aside?: ReactNode;
     /** Seed komposisi generatif dekoratif di sisi kanan (desktop) bila tidak ada aside. */
@@ -31,9 +31,9 @@ export function PageHero({ eyebrow, title, lead, tone = 'light', children, aside
     return (
         <section
             data-tone={tone === 'light' ? undefined : tone}
-            className={cn('grain relative overflow-hidden pt-[calc(var(--header-h)+clamp(2.5rem,6vw,6rem))] pb-[var(--spacing-section-sm)]', tone === 'dark' && 'bg-ink-950 text-paper-100', tone === 'green' && 'bg-saka-800 text-paper-100', className)}
+            className={cn('grain relative overflow-hidden pt-[calc(var(--header-h)+clamp(2.5rem,6vw,6rem))] pb-[var(--spacing-section-sm)]', tone === 'dark' && 'bg-ink-950 text-paper-100', tone === 'ocean' && 'bg-ocean-700 text-paper-100', className)}
         >
-            <div aria-hidden="true" className="ledger-columns pointer-events-none absolute inset-0 opacity-60" />
+            <div aria-hidden="true" className="column-lines pointer-events-none absolute inset-0 opacity-60" />
             <div className="container-site relative z-[2]">
                 <Breadcrumbs className="mb-10 md:mb-14" />
                 <div className="grid-12 items-end gap-y-10">

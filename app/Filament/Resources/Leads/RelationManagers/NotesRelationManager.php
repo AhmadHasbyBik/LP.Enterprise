@@ -71,7 +71,7 @@ class NotesRelationManager extends RelationManager
             ->recordTitleAttribute('body')
             ->modifyQueryUsing(fn (Builder $query) => $query->with('user'))
             ->defaultSort('created_at', 'desc')
-            ->extraAttributes(['class' => 'saka-notes-table'])
+            ->extraAttributes(['class' => 'ar-notes-table'])
             ->columns([
                 Stack::make([
                     ViewColumn::make('body')->view('filament.crm.note-item'),

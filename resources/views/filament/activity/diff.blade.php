@@ -1,11 +1,11 @@
 {{-- Tabel perbandingan sebelum/sesudah untuk satu aktivitas. --}}
 @php($hasOld = collect($rows)->contains(fn ($r) => $r['hasOld']))
-<div class="saka-diff">
+<div class="ar-diff">
     @if (empty($rows))
-        <p class="saka-diff-empty">Tidak ada atribut yang dicatat untuk aktivitas ini.</p>
+        <p class="ar-diff-empty">Tidak ada atribut yang dicatat untuk aktivitas ini.</p>
     @else
-        <div class="saka-diff-scroll">
-            <table class="saka-diff-table">
+        <div class="ar-diff-scroll">
+            <table class="ar-diff-table">
                 <thead>
                     <tr>
                         <th scope="col">Atribut</th>
@@ -19,15 +19,15 @@
                     @foreach ($rows as $row)
                         <tr @class(['is-changed' => $row['changed'] && $hasOld])>
                             <th scope="row">
-                                <span class="saka-diff-attr">{{ $row['attribute'] }}</span>
+                                <span class="ar-diff-attr">{{ $row['attribute'] }}</span>
                                 @if ($row['locale'])
-                                    <span class="saka-diff-locale">{{ $row['locale'] }}</span>
+                                    <span class="ar-diff-locale">{{ $row['locale'] }}</span>
                                 @endif
                             </th>
                             @if ($hasOld)
-                                <td class="saka-diff-old"><pre>{{ $row['old'] }}</pre></td>
+                                <td class="ar-diff-old"><pre>{{ $row['old'] }}</pre></td>
                             @endif
-                            <td class="saka-diff-new"><pre>{{ $row['new'] }}</pre></td>
+                            <td class="ar-diff-new"><pre>{{ $row['new'] }}</pre></td>
                         </tr>
                     @endforeach
                 </tbody>

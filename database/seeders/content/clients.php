@@ -5,89 +5,89 @@ return [
     // hanya setelah ada persetujuan tertulis dari klien yang bersangkutan.
     'clients' => [
         // GANTI: klien fiktif.
-        ['name' => 'PT Prima Logam Sentosa', 'industry' => ['id' => 'Manufaktur Logam', 'en' => 'Metal Manufacturing'], 'url' => null],
+        ['name' => 'PT Sari Rasa Pangan', 'industry' => ['id' => 'Makanan Kemasan (FMCG)', 'en' => 'Packaged Food (FMCG)'], 'url' => null],
         // GANTI: klien fiktif.
-        ['name' => 'PT Arunika Komponen Otomotif', 'industry' => ['id' => 'Komponen Otomotif', 'en' => 'Automotive Components'], 'url' => null],
+        ['name' => 'PT Toko Kilat Indonesia', 'industry' => ['id' => 'E-commerce', 'en' => 'E-commerce'], 'url' => null],
         // GANTI: klien fiktif.
-        ['name' => 'PT Bahtera Niaga Distribusindo', 'industry' => ['id' => 'Distribusi Barang Konsumsi', 'en' => 'Consumer Goods Distribution'], 'url' => null],
+        ['name' => 'PT Medika Farma Utama', 'industry' => ['id' => 'Farmasi', 'en' => 'Pharmaceuticals'], 'url' => null],
         // GANTI: klien fiktif.
-        ['name' => 'PT Kirana Medika Farma', 'industry' => ['id' => 'Farmasi', 'en' => 'Pharmaceuticals'], 'url' => null],
+        ['name' => 'PT Baja Lestari Konstruksi', 'industry' => ['id' => 'Material Bangunan', 'en' => 'Building Materials'], 'url' => null],
         // GANTI: klien fiktif.
-        ['name' => 'PT Samudra Agro Nusantara', 'industry' => ['id' => 'Agribisnis Kelapa Sawit', 'en' => 'Palm Oil Agribusiness'], 'url' => null],
+        ['name' => 'PT Elektronika Sinar Jaya', 'industry' => ['id' => 'Elektronik Konsumen (Importir)', 'en' => 'Consumer Electronics (Importer)'], 'url' => null],
         // GANTI: klien fiktif.
-        ['name' => 'PT Sinar Pangan Lestari', 'industry' => ['id' => 'Makanan Olahan', 'en' => 'Processed Food'], 'url' => null],
+        ['name' => 'Nusantara Mart', 'industry' => ['id' => 'Ritel Modern', 'en' => 'Modern Retail'], 'url' => null],
         // GANTI: klien fiktif.
-        ['name' => 'PT Tirta Kemas Indah', 'industry' => ['id' => 'Kemasan Plastik', 'en' => 'Plastic Packaging'], 'url' => null],
+        ['name' => 'Kopi Seduh Nusantara', 'industry' => ['id' => 'Minuman & Jaringan Kedai Kopi', 'en' => 'Beverages & Coffee Chains'], 'url' => null],
         // GANTI: klien fiktif.
-        ['name' => 'PT Graha Lintas Logistik', 'industry' => ['id' => 'Logistik & Pergudangan', 'en' => 'Logistics & Warehousing'], 'url' => null],
+        ['name' => 'Indah Kemas Plastik', 'industry' => ['id' => 'Kemasan Plastik', 'en' => 'Plastic Packaging'], 'url' => null],
         // GANTI: klien fiktif.
-        ['name' => 'PT Nara Data Teknologi', 'industry' => ['id' => 'Perangkat Lunak B2B', 'en' => 'B2B Software'], 'url' => null],
+        ['name' => 'Garuda Suku Cadang', 'industry' => ['id' => 'Suku Cadang Otomotif', 'en' => 'Automotive Parts'], 'url' => null],
         // GANTI: klien fiktif.
-        ['name' => 'PT Wijaya Keramik Mandiri', 'industry' => ['id' => 'Bahan Bangunan', 'en' => 'Building Materials'], 'url' => null],
+        ['name' => 'Bumi Agro Lestari', 'industry' => ['id' => 'Agribisnis', 'en' => 'Agribusiness'], 'url' => null],
     ],
 
     'partners' => [
         // GANTI: mitra fiktif.
         [
-            'name' => 'Meridia Tax Alliance',
+            'name' => 'Samudra Lintas Agensi Pelayaran',
             'description' => [
-                'id' => 'Jaringan firma pajak independen di 24 negara. Kami menjadi anggota Indonesia sejak 2019 untuk menangani transaksi lintas batas klien dan grup induk asing.',
-                'en' => 'An alliance of independent tax firms in 24 countries. We have been its Indonesian member since 2019, handling cross-border matters for clients and their foreign parents.',
+                'id' => 'Agen pelayaran yang mengamankan ruang muat kapal antarpulau dan internasional untuk kiriman kami, termasuk alokasi kontainer reefer di musim ramai.',
+                'en' => 'A shipping agency that secures inter-island and international vessel space for our shipments, including reefer container allocation in peak season.',
+            ],
+            'year' => 2011,
+            'url' => null,
+        ],
+        // GANTI: mitra fiktif.
+        [
+            'name' => 'Jejak Sistem Logistik',
+            'description' => [
+                'id' => 'Mitra perangkat lunak WMS dan TMS yang menjadi dasar dasbor pelacakan klien kami, termasuk integrasi API ke sistem pesanan dan marketplace.',
+                'en' => 'Our WMS and TMS software partner, behind the tracking dashboard our clients use, including API integration with order systems and marketplaces.',
             ],
             'year' => 2019,
             'url' => null,
         ],
         // GANTI: mitra fiktif.
         [
-            'name' => 'Hadinata & Rekan, Konsultan Hukum',
+            'name' => 'Perisai Kargo Pialang Asuransi',
             'description' => [
-                'id' => 'Mitra hukum korporasi untuk restrukturisasi, merger, dan transaksi investasi yang membutuhkan opini pajak dan hukum sekaligus.',
-                'en' => 'Our corporate law partner on restructurings, mergers and investment deals that need tax and legal opinions side by side.',
+                'id' => 'Pialang asuransi yang menyusun perlindungan kargo darat, laut, dan udara untuk klien kami, serta mendampingi proses klaim bila terjadi kerusakan.',
+                'en' => 'An insurance broker that arranges road, sea and air cargo cover for our clients and supports the claims process if damage occurs.',
             ],
-            'year' => 2017,
-            'url' => null,
-        ],
-        // GANTI: mitra fiktif.
-        [
-            'name' => 'PT Lumbung Data Sistem',
-            'description' => [
-                'id' => 'Mitra implementasi ERP yang bersama tim kami menghubungkan sistem akuntansi klien ke Coretax DJP.',
-                'en' => 'ERP implementation partner working with our team to connect client accounting systems to Coretax.',
-            ],
-            'year' => 2024,
+            'year' => 2014,
             'url' => null,
         ],
     ],
 
     'certifications' => [
-        // GANTI: pastikan sertifikasi dan tahunnya sesuai dokumen resmi.
+        // GANTI: pastikan standar, lembaga sertifikasi, ruang lingkup, dan tahun sesuai sertifikat resmi.
         [
-            'name' => 'ISO/IEC 27001:2022 — Keamanan Informasi',
+            'name' => 'ISO 9001:2015 — Sistem Manajemen Mutu',
             'description' => [
-                'id' => 'Sistem manajemen keamanan informasi kami tersertifikasi untuk penyimpanan dan pertukaran dokumen pajak klien.',
-                'en' => 'Our information security management system is certified for how we store and exchange client tax documents.',
+                'id' => 'Proses angkutan, pergudangan, dan kepabeanan dikelola dalam sistem manajemen mutu yang diaudit setiap tahun.',
+                'en' => 'Transport, warehousing and customs processes run under a quality management system audited every year.',
             ],
-            'year' => 2024,
+            'year' => 2018,
             'url' => null,
         ],
-        // GANTI: sesuaikan dengan izin praktik dan asosiasi yang benar.
+        // GANTI: pastikan standar, lembaga sertifikasi, ruang lingkup, dan tahun sesuai sertifikat resmi.
         [
-            'name' => 'Konsultan Pajak Terdaftar & Anggota Asosiasi Profesi',
+            'name' => 'ISO 28000 — Sistem Manajemen Keamanan Rantai Pasok',
             'description' => [
-                'id' => 'Seluruh partner memegang izin praktik konsultan pajak dan menjadi anggota asosiasi profesi konsultan pajak yang diakui.',
-                'en' => 'Every partner holds a tax consultant practising licence and belongs to a recognised professional association of tax consultants.',
+                'id' => 'Pengendalian risiko keamanan barang di gudang, armada, dan titik serah terima, dari akses fasilitas hingga segel muatan.',
+                'en' => 'Security risk controls for goods across warehouses, fleet and hand-over points, from facility access to cargo seals.',
             ],
-            'year' => 2012,
+            'year' => 2022,
             'url' => null,
         ],
-        // GANTI: sesuaikan dengan izin kuasa hukum yang benar.
+        // GANTI: pastikan jenis sertifikat, cakupan fasilitas, dan tahun sesuai sertifikat resmi dari BPOM.
         [
-            'name' => 'Izin Kuasa Hukum Pengadilan Pajak',
+            'name' => 'Sertifikat CDOB — Cara Distribusi Obat yang Baik',
             'description' => [
-                'id' => 'Partner sengketa kami berwenang mewakili wajib pajak dalam persidangan banding dan gugatan di Pengadilan Pajak.',
-                'en' => 'Our disputes partner is licensed to represent taxpayers in appeal and lawsuit hearings before the Tax Court.',
+                'id' => 'Penyimpanan dan distribusi produk farmasi, termasuk rantai dingin 2–8 °C, sesuai pedoman CDOB.',
+                'en' => 'Storage and distribution of pharmaceutical products, including the 2–8 °C cold chain, to CDOB (Indonesian good distribution practice) guidelines.',
             ],
-            'year' => 2014,
+            'year' => 2023,
             'url' => null,
         ],
     ],
@@ -95,30 +95,30 @@ return [
     'awards' => [
         // GANTI: penghargaan fiktif — ganti dengan penghargaan asli atau hapus.
         [
-            'name' => 'Mid-Market Tax Advisory Firm of the Year — Asia Tax Review 2025 (GANTI)',
+            'name' => 'Integrated Logistics Provider of the Year — Indonesia Supply Chain Forum 2025 (GANTI)',
             'description' => [
-                'id' => 'Contoh penghargaan untuk praktik pajak di segmen perusahaan menengah.',
-                'en' => 'Sample award for tax advisory work in the mid-market segment.',
+                'id' => 'Contoh penghargaan untuk layanan logistik terintegrasi dengan visibilitas menyeluruh.',
+                'en' => 'Sample award for integrated logistics with end-to-end visibility.',
             ],
             'year' => 2025,
             'url' => null,
         ],
         // GANTI: penghargaan fiktif — ganti dengan penghargaan asli atau hapus.
         [
-            'name' => 'Transfer Pricing Team to Watch — Indonesia Tax Awards 2024 (GANTI)',
+            'name' => 'Cold Chain Excellence — Nusantara Logistics Awards 2024 (GANTI)',
             'description' => [
-                'id' => 'Contoh penghargaan untuk praktik dokumentasi dan sengketa transfer pricing.',
-                'en' => 'Sample award for transfer pricing documentation and dispute work.',
+                'id' => 'Contoh penghargaan untuk distribusi rantai dingin farmasi ke Indonesia Timur.',
+                'en' => 'Sample award for pharmaceutical cold chain distribution to Eastern Indonesia.',
             ],
             'year' => 2024,
             'url' => null,
         ],
         // GANTI: penghargaan fiktif — ganti dengan penghargaan asli atau hapus.
         [
-            'name' => 'Tax Technology Initiative of the Year — Nusantara Finance Forum 2025 (GANTI)',
+            'name' => 'Fleet Safety Recognition — Indonesian Road Transport Review 2025 (GANTI)',
             'description' => [
-                'id' => 'Contoh penghargaan untuk program kesiapan Coretax bagi perusahaan menengah.',
-                'en' => 'Sample award for a Coretax readiness programme for mid-sized companies.',
+                'id' => 'Contoh penghargaan untuk catatan keselamatan armada dan pelatihan pengemudi.',
+                'en' => 'Sample award for fleet safety record and driver training.',
             ],
             'year' => 2025,
             'url' => null,

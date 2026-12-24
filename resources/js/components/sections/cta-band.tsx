@@ -1,3 +1,4 @@
+import { cn } from '@/lib/utils';
 import { usePage } from '@inertiajs/react';
 import { SplitReveal } from '@/components/motion/split-reveal';
 import { Reveal } from '@/components/motion/reveal';
@@ -16,16 +17,26 @@ interface CtaBandProps {
     whatsappLabel?: string;
 }
 
-/** Pita CTA konsultasi di akhir halaman (latar hijau saka, angka besar & garis tiang). */
+/** Pita CTA di akhir halaman (latar biru samudra, tumpukan kontainer dengan satu kontainer kuning). */
 export function CtaBand({ eyebrow, title, text, button, href, location, whatsappLabel }: CtaBandProps) {
     const { nav, site } = usePage<SharedProps>().props;
     const t = useT();
 
     return (
-        <section data-tone="green" data-section={location} className="grain relative overflow-hidden bg-saka-800 text-paper-100">
-            <div aria-hidden="true" className="absolute inset-y-0 right-[8%] hidden w-[22%] gap-[12%] md:flex">
-                {[0.62, 0.86, 0.48].map((h, i) => (
-                    <span key={i} className={i === 1 ? 'mt-auto block flex-1 bg-vermilion-500/90' : 'mt-auto block flex-1 bg-saka-700'} style={{ height: `${h * 100}%` }} />
+        <section data-tone="ocean" data-section={location} className="grain relative overflow-hidden bg-ocean-700 text-paper-100">
+            <div aria-hidden="true" className="absolute inset-y-0 right-[6%] hidden w-[26%] items-end gap-2 pb-0 md:flex">
+                {[4, 6, 3].map((n, i) => (
+                    <div key={i} className="flex flex-1 flex-col-reverse gap-2">
+                        {Array.from({ length: n }, (_, j) => (
+                            <span
+                                key={j}
+                                className={cn(
+                                    'block h-14 rounded-[var(--radius-sm)] bg-[repeating-linear-gradient(90deg,transparent_0_10px,rgb(0_0_0/0.14)_10px_13px)]',
+                                    i === 1 && j === n - 2 ? 'bg-cargo-400' : j % 2 ? 'bg-ocean-600' : 'bg-ocean-500/70',
+                                )}
+                            />
+                        ))}
+                    </div>
                 ))}
             </div>
             <div className="container-site section relative z-[2]">
@@ -34,7 +45,7 @@ export function CtaBand({ eyebrow, title, text, button, href, location, whatsapp
                     <SplitReveal text={title} className="display text-display-lg" />
                     {text && (
                         <Reveal delay={0.2}>
-                            <p className="mt-6 max-w-[48ch] text-body-lg text-saka-100">{text}</p>
+                            <p className="mt-6 max-w-[48ch] text-body-lg text-ocean-100">{text}</p>
                         </Reveal>
                     )}
                     <Reveal delay={0.3} className="mt-10 flex flex-wrap items-center gap-4">

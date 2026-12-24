@@ -12,7 +12,7 @@ import { ease } from '@/lib/motion';
 import { cn } from '@/lib/utils';
 import type { SharedProps } from '@/types';
 
-type Tone = 'light' | 'dark' | 'green';
+type Tone = 'light' | 'dark' | 'ocean';
 
 /** Header cerdas: transparan di atas hero, padat saat discroll, tersembunyi saat turun, warnanya mengikuti section di bawahnya. */
 export function Header() {
@@ -74,7 +74,7 @@ export function Header() {
             <header
                 data-tone={dark ? 'dark' : undefined}
                 className={cn(
-                    'fixed inset-x-0 top-0 z-50 transition-[transform,background-color,box-shadow,color] duration-500 ease-[var(--ease-saka-out)]',
+                    'fixed inset-x-0 top-0 z-50 transition-[transform,background-color,box-shadow,color] duration-500 ease-[var(--ease-brand-out)]',
                     hidden && !open ? '-translate-y-full' : 'translate-y-0',
                     scrolled && !open && (dark ? 'bg-ink-950/80 text-paper-100 shadow-[0_1px_0_rgb(243_239_230/0.08)] backdrop-blur-md' : 'bg-paper-100/85 text-ink-950 shadow-[0_1px_0_rgb(11_19_16/0.08)] backdrop-blur-md'),
                     !scrolled && (dark ? 'text-paper-100' : 'text-ink-950'),
@@ -130,7 +130,7 @@ export function Header() {
                                                         {nav.services.map((s) => (
                                                             <li key={s.href}>
                                                                 <Link href={s.href} className="group flex items-start gap-3 rounded-[var(--radius-md)] p-3 transition-colors hover:bg-paper-200 focus-visible:bg-paper-200">
-                                                                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-saka-50 text-saka-700 transition-colors group-hover:bg-saka-700 group-hover:text-paper-100">
+                                                                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-ocean-50 text-ocean-700 transition-colors group-hover:bg-ocean-700 group-hover:text-paper-100">
                                                                         <DynamicIcon name={s.icon} className="h-4 w-4" />
                                                                     </span>
                                                                     <span className="pt-1.5 text-sm leading-snug font-medium">{s.title}</span>

@@ -36,14 +36,14 @@ export function FloatingActions() {
                             rel="noopener noreferrer"
                             data-cta-location="floating"
                             aria-label={t('a11y.whatsapp')}
-                            className="group fixed right-6 bottom-6 z-40 hidden h-14 items-center gap-0 overflow-hidden rounded-full bg-saka-700 pr-4 pl-4 text-paper-100 shadow-e3 transition-colors hover:bg-saka-600 md:flex"
+                            className="group fixed right-6 bottom-6 z-40 hidden h-14 items-center gap-0 overflow-hidden rounded-full bg-ocean-700 pr-4 pl-4 text-paper-100 shadow-e3 transition-colors hover:bg-ocean-600 md:flex"
                             initial={{ opacity: 0, scale: 0.6 }}
                             animate={{ opacity: 1, scale: 1 }}
                             exit={{ opacity: 0, scale: 0.6 }}
                             transition={{ duration: 0.5, ease: ease.out }}
                         >
                             <WhatsAppIcon className="h-6 w-6 shrink-0" />
-                            <span className="max-w-0 overflow-hidden text-sm font-medium whitespace-nowrap transition-[max-width,margin] duration-500 ease-[var(--ease-saka-out)] group-hover:ml-3 group-hover:max-w-40 group-focus-visible:ml-3 group-focus-visible:max-w-40">
+                            <span className="max-w-0 overflow-hidden text-sm font-medium whitespace-nowrap transition-[max-width,margin] duration-500 ease-[var(--ease-brand-out)] group-hover:ml-3 group-hover:max-w-40 group-focus-visible:ml-3 group-focus-visible:max-w-40">
                                 WhatsApp
                             </span>
                         </m.a>
@@ -62,7 +62,7 @@ export function FloatingActions() {
                                     {t('nav.cta')}
                                 </Link>
                                 {wa && (
-                                    <a href={wa.url} target="_blank" rel="noopener noreferrer" className="grid h-12 w-12 place-items-center rounded-full bg-saka-700 text-paper-100" aria-label={t('a11y.whatsapp')} data-cta-location="sticky_mobile">
+                                    <a href={wa.url} target="_blank" rel="noopener noreferrer" className="grid h-12 w-12 place-items-center rounded-full bg-ocean-700 text-paper-100" aria-label={t('a11y.whatsapp')} data-cta-location="sticky_mobile">
                                         <WhatsAppIcon className="h-5 w-5" />
                                     </a>
                                 )}

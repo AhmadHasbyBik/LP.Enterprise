@@ -1,14 +1,14 @@
 /**
  * Skrip kecil untuk panel admin: menyediakan SortableJS bagi papan Kanban prospek.
- * Dimuat sekali (mode SPA); komponen Alpine menunggu event `saka:sortable` bila perlu.
+ * Dimuat sekali (mode SPA); komponen Alpine menunggu event `arus:sortable` bila perlu.
  */
 import Sortable from 'sortablejs';
 
 declare global {
     interface Window {
-        SakaSortable?: typeof Sortable;
+        ArusSortable?: typeof Sortable;
     }
 }
 
-window.SakaSortable = Sortable;
-window.dispatchEvent(new Event('saka:sortable'));
+window.ArusSortable = Sortable;
+window.dispatchEvent(new Event('arus:sortable'));

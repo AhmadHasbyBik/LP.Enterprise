@@ -6,5 +6,5 @@ export function RichText({ html, className }: { html: string | null | undefined;
         return null;
     }
 
-    return <div className={cn('prose-saka', className)} dangerouslySetInnerHTML={{ __html: html }} />;
+    return <div className={cn('prose-site', className)} dangerouslySetInnerHTML={{ __html: html }} />;
 }

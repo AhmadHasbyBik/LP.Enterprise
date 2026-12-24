@@ -1,13 +1,10 @@
-{{-- Logo panel: tanda tiang (saka) + wordmark serif; warna mengikuti tema terang/gelap. --}}
-<span class="saka-brand" aria-label="Saka Admin">
-    <svg class="saka-brand-mark" viewBox="0 0 38 48" aria-hidden="true">
-        <g class="saka-brand-pillars">
-            <rect x="2" y="6" width="34" height="5" rx="1.2"/>
-            <rect x="7" y="14" width="7" height="30" rx="1.2"/>
-            <rect x="24" y="14" width="7" height="30" rx="1.2"/>
-        </g>
-        <rect class="saka-brand-base" x="2" y="44" width="34" height="2" rx="1"/>
+{{-- Logo panel: tanda jalur rute dari titik asal kuning ke panah tujuan + wordmark; warna mengikuti tema terang/gelap. --}}
+<span class="ar-brand" aria-label="Arus Admin">
+    <svg class="ar-brand-mark" viewBox="0 0 32 32" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path class="ar-brand-route" d="M7 25h5a5 5 0 0 0 5-5v-8a5 5 0 0 1 5-5h5" stroke-width="3.4"/>
+        <path class="ar-brand-route" d="M23 2.5 27.5 7 23 11.5" stroke-width="3.4"/>
+        <circle class="ar-brand-origin" cx="6.5" cy="25" r="4.2" stroke-width="2.2"/>
     </svg>
-    <span class="saka-brand-word">saka<span class="saka-brand-dot">.</span></span>
-    <span class="saka-brand-tag">admin</span>
+    <span class="ar-brand-word">arus<span class="ar-brand-dot">.</span></span>
+    <span class="ar-brand-tag">admin</span>
 </span>

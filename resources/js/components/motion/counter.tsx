@@ -68,12 +68,12 @@ export function Counter({ value, decimals = 0, prefix = '', suffix = '', duratio
     }, [value, duration, reduced, locale, decimals]);
 
     return (
-        <span ref={ref} className={cn('num inline-block tabular-nums', className)}>
+        <span ref={ref} className={cn('num inline-block whitespace-nowrap tabular-nums', className)}>
             <span className="sr-only">{final}</span>
             <span aria-hidden="true">
                 {prefix}
                 <span ref={digits}>{formatNumber(reduced ? value : 0, locale, decimals)}</span>
-                {/[a-z]{2,}/i.test(suffix.trim()) ? <span className="ml-[0.2em] align-baseline text-[0.38em] tracking-normal">{suffix.trim()}</span> : suffix}
+                {/\p{L}/u.test(suffix) ? <span className="ml-[0.2em] align-baseline text-[0.38em] tracking-normal">{suffix.trim()}</span> : suffix}
             </span>
         </span>
     );

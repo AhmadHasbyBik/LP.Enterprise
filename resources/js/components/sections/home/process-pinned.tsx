@@ -68,7 +68,7 @@ export function ProcessPinned({ eyebrow, title, steps }: { eyebrow: string; titl
         // Pembungkus milik React: pin-spacer GSAP disisipkan di dalamnya, bukan di <main>.
         <div>
             <section ref={section} data-tone="dark" data-section="process" className="grain relative overflow-hidden bg-ink-950 text-paper-100">
-                <div aria-hidden="true" className="ledger-columns pointer-events-none absolute inset-0 opacity-50" />
+                <div aria-hidden="true" className="column-lines pointer-events-none absolute inset-0 opacity-50" />
                 <div className={cn('container-site relative z-[2]', pinned ? 'flex min-h-[100svh] flex-col justify-center py-16' : 'section')}>
                     <div className="grid-12 gap-y-12">
                         <div className="col-span-4 md:col-span-5">
@@ -76,7 +76,7 @@ export function ProcessPinned({ eyebrow, title, steps }: { eyebrow: string; titl
                             <SplitReveal text={title} className="display text-display-lg" />
                             {pinned && (
                                 <div className="mt-12 flex items-end gap-6">
-                                    <span className="num text-[clamp(5rem,12vw,11rem)] leading-[0.8] text-vermilion-400">{String(active + 1).padStart(2, '0')}</span>
+                                    <span className="num text-[clamp(5rem,12vw,11rem)] leading-[0.8] text-cargo-400">{String(active + 1).padStart(2, '0')}</span>
                                     <span className="num pb-3 text-sm text-paper-100/60">/ {String(steps.length).padStart(2, '0')}</span>
                                 </div>
                             )}
@@ -84,7 +84,7 @@ export function ProcessPinned({ eyebrow, title, steps }: { eyebrow: string; titl
                         <div className="relative col-span-4 md:col-span-6 md:col-start-7">
                             {pinned && (
                                 <span aria-hidden="true" className="absolute top-0 bottom-0 -left-8 w-px bg-paper-100/15">
-                                    <span ref={bar} className="block h-full w-full origin-top scale-y-0 bg-vermilion-400" />
+                                    <span ref={bar} className="block h-full w-full origin-top scale-y-0 bg-cargo-400" />
                                 </span>
                             )}
                             <ol className="space-y-2">
@@ -94,14 +94,14 @@ export function ProcessPinned({ eyebrow, title, steps }: { eyebrow: string; titl
                                     return (
                                         <li
                                             key={s.title}
-                                            className={cn('border-b border-paper-100/12 py-7 transition-all duration-700 ease-[var(--ease-saka-out)]', pinned && !on && 'opacity-55')}
+                                            className={cn('border-b border-paper-100/12 py-7 transition-all duration-700 ease-[var(--ease-brand-out)]', pinned && !on && 'opacity-55')}
                                             aria-current={pinned && on ? 'step' : undefined}
                                         >
                                             <p className="eyebrow mb-3 !text-paper-100/60">
                                                 {t('home.step')} {String(i + 1).padStart(2, '0')}
                                             </p>
                                             <h3 className={cn('display transition-[font-size] duration-700', pinned && on ? 'text-display-md' : 'text-heading-lg')}>{s.title}</h3>
-                                            <div className={cn('grid transition-[grid-template-rows,opacity] duration-700 ease-[var(--ease-saka-out)]', on ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0')}>
+                                            <div className={cn('grid transition-[grid-template-rows,opacity] duration-700 ease-[var(--ease-brand-out)]', on ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0')}>
                                                 <p className="overflow-hidden pt-3 text-paper-100/75 max-w-[48ch]">{s.text}</p>
                                             </div>
                                         </li>

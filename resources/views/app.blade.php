@@ -11,7 +11,7 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-        <meta name="theme-color" content="#f3efe6">
+        <meta name="theme-color" content="#eff1f6">
         <meta name="color-scheme" content="light">
         <meta name="format-detection" content="telephone=no">
 
@@ -67,15 +67,15 @@
                 h.classList.remove('no-js');
                 h.classList.add('js');
                 try {
-                    if (!sessionStorage.getItem('saka:visited')) h.classList.add('is-first-visit');
+                    if (!sessionStorage.getItem('arus:visited')) h.classList.add('is-first-visit');
                     // Halaman pendaratan pertama untuk atribusi prospek.
-                    if (!sessionStorage.getItem('saka:landing')) sessionStorage.setItem('saka:landing', location.pathname + location.search);
+                    if (!sessionStorage.getItem('arus:landing')) sessionStorage.setItem('arus:landing', location.pathname + location.search);
                 } catch (e) {}
             })(document);
         </script>
 
         {{-- Font kritis dimuat paralel dengan JS: tidak ada pergantian font (CLS) saat hero dirender. --}}
-        @foreach (['fraunces/files/fraunces-latin-opsz-normal.woff2', 'geist/files/geist-latin-wght-normal.woff2'] as $font)
+        @foreach (['bricolage-grotesque/files/bricolage-grotesque-latin-standard-normal.woff2', 'instrument-sans/files/instrument-sans-latin-wght-normal.woff2'] as $font)
             <link rel="preload" as="font" type="font/woff2" href="{{ Vite::asset('node_modules/@fontsource-variable/'.$font) }}" crossorigin>
         @endforeach
         @vite(['resources/css/app.css', 'resources/js/app.tsx', "resources/js/pages/{$page['component']}.tsx"])
@@ -87,9 +87,9 @@
             <div id="boot-preloader" class="boot-preloader" aria-hidden="true">
                 <div class="flex items-end gap-2">
                     <span class="boot-bar h-[2.475rem] bg-paper-100"></span>
-                    <span class="boot-bar h-[4.05rem] bg-vermilion-500"></span>
+                    <span class="boot-bar h-[4.05rem] bg-cargo-500"></span>
                     <span class="boot-bar h-[3.15rem] bg-paper-100"></span>
-                    <span class="display ml-4 text-4xl leading-none">saka</span>
+                    <span class="display ml-4 text-4xl leading-none tracking-[-0.04em]">arus</span>
                 </div>
                 <span id="boot-count" class="num text-[clamp(3rem,10vw,8rem)] leading-none">000</span>
             </div>
@@ -108,7 +108,7 @@
         @endif
         <x-inertia::app />
         <noscript>
-            <div style="padding:2rem;font-family:system-ui;background:#0b1310;color:#f3efe6">
+            <div style="padding:2rem;font-family:system-ui;background:#0b0d17;color:#eff1f6">
                 {{ app()->getLocale() === 'en' ? 'Please enable JavaScript for the best experience.' : 'Aktifkan JavaScript untuk pengalaman terbaik.' }}
             </div>
         </noscript>

@@ -1,67 +1,68 @@
 <?php
 
 // FAQ umum (tidak terikat ke layanan tertentu).
-// GANTI: sesuaikan angka (biaya, SLA, jumlah kantor) dengan kebijakan perusahaan yang sebenarnya.
+// GANTI: sesuaikan angka (waktu penawaran, waktu onboarding, batas tanggung jawab klaim, termin pembayaran,
+// jam batas penjemputan, jumlah kota tujuan) dengan kebijakan dan kontrak standar perusahaan yang sebenarnya.
 
 return [
     [
         'question' => [
-            'id' => 'Bagaimana Saka menentukan biaya?',
-            'en' => 'How do you set your fees?',
+            'id' => 'Bagaimana proses penawaran, dan berapa lama sampai kiriman pertama?',
+            'en' => 'How does the quotation process work, and how soon can the first shipment go?',
         ],
         'answer' => [
-            'id' => 'Sesi konsultasi pertama selama 30 menit tidak dikenakan biaya. Untuk pekerjaan rutin seperti kepatuhan bulanan dan SPT Tahunan, kami memakai biaya tetap per tahun yang disepakati di awal. Untuk proyek seperti pemeriksaan, restitusi, atau transfer pricing, kami memberikan proposal dengan lingkup, jadwal, dan biaya tertulis setelah sesi diagnosis. Tidak ada tagihan tambahan tanpa persetujuan Anda lebih dulu.',
-            'en' => 'The first 30-minute consultation is free of charge. Recurring work such as monthly compliance and annual returns is billed as a fixed annual fee agreed at the start. For projects such as audits, refunds or transfer pricing, we send a written proposal with scope, timeline and fee after an initial diagnosis. Nothing extra is billed without your approval first.',
+            'id' => 'Kirimkan asal dan tujuan, perkiraan volume per bulan, jenis barang, dan kebutuhan khusus (misalnya suhu atau barang berbahaya) ke sales@aruslogistik.co.id atau lewat formulir di situs ini. Untuk rute darat reguler, tarif indikatif umumnya kami kirim dalam satu hari kerja. Penawaran lengkap dengan SLA (Service Level Agreement, yaitu target layanan yang terukur) membutuhkan tiga sampai lima hari kerja, kadang setelah kunjungan ke gudang Anda. Pengiriman darat rutin biasanya bisa dimulai dalam satu sampai dua minggu setelah kontrak, sedangkan pergudangan dengan integrasi sistem memerlukan beberapa minggu lebih lama.',
+            'en' => 'Send us the origins and destinations, estimated monthly volume, type of goods and any special needs (such as temperature control or dangerous goods) at sales@aruslogistik.co.id or through the form on this site. For regular road routes, we usually send an indicative rate within one working day. A full quotation with an SLA (Service Level Agreement: measurable service targets) takes three to five working days, sometimes after a visit to your warehouse. Regular road shipments can usually start one to two weeks after signing, while warehousing with system integration takes a few weeks longer.',
         ],
     ],
     [
         'question' => [
-            'id' => 'Siapa yang benar-benar mengerjakan perikatan kami?',
-            'en' => 'Who actually works on our engagement?',
+            'id' => 'Bagaimana tarif FTL dan LTL dihitung?',
+            'en' => 'How are FTL and LTL rates calculated?',
         ],
         'answer' => [
-            'id' => 'Setiap klien memiliki satu partner sebagai penanggung jawab dan titik kontak utama, didukung manager dan konsultan yang namanya tercantum di surat perikatan. Partner hadir di rapat penting, termasuk pertemuan dengan pemeriksa pajak. Jika ada pergantian anggota tim, kami memberi tahu Anda lebih dulu.',
-            'en' => 'Every client has one named partner who is accountable for the work and is your main point of contact, supported by a manager and consultants named in the engagement letter. The partner attends the meetings that matter, including those with tax auditors. If the team changes, we tell you before it happens.',
+            'id' => 'FTL (Full Truck Load) ditagih per truk per rute, sesuai jenis armada, dan sudah mencakup sopir, bahan bakar, dan tol. LTL (Less than Truck Load) ditagih per kilogram atau per meter kubik, mana yang lebih besar, dengan faktor konversi volume yang tercantum di penawaran. Biaya tambahan seperti multi-drop (beberapa titik bongkar), waktu tunggu di atas batas yang disepakati, atau tenaga bongkar di lokasi selalu dirinci terpisah. Penyesuaian tarif karena perubahan harga solar mengikuti rumus yang disepakati di kontrak, bukan diputuskan sepihak.',
+            'en' => 'FTL (Full Truck Load) is charged per truck per route, by vehicle type, and includes the driver, fuel and tolls. LTL (Less than Truck Load) is charged per kilogram or per cubic metre, whichever is greater, using the volume conversion factor stated in the quotation. Extras such as multi-drop (several unloading points), waiting time beyond the agreed limit or unloading labour at site are always itemised separately. Rate changes due to diesel prices follow a formula agreed in the contract, never a one-sided decision.',
         ],
     ],
     [
         'question' => [
-            'id' => 'Bagaimana Saka menjaga kerahasiaan data keuangan kami?',
-            'en' => 'How do you keep our financial data confidential?',
+            'id' => 'Bagaimana jika barang rusak atau hilang dalam pengiriman?',
+            'en' => 'What happens if goods are damaged or lost in transit?',
         ],
         'answer' => [
-            'id' => 'Seluruh tim terikat perjanjian kerahasiaan, dan dokumen dipertukarkan lewat portal terenkripsi, bukan lampiran email. Sistem manajemen keamanan informasi kami tersertifikasi ISO/IEC 27001 dan kami memproses data pribadi sesuai UU Pelindungan Data Pribadi. Akses ke berkas klien dibatasi hanya untuk tim yang menangani perikatan tersebut.',
-            'en' => 'Everyone on our team is bound by confidentiality obligations, and documents are exchanged through an encrypted portal rather than email attachments. Our information security management system is ISO/IEC 27001 certified, and we process personal data in line with Indonesia\'s Personal Data Protection Law. Access to client files is limited to the engagement team.',
+            'id' => 'Catat kerusakan atau kekurangan di ePOD atau surat jalan saat barang diterima, sertakan foto, lalu laporkan ke manajer akun Anda dalam batas waktu yang ditetapkan di kontrak. Kami menginvestigasi dan melaporkan penyebabnya. Tanggung jawab pengangkut punya batas nilai yang tertulis di kontrak, sehingga untuk barang bernilai tinggi kami menyarankan asuransi kargo sesuai nilai invoice, yang bisa kami atur untuk Anda. Klaim diproses setelah dokumen lengkap, dengan target waktu penyelesaian yang tercantum di SLA.',
+            'en' => 'Note any damage or shortage on the ePOD or delivery note when the goods are received, add photos, then report it to your account manager within the time limit set in the contract. We investigate and report the cause. Carrier liability has a value limit stated in the contract, so for high-value goods we recommend cargo insurance for the invoice value, which we can arrange for you. Claims are processed once the documents are complete, with a target settlement time set out in the SLA.',
         ],
     ],
     [
         'question' => [
-            'id' => 'Seberapa cepat Saka merespons pertanyaan?',
-            'en' => 'How quickly do you respond?',
+            'id' => 'Bagaimana kami memantau kiriman, dan apa saja yang diatur di SLA?',
+            'en' => 'How do we track shipments, and what does the SLA cover?',
         ],
         'answer' => [
-            'id' => 'Kami membalas setiap pertanyaan klien dalam 1×24 jam kerja. Untuk hal mendesak, seperti SP2DK dengan tenggat dekat atau kunjungan pemeriksa, partner Anda bisa dihubungi langsung lewat telepon atau WhatsApp di hari yang sama.',
-            'en' => 'We reply to every client query within one working day. For urgent matters, such as an SP2DK letter with a close deadline or an auditor\'s visit, you can reach your partner directly by phone or WhatsApp on the same day.',
+            'id' => 'Semua kiriman darat, laut, udara, dan stok gudang tampil di satu dasbor Arus: posisi armada, status kapal atau penerbangan, ePOD, dan data suhu untuk rantai dingin. Data yang sama bisa dikirim ke sistem Anda lewat API. SLA menetapkan target yang terukur, misalnya OTIF (on time in full, kiriman tepat waktu dan lengkap), akurasi stok, waktu respons, dan waktu penyelesaian klaim. Kinerja terhadap target itu dilaporkan setiap minggu dan dibahas bersama manajer akun dalam tinjauan bulanan.',
+            'en' => 'All road, sea and air shipments and warehouse stock appear in one Arus dashboard: fleet positions, vessel or flight status, ePOD and, for cold chain, temperature data. The same data can be pushed to your systems through an API. The SLA sets measurable targets such as OTIF (on time in full: shipments that arrive on time and complete), stock accuracy, response time and claims settlement time. Performance against those targets is reported weekly and reviewed with your account manager every month.',
         ],
     ],
     [
         'question' => [
-            'id' => 'Industri apa saja yang Saka tangani?',
-            'en' => 'Which industries do you work with?',
+            'id' => 'Bagaimana termin pembayarannya?',
+            'en' => 'What are the payment terms?',
         ],
         'answer' => [
-            'id' => 'Sebagian besar klien kami adalah perusahaan menengah di manufaktur, distribusi, farmasi, agribisnis, logistik, dan teknologi. Kami memahami pola pajak di tiap sektor, misalnya restitusi PPN bagi eksportir atau transaksi afiliasi di grup farmasi. Jika industri Anda di luar daftar ini, tanyakan saja: kami akan terus terang bila kami bukan pilihan yang tepat.',
-            'en' => 'Most of our clients are mid-sized companies in manufacturing, distribution, pharmaceuticals, agribusiness, logistics and technology. We know the tax patterns in each, from VAT refunds for exporters to related-party transactions in pharma groups. If your sector isn\'t listed, ask anyway: we\'ll tell you plainly if we\'re not the right fit.',
+            'id' => 'Untuk klien kontrak, tagihan dikirim bulanan dengan rincian per kiriman dan dilampiri ePOD, dengan termin pembayaran yang disepakati setelah evaluasi kredit, umumnya 30 hari sejak tagihan diterima. Untuk kiriman pertama atau kiriman sekali jalan, kami bisa meminta pembayaran di muka. Bea masuk dan pajak impor yang kami bayarkan atas nama Anda ditagihkan terpisah sesuai bukti pembayarannya, tanpa margin tambahan.',
+            'en' => 'Contract clients receive a monthly invoice itemised per shipment with the ePODs attached, on payment terms agreed after a credit review, usually 30 days from receipt of the invoice. For a first or one-off shipment we may ask for payment in advance. Import duty and taxes we pay on your behalf are invoiced separately at cost, backed by the payment receipts.',
         ],
     ],
     [
         'question' => [
-            'id' => 'Apakah Saka bisa bekerja jarak jauh atau harus datang ke kantor kami?',
-            'en' => 'Can you work remotely, or do you need to be on site?',
+            'id' => 'Ke mana saja Arus mengirim, dan jam berapa batas penjemputan?',
+            'en' => 'Where does Arus deliver, and what are the pick-up cut-off times?',
         ],
         'answer' => [
-            'id' => 'Keduanya. Pekerjaan rutin umumnya berjalan jarak jauh melalui portal dokumen dan rapat daring. Untuk diagnosis awal, pemeriksaan pajak, dan pekerjaan yang perlu meninjau dokumen fisik, tim kami datang ke lokasi Anda dari kantor Jakarta, Surabaya, atau Medan.',
-            'en' => 'Both. Recurring work usually runs remotely through our document portal and video calls. For the initial diagnosis, tax audits and anything that needs a look at physical records, our team comes to you from our Jakarta, Surabaya or Medan offices.',
+            'id' => 'Kami melayani 34 kota tujuan langsung dari hub Jakarta, Surabaya, dan Makassar, dan menjangkau daerah lain melalui mitra yang memakai sistem pelacakan yang sama. Untuk LTL, permintaan jemput yang masuk sebelum pukul 14.00 waktu setempat umumnya dijemput di hari yang sama. Untuk FTL rute reguler, pesan setidaknya satu hari sebelumnya, dan lebih awal saat menjelang libur panjang. Kantor kami buka Senin–Sabtu pukul 08.00–18.00 WIB, sementara pusat kendali memantau kiriman 24 jam setiap hari.',
+            'en' => 'We serve 34 direct destination cities from our Jakarta, Surabaya and Makassar hubs, and reach other areas through partners on the same tracking system. For LTL, pick-up requests received before 2 pm local time are usually collected the same day. For FTL on regular routes, book at least one day ahead, and earlier in the run-up to long holidays. Our offices are open Monday to Saturday, 8 am to 6 pm Western Indonesia Time, while the control tower monitors shipments around the clock, every day.',
         ],
     ],
 ];

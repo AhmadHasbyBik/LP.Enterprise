@@ -9,7 +9,7 @@ const WIDTHS = [375, 768, 1440];
 const PUBLIC = [
     ['beranda', '/'],
     ['layanan', '/layanan'],
-    ['layanan-detail', '/layanan/kepatuhan-pajak-korporat'],
+    ['layanan-detail', '/layanan/angkutan-darat'],
     ['studi-kasus', '/studi-kasus'],
     ['tentang', '/tentang'],
     ['wawasan', '/wawasan'],

@@ -7,57 +7,61 @@
 @endphp
 
 <x-filament-panels::layout.base :livewire="$livewire">
-    <div class="saka-auth">
+    <div class="ar-auth">
         {{-- Visual merek (CSS/SVG saja) --}}
-        <aside class="saka-auth-visual" aria-hidden="true">
-            <div class="saka-auth-grain"></div>
-            <div class="saka-auth-ledger">
-                @for ($i = 0; $i < 14; $i++)
-                    <span style="--i: {{ $i }}"></span>
-                @endfor
-            </div>
+        <aside class="ar-auth-visual" aria-hidden="true">
+            <div class="ar-auth-grain"></div>
+            <div class="ar-auth-grid"></div>
 
-            <svg class="saka-auth-pillars" viewBox="0 0 480 520" preserveAspectRatio="xMidYMax meet">
-                <defs>
-                    <linearGradient id="saka-pillar" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0" stop-color="#4f8c70" stop-opacity=".95"/>
-                        <stop offset="1" stop-color="#164536" stop-opacity=".2"/>
-                    </linearGradient>
-                </defs>
-                <g class="saka-auth-pillar-group">
-                    <rect class="saka-pillar p1" x="70" y="140" width="46" height="380" rx="3" fill="url(#saka-pillar)"/>
-                    <rect class="saka-pillar p2" x="168" y="90" width="46" height="430" rx="3" fill="url(#saka-pillar)"/>
-                    <rect class="saka-pillar p3" x="266" y="190" width="46" height="330" rx="3" fill="url(#saka-pillar)"/>
-                    <rect class="saka-pillar p4" x="364" y="60" width="46" height="460" rx="3" fill="url(#saka-pillar)"/>
-                    <rect class="saka-lintel" x="150" y="70" width="282" height="12" rx="3" fill="#e5532d"/>
-                </g>
+            {{-- Peta jaringan rute: hub & jalur dengan kiriman yang bergerak --}}
+            <svg class="ar-auth-map" viewBox="0 0 480 520" preserveAspectRatio="xMidYMax meet" fill="none">
+                <path class="ar-route" pathLength="1" style="--i: 0" d="M70 150 Q90 200 150 300"/>
+                <path class="ar-route-flow" style="--i: 0" d="M70 150 Q90 200 150 300"/>
+                <path class="ar-route" pathLength="1" style="--i: 1" d="M150 300 Q210 280 270 330"/>
+                <path class="ar-route-flow" style="--i: 1" d="M150 300 Q210 280 270 330"/>
+                <path class="ar-route" pathLength="1" style="--i: 2" d="M270 330 Q340 340 400 290"/>
+                <path class="ar-route-flow" style="--i: 2" d="M270 330 Q340 340 400 290"/>
+                <path class="ar-route" pathLength="1" style="--i: 3" d="M270 330 Q310 260 320 200"/>
+                <path class="ar-route-flow" style="--i: 3" d="M270 330 Q310 260 320 200"/>
+                <path class="ar-route" pathLength="1" style="--i: 4" d="M320 200 Q380 220 400 290"/>
+                <path class="ar-route-flow" style="--i: 4" d="M320 200 Q380 220 400 290"/>
+                <path class="ar-route" pathLength="1" style="--i: 5" d="M270 330 Q300 370 300 400"/>
+                <path class="ar-route-flow" style="--i: 5" d="M270 330 Q300 370 300 400"/>
+                <path class="ar-route" pathLength="1" style="--i: 6" d="M150 300 Q220 200 320 200"/>
+                <path class="ar-route-flow" style="--i: 6" d="M150 300 Q220 200 320 200"/>
+                <g class="ar-hub" style="--i: 0"><circle class="ar-hub-ring" cx="70" cy="150" r="12"/><circle class="ar-hub-dot" cx="70" cy="150" r="5"/><text class="ar-hub-label" x="82" y="138">MES</text></g>
+                <g class="ar-hub" style="--i: 1"><circle class="ar-hub-ring" cx="150" cy="300" r="12"/><circle class="ar-hub-dot" cx="150" cy="300" r="5"/><text class="ar-hub-label" x="162" y="288">JKT</text></g>
+                <g class="ar-hub" style="--i: 2"><circle class="ar-hub-ring" cx="270" cy="330" r="12"/><circle class="ar-hub-dot" cx="270" cy="330" r="5"/><text class="ar-hub-label" x="282" y="318">SUB</text></g>
+                <g class="ar-hub" style="--i: 3"><circle class="ar-hub-ring" cx="320" cy="200" r="12"/><circle class="ar-hub-dot" cx="320" cy="200" r="5"/><text class="ar-hub-label" x="332" y="188">BPN</text></g>
+                <g class="ar-hub" style="--i: 4"><circle class="ar-hub-ring" cx="400" cy="290" r="12"/><circle class="ar-hub-dot" cx="400" cy="290" r="5"/><text class="ar-hub-label" x="412" y="278">UPG</text></g>
+                <g class="ar-hub" style="--i: 5"><circle class="ar-hub-ring" cx="300" cy="400" r="12"/><circle class="ar-hub-dot" cx="300" cy="400" r="5"/><text class="ar-hub-label" x="312" y="388">DPS</text></g>
             </svg>
 
-            <div class="saka-auth-copy">
-                <div class="saka-auth-logo">@include('filament.components.brand-logo')</div>
-                <p class="saka-auth-eyebrow">Panel admin</p>
-                <blockquote class="saka-auth-quote">
-                    Kepastian fiskal,<br><em>dirancang.</em>
+            <div class="ar-auth-copy">
+                <div class="ar-auth-logo">@include('filament.components.brand-logo')</div>
+                <p class="ar-auth-eyebrow">Panel admin</p>
+                <blockquote class="ar-auth-quote">
+                    Setiap kiriman,<br><em>terlihat.</em>
                 </blockquote>
-                <p class="saka-auth-caption">Seperti saka guru menopang atap joglo, setiap data di sini menopang keputusan klien kami.</p>
+                <p class="ar-auth-caption">Dari order masuk hingga bukti terima, data di sini menjaga setiap kiriman tepat waktu, aman, dan terlacak.</p>
             </div>
 
-            <div class="saka-auth-meta">
+            <div class="ar-auth-meta">
                 <span>&copy; {{ now()->year }} {{ \App\Support\Settings::get('company_name', config('app.name')) }}</span>
-                <span class="saka-auth-dot"></span>
+                <span class="ar-auth-dot"></span>
                 <span>Akses terbatas untuk tim internal</span>
             </div>
         </aside>
 
         {{-- Formulir --}}
-        <main class="saka-auth-main" id="fi-main-content" tabindex="-1">
+        <main class="ar-auth-main" id="fi-main-content" tabindex="-1">
             {{ FilamentView::renderHook(PanelsRenderHook::SIMPLE_LAYOUT_START, scopes: $renderHookScopes) }}
 
-            <div class="saka-auth-panel">
+            <div class="ar-auth-panel">
                 {{ $slot }}
             </div>
 
-            <p class="saka-auth-footnote">Butuh akses? Hubungi administrator situs.</p>
+            <p class="ar-auth-footnote">Butuh akses? Hubungi administrator situs.</p>
 
             {{ FilamentView::renderHook(PanelsRenderHook::SIMPLE_LAYOUT_END, scopes: $renderHookScopes) }}
         </main>

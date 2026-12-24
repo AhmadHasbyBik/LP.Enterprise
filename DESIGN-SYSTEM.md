@@ -1,10 +1,10 @@
-# DESIGN-SYSTEM — Saka Fiskal
+# DESIGN-SYSTEM — Arus Logistik
 
-Sistem desain untuk situs publik dan panel admin. Arah visual ada di [BRAND-DIRECTION.md](BRAND-DIRECTION.md) (*Buku Besar Editorial*). Dokumen ini menjelaskan cara memakainya.
+Sistem desain untuk situs publik dan panel admin. Arah visual ada di [BRAND-DIRECTION.md](BRAND-DIRECTION.md) (*Peta Rute*). Dokumen ini menjelaskan cara memakainya.
 
-**Satu sumber token:** [`resources/css/tokens.css`](resources/css/tokens.css) (Tailwind v4 `@theme`). Token yang sama diimpor oleh tema admin [`resources/css/filament/admin/theme.css`](resources/css/filament/admin/theme.css), sementara palet Filament dipetakan di [`app/Filament/Support/Brand.php`](app/Filament/Support/Brand.php). Jika mengubah warna, ubah keduanya.
+**Satu sumber token:** [`resources/css/tokens.css`](resources/css/tokens.css) (Tailwind v4 `@theme`). Tema admin [`resources/css/filament/admin/theme.css`](resources/css/filament/admin/theme.css) memakai nilai yang sama lewat variabel `--ar-*`, sementara palet Filament dipetakan di [`app/Filament/Support/Brand.php`](app/Filament/Support/Brand.php). Jika mengubah warna, ubah ketiganya.
 
-> **GANTI:** seluruh palet, logo, dan font di bawah adalah usulan untuk merek fiktif "Saka". Sesuaikan dengan identitas klien yang sebenarnya.
+> **GANTI:** seluruh palet, logo, dan font di bawah adalah usulan untuk merek fiktif "Arus". Sesuaikan dengan identitas klien yang sebenarnya.
 
 ---
 
@@ -14,39 +14,43 @@ Sistem desain untuk situs publik dan panel admin. Arah visual ada di [BRAND-DIRE
 
 | Token | Hex | Peran |
 |---|---|---|
-| `ink-950` | `#0B1310` | Teks utama, latar section gelap, tombol primer |
-| `paper-100` | `#F3EFE6` | Latar utama ("kertas") |
-| `paper-50` | `#FBFAF6` | Kartu, permukaan terangkat |
-| `paper-200` | `#EBE5D8` | Blok sekunder, placeholder gambar |
-| `saka-600` | `#1F5744` | Hijau merek (logo, section hijau, grafik) |
-| `saka-800` | `#11362B` | Latar section hijau (statistik) |
-| `vermilion-500` | `#E5532D` | Aksen: titik eyebrow, kursor, fokus, elemen grafis besar |
-| `vermilion-600` | `#B0361A` | **Aksen untuk teks kecil** di atas kertas (≥ 4,9:1) dan tombol aksen |
-| `vermilion-400/300` | `#F6703F` / `#FF9773` | Aksen di section gelap dan hijau |
+| `ink-950` | `#0B0D17` | Tinta biru-hitam malam: teks utama, latar section gelap, tombol primer, preloader |
+| `paper-100` | `#EFF1F6` | Latar utama ("kabut", putih kebiruan) |
+| `paper-50` | `#F9FAFC` | Kartu, permukaan terangkat, kartu pelacakan hero |
+| `paper-200` | `#E2E5EE` | Blok sekunder, placeholder gambar, trek bilah progres |
+| `ocean-600` | `#2F3BCC` | Biru samudra ultramarin, **warna merek**: teks aksen di latar terang, tautan artikel, bilah progres, `primary` admin |
+| `ocean-700` | `#2630A6` | Latar section `ocean` (statistik, CTA band), panel peta hero, hover tombol primer |
+| `ocean-800` / `900` | `#1F2783` / `#1A2063` | Bukti layanan, tirai transisi halaman, panel login admin |
+| `cargo-400` | `#FFCA1F` | Kuning kargo: sorot judul, seleksi teks, titik asal logo, kiriman bergerak, kartu metrik, tombol aksen |
+| `cargo-500` | `#F5B400` | Batang preloader, garis tirai, aksen admin |
+| `cargo-300` | `#FFD84A` | Aksen di section `ocean`, tautan di section gelap |
+| `cargo-600` | `#8A6100` | Satu-satunya kuning yang boleh menjadi garis/teks di latar terang (±4,9:1), mis. garis field galat |
 
 ### Netral
 
-Skala `stone-50…900` adalah abu hangat yang sedikit kehijauan. `stone-600` (`#5E6259`) dipakai untuk teks sekunder di atas kertas (≥ 5,6:1). `stone-300` dipakai untuk teks sekunder di section gelap.
+Skala `stone-50…900` adalah abu kabut yang sedikit biru. `stone-600` (`#565B6B`) dipakai untuk teks sekunder di atas kabut (±6:1), `stone-700` untuk lead hero (±8,2:1), dan `stone-300` untuk teks sekunder di section gelap (±10,6:1). Skala `ink-600…950` dipakai untuk permukaan gelap bertingkat.
 
 ### Nada section (`data-tone`)
 
-Setiap section dapat diberi `data-tone="dark"` atau `data-tone="green"`. Variabel semantik lalu berganti otomatis:
+Setiap section dapat diberi `data-tone="dark"` atau `data-tone="ocean"`. Variabel semantik lalu berganti otomatis:
 
-| Variabel | Terang (default) | `dark` | `green` |
+| Variabel | Terang (default) | `dark` | `ocean` |
 |---|---|---|---|
-| `--site-bg` | paper-100 | ink-950 | saka-800 |
-| `--site-fg` | ink-950 | paper-100 | paper-100 |
-| `--site-muted` | stone-600 | stone-300 | saka-200 |
-| `--site-accent` | vermilion-600 | vermilion-400 | vermilion-300 |
-| `--site-line` | ink 12 % | paper 14 % | paper 16 % |
+| `--site-bg` | paper-100 | ink-950 | ocean-700 |
+| `--site-fg` | ink-950 | paper-100 | paper-50 |
+| `--site-muted` | stone-600 | stone-300 | ocean-100 |
+| `--site-accent` | **ocean-600** | **cargo-400** | **cargo-300** |
+| `--site-line` | tinta 12 % | kabut 13 % | kabut 18 % |
 
-Komponen memakai variabel semantik (`text-[var(--site-muted)]`), bukan warna mentah, agar tetap benar di nada apa pun. Varian Tailwind `on-dark:` tersedia untuk pengecualian.
+Komponen memakai variabel semantik (`text-[var(--site-muted)]`), bukan warna mentah, agar tetap benar di nada apa pun. Varian Tailwind `on-dark:` tersedia untuk pengecualian. Pola pemakaian: `dark` untuk proses beranda, visi Tentang, layanan, hasil studi kasus, karier, menu ponsel, footer, dan 404; `ocean` untuk statistik beranda, CTA band, bukti layanan, testimoni studi kasus, dan halaman terima kasih.
 
 ### Aturan kontras (WCAG 2.2 AA)
-- Teks isi: tinta di atas kertas (≥ 16:1).
-- Teks kecil berwarna aksen **wajib** memakai `vermilion-600` (terang) atau `vermilion-400` (gelap). `vermilion-500` hanya untuk elemen grafis atau teks ≥ 24 px.
-- Jangan menaruh teks putih di atas `vermilion-500`. Tombol aksen memakai `vermilion-600`.
-- Lighthouse Accessibility: 100 di beranda, detail layanan, dan artikel.
+- Teks isi: tinta di atas kabut (±17:1).
+- **Aksen berganti warna menurut latar.** Di latar terang `--site-accent` adalah `ocean-600` (±7,1:1, AAA); di section gelap dan `ocean` menjadi kuning (`cargo-400` ±12,6:1 di atas tinta, `cargo-300` ±7,4:1 di atas `ocean-700`). Karena itu titik eyebrow, garis bullet, dan garis kutipan berubah sendiri dari biru ke kuning.
+- **Kuning tidak pernah menjadi warna teks di latar terang.** `cargo-400` di atas kabut hanya ±1,35:1 dan `cargo-500` ±1,6:1. Di latar terang kuning hanya dipakai sebagai **latar dengan teks tinta** (±12,6:1): sorot `.display em`, chip status, kartu metrik, tombol aksen, seleksi teks.
+- Jangan menaruh teks putih di atas kuning (±1,5:1). Teks putih/kabut di atas `ocean-600…800` aman (≥ 8:1).
+- Cincin fokus memakai `ocean-600` di latar terang (≥ 7:1) dan berganti ke `cargo-400` di section `dark`/`ocean`, sehingga kontras non-teks 3:1 terpenuhi di semua tone.
+- Target Lighthouse Accessibility: 100 di beranda, detail layanan, dan artikel.
 
 ---
 
@@ -54,11 +58,11 @@ Komponen memakai variabel semantik (`text-[var(--site-muted)]`), bukan warna men
 
 | Peran | Font | Catatan |
 |---|---|---|
-| Display / judul | **Fraunces Variable** (sumbu `opsz`) | `.display` → `opsz 144`, berat 360; kata penekanan *italic* 300 dalam warna aksen |
-| Teks & UI | **Geist Variable** | Isi, navigasi, formulir |
-| Angka & label | **Geist Mono Variable** | `.num` (tabular, rapat), `.eyebrow` (huruf besar, spasi lebar) |
+| Display / judul | **Bricolage Grotesque Variable** (sumbu `wdth`, `wght`, `opsz`) | `.display` → `font-stretch: 90%`, berat 700, `opsz` 96; kata penekanan **tidak miring**, tetapi diberi blok sorot kuning kargo setinggi 0,78em seperti label pengiriman, teks tetap tinta, tetap utuh saat terpotong baris |
+| Teks & UI | **Instrument Sans Variable** | Isi, navigasi, formulir; `ss02` aktif |
+| Angka & label | **Martian Mono Variable** | `.num` (tabular, rapat −0,06em), `.eyebrow` (huruf besar, spasi lebar), kode hub dan nomor resi |
 
-Semua font di-*self-host* via `@fontsource-variable` (tanpa Google Fonts, aman untuk CSP dan privasi). Fraunces dan Geist (latin) di-*preload* di `app.blade.php` agar tidak ada pergeseran tata letak saat font berganti.
+Semua font di-*self-host* via `@fontsource-variable` (tanpa Google Fonts, aman untuk CSP dan privasi). Bricolage memakai berkas `standard` agar sumbu lebar dan ukuran optik tersedia. Bricolage (latin) dan Instrument Sans (latin) di-*preload* di `app.blade.php` agar tidak ada pergeseran tata letak saat font berganti. Wordmark logo memakai Bricolage 90 %, berat 760, `opsz` 48, huruf kecil; judul artikel (`.prose-site h2`) 90 % berat 680, kutipan 92 % berat 500.
 
 ### Skala fluida (360 → 1600 px)
 
@@ -67,7 +71,7 @@ Semua font di-*self-host* via `@fontsource-variable` (tanpa Google Fonts, aman u
 | `text-display-2xl` | 52 → 168 px | H1 beranda |
 | `text-display-xl` | 44 → 112 px | H1 halaman |
 | `text-display-lg` | 36 → 80 px | Judul section |
-| `text-display-md` | 30 → 56 px | Subjudul besar, CTA band |
+| `text-display-md` | 30 → 56 px | Subjudul besar, testimoni |
 | `text-heading-lg` | 24 → 36 px | Judul kartu besar |
 | `text-heading-md` | 20 → 26 px | Judul kartu |
 | `text-body-lg` | 17 → 20 px | Lead / pengantar |
@@ -80,53 +84,57 @@ Panjang baris: 44–60 karakter untuk lead (`max-w-[44ch]`…`[56ch]`), dan `--c
 ## 3. Grid, spasi, tata letak
 
 - **Kontainer:** `.container-site`, maks. 90 rem, gutter fluida `--spacing-gutter` (20 → 56 px).
-- **Grid:** `.grid-12`, 4 kolom di ponsel dan 12 kolom mulai 768 px. Tata letak editorial memakai komposisi asimetris (mis. label di kolom 1–3, isi di kolom 4–12).
+- **Grid:** `.grid-12`, 4 kolom di ponsel dan 12 kolom mulai 768 px. Tata letak memakai komposisi asimetris (mis. label di kolom 1–3, isi di kolom 4–12), seperti kolom keterangan pada manifes pengiriman.
 - **Ritme vertikal:** `.section` = `--spacing-section` (80 → 176 px); blok di dalam section = `--spacing-section-sm`.
-- **Garis ledger:** `.ledger-lines` dan `.ledger-columns` menjadi latar khas (garis rambut 1 px, `--site-line`), dan `hairline` untuk pembatas.
+- **Grid titik peta:** `.grid-lines` (titik 1,75 rem, seperti peta rute) dan `.column-lines` (garis kolom grid 12) menjadi latar khas dengan warna `--site-line`; `hairline` untuk pembatas.
+- **Marka rute:** `.route-dash` (garis putus-putus kuning kargo 3 px, 14 px garis + 10 px celah) hanya untuk aksen kecil: jalur asal–tujuan di kartu pelacakan, penanda, pemisah.
 - **Breakpoint:** default Tailwind (`sm` 640, `md` 768, `lg` 1024, `xl` 1280). Desain diuji di 375 / 768 / 1440.
 
 ## 4. Radius & elevasi
 
 | Radius | Nilai | Pemakaian |
 |---|---|---|
-| `xs` / `sm` | 2 / 4 px | Chip, kartu metrik |
-| `md` | 10 px | Kartu, gambar, panel |
-| `lg` / `xl` | 18 / 28 px | Modal, panel besar |
-| `full` | — | Tombol (pil), avatar |
+| `xs` / `sm` | 2 / 6 px | Fokus, label di atas gambar, blok kontainer CTA, pesan galat |
+| `md` | 12 px | Kartu, gambar, kartu pelacakan & metrik hero |
+| `lg` / `xl` / `2xl` | 18 / 24 / 32 px | Panel peta hero, gambar studi kasus, panel kontak, kartu formulir, modal |
+| `full` | — | Tombol (pil), chip status & pilihan, avatar |
 
-Elevasi dibuat hemat karena gaya editorial lebih mengandalkan garis daripada bayangan:
-`shadow-e1` (input), `e2` (kartu hover), `e3` (elemen melayang: metrik hero, menu), `e4` (modal), `ring` (garis 1 px pengganti border).
+Sudut dibuat membulat karena bahasa visualnya label paket, kontainer, dan antarmuka pelacakan, bukan pelat baja. Elevasi dibuat hemat dan bayangannya diwarnai tinta (bukan hitam murni):
+`shadow-e1` (input), `e2` (kartu hover, kartu formulir), `e3` (elemen melayang: kartu pelacakan & metrik hero, menu), `e4` (modal), `ring` (garis 1 px pengganti border).
 
 ## 5. Ikon, ilustrasi, foto
 
-- **Ikon:** `lucide-react`, garis 1,5–2 px, ukuran 16/20/24. Ikon layanan dipilih admin dari daftar terkurasi (`ICONS` di `ContentBlocks`). Tanpa emoji dan tanpa ikon berwarna penuh.
-- **Ilustrasi:** komposisi geometris "tiang & ledger" (lihat `components/art/generative-art.tsx` dan `PillarVisual` di hero): bidang datar dari palet merek, tanpa gradien neon atau 3D.
-- **Foto:** tim dan klien nyata, cahaya alami, warna sedikit hangat. **Hindari** foto stok jabat tangan, gedung kaca, dan grafik palsu. Gambar contoh saat ini abstrak dan bertanda **GANTI**.
+- **Ikon:** `lucide-react`, garis 1,5–2 px, ukuran 16/20/24. Ikon layanan dipilih admin dari daftar terkurasi (`ICONS` di `ContentBlocks`): `Truck`, `Ship`, `Warehouse`, `Plane`, `FileCheck2`, `Snowflake`, serta `Container`, `Forklift`, `Route`, `PackageCheck`, `Thermometer`, `MapPinned`. Tanpa emoji dan tanpa ikon berwarna penuh.
+- **Logo:** jalur rute yang berbelok dari titik asal kuning kargo menuju kepala panah tujuan (`components/ui/logo.tsx`), wordmark "arus" huruf kecil. Garis mengikuti `currentColor`; titik asal selalu `cargo-400` dengan garis tepi tinta/kabut.
+- **Visual hero:** `RouteVisual` di `sections/home/hero.tsx`: panel ultramarin dengan grid titik, peta hub (MES, JKT, SUB, BPN, UPG, DPS) yang rutenya tergambar satu per satu, kiriman kuning bergerak di sepanjang rute, kartu pelacakan melayang (nomor resi, chip "Dalam perjalanan", JKT → SUB, bilah progres) dan kartu metrik OTIF kuning. Dua lapis parallax saat discroll.
+- **Seni generatif:** `components/art/generative-art.tsx`, varian `routes` (peta hub dengan satu rute kuning), `containers` (tumpukan kontainer, satu kuning), `lanes` (lajur jalan dengan marka kuning), `grid` (grid titik dengan blok dan garis putus-putus); empat palet dari token. Dipakai saat gambar konten belum diunggah.
+- **Ilustrasi contoh:** `database/seeders/assets/*.jpg` adalah adegan logistik vektor datar (pelabuhan, truk, gudang, rantai dingin, kargo udara, kepabeanan). Ini **placeholder** bertanda **GANTI**: ganti dengan foto operasi nyata.
+- **Foto:** armada, gudang, hub, dan tim nyata, cahaya alami, rompi dan sepatu keselamatan di setiap foto gudang dan pelabuhan; nomor polisi dan label pelanggan disamarkan. **Hindari** foto stok jabat tangan, globe bergaris, render 3D truk, dan foto muatan berlebih atau tumpukan yang tidak aman.
 - Semua gambar unggahan otomatis dikonversi ke **WebP** (sm/md/lg/og) dan **wajib alt text** (divalidasi di admin).
 
 ## 6. Komponen inti
 
 | Komponen | Berkas | Catatan |
 |---|---|---|
-| Tombol / tautan tombol | `components/ui/button.tsx` | Varian `primary`, `accent`, `outline`, `ghost`, `light`; ukuran `md` (44 px) / `lg` (56 px); ikon panah bergeser saat hover; `cta="lokasi"` → event `cta_click` |
-| Eyebrow | `.eyebrow` / `.eyebrow-dot` | Selalu di atas judul section |
+| Tombol / tautan tombol | `components/ui/button.tsx` | Varian `primary` (tinta → ultramarin saat hover; di section gelap kabut → kuning), `accent` (kuning kargo, teks tinta), `outline`, `ghost`, `light` (kabut → kuning); ukuran `md` (44 px) / `lg` (56 px); ikon panah bergeser saat hover; `cta="hero"` → event `cta_click` |
+| Eyebrow | `.eyebrow` / `.eyebrow-dot` | Selalu di atas judul section; titik memakai `--site-accent` |
 | Kartu layanan, kasus, artikel | `components/sections/cards.tsx` | Tilt 3D halus (desktop saja) |
-| Page hero | `components/sections/page-hero.tsx` | Judul split-reveal + panel art opsional |
-| CTA band | `components/sections/cta-band.tsx` | Section gelap, tombol utama + WhatsApp |
-| Formulir | `components/ui/form.tsx` | Label selalu terlihat, galat di bawah field (`aria-describedby`), target sentuh ≥ 44 px |
-| Rich text | `components/ui/rich-text.tsx` | Tipografi artikel, sudah disanitasi di server |
+| Page hero | `components/sections/page-hero.tsx` | Judul split-reveal + panel seni generatif opsional; nada `light`/`dark`/`ocean` |
+| CTA band | `components/sections/cta-band.tsx` | Section `ocean`, tumpukan kontainer berkerut dengan satu kontainer kuning, tombol utama + WhatsApp |
+| Formulir | `components/ui/form.tsx` | 3 langkah; field bergaris bawah (`.field`) dengan label mengambang yang tetap terlihat, galat di bawah field (`aria-describedby`), chip pilihan kuning bertanda tinta, target sentuh ≥ 44 px |
+| Rich text | `components/ui/rich-text.tsx` | `.prose-site`: H2 Bricolage, bullet garis aksen, daftar bernomor mono (01, 02…), tautan ultramarin, tabel bergaris rambut; sudah disanitasi di server |
 
-Status interaktif: *hover* (perubahan warna atau garis, 300 ms), *focus-visible* (outline vermilion 2 px, offset 3 px, tidak pernah dihilangkan), *disabled* (opasitas 50 %, tanpa pointer).
+Status interaktif: *hover* (perubahan warna atau garis, 300 ms), *focus-visible* (outline 2 px, offset 3 px: `ocean-600` di latar terang, `cargo-400` di latar gelap; tidak pernah dihilangkan), *disabled* (opasitas 50 %, tanpa pointer).
 
 ---
 
 ## 7. Motion
 
 ### Prinsip
-1. **Bermakna, bukan dekoratif.** Gerak menuntun mata ke angka, judul, dan CTA. Tidak ada animasi memantul atau berputar.
-2. **Masuk perlahan, keluar cepat.** Kurva utama `ease-saka-out` = `cubic-bezier(0.16, 1, 0.3, 1)` (expo-out).
+1. **Bermakna, bukan dekoratif.** Gerak menuntun mata ke angka, judul, dan CTA, dan meniru cara barang bergerak: rute tergambar, kiriman mengalir antar-hub, progres terisi. Tidak ada animasi memantul atau berputar.
+2. **Masuk perlahan, keluar cepat.** Kurva utama `ease-brand-out` = `cubic-bezier(0.16, 1, 0.3, 1)` (expo-out).
 3. **Konten tidak pernah menunggu animasi.** Teks lead dan CTA hero tampil sejak render pertama (hanya bergeser 10–16 px). Opasitas 0 tidak dipakai pada elemen LCP.
-4. **Satu momen besar per layar.** Hero memakai split-text dan tiang, section proses dipin, dan studi kasus bergulir horizontal. Section lain cukup memakai reveal halus.
+4. **Satu momen besar per layar.** Hero memakai split-text dan peta rute yang tergambar, section proses dipin, dan studi kasus bergulir horizontal. Section lain cukup memakai reveal halus.
 
 ### Token
 
@@ -136,32 +144,32 @@ Status interaktif: *hover* (perubahan warna atau garis, 300 ms), *focus-visible*
 | `fast` | 200 ms | Hover kecil |
 | `base` | 400 ms | Transisi UI |
 | `slow` | 700 ms | Reveal blok, transisi halaman |
-| `slower` | 1100 ms | Split-text judul |
-| `cinematic` | 1600 ms | Garis ledger hero |
+| `slower` | 1100 ms | Split-text judul, rute peta hero |
+| `cinematic` | 1600 ms | Garis lintang-bujur latar hero |
 
 | Kurva | Nilai | Untuk |
 |---|---|---|
-| `ease-saka-out` | `0.16, 1, 0.3, 1` | Hampir semua reveal |
-| `ease-saka-in-out` | `0.65, 0, 0.35, 1` | Elemen yang bergerak bolak-balik |
-| `ease-saka-emphasis` | `0.83, 0, 0.17, 1` | Tirai (preloader, transisi halaman) |
+| `ease-brand-out` | `0.16, 1, 0.3, 1` | Hampir semua reveal |
+| `ease-brand-in-out` | `0.65, 0, 0.35, 1` | Elemen yang bergerak bolak-balik |
+| `ease-brand-emphasis` | `0.83, 0, 0.17, 1` | Tirai (preloader, transisi halaman) |
 
-Stagger: kata 0,045–0,06 dtk; baris 0,1–0,12 dtk; kartu 0,08 dtk.
+Stagger: kata 0,045–0,06 dtk; baris 0,1–0,12 dtk; kartu 0,08 dtk; rute hero 0,12 dtk per rute, hub 0,07 dtk. Kiriman di peta berputar terus (5–9,5 dtk per rute) dan bilah progres kartu pelacakan terisi dalam 2,2 dtk.
 
 ### Pembagian pustaka
-- **Framer Motion** (`LazyMotion` + `m.*`, mode *strict*): reveal, split-text, clip-reveal gambar, transisi halaman, magnetik, tilt.
+- **Framer Motion** (`LazyMotion` + `m.*`, mode *strict*): reveal, split-text, `pathLength` rute hero, clip-reveal gambar, transisi halaman, magnetik, tilt. Kiriman yang bergerak memakai SVG `animateMotion` bawaan (tanpa JS per frame).
 - **GSAP + ScrollTrigger**: **hanya** untuk scroll yang dipin atau di-*scrub* (section proses, studi kasus horizontal, timeline Tentang). Dimuat dinamis lewat `lib/gsap.ts` dan hanya aktif mulai 768 px.
 - **Lenis**: smooth scroll khusus roda mouse/trackpad (*fine pointer*). Layar sentuh memakai scroll bawaan.
 
-### Preloader
-Hanya kunjungan pertama per sesi. Versi statisnya ada di `app.blade.php` dan tampil sejak HTML tiba, lalu diambil alih komponen React di frame yang sama. Hitungan 0→100 selesai ±0,8 dtk sejak navigasi, ditutup tirai 0,5 dtk. Bisa dimatikan di **Admin → Pengaturan → Tampilan**.
+### Preloader & transisi halaman
+Preloader hanya untuk kunjungan pertama per sesi: tiga batang berdiri (tengah kuning kargo) di samping wordmark "arus", dengan hitungan 000→100 di atas tinta malam. Versi statisnya ada di `app.blade.php` dan tampil sejak HTML tiba, lalu diambil alih komponen React di frame yang sama. Hitungan selesai ±0,8 dtk sejak navigasi, ditutup tirai 0,5 dtk. Transisi antarhalaman memakai tirai `ocean-800` dengan wordmark dan garis kuning di tepi bawah. Preloader bisa dimatikan di **Admin → Pengaturan → Tampilan**.
 
 ### Reduced motion & perangkat lemah
-- `prefers-reduced-motion: reduce` → semua reveal tampil langsung, split-text menjadi teks biasa, tanpa preloader, parallax, pin, Lenis, kursor, atau marquee bergerak (CSS juga memotong durasi animasi menjadi 0,01 ms).
-- **Perangkat lemah** (≤ 4 core, RAM ≤ 2 GB, *Save-Data*, atau jaringan 2G): kursor kustom, magnetik, tilt, parallax berlapis, dan Lenis dimatikan, tetapi reveal ringan tetap berjalan.
+- `prefers-reduced-motion: reduce` → semua reveal tampil langsung, peta rute hero tergambar utuh tanpa kiriman bergerak, split-text menjadi teks biasa, tanpa preloader, parallax, pin, Lenis, kursor, atau marquee bergerak (CSS juga memotong durasi animasi menjadi 0,01 ms).
+- **Perangkat lemah** (≤ 4 core, RAM ≤ 2 GB, *Save-Data*, atau jaringan 2G): kursor kustom, magnetik, tilt, parallax berlapis, kiriman bergerak, video hero, dan Lenis dimatikan, tetapi reveal ringan tetap berjalan.
 - **Layar sentuh**: tanpa kursor kustom, magnetik, tilt, maupun Lenis. Pegas framer-motion bahkan tidak dibuat.
 
 ### Anggaran kinerja
-- Animasi hanya pada `transform`, `opacity`, dan `clip-path`. Tidak ada animasi `width`/`top`/`filter`.
+- Animasi hanya pada `transform`, `opacity`, `clip-path`, dan `pathLength` SVG. Tidak ada animasi `top`/`filter`; satu-satunya pengecualian adalah bilah progres kecil di kartu pelacakan hero.
 - Angka yang berjalan (counter, preloader) ditulis langsung ke DOM, bukan `setState` per frame.
 - Section di bawah lipatan pada pemuatan pertama dirender bertahap oleh `components/motion/deferred.tsx`, satu section per frame sebagai transisi React, agar tidak ada *long task*.
 - `will-change` hanya pada elemen yang sedang dianimasikan (kata split-text).
@@ -170,14 +178,14 @@ Hanya kunjungan pertama per sesi. Versi statisnya ada di `app.blade.php` dan tam
 
 ## 8. Panel admin (Filament)
 
-Tema admin mengikuti sistem yang sama dengan nada yang lebih tenang:
-- Sidebar tinta gelap dengan indikator aktif vermilion; latar kertas; judul halaman Fraunces; label dan angka Geist Mono.
-- Permukaan memakai garis rambut (bukan bayangan tebal); kartu statistik dengan sparkline hijau merek.
-- Login dua kolom: panel visual tiang dan ledger di kiri, formulir di kanan.
-- Empty state memakai ilustrasi garis dan kalimat ajakan, bukan "No records found".
-- Palet Filament: `primary` = hijau saka, `danger` = vermilion, `gray` = stone hangat, `warning` = oker `#C98A1B`, `success` = `#3A9A62`, `info` = petrol `#3B7D8F`.
-- Warna status prospek: Baru (info/petrol), Dihubungi (warning/oker), Negosiasi (primary/hijau saka), Deal (success/hijau), Batal (danger/vermilion).
+Tema admin mengikuti sistem yang sama dengan nada yang lebih tenang (variabel `--ar-*`):
+- Sidebar tinta malam (`--ar-ink`) dengan indikator aktif kuning kargo (`--ar-accent`); latar kabut (`--ar-paper`); judul halaman Bricolage 88 %; label grup, kepala tabel, label statistik, dan tab bahasa Martian Mono; angka statistik Bricolage.
+- Permukaan memakai garis rambut (bukan bayangan tebal), radius 12 px (`--ar-radius`); kartu statistik dengan sparkline 8 minggu.
+- Login dua kolom: panel ultramarin tua (`--ar-primary-deep`) dengan grid titik dan peta hub (MES, JKT, SUB, BPN, UPG, DPS): rute tergambar, garis kuning mengalir di sepanjang rute, cincin hub berdenyut; formulir di kanan. Semua animasi berhenti pada `prefers-reduced-motion`.
+- Empty state memakai ilustrasi lembar manifes dan kotak paket berlakban kuning, dengan kalimat ajakan, bukan "No records found".
+- Palet Filament (`Brand.php`): `primary` = biru samudra ultramarin, `gray` = abu kabut dengan ujung tinta malam, `warning` = kuning kargo, `danger` = merah `#D92D20` (dibedakan dari kuning aksen), `success` = `#12A36D`, `info` = `#0E8FB3`.
+- Warna status prospek: Baru (info/biru laut), Dihubungi (warning/kuning), Negosiasi (primary/ultramarin), Deal (success/hijau), Batal (danger/merah).
 
 ## 9. Suara & penulisan
 
-Lihat bagian 6 di [BRAND-DIRECTION.md](BRAND-DIRECTION.md). Ringkasnya: "Anda", kalimat pendek, angka lebih dulu, dan CTA spesifik ("Jadwalkan konsultasi 30 menit").
+Lihat bagian 6 di [BRAND-DIRECTION.md](BRAND-DIRECTION.md). Ringkasnya: "Anda", lugas dan operasional, angka lebih dulu, istilah logistik (OTIF, FTL/LTL, PPJK, SLA, WMS, TMS) dijelaskan singkat, tanpa janji mutlak, dan CTA spesifik ("Minta penawaran tarif"). Situs dwibahasa ID/EN; bahasa Inggris ditulis natural, bukan terjemahan kaku.

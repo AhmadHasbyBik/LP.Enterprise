@@ -16,19 +16,20 @@ class Lead extends Model
 
     public const COMPANY_SIZES = ['1-50' => '1–50', '51-200' => '51–200', '201-500' => '201–500', '501-1000' => '501–1.000', '1000+' => '> 1.000'];
 
-    public const BUDGETS = ['<50' => '< Rp50 jt', '50-150' => 'Rp50–150 jt', '150-500' => 'Rp150–500 jt', '500+' => '> Rp500 jt', 'unknown' => 'Belum tahu'];
+    // Perkiraan biaya logistik per bulan. Kunci harus sama dengan 'site.contact.budgets' di lang/*/site.php.
+    public const BUDGETS = ['<100m' => '< Rp100 jt/bln', '100-500m' => 'Rp100–500 jt/bln', '500m-2b' => 'Rp500 jt–2 M/bln', '2b+' => '> Rp2 M/bln', 'unknown' => 'Belum tahu'];
 
     public const TIMELINES = ['urgent' => 'Segera (< 2 minggu)', '1-month' => '1 bulan', '1-3-months' => '1–3 bulan', 'exploring' => 'Masih menjajaki'];
 
     public const NEEDS = [
-        'compliance' => ['id' => 'Kepatuhan rutin', 'en' => 'Routine compliance'],
-        'audit' => ['id' => 'Pemeriksaan / SP2DK', 'en' => 'Tax audit / SP2DK'],
-        'dispute' => ['id' => 'Keberatan & banding', 'en' => 'Objection & appeal'],
-        'transfer-pricing' => ['id' => 'Transfer pricing', 'en' => 'Transfer pricing'],
-        'refund' => ['id' => 'Restitusi', 'en' => 'Tax refund'],
-        'restructuring' => ['id' => 'Restrukturisasi / M&A', 'en' => 'Restructuring / M&A'],
-        'coretax' => ['id' => 'Coretax & sistem', 'en' => 'Coretax & systems'],
-        'training' => ['id' => 'Pelatihan tim', 'en' => 'Team training'],
+        'road_freight' => ['id' => 'Angkutan darat (FTL/LTL)', 'en' => 'Road freight (FTL/LTL)'],
+        'sea_freight' => ['id' => 'Kargo laut / antarpulau', 'en' => 'Sea / inter-island freight'],
+        'air_freight' => ['id' => 'Kargo udara', 'en' => 'Air cargo'],
+        'warehousing' => ['id' => 'Pergudangan & fulfillment', 'en' => 'Warehousing & fulfilment'],
+        'customs' => ['id' => 'Kepabeanan / PPJK', 'en' => 'Customs brokerage'],
+        'cold_chain' => ['id' => 'Rantai dingin', 'en' => 'Cold chain'],
+        'supply_chain_review' => ['id' => 'Kajian rantai pasok', 'en' => 'Supply chain review'],
+        'other' => ['id' => 'Lainnya', 'en' => 'Other'],
     ];
 
     protected $fillable = [

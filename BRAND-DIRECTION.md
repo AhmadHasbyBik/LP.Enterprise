@@ -1,11 +1,11 @@
-# BRAND-DIRECTION — Saka Fiskal
+# BRAND-DIRECTION — Arus Logistik
 
 > **GANTI:** Brief klien diterima dengan semua isian kosong. Sesuai aturan brief
 > ("Data kosong → seed dengan konten contoh berkualitas tinggi"), seluruh identitas di
-> bawah adalah **asumsi kerja** yang memakai contoh bidang dari brief sendiri
-> (*konsultan pajak tepercaya untuk perusahaan menengah*). Nama, angka, klien, dan orang
-> bersifat fiktif. Semuanya bisa diganti dari panel admin tanpa menyentuh kode, kecuali
-> palet & font (lihat `DESIGN-SYSTEM.md`).
+> bawah adalah **asumsi kerja** untuk sebuah *penyedia logistik terintegrasi B2B (3PL)*:
+> angkutan darat, laut, udara, gudang, kepabeanan, dan rantai dingin. Nama, angka, klien,
+> studi kasus, dan orang bersifat fiktif. Semuanya bisa diganti dari panel admin tanpa
+> menyentuh kode, kecuali palet & font (lihat `DESIGN-SYSTEM.md`).
 
 ---
 
@@ -13,121 +13,124 @@
 
 | Item | Isi kerja |
 |---|---|
-| Nama | **PT Saka Fiskal Nusantara** — merek dagang **Saka** *(GANTI)* |
-| Bidang | Konsultan pajak & kepatuhan fiskal |
-| Positioning | *Konsultan pajak yang dipimpin partner untuk perusahaan menengah Indonesia: setara mutu firma global, dengan kecepatan & biaya yang masuk akal.* |
-| Janji merek | **"Kepastian fiskal, dirancang."** / *"Fiscal certainty, by design."* |
-| Asal nama | *Saka guru*: empat tiang utama rumah joglo yang menopang seluruh atap. Saka ingin menjadi tiang yang menopang keputusan keuangan klien. |
-| Domain kerja | `sakafiskal.co.id` *(GANTI)* |
+| Nama | **PT Arus Logistik Nusantara** — merek dagang **Arus** *(GANTI)* |
+| Bidang | Logistik terintegrasi B2B (3PL): angkutan darat FTL & LTL, kargo laut antarpulau, kargo udara, pergudangan & fulfillment, kepabeanan & PPJK, rantai dingin |
+| Positioning | *Mitra logistik untuk manufaktur, distributor FMCG, dan e-commerce besar yang butuh kiriman tepat waktu dengan visibilitas penuh: satu kontrak, satu dasbor pelacakan, satu manajer akun.* |
+| Janji merek | **"Bergerak tepat, terlacak penuh."** / *"Moved right. Tracked end to end."* |
+| Asal nama | *Arus*: aliran yang terus bergerak ke satu arah. Arus ingin barang klien mengalir dari pabrik sampai penerima tanpa tersendat dan tanpa hilang dari pandangan. |
+| Berdiri / kantor | 2006 · Jakarta Utara (pusat & hub, dekat Tanjung Priok), Surabaya (dekat Tanjung Perak), Makassar (KIMA) *(alamat fiktif, GANTI)* |
+| Domain kerja | `aruslogistik.co.id` *(GANTI)*; `halo@`, `sales@` (prospek), `karier@` |
 
 ### Visi
-Menjadi tiang kepastian fiskal bagi 1.000 perusahaan menengah Indonesia pada 2030.
+Menjadi mitra logistik B2B paling tepercaya di Indonesia pada 2030, diukur dari kiriman yang tiba tepat waktu dan lengkap, dan dari data yang bisa dilihat klien kapan saja.
 
 ### Misi
-1. Membuat kepatuhan pajak dapat diprediksi, terdokumentasi, dan bebas kejutan.
-2. Menempatkan partner senior di setiap perikatan, bukan hanya di tahap penjualan.
-3. Menerjemahkan regulasi yang berubah cepat (Coretax, PMK baru, transfer pricing) menjadi langkah praktis.
+1. Menyepakati tarif, rute, dan SLA secara tertulis sejak awal, lalu melaporkan realisasinya setiap minggu.
+2. Menjaga keselamatan pengemudi, pekerja gudang, dan barang di atas target waktu, di setiap rute dan setiap hub.
+3. Membuka data pengiriman sepenuhnya kepada klien, dari jemput sampai bukti terima, tanpa harus ditanya.
 
-### Nilai (4 saka)
-1. **Lurus**: integritas tanpa kompromi; kami menolak skema agresif.
-2. **Terang**: biaya, risiko, dan rekomendasi disampaikan apa adanya.
-3. **Tuntas**: pekerjaan selesai sampai berkas diterima, bukan sampai laporan dikirim.
-4. **Dekat**: respons 1×24 jam kerja, satu partner sebagai titik kontak.
+### Nilai (4 titik di rute)
+1. **Tepat**: tepat waktu dan lengkap (*on time, in full*), bukan salah satunya; diukur dengan OTIF per rute.
+2. **Terlihat**: posisi barang, status kiriman, dan angka kinerja terbuka di dasbor klien.
+3. **Aman**: barang dan orang sama pentingnya; jam mengemudi dibatasi, armada diinspeksi sebelum berangkat.
+4. **Tanggap**: pusat kendali 24 jam; saat ada masalah, klien menerima rencana pemulihan, bukan sekadar kabar buruk.
 
 ---
 
 ## 2. Persona
 
-### P1 — Rina, Direktur Keuangan (CFO) perusahaan manufaktur/distribusi, 42 th
-- **Konteks:** omzet Rp150–800 M, 3 entitas, tim pajak internal 2 orang.
-- **Kebutuhan:** kepatuhan bulanan rapi, kesiapan pemeriksaan, restitusi PPN yang tidak tertahan, transisi Coretax.
-- **Keberatan utama:** *"Firma besar terlalu mahal dan yang turun junior; konsultan kecil bergantung pada satu orang."*
-- **Yang meyakinkannya:** studi kasus dengan angka, nama partner yang jelas, model biaya tetap, SLA respons.
+### P1 — Pak Hendra, Direktur Rantai Pasok di produsen FMCG, 47 th
+- **Konteks:** pabrik di Jawa Barat, distribusi ke ribuan toko modern dan grosir di Jawa–Bali lewat beberapa transporter sekaligus *(contoh)*.
+- **Kebutuhan:** satu pihak yang bertanggung jawab atas seluruh rute, OTIF yang bisa dipegang, biaya per karton yang terkendali, laporan yang tidak perlu dirangkum ulang.
+- **Keberatan utama:** *"Tarif awalnya murah, lalu muncul biaya tambahan dan saya baru tahu kiriman terlambat dari telepon toko."*
+- **Yang meyakinkannya:** studi kasus dengan angka sebelum–sesudah (OTIF, biaya per kiriman, lead time), proses empat tahap yang jelas, nama manajer akun.
 
-### P2 — Hendra, CEO/pemilik generasi kedua bisnis keluarga, 38 th
-- **Konteks:** ekspansi ke anak usaha baru, menyiapkan masuknya investor atau IPO dalam 2–3 tahun.
-- **Kebutuhan:** restrukturisasi grup, transfer pricing, *tax due diligence*, perencanaan suksesi.
-- **Keberatan utama:** *"Konsultan hanya menambah biaya dan kerumitan."*
-- **Yang meyakinkannya:** bahasa bisnis (bukan pasal), dampak ke valuasi & arus kas, kredibilitas visual setara bank investasi.
+### P2 — Ibu Ratna, Manajer Pengadaan Logistik, 39 th
+- **Konteks:** mengelola tender 3PL untuk grup manufaktur atau importir; harus membandingkan beberapa penyedia secara adil dan bisa diaudit.
+- **Kebutuhan:** cakupan layanan & kota tujuan, sertifikasi (ISO 9001, ISO 28000, CDOB), struktur tarif per rute, SLA tertulis, izin PPJK.
+- **Keberatan utama:** *"Profil perusahaan logistik isinya sama semua: foto truk dan peta dunia. Sulit memverifikasi klaimnya."*
+- **Yang meyakinkannya:** halaman pengakuan & sertifikasi yang rinci, data studi kasus terstruktur (rute, volume, durasi), formulir yang menanyakan moda, volume, dan anggaran.
 
-### P3 — Dimas, Tax Manager / Kepala Akuntansi, 33 th
-- **Konteks:** pengguna harian, yang mencari dan mengisi formulir kontak.
-- **Kebutuhan:** jawaban cepat, *review* SPT, pendampingan SP2DK, pelatihan tim.
-- **Keberatan utama:** *"Apakah mereka paham operasional industri kami dan cepat merespons?"*
-- **Yang meyakinkannya:** halaman layanan yang spesifik per industri, FAQ teknis, artikel wawasan yang tajam, WhatsApp langsung.
+### P3 — Dimas, Kepala Operasional e-commerce / koordinator gudang, 31 th
+- **Konteks:** pengguna harian yang mencari solusi saat kampanye besar mendekat dan biasanya mengisi formulir kontak pertama kali.
+- **Kebutuhan:** jawaban operasional cepat (integrasi WMS/API, kapasitas fulfillment, cut-off kurir), contoh angka akurasi picking, kontak langsung.
+- **Keberatan utama:** *"Apakah sistem pelacakan mereka benar-benar real-time, atau hanya status yang diperbarui manual?"*
+- **Yang meyakinkannya:** visual pelacakan di situs, FAQ per layanan, artikel wawasan yang operasional, WhatsApp langsung dan pusat kendali 24/7.
 
 ---
 
 ## 3. Lanskap pesaing & pembeda
 
-Brief tidak menyebut pesaing. Analisis memakai tiga **kategori** pesaing di pasar Indonesia:
+Brief tidak menyebut pesaing. Analisis memakai empat **kategori** pesaing di pasar Indonesia:
 
 | Kategori | Kesan web umum | Kelemahan yang kami manfaatkan |
 |---|---|---|
-| Firma global (Big Four & jaringan internasional) | Korporat, biru, foto stok jabat tangan, konten global | Terasa jauh & mahal; tidak bicara ke perusahaan menengah |
-| Kantor konsultan pajak lokal | Template, daftar layanan generik, foto gedung | Tidak terlihat sistematis; kredibilitas visual rendah |
-| SaaS pajak / e-Faktur tools | Produk, terang, ilustrasi flat | Tidak ada *judgment* & pendampingan pemeriksaan |
+| Grup logistik besar nasional / BUMN | Korporat, foto udara pelabuhan, laporan tahunan | Terasa jauh; klien menengah jarang mendapat manajer akun khusus |
+| Freight forwarder & 3PL multinasional | Rapi, global, berbahasa Inggris, peta dunia | Mahal; jaringan antarpulau dan Indonesia Timur sering lewat subkon |
+| Perusahaan truk & forwarder lokal | Template, galeri armada tanpa data, daftar layanan generik | Tidak terlihat sistematis; klaim tanpa angka, pelacakan lewat telepon |
+| Platform truk digital & agregator ekspedisi | Gaya startup, mockup aplikasi, ilustrasi ceria | Kuat di pemesanan, lemah di gudang, kepabeanan, dan tanggung jawab ujung ke ujung |
 
-**Pembeda Saka di web:**
-1. **Editorial, bukan brosur.** Tipografi besar dan angka hasil nyata sebagai pahlawan visual, tanpa foto jabat tangan.
-2. **Bukti kuantitatif di mana-mana:** setiap layanan dan studi kasus menampilkan angka (restitusi, risiko yang dihindari, hari kerja).
-3. **Proses yang terlihat:** section proses dipin dan berganti tahap saat discroll; pembeli melihat *cara kerja*, bukan sekadar janji.
-4. **Partner-led:** tim manajemen tampil dengan jabatan, kredensial, dan bio.
-5. **Akses langsung:** WhatsApp, formulir 3 langkah, SLA 1×24 jam.
+**Pembeda Arus di web:**
+1. **Peta jaringan, bukan foto stok.** Rute, hub, dan kiriman yang bergerak menggantikan foto truk generik, globe bergaris, dan jabat tangan.
+2. **Bukti kuantitatif di mana-mana:** setiap layanan dan studi kasus menampilkan angka (OTIF, lead time, biaya per kiriman, akurasi picking, hari clearance).
+3. **Visibilitas yang terlihat:** kartu pelacakan dengan nomor resi, status "Dalam perjalanan", dan progres rute di hero meniru pengalaman dasbor klien.
+4. **Proses yang terlihat:** Petakan → Rancang → Jalankan → Tinjau, dipin dan berganti tahap saat discroll.
+5. **Akses langsung:** formulir 3 langkah, WhatsApp, balasan 1×24 jam kerja, pusat kendali 24/7.
 
 ---
 
 ## 4. Tiga arah visual alternatif
 
-### Arah A — "Buku Besar Editorial" (*Editorial Ledger*)
-- **Mood:** majalah bisnis premium bertemu kertas kerja akuntan. Tenang, presisi, percaya diri.
-- **Palet:** Kertas `#F3EFE6`, Tinta hijau-hitam `#0C1412`, Hijau Saka `#134235`, aksen Vermilion `#E5532D`.
-- **Font:** *Fraunces* (serif display, sumbu optik) + *Geist* (sans UI) + *Geist Mono* (angka & label).
-- **Treatment hero:** headline serif raksasa "Kepastian fiskal, dirancang." muncul per baris di atas garis-garis *ledger* tipis yang tergambar dari kiri ke kanan. Di sisi kanan, komposisi tiang (saka) berlapis dengan parallax dan angka yang menghitung naik. Grain halus.
-- **Kekuatan:** kredibel untuk direktur, sangat berbeda dari firma biru-korporat, memberi ruang bagi angka besar.
-- **Risiko:** bisa terasa "tenang" jika ritme kurang. Diatasi dengan section gelap dramatis & motion.
+### Arah A — "Peta Rute" (*Route Map*)
+- **Mood:** layar pusat kendali dan label pengiriman: jernih, bergerak, terukur.
+- **Palet:** Kabut `#EFF1F6`, Tinta malam `#0B0D17`, Biru samudra ultramarin `#2F3BCC`, aksen Kuning kargo `#FFCA1F` (selalu dengan teks tinta).
+- **Font:** *Bricolage Grotesque* (display, dipadatkan ±88 %, tebal, ukuran optik besar) + *Instrument Sans* (UI & isi) + *Martian Mono* (angka, kode hub, label).
+- **Treatment hero:** headline "Bergerak tepat, terlacak penuh." muncul per baris di atas garis lintang-bujur yang tergambar; kata terakhir disorot blok kuning seperti label paket. Di kanan, panel ultramarin berisi peta hub (MES, JKT, SUB, BPN, UPG, DPS): rute tergambar, kiriman kuning bergerak di sepanjang rute, kartu pelacakan dan kartu metrik OTIF melayang.
+- **Kekuatan:** langsung terbaca sebagai "logistik yang terlacak" tanpa klise, kredibel untuk direksi dan pengadaan, memberi ruang bagi angka besar.
+- **Risiko:** bisa terasa seperti produk perangkat lunak. Diatasi dengan foto armada, gudang, dan pelabuhan nyata, serta motif fisik (tumpukan kontainer, marka jalur).
 
-### Arah B — "Kas Malam" (*Ledger Noir*)
-- **Mood:** gelap, sinematik, seperti terminal finansial premium.
-- **Palet:** Hitam `#0A0A0A`, Kuningan `#C9A45C`, Abu `#8A8F98`, aksen Hijau neon tipis `#3DDC97`.
-- **Font:** *Space Grotesk* + *JetBrains Mono*.
-- **Treatment hero:** kolom angka mengalir vertikal (seperti tabel kas) yang memadat menjadi headline.
-- **Kekuatan:** dramatis, memorable, cocok untuk motion.
-- **Risiko:** terasa fintech/kripto; kurang hangat dan kurang "aman" bagi CFO konservatif; aksesibilitas teks abu di latar gelap.
+### Arah B — "Dermaga" (*Dockside*)
+- **Mood:** pelabuhan industri: hitam, oranye kontainer, baja berkarat, foto drone.
+- **Palet:** Hitam `#111111`, Oranye kontainer `#E8590C`, Abu baja `#6B7178`.
+- **Font:** *Oswald* + *Roboto*.
+- **Treatment hero:** video drone terminal peti kemas layar penuh dengan headline kapital besar.
+- **Kekuatan:** dramatis, langsung dikenali sebagai logistik.
+- **Risiko:** klise; terbaca sebagai perusahaan pelayaran atau operator terminal, bukan 3PL; video berat untuk LCP; bergantung penuh pada footage yang belum ada.
 
-### Arah C — "Saka Guru" (*Heritage Modern*)
-- **Mood:** arsitektur Jawa kontemporer: kayu jati, batu kapur, nila.
-- **Palet:** Jati `#6B4429`, Kapur `#EFE8DC`, Nila `#24345C`, Kunyit `#D99A2B`.
-- **Font:** *Cormorant Garamond* + *Manrope*.
-- **Treatment hero:** ilustrasi garis tiang joglo yang "dibangun" saat halaman dimuat, latar tekstur kayu.
-- **Kekuatan:** cerita lokal yang kuat, hangat.
-- **Risiko:** mudah jatuh ke klise etnik/ornamen; kurang tajam untuk audiens berbahasa Inggris & investor; teks serif tipis kurang terbaca di layar kecil.
+### Arah C — "Dasbor SaaS" (*Tech Platform*)
+- **Mood:** startup teknologi logistik: putih bersih, gradien ungu-biru, mockup aplikasi.
+- **Palet:** Putih `#FFFFFF`, Ungu `#6D28D9`, Biru elektrik `#2563EB`.
+- **Font:** *Inter* untuk semuanya.
+- **Treatment hero:** mockup dasbor dan aplikasi ponsel melayang di atas gradien.
+- **Kekuatan:** modern, menonjolkan teknologi pelacakan.
+- **Risiko:** generik dan mudah tertukar dengan platform truk digital; menyembunyikan aset fisik (armada, gudang, tim kepabeanan) yang justru menjadi alasan klien memilih 3PL.
 
 ---
 
-## 5. Keputusan: **Arah A — Buku Besar Editorial**, dengan dua pinjaman
+## 5. Keputusan: **Arah A — Peta Rute**, dengan dua pinjaman
 
 **Dipilih karena:**
-1. **Kredibilitas untuk pembeli utama (P1 & P2).** Kertas hangat + tinta gelap + serif editorial berbicara seperti laporan tahunan dan media bisnis tepercaya, yang memang dibaca oleh direktur keuangan.
-2. **Pembeda paling tajam** dari firma global yang biru-korporat dan konsultan lokal yang serba template.
-3. **Ruang paling besar untuk angka**, aset persuasi utama konsultan pajak.
-4. **Aksesibilitas:** kontras tinta di atas kertas ≥ 12:1; aksen dipakai untuk elemen besar atau dengan teks gelap.
+1. **Kredibilitas untuk pembeli utama (P1 & P2).** Bahasa visual peta jaringan dan kartu pelacakan berbicara seperti laporan OTIF dan dasbor yang memang mereka baca.
+2. **Pembeda paling tajam** dari grup besar yang korporat, forwarder lokal yang serba template, dan platform digital yang serba mockup.
+3. **Ruang paling besar untuk angka**, aset persuasi utama 3PL (OTIF, lead time, volume, luas gudang).
+4. **Aksesibilitas:** tinta di atas kabut ±17:1; teks aksen di latar terang memakai `ocean-600` (±7,1:1, AAA). Kuning kargo tidak pernah dipakai sebagai warna teks di latar terang, hanya sebagai latar dengan teks tinta (±12,6:1).
 
 **Dipinjam dari arah lain:**
-- Dari **B**: *section* gelap penuh layar (tinta hijau-hitam) sebagai jeda dramatis (proses kerja, studi kasus, CTA), serta tipografi mono untuk angka dan label.
-- Dari **C**: motif **tiang/saka** sebagai elemen struktural (logo, garis vertikal grid, komposisi hero, pemisah section), tanpa ornamen etnik.
+- Dari **B**: *section* gelap tinta malam dan ultramarin penuh layar sebagai jeda dramatis, motif **tumpukan kontainer** di CTA band, serta pendekatan **foto armada, gudang, dan pelabuhan nyata** setelah pemotretan tersedia. Ilustrasi vektor yang ada sekarang hanya pengganti sementara.
+- Dari **C**: potongan UI produk (kartu pelacakan, chip status, bilah progres) sebagai **bukti visibilitas**, tetapi sebagai elemen kecil, bukan mockup dasbor penuh.
 
-**Yang secara sadar dihindari:** gradien ungu-biru, glassmorphism, foto stok jabat tangan/gedung kaca, ikon emoji, animasi memantul.
+**Yang secara sadar dihindari:** foto stok jabat tangan, globe dengan garis bercahaya, pesawat di atas peta dunia, render 3D truk mengilap, gradien ungu-biru, glassmorphism, ikon emoji, animasi memantul, teks kuning di atas latar terang.
 
 ---
 
 ## 6. Suara & gaya bahasa (UX writing)
 
-- **Bahasa Indonesia baku yang hangat**; "Anda", bukan "kamu". Kalimat pendek, kata kerja aktif.
-- **Bicara dampak dulu, pasal kemudian.** Contoh: *"Restitusi PPN Rp12,4 M cair dalam 9 bulan"*, bukan *"Pendampingan restitusi sesuai PMK…"*.
-- **Tanpa jargon kosong** ("solusi terintegrasi", "sinergi"). Setiap klaim diberi angka atau contoh.
-- CTA spesifik: *"Jadwalkan konsultasi 30 menit"*, *"Kirim kebutuhan Anda"*, *"Bicara di WhatsApp"*.
-- Bahasa Inggris: *British-neutral business English*, tidak diterjemahkan kata per kata.
+- **Lugas dan operasional**; "Anda", bukan "kamu". Kalimat pendek, kata kerja aktif.
+- **Angka lebih dulu.** Contoh: *"Distribusi ke 1.200 toko Jawa–Bali, OTIF naik dari 91% ke 98%"* *(contoh)*, bukan *"Kami berpengalaman menangani distribusi berkualitas"*.
+- **Istilah logistik dijelaskan singkat** saat pertama muncul: OTIF, FTL/LTL, PPJK, SLA, WMS, TMS, e-POD.
+- **Tanpa janji mutlak** ("pasti tepat waktu", "dijamin 100%", "tanpa risiko"); setiap klaim diberi angka, sumber, atau contoh studi kasus.
+- CTA spesifik: *"Minta penawaran tarif"*, *"Lihat studi kasus"*, *"Bicara di WhatsApp"*.
+- **Dwibahasa ID/EN.** Bahasa Inggris natural untuk pembaca bisnis (bukan terjemahan kata per kata): *"Moved right. Tracked end to end."*, *"Get a rate quote"*.
 
 ---
 

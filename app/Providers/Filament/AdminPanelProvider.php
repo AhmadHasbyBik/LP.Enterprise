@@ -47,14 +47,14 @@ class AdminPanelProvider extends PanelProvider
                 AppAuthentication::make()->recoverable(),
             ])
             ->viteTheme('resources/css/filament/admin/theme.css')
-            ->brandName('Saka Admin')
+            ->brandName('Arus Admin')
             ->brandLogo(fn () => view('filament.components.brand-logo'))
             ->brandLogoHeight('2.1rem')
             ->favicon(asset('images/admin/favicon.svg'))
             ->colors(Brand::colors())
-            ->font('Geist Variable', provider: LocalFontProvider::class)
-            ->serifFont('Fraunces Variable', provider: LocalFontProvider::class)
-            ->monoFont('Geist Mono Variable', provider: LocalFontProvider::class)
+            ->font('Instrument Sans Variable', provider: LocalFontProvider::class)
+            ->serifFont('Bricolage Grotesque Variable', provider: LocalFontProvider::class)
+            ->monoFont('Martian Mono Variable', provider: LocalFontProvider::class)
             ->maxContentWidth(Width::Full)
             ->sidebarCollapsibleOnDesktop()
             ->sidebarWidth('17rem')
@@ -104,7 +104,7 @@ class AdminPanelProvider extends PanelProvider
                 DispatchServingFilamentEvent::class,
             ])
             ->renderHook(PanelsRenderHook::SCRIPTS_AFTER, fn (): string => Blade::render("@vite('resources/js/filament/kanban.ts')"))
-            ->renderHook(PanelsRenderHook::USER_MENU_BEFORE, fn (): string => Blade::render('<a href="{{ url(\'/\') }}" target="_blank" rel="noopener" class="saka-visit-site"><x-filament::icon icon="heroicon-o-arrow-top-right-on-square" class="h-4 w-4" /><span>Lihat situs</span></a>'))
+            ->renderHook(PanelsRenderHook::USER_MENU_BEFORE, fn (): string => Blade::render('<a href="{{ url(\'/\') }}" target="_blank" rel="noopener" class="ar-visit-site"><x-filament::icon icon="heroicon-o-arrow-top-right-on-square" class="h-4 w-4" /><span>Lihat situs</span></a>'))
             ->authMiddleware([
                 Authenticate::class,
             ]);

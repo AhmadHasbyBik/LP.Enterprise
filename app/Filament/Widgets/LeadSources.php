@@ -24,7 +24,7 @@ class LeadSources extends ChartWidget
 
     protected ?string $maxHeight = '280px';
 
-    private const COLORS = ['#1f5744', '#e5532d', '#c98a1b', '#3b7d8f', '#999c92', '#80b198', '#ff9773'];
+    private const COLORS = ['#2f3bcc', '#f5b400', '#f79009', '#2f7d95', '#9599a8', '#9aa4ff', '#ffd84a'];
 
     protected function getData(): array
     {

@@ -4,7 +4,7 @@
  */
 export type Consent = 'granted' | 'denied' | null;
 
-const COOKIE = 'saka_consent';
+const COOKIE = 'arus_consent';
 let loaded = false;
 let config: { ga4: string | null; pixel: string | null } = { ga4: null, pixel: null };
 const queue: [string, Record<string, unknown>][] = [];
@@ -23,7 +23,7 @@ export function setConsent(value: Exclude<Consent, null>): void {
     const maxAge = 60 * 60 * 24 * 180;
     const secure = location.protocol === 'https:' ? '; Secure' : '';
     document.cookie = `${COOKIE}=${value}; Max-Age=${maxAge}; Path=/; SameSite=Lax${secure}`;
-    window.dispatchEvent(new CustomEvent('saka:consent', { detail: value }));
+    window.dispatchEvent(new CustomEvent('arus:consent', { detail: value }));
 
     if (value === 'granted') {
         loadAnalytics();

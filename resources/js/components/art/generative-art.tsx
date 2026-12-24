@@ -13,88 +13,113 @@ function rng(seed: number) {
 }
 
 const palettes = [
-    { bg: '#164536', a: '#0b1310', b: '#2f6e55', c: '#e5532d', line: '#f3efe6' },
-    { bg: '#0b1310', a: '#1a2823', b: '#164536', c: '#f6703f', line: '#afcfbd' },
-    { bg: '#ebe5d8', a: '#ddd4c2', b: '#1f5744', c: '#c8411d', line: '#0b1310' },
-    { bg: '#11362b', a: '#0d2921', b: '#4f8c70', c: '#ff9773', line: '#f3efe6' },
+    { bg: '#2630a6', line: '#eff1f6', soft: '#4652e6', c: '#ffca1f', box: ['#4652e6', '#6d79f7', '#1f2783'] },
+    { bg: '#0b0d17', line: '#cdd2df', soft: '#272c48', c: '#ffca1f', box: ['#2f3bcc', '#383e5e', '#1b1f36'] },
+    { bg: '#eff1f6', line: '#1f2783', soft: '#c2c9ff', c: '#f5b400', box: ['#2f3bcc', '#9aa4ff', '#cdd2df'] },
+    { bg: '#10133d', line: '#c2c9ff', soft: '#1f2783', c: '#ffd84a', box: ['#4652e6', '#2630a6', '#6d79f7'] },
 ];
 
-type Variant = 'pillars' | 'arcs' | 'ledger' | 'grid';
+type Variant = 'routes' | 'containers' | 'lanes' | 'grid';
 
 /**
- * Seni generatif bermerek (pengganti foto stok): komposisi tiang, busur, dan garis ledger.
+ * Seni generatif bermerek (pengganti foto stok): peta rute antar-hub, tumpukan kontainer, lajur jalan, dan grid titik.
  * Dipakai saat gambar konten belum diunggah. GANTI dengan foto asli dari admin.
  */
 export function GenerativeArt({ seed = 1, variant, className, label }: { seed?: number; variant?: Variant; className?: string; label?: string }) {
     const uid = useId().replace(/:/g, '');
     const r = rng(seed * 9301 + 49297);
     const p = palettes[seed % palettes.length];
-    const v: Variant = variant ?? (['pillars', 'arcs', 'ledger', 'grid'] as Variant[])[seed % 4];
+    const v: Variant = variant ?? (['routes', 'containers', 'lanes', 'grid'] as Variant[])[seed % 4];
     const W = 800;
     const H = 600;
 
-    const count = 5 + Math.floor(r() * 4);
-    const pillars = Array.from({ length: count }, (_: unknown, i: number) => {
-        const w = W / count;
-        const h = H * (0.25 + r() * 0.6);
+    const hubs = Array.from({ length: 7 }, () => [80 + r() * 640, 70 + r() * 460] as const);
+    const links = hubs.slice(1).map((h, i) => [hubs[Math.floor(r() * (i + 1))], h] as const);
 
-        return { x: i * w + w * 0.18, w: w * 0.64, h, accent: r() > 0.78 };
-    });
+    const rows = 5;
+    const cw = 150;
+    const ch = 64;
+    const stacks = Array.from({ length: 5 }, () => 1 + Math.floor(r() * rows));
+    const hot = Math.floor(r() * 5);
 
     return (
         <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid slice" className={cn('h-full w-full', className)} role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : true}>
             <defs>
-                <linearGradient id={`g-${uid}`} x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0" stopColor={p.b} />
-                    <stop offset="1" stopColor={p.a} />
-                </linearGradient>
+                <pattern id={`g-${uid}`} width="28" height="28" patternUnits="userSpaceOnUse">
+                    <circle cx="2" cy="2" r="1.6" fill={p.line} fillOpacity="0.16" />
+                </pattern>
                 <filter id={`n-${uid}`}>
                     <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch" />
-                    <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.18 0" />
+                    <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.1 0" />
                 </filter>
             </defs>
             <rect width={W} height={H} fill={p.bg} />
+            <rect width={W} height={H} fill={`url(#g-${uid})`} />
 
-            {v === 'pillars' &&
-                pillars.map((pl, i) => (
-                    <g key={i}>
-                        <rect x={pl.x} y={H - pl.h} width={pl.w} height={pl.h} fill={pl.accent ? p.c : `url(#g-${uid})`} />
-                        <rect x={pl.x - pl.w * 0.12} y={H - pl.h - 14} width={pl.w * 1.24} height={14} fill={pl.accent ? p.c : p.b} opacity={0.9} />
-                    </g>
-                ))}
+            {v === 'routes' && (
+                <g>
+                    {links.map(([a, b], i) => {
+                        const mx = (a[0] + b[0]) / 2 + (r() - 0.5) * 160;
+                        const my = (a[1] + b[1]) / 2 + (r() - 0.5) * 160;
 
-            {v === 'arcs' &&
-                Array.from({ length: 7 }, (_, i) => {
-                    const rad = 80 + i * 70;
-
-                    return <circle key={i} cx={W * (0.3 + r() * 0.4)} cy={H * 1.05} r={rad} fill="none" stroke={i === 3 ? p.c : p.line} strokeOpacity={i === 3 ? 0.95 : 0.22} strokeWidth={i === 3 ? 10 : 1.5} />;
-                })}
-
-            {v === 'ledger' && (
-                <>
-                    {Array.from({ length: 16 }, (_, i) => (
-                        <line key={i} x1="0" x2={W} y1={40 + i * 36} y2={40 + i * 36} stroke={p.line} strokeOpacity="0.18" />
-                    ))}
-                    {Array.from({ length: 9 }, (_, i) => {
-                        const w = 40 + r() * 360;
-
-                        return <rect key={`b${i}`} x={80} y={58 + i * 58} width={w} height={14} fill={i === 4 ? p.c : p.b} opacity={i === 4 ? 1 : 0.8} />;
+                        return <path key={i} d={`M${a[0]} ${a[1]}Q${mx} ${my} ${b[0]} ${b[1]}`} fill="none" stroke={i === 2 ? p.c : p.line} strokeOpacity={i === 2 ? 1 : 0.45} strokeWidth={i === 2 ? 5 : 2.5} strokeDasharray={i === 2 ? undefined : '10 10'} strokeLinecap="round" />;
                     })}
-                    <circle cx={W * 0.74} cy={H * 0.42} r={120} fill={p.c} opacity="0.92" />
-                </>
+                    {hubs.map(([x, y], i) => (
+                        <g key={`h${i}`}>
+                            <circle cx={x} cy={y} r={26} fill={p.soft} fillOpacity="0.6" />
+                            <circle cx={x} cy={y} r={10} fill={p.line} />
+                        </g>
+                    ))}
+                </g>
+            )}
+
+            {v === 'containers' && (
+                <g>
+                    {stacks.map((n, i) =>
+                        Array.from({ length: n }, (_, j) => {
+                            const x = 30 + i * (cw + 8);
+                            const y = H - 40 - (j + 1) * (ch + 6);
+                            const fill = i === hot && j === n - 1 ? p.c : p.box[(i + j) % p.box.length];
+
+                            return (
+                                <g key={`${i}-${j}`}>
+                                    <rect x={x} y={y} width={cw} height={ch} rx={4} fill={fill} />
+                                    {Array.from({ length: 9 }, (_, k) => (
+                                        <rect key={k} x={x + 12 + k * 14.5} y={y + 10} width={4} height={ch - 20} fill="#000" fillOpacity="0.14" />
+                                    ))}
+                                </g>
+                            );
+                        }),
+                    )}
+                    <rect x={0} y={H - 40} width={W} height={40} fill={p.line} fillOpacity="0.15" />
+                </g>
+            )}
+
+            {v === 'lanes' && (
+                <g>
+                    <path d={`M${W * 0.42} 0L${W * 0.1} ${H}H${W * 0.9}L${W * 0.58} 0Z`} fill={p.soft} />
+                    {Array.from({ length: 7 }, (_, i) => {
+                        const t0 = i / 7;
+                        const t1 = t0 + 0.06;
+                        const y0 = H * t0 * t0;
+                        const y1 = H * t1 * t1;
+
+                        return <path key={i} d={`M${W / 2 - 2 - 6 * t0} ${y0}H${W / 2 + 2 + 6 * t0}L${W / 2 + 2 + 6 * t1} ${y1}H${W / 2 - 2 - 6 * t1}Z`} fill={p.c} />;
+                    })}
+                    <path d={`M${W * 0.42} 0L${W * 0.1} ${H}`} stroke={p.line} strokeWidth="4" strokeOpacity="0.6" />
+                    <path d={`M${W * 0.58} 0L${W * 0.9} ${H}`} stroke={p.line} strokeWidth="4" strokeOpacity="0.6" />
+                </g>
             )}
 
             {v === 'grid' && (
                 <>
-                    {Array.from({ length: 12 }, (_, i) => (
-                        <line key={i} y1="0" y2={H} x1={i * (W / 12)} x2={i * (W / 12)} stroke={p.line} strokeOpacity="0.14" />
-                    ))}
                     {Array.from({ length: 6 }, (_, i) => {
-                        const x = Math.floor(r() * 10) * (W / 12);
-                        const y = Math.floor(r() * 8) * 70;
+                        const x = 56 + Math.floor(r() * 8) * 84;
+                        const y = 56 + Math.floor(r() * 5) * 84;
 
-                        return <rect key={`s${i}`} x={x} y={y} width={W / 6} height={W / 6} fill={i === 2 ? p.c : p.b} opacity={i === 2 ? 1 : 0.7} />;
+                        return <rect key={`s${i}`} x={x} y={y} width={84 * (1 + Math.floor(r() * 2))} height={84} rx={12} fill={i === 2 ? p.c : p.soft} opacity={i === 2 ? 1 : 0.7} />;
                     })}
+                    <path d={`M40 ${H - 60}H${W - 40}`} stroke={p.c} strokeWidth="4" strokeDasharray="22 14" />
                 </>
             )}
 

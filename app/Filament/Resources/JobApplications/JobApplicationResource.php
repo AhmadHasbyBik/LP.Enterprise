@@ -110,7 +110,7 @@ class JobApplicationResource extends Resource
                         ->icon(Heroicon::OutlinedDocumentText)
                         ->schema([
                             TextEntry::make('cover_letter')->hiddenLabel()->placeholder('Tidak ada surat lamaran.')
-                                ->extraAttributes(['class' => 'saka-prose-plain', 'style' => 'white-space: pre-line']),
+                                ->extraAttributes(['class' => 'ar-prose-plain', 'style' => 'white-space: pre-line']),
                         ]),
                     Section::make('Catatan internal')
                         ->icon(Heroicon::OutlinedPencilSquare)

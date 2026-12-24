@@ -84,9 +84,12 @@ final class ContentBlocks
 
     /** Ikon yang tersedia di situs publik (lihat resources/js/components/ui/icon.tsx). */
     public const ICONS = [
-        'ArrowUpRight', 'Award', 'BadgeCheck', 'Banknote', 'BookOpen', 'Briefcase', 'Building2', 'Calculator', 'ClipboardCheck', 'Clock',
-        'Compass', 'Cpu', 'FileText', 'GraduationCap', 'HeartHandshake', 'HeartPulse', 'Landmark', 'Laptop', 'LineChart', 'Network',
-        'PiggyBank', 'Plane', 'ReceiptText', 'Scale', 'ShieldCheck', 'Sparkles', 'Sprout', 'Users', 'Wallet',
+        'Anchor', 'ArrowUpRight', 'Award', 'BadgeCheck', 'Banknote', 'BookOpen', 'Boxes', 'Briefcase', 'Building2',
+        'Calculator', 'ClipboardCheck', 'Clock', 'Compass', 'Construction', 'Container', 'Cpu', 'DraftingCompass', 'Factory',
+        'FileCheck2', 'FileText', 'Forklift', 'Gauge', 'Globe', 'GraduationCap', 'Hammer', 'HardHat', 'HeartHandshake',
+        'HeartPulse', 'Landmark', 'Laptop', 'Layers', 'LineChart', 'MapPinned', 'Network', 'Package', 'PackageCheck',
+        'PiggyBank', 'Plane', 'Radar', 'ReceiptText', 'Route', 'Ruler', 'Scale', 'ShieldCheck', 'Ship', 'Snowflake', 'Sparkles',
+        'Sprout', 'Thermometer', 'Timer', 'Truck', 'Users', 'Wallet', 'Warehouse', 'Wrench', 'Zap',
     ];
 
     /**

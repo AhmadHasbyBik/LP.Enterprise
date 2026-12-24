@@ -7,90 +7,90 @@ return [
     // GANTI: testimoni fiktif.
     [
         'quote' => [
-            'id' => 'Restitusi PPN kami tertahan dua tahun berturut-turut. Saka merapikan rekonsiliasi faktur sebelum kami mengajukan, dan dana Rp12,4 miliar cair dalam sembilan bulan tanpa satu koreksi pun.',
-            'en' => 'Our VAT refund had been stuck two years running. Saka cleaned up the invoice reconciliation before we filed, and IDR 12.4 billion came back in nine months without a single adjustment.',
+            'id' => 'Sembilan transporter kami ganti dengan satu kontrak dan satu dasbor. Dalam sembilan bulan, OTIF ke 1.200 toko naik dari 91% ke 98%, dan denda keterlambatan dari jaringan ritel hampir hilang.',
+            'en' => 'We replaced nine hauliers with one contract and one dashboard. Within nine months, OTIF to 1,200 stores went from 91% to 98%, and late-delivery penalties from retail chains all but disappeared.',
         ],
-        'author_name' => 'Rina Susanti',
+        'author_name' => 'Dian Puspitasari',
         'author_role' => [
-            'id' => 'Direktur Keuangan, PT Arunika Komponen Otomotif',
-            'en' => 'Finance Director, PT Arunika Komponen Otomotif',
+            'id' => 'Kepala Distribusi Nasional, PT Sari Rasa Pangan',
+            'en' => 'Head of National Distribution, PT Sari Rasa Pangan',
         ],
-        'company' => 'PT Arunika Komponen Otomotif',
+        'company' => 'PT Sari Rasa Pangan',
         'rating' => 5,
         'featured' => true,
     ],
     // GANTI: testimoni fiktif.
     [
         'quote' => [
-            'id' => 'Yang datang ke ruang rapat pemeriksaan adalah partner, bukan staf junior. Itu mengubah nada diskusi dengan pemeriksa sejak hari pertama.',
-            'en' => 'A partner sat in every audit meeting, not a junior. That changed the tone with the auditors from day one.',
+            'id' => 'Uji beban dua minggu sebelum 12.12 menemukan masalah yang tidak terpikir oleh kami. Di hari puncak, 25.000 pesanan keluar dan tidak ada tumpukan yang tersisa ke hari ketiga.',
+            'en' => 'The load test two weeks before 12.12 found problems we had not thought of. On peak day 25,000 orders went out, and nothing was left over by day three.',
         ],
-        'author_name' => 'Hendra Gunawan Lim',
+        'author_name' => 'Kevin Pratama',
         'author_role' => [
-            'id' => 'Direktur Utama, PT Bahtera Niaga Distribusindo',
-            'en' => 'President Director, PT Bahtera Niaga Distribusindo',
+            'id' => 'VP Operasional, PT Toko Kilat Indonesia',
+            'en' => 'VP of Operations, PT Toko Kilat Indonesia',
         ],
-        'company' => 'PT Bahtera Niaga Distribusindo',
+        'company' => 'PT Toko Kilat Indonesia',
         'rating' => 5,
         'featured' => true,
     ],
     // GANTI: testimoni fiktif.
     [
         'quote' => [
-            'id' => 'Tutup buku bulanan kami turun dari sembilan menjadi empat hari kerja setelah migrasi Coretax. Tim pajak sekarang mengecek data, bukan mengetik ulang faktur.',
-            'en' => 'Our month-end close went from nine working days to four after the Coretax migration. The tax team now reviews data instead of retyping invoices.',
+            'id' => 'Peringatan suhu datang ke pusat kendali Arus sebelum produk keluar rentang 2–8 °C, bukan setelah barang tiba. Dua belas bulan ke Indonesia Timur, tidak ada satu pun ekskursi yang tercatat.',
+            'en' => 'Temperature alerts reach the Arus control tower before product leaves the 2–8 °C range, not after it arrives. Twelve months of shipments to Eastern Indonesia, and not one excursion on record.',
         ],
-        'author_name' => 'Dimas Aryo Nugroho',
+        'author_name' => 'Rini Kartikasari, Apt.',
         'author_role' => [
-            'id' => 'Tax Manager, PT Prima Logam Sentosa',
-            'en' => 'Tax Manager, PT Prima Logam Sentosa',
+            'id' => 'Apoteker Penanggung Jawab, PT Medika Farma Utama',
+            'en' => 'Responsible Pharmacist, PT Medika Farma Utama',
         ],
-        'company' => 'PT Prima Logam Sentosa',
+        'company' => 'PT Medika Farma Utama',
         'rating' => 5,
         'featured' => true,
     ],
     // GANTI: testimoni fiktif.
     [
         'quote' => [
-            'id' => 'Investor meminta tax due diligence dengan tenggat tiga minggu. Saka memetakan eksposur kami lebih dulu, sehingga kami yang menentukan cara menyelesaikannya di meja negosiasi.',
-            'en' => 'The investor gave us three weeks for tax due diligence. Saka mapped our exposures first, so we set the terms for resolving them at the negotiating table.',
+            'id' => 'Pengiriman ke 180 gerai kami dijadwalkan di luar jam ramai toko, dan setiap bukti terima masuk dengan foto. Tim toko tidak lagi menghitung ulang karton di depan sopir.',
+            'en' => 'Deliveries to our 180 outlets are scheduled outside peak store hours, and every proof of delivery comes in with a photo. Store teams no longer recount cartons in front of the driver.',
         ],
-        'author_name' => 'Martinus Sihombing',
+        'author_name' => 'Teguh Prasetyo',
         'author_role' => [
-            'id' => 'Chief Financial Officer, PT Samudra Agro Nusantara',
-            'en' => 'Chief Financial Officer, PT Samudra Agro Nusantara',
+            'id' => 'Kepala Logistik, Nusantara Mart',
+            'en' => 'Head of Logistics, Nusantara Mart',
         ],
-        'company' => 'PT Samudra Agro Nusantara',
+        'company' => 'Nusantara Mart',
         'rating' => 5,
         'featured' => true,
     ],
     // GANTI: testimoni fiktif.
     [
         'quote' => [
-            'id' => 'Biaya tetap per tahun, ditulis di awal. Dalam empat tahun kerja sama, kami belum pernah menerima tagihan tambahan yang tidak dibicarakan lebih dulu.',
-            'en' => 'A fixed annual fee, agreed up front. In four years we have never had an extra invoice that wasn\'t discussed first.',
+            'id' => 'Biji kopi kami disimpan di zona bersuhu terkendali di gudang Arus, dan stok di setiap kota terlihat di satu dasbor. Kehabisan stok di gerai luar Jawa turun drastis sejak tahun lalu.',
+            'en' => 'Our coffee beans are kept in a temperature-controlled zone in the Arus warehouse, and stock in every city shows on one dashboard. Stock-outs at our outlets outside Java have dropped sharply since last year.',
         ],
-        'author_name' => 'Kadek Wulandari',
+        'author_name' => 'Nadia Rahman',
         'author_role' => [
-            'id' => 'Kepala Akuntansi, PT Sinar Pangan Lestari',
-            'en' => 'Head of Accounting, PT Sinar Pangan Lestari',
+            'id' => 'Manajer Rantai Pasok, Kopi Seduh Nusantara',
+            'en' => 'Supply Chain Manager, Kopi Seduh Nusantara',
         ],
-        'company' => 'PT Sinar Pangan Lestari',
+        'company' => 'Kopi Seduh Nusantara',
         'rating' => 5,
         'featured' => false,
     ],
     // GANTI: testimoni fiktif.
     [
         'quote' => [
-            'id' => 'Dokumen transfer pricing untuk empat entitas kami selesai dalam 11 minggu, dan analisis pembandingnya bisa dijelaskan ke direksi tanpa bahasa teknis.',
-            'en' => 'Transfer pricing documentation for our four entities was done in 11 weeks, and the benchmarking could be explained to the board without the jargon.',
+            'id' => 'Saat musim hujan, dua kiriman ke Kalimantan tertunda karena kapal tidak bisa berangkat. Yang kami hargai, manajer akun mengabari sejak hari pertama lengkap dengan jadwal pengganti, jadi pelanggan kami bisa diberi tahu lebih awal.',
+            'en' => 'In the rainy season, two shipments to Kalimantan were held up when the vessel could not sail. What we valued was that our account manager told us on day one, with a revised schedule, so we could warn our own customers early.',
         ],
-        'author_name' => 'Fransiska Dewi Halim',
+        'author_name' => 'Johan Siregar',
         'author_role' => [
-            'id' => 'Direktur Keuangan Grup, PT Kirana Medika Farma',
-            'en' => 'Group Finance Director, PT Kirana Medika Farma',
+            'id' => 'Direktur Operasional, Indah Kemas Plastik',
+            'en' => 'Operations Director, Indah Kemas Plastik',
         ],
-        'company' => 'PT Kirana Medika Farma',
+        'company' => 'Indah Kemas Plastik',
         'rating' => 4,
         'featured' => false,
     ],

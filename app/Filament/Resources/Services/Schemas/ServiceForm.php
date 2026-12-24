@@ -81,13 +81,13 @@ class ServiceForm
                         ->schema([
                             TextInput::make('key')
                                 ->label('Kunci internal')
-                                ->helperText('Opsional, dipakai kode situs (mis. compliance).')
+                                ->helperText('Opsional, dipakai kode situs (mis. freight).')
                                 ->alphaDash()
                                 ->maxLength(64)
                                 ->unique(ignoreRecord: true),
                             TextInput::make('icon')
                                 ->label('Ikon')
-                                ->helperText('Nama ikon Lucide, mis. ClipboardCheck, Scale, Network.')
+                                ->helperText('Nama ikon Lucide, mis. Truck, Ship, Warehouse.')
                                 ->maxLength(64),
                         ]),
                     Section::make('Gambar sampul')

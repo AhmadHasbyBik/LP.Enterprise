@@ -8,30 +8,30 @@
 return [
     'categories' => [
         [
-            'key' => 'regulasi',
-            'name' => ['id' => 'Regulasi', 'en' => 'Regulation'],
-            'slug' => ['id' => 'regulasi', 'en' => 'regulation'],
+            'key' => 'operasi',
+            'name' => ['id' => 'Operasi & Armada', 'en' => 'Operations & Fleet'],
+            'slug' => ['id' => 'operasi-dan-armada', 'en' => 'operations-and-fleet'],
             'description' => [
-                'id' => 'Perubahan aturan pajak dan dampaknya bagi operasional perusahaan, dijelaskan dengan bahasa bisnis.',
-                'en' => 'Changes to tax rules and what they mean for your operations, explained in business terms.',
+                'id' => 'Angkutan darat, pergudangan, dan pengelolaan armada: cara memindahkan barang lebih tepat waktu dengan biaya yang bisa dijelaskan.',
+                'en' => 'Road freight, warehousing and fleet management: how to move goods on time at a cost you can explain.',
             ],
         ],
         [
-            'key' => 'strategi',
-            'name' => ['id' => 'Strategi Fiskal', 'en' => 'Tax Strategy'],
-            'slug' => ['id' => 'strategi-fiskal', 'en' => 'tax-strategy'],
+            'key' => 'rantai-pasok',
+            'name' => ['id' => 'Rantai Pasok', 'en' => 'Supply Chain'],
+            'slug' => ['id' => 'rantai-pasok', 'en' => 'supply-chain'],
             'description' => [
-                'id' => 'Perencanaan, restrukturisasi, dan transfer pricing untuk keputusan bisnis yang lebih pasti.',
-                'en' => 'Planning, restructuring and transfer pricing for business decisions you can stand behind.',
+                'id' => 'Metrik, data, dan keputusan perencanaan yang menentukan apakah barang tiba lengkap di tempat yang tepat.',
+                'en' => 'The metrics, data and planning decisions that decide whether goods arrive complete and in the right place.',
             ],
         ],
         [
-            'key' => 'teknologi',
-            'name' => ['id' => 'Teknologi Pajak', 'en' => 'Tax Technology'],
-            'slug' => ['id' => 'teknologi-pajak', 'en' => 'tax-technology'],
+            'key' => 'kepabeanan',
+            'name' => ['id' => 'Kepabeanan & Regulasi', 'en' => 'Customs & Regulation'],
+            'slug' => ['id' => 'kepabeanan-dan-regulasi', 'en' => 'customs-and-regulation'],
             'description' => [
-                'id' => 'Coretax, faktur elektronik, dan otomasi pajak: cara menyiapkan sistem dan tim Anda.',
-                'en' => 'Coretax, e-invoicing and tax automation: how to prepare your systems and your team.',
+                'id' => 'Dokumen impor dan ekspor, klasifikasi barang, dan kebiasaan yang membuat kiriman lintas negara tidak tertahan di pelabuhan.',
+                'en' => 'Import and export documents, goods classification and the habits that keep cross-border shipments from getting stuck at port.',
             ],
         ],
     ],
@@ -39,472 +39,456 @@ return [
     'posts' => [
         // GANTI: artikel contoh; penulis adalah anggota tim fiktif dari team.php.
         [
-            'category' => 'teknologi',
-            'author' => 'Teuku Fikri Ramadhan',
+            'category' => 'operasi',
+            'author' => 'Siti Rahmawati, M.Log.',
             'featured' => true,
-            'published_days_ago' => 5,
+            'published_days_ago' => 6,
             'title' => [
-                'id' => 'Panduan Coretax untuk perusahaan menengah: apa yang berubah dan cara menyiapkan tim',
-                'en' => 'A Coretax guide for mid-sized companies: what has changed and how to prepare your team',
+                'id' => 'FTL atau LTL: cara menghitung yang lebih hemat',
+                'en' => 'FTL or LTL: how to work out which is cheaper',
             ],
             'slug' => [
-                'id' => 'panduan-coretax-perusahaan-menengah',
-                'en' => 'coretax-guide-for-mid-sized-companies',
+                'id' => 'ftl-atau-ltl-cara-menghitung-yang-lebih-hemat',
+                'en' => 'ftl-or-ltl-how-to-work-out-which-is-cheaper',
             ],
             'excerpt' => [
-                'id' => 'Coretax mengubah cara faktur dibuat, bukti potong diterbitkan, dan SPT dilaporkan. Ini yang perlu disiapkan tim keuangan Anda, dari akses PIC sampai rekonsiliasi bulanan.',
-                'en' => 'Coretax changes how invoices are issued, withholding slips are produced and returns are filed. Here is what your finance team needs in place, from PIC access to monthly reconciliation.',
+                'id' => 'Menyewa satu truk penuh atau berbagi ruang dengan muatan lain? Tarif per kilogram hanya separuh jawabannya. Ini cara menghitung titik impas, termasuk biaya yang tidak tercantum di penawaran.',
+                'en' => 'Book a whole truck or share space with other loads? The rate per kilogram is only half the answer. Here is how to find the break-even point, including the costs that never appear on a quote.',
             ],
             'body' => [
-                'id' => '<p>Sejak 1 Januari 2025, Direktorat Jenderal Pajak (DJP) menjalankan Coretax, sistem inti administrasi perpajakan yang menyatukan pendaftaran, pembuatan faktur, bukti potong, pembayaran, dan pelaporan dalam satu portal. Bagi perusahaan menengah, perubahan ini tidak berhenti di layar login. Coretax mengubah siapa yang memegang akses, data apa yang harus rapi sejak awal, dan bagaimana tim pajak bekerja setiap bulan.</p>'
-                    .'<p>Panduan ini merangkum pengalaman kami mendampingi perusahaan dengan satu sampai lima entitas melewati masa transisi. Fokusnya praktis: apa yang berubah, di mana risiko muncul, dan langkah apa yang bisa Anda mulai minggu ini.</p>'
-                    .'<h2>Mengapa Coretax bukan sekadar aplikasi baru</h2>'
-                    .'<p>Sebelumnya, perusahaan memakai beberapa aplikasi terpisah: e-Faktur untuk PPN, e-Bupot untuk bukti potong, DJP Online untuk pelaporan, dan sistem billing untuk pembayaran. Setiap aplikasi menyimpan datanya sendiri. Ketidakcocokan antaraplikasi sering baru terlihat saat pemeriksaan.</p>'
-                    .'<p>Coretax membalik logika itu. Semua transaksi perpajakan tercatat dalam satu akun wajib pajak, termasuk riwayat pembayaran, kewajiban, dan kelebihan bayar. Artinya, DJP melihat gambaran yang lebih utuh tentang perusahaan Anda, dan lebih cepat. Data yang tidak konsisten antara faktur, bukti potong, dan SPT kini lebih mudah terdeteksi, sering kali sebelum ada surat yang dikirim.</p>'
-                    .'<p>Konsekuensinya sederhana: kerapian data bukan lagi pekerjaan akhir tahun. Ia harus terjadi setiap bulan.</p>'
-                    .'<h2>Lima perubahan yang paling terasa</h2>'
-                    .'<h3>1. Identitas wajib pajak yang baru</h3>'
-                    .'<p>NPWP badan kini memakai format 16 digit, dan setiap cabang atau tempat kegiatan usaha diidentifikasi dengan NITKU. Data lawan transaksi di sistem akuntansi Anda perlu menyesuaikan. Faktur dan bukti potong dengan identitas yang tidak valid bisa ditolak, atau pajak masukannya tidak dapat dikreditkan oleh pembeli.</p>'
-                    .'<h3>2. Faktur pajak dibuat di dalam Coretax</h3>'
-                    .'<p>Pembuatan faktur keluaran pindah ke Coretax, baik melalui input langsung, unggah berkas, maupun integrasi melalui penyedia jasa aplikasi perpajakan. Perusahaan dengan volume faktur tinggi perlu memastikan format ekspor dari ERP sesuai dengan templat terbaru, lalu mengujinya jauh sebelum tanggal penting.</p>'
-                    .'<h3>3. Bukti potong terpusat</h3>'
-                    .'<p>Bukti potong PPh 21, PPh 23, PPh 26, dan PPh Pasal 4 ayat (2) diterbitkan dari Coretax. Bukti potong yang Anda terbitkan langsung terlihat oleh penerima penghasilan, sehingga kesalahan tarif atau identitas cepat menjadi masalah dua pihak.</p>'
-                    .'<h3>4. SPT yang terisi sebagian secara otomatis</h3>'
-                    .'<p>Sebagian data SPT Masa terisi dari faktur dan bukti potong yang sudah ada di sistem. Ini menghemat waktu, tetapi juga berarti angka di SPT hanya sebaik data sumbernya. Tim tetap harus merekonsiliasi dengan buku besar sebelum menyetujui.</p>'
-                    .'<h3>5. Akun wajib pajak sebagai buku besar</h3>'
-                    .'<p>Coretax menampilkan saldo kewajiban dan pembayaran per jenis pajak. Pembayaran yang salah kode atau salah masa akan terlihat sebagai kurang bayar di satu sisi dan lebih bayar di sisi lain. Rekonsiliasi akun ini sebaiknya masuk ke penutupan buku bulanan.</p>'
-                    .'<h2>Peran dan akses: siapa memegang kunci</h2>'
-                    .'<p>Di Coretax, perusahaan diwakili oleh pengurus yang terdaftar sebagai penanggung jawab (PIC). Pegawai lain mengakses akun perusahaan menggunakan akun pribadinya, lalu diberi peran sesuai tugas. Penandatanganan dokumen memakai sertifikat elektronik atau kode otorisasi DJP.</p>'
-                    .'<p>Desain ini lebih aman, tetapi menimbulkan pertanyaan tata kelola yang sering terlewat:</p>'
+                'id' => '<p>Hampir setiap tim pengadaan yang kami temui menanyakan hal yang sama di rapat pertama: lebih hemat mengirim dengan satu truk penuh, atau menggabungkan barang dengan muatan pelanggan lain? Jawabannya sering diputuskan berdasarkan kebiasaan, misalnya "kalau di bawah dua ton, pakai LTL". Aturan praktis seperti itu kadang benar, tetapi sering meleset jauh, terutama untuk barang yang ringan dan memakan tempat.</p>'
+                    .'<p>Artikel ini menjelaskan cara kami menghitungnya untuk pelanggan, langkah demi langkah. Semua angka di bawah adalah contoh ilustratif, bukan tarif Arus, karena tarif nyata bergantung pada rute, jenis truk, dan pola kiriman Anda.</p>'
+                    .'<h2>Dua cara membayar ruang di truk</h2>'
+                    .'<p><strong>FTL</strong> (<em>full truckload</em>) berarti Anda menyewa satu truk utuh untuk satu perjalanan. Harganya dihitung per truk per rute, tidak peduli truk itu terisi penuh atau setengah. Barang dimuat di gudang Anda dan dibongkar langsung di tujuan, tanpa singgah.</p>'
+                    .'<p><strong>LTL</strong> (<em>less than truckload</em>) berarti Anda hanya membayar ruang yang dipakai. Barang Anda dijemput, dibawa ke hub, digabung dengan kiriman lain yang searah, lalu dibongkar lagi di hub tujuan sebelum diantar ke penerima. Harganya dihitung per kilogram, tetapi dengan satu catatan penting: berat yang ditagih adalah yang lebih besar antara berat aktual dan berat volumetrik.</p>'
+                    .'<h3>Berat volumetrik, sumber kejutan paling umum</h3>'
+                    .'<p>Truk bisa penuh sebelum mencapai batas beratnya. Karena itu penyedia LTL mengubah volume menjadi berat dengan faktor konversi, yang lazimnya berada di kisaran 200 sampai 330 kg per m³ tergantung penyedia dan moda. Dalam contoh ini kami memakai 250 kg per m³. Artinya, satu meter kubik keripik yang beratnya hanya 80 kg tetap ditagih sebagai 250 kg.</p>'
+                    .'<h2>Menghitung titik impas</h2>'
+                    .'<p>Ambil contoh rute Jakarta–Surabaya dengan angka ilustratif berikut:</p>'
                     .'<ul>'
-                    .'<li>Siapa anggota direksi yang menjadi PIC, dan apa rencananya jika ia berhalangan atau mengundurkan diri?</li>'
-                    .'<li>Siapa yang boleh membuat faktur, siapa yang boleh menyetujui SPT, dan apakah kedua tugas itu dipisahkan?</li>'
-                    .'<li>Bagaimana akses dicabut saat staf pajak berpindah tugas?</li>'
-                    .'<li>Apakah konsultan atau kuasa diberi akses terbatas, dan siapa yang meninjaunya secara berkala?</li>'
+                    .'<li>FTL truk wingbox dengan ruang muat sekitar 40 m³: Rp9,5 juta per perjalanan.</li>'
+                    .'<li>LTL: Rp4.000 per kg berat tertagih.</li>'
                     .'</ul>'
-                    .'<p>Kami menyarankan matriks peran tertulis yang disetujui direksi, ditinjau setiap kuartal, dan disimpan bersama dokumen pengendalian internal lainnya.</p>'
-                    .'<h2>Data master: pekerjaan yang paling sering diremehkan</h2>'
-                    .'<p>Sebagian besar masalah transisi yang kami tangani tidak berasal dari Coretax, melainkan dari data master di ERP. Contohnya: NPWP pelanggan yang masih berformat lama, alamat cabang yang tidak sesuai NITKU, atau kode barang dan jasa yang belum dipetakan.</p>'
-                    .'<p>Lakukan pembersihan dalam tiga lapis:</p>'
+                    .'<p>Titik impasnya adalah Rp9.500.000 dibagi Rp4.000, yaitu 2.375 kg berat tertagih. Untuk barang ringan, angka itu setara dengan 2.375 dibagi 250, atau sekitar 9,5 m³. Dengan kata lain, begitu kiriman Anda memakan kurang dari seperempat ruang truk, FTL sudah mulai bersaing dari sisi tarif.</p>'
+                    .'<p>Dua contoh memperlihatkan mengapa aturan "di bawah dua ton" menyesatkan:</p>'
                     .'<ol>'
-                    .'<li><strong>Pelanggan dan pemasok.</strong> Validasi NPWP 16 digit, NIK untuk orang pribadi, dan NITKU untuk lawan transaksi yang memiliki cabang.</li>'
-                    .'<li><strong>Entitas dan cabang sendiri.</strong> Pastikan setiap lokasi yang menerbitkan faktur atau memotong pajak terdaftar dengan benar.</li>'
-                    .'<li><strong>Kode transaksi.</strong> Petakan jenis transaksi, fasilitas PPN, dan objek PPh di ERP ke kode yang dipakai Coretax.</li>'
+                    .'<li><strong>Makanan ringan, 14 m³, berat aktual 2.100 kg.</strong> Berat volumetriknya 3.500 kg, sehingga tagihan LTL mencapai Rp14 juta. FTL seharga Rp9,5 juta lebih murah Rp4,5 juta, padahal berat aktualnya di bawah dua ton.</li>'
+                    .'<li><strong>Suku cadang, 6 m³, berat aktual 1.200 kg.</strong> Berat volumetriknya 1.500 kg, sehingga tagihan LTL Rp6 juta. Di sini LTL lebih murah Rp3,5 juta dibanding FTL.</li>'
                     .'</ol>'
-                    .'<p>Pada perusahaan dengan ribuan pelanggan, pekerjaan ini bisa memakan beberapa minggu. Mulailah dari 20% pelanggan yang menyumbang sebagian besar omzet.</p>'
-                    .'<h2>Ritme bulanan baru untuk tim pajak</h2>'
-                    .'<p>Coretax menguntungkan tim yang bekerja konsisten setiap minggu, bukan yang berlari di hari terakhir. Ritme yang kami terapkan pada klien terlihat seperti ini:</p>'
+                    .'<h2>Biaya yang tidak tercantum di penawaran</h2>'
+                    .'<p>Tarif hanya separuh cerita. Untuk membandingkan secara adil, tambahkan empat komponen berikut ke setiap opsi.</p>'
+                    .'<h3>1. Waktu transit tambahan</h3>'
+                    .'<p>LTL melewati konsolidasi di hub asal dan tujuan, sehingga umumnya butuh 1 sampai 3 hari lebih lama dibanding FTL langsung. Selama itu barang Anda adalah modal yang tertahan di jalan. Rumus sederhananya: nilai barang dikali biaya modal tahunan dikali jumlah hari tambahan dibagi 365.</p>'
+                    .'<p>Untuk suku cadang senilai Rp150 juta dengan biaya modal 12% per tahun dan 2 hari tambahan, biayanya sekitar Rp99 ribu, kecil. Untuk elektronik senilai Rp2 miliar dengan 3 hari tambahan, angkanya sudah mendekati Rp2 juta per kiriman.</p>'
+                    .'<h3>2. Jumlah sentuhan</h3>'
+                    .'<p>Kiriman FTL biasanya dimuat sekali dan dibongkar sekali. Kiriman LTL bisa dipindahkan empat kali atau lebih. Setiap perpindahan menambah peluang kerusakan, kekurangan, atau salah kirim. Jika riwayat klaim Anda untuk LTL 0,3% dari nilai barang dan untuk FTL 0,1%, selisih 0,2% pada barang senilai Rp150 juta adalah Rp300 ribu.</p>'
+                    .'<h3>3. Biaya minimum dan biaya tambahan</h3>'
+                    .'<p>Banyak tarif LTL punya berat tagih minimum per kiriman, ditambah biaya penjemputan, bongkar muat, atau pengantaran ke area tertentu. Untuk kiriman kecil yang sering, komponen ini bisa lebih besar dari tarif dasarnya.</p>'
+                    .'<h3>4. Konsekuensi di sisi penerima</h3>'
+                    .'<p>Distributor dan peritel modern sering punya jendela bongkar yang ketat dan denda untuk kiriman terlambat atau tidak lengkap. Jika satu keterlambatan berarti truk ditolak dan harus dijadwalkan ulang, biaya itu harus masuk perhitungan, bukan dicatat sebagai "nasib buruk".</p>'
+                    .'<blockquote>Tarif per kilogram hanya separuh cerita. Separuh lainnya ada di hari transit, jumlah sentuhan, dan siapa yang menunggu barang Anda di ujung rute.</blockquote>'
+                    .'<h2>Kapan LTL lebih tepat</h2>'
+                    .'<ul>'
+                    .'<li>Kiriman kecil dan padat, jauh di bawah titik impas volume maupun berat.</li>'
+                    .'<li>Barang bernilai rendah sampai menengah yang tahan terhadap beberapa kali bongkar muat.</li>'
+                    .'<li>Penerima punya jendela waktu yang longgar, misalnya gudang sendiri atau toko yang menerima barang kapan saja di jam kerja.</li>'
+                    .'<li>Volume tidak teratur, sehingga sulit mengisi truk secara konsisten.</li>'
+                    .'</ul>'
+                    .'<h2>Kapan FTL lebih tepat</h2>'
+                    .'<ul>'
+                    .'<li>Barang ringan dan memakan tempat, karena berat volumetrik membuat LTL mahal.</li>'
+                    .'<li>Barang bernilai tinggi, mudah rusak, atau memerlukan suhu terkendali.</li>'
+                    .'<li>Penerima menuntut jendela bongkar ketat dengan denda keterlambatan.</li>'
+                    .'<li>Volume rutin di rute yang sama, sehingga truk bisa dijadwalkan tetap.</li>'
+                    .'</ul>'
+                    .'<h2>Jalan tengah yang sering lebih hemat</h2>'
+                    .'<p>Pilihannya tidak selalu satu atau yang lain. Dua pendekatan yang sering memberi hasil terbaik:</p>'
+                    .'<ul>'
+                    .'<li><strong>FTL multi-drop.</strong> Satu truk penuh dengan beberapa titik bongkar dalam satu rute, misalnya tiga distributor di Jawa Timur. Anda mendapat kecepatan dan sentuhan minimal FTL tanpa harus mengisi truk untuk satu penerima.</li>'
+                    .'<li><strong>Konsolidasi terencana.</strong> Alih-alih mengirim setiap hari dalam jumlah kecil, pesanan untuk satu wilayah dikumpulkan dan dikirim pada hari tetap, misalnya Senin dan Kamis. Pelanggan Anda tahu kapan barang datang, dan truk berangkat lebih penuh.</li>'
+                    .'</ul>'
+                    .'<h2>Bagaimana dengan kiriman antarpulau?</h2>'
+                    .'<p>Logika yang sama berlaku untuk kargo laut, hanya istilahnya berbeda: FCL (<em>full container load</em>) untuk satu kontainer utuh, dan LCL (<em>less than container load</em>) untuk berbagi kontainer dengan pengirim lain. Bedanya, jadwal konsolidasi LCL antarpulau biasanya mengikuti jadwal kapal, sehingga barang bisa menunggu beberapa hari di gudang konsolidasi sebelum dimuat. Untuk tujuan di Indonesia Timur, tambahan waktu ini sering lebih menentukan daripada selisih tarifnya, jadi masukkan ke perhitungan biaya modal seperti contoh di atas.</p>'
+                    .'<h2>Lima data yang perlu Anda siapkan</h2>'
                     .'<ol>'
-                    .'<li><strong>Minggu pertama:</strong> rekonsiliasi faktur masukan bulan lalu dengan data di Coretax, lalu tindak lanjuti faktur pemasok yang belum muncul.</li>'
-                    .'<li><strong>Minggu kedua:</strong> tinjau bukti potong yang diterbitkan dan diterima, lalu cocokkan dengan buku besar beban dan pendapatan.</li>'
-                    .'<li><strong>Minggu ketiga:</strong> siapkan draf SPT Masa, tinjau angka yang terisi otomatis, dan buat kode billing.</li>'
-                    .'<li><strong>Minggu keempat:</strong> setujui SPT, rekonsiliasi akun wajib pajak, dan dokumentasikan selisih yang belum selesai.</li>'
+                    .'<li>Berat dan volume setiap kiriman selama minimal tiga bulan terakhir, per rute.</li>'
+                    .'<li>Dimensi kemasan dan apakah barang bisa ditumpuk.</li>'
+                    .'<li>Frekuensi kiriman dan pola harinya.</li>'
+                    .'<li>Jendela bongkar dan aturan denda dari penerima utama.</li>'
+                    .'<li>Nilai barang rata-rata per kiriman dan riwayat klaim kerusakan.</li>'
                     .'</ol>'
-                    .'<p>Ritme ini membuat penutupan bulanan lebih tenang, dan setiap angka punya jejak yang bisa ditunjukkan saat diminta.</p>'
-                    .'<h2>Kesalahan umum yang kami temui</h2>'
+                    .'<p>Dengan data itu, perbandingan FTL dan LTL berubah dari perdebatan menjadi perhitungan. Hasilnya hampir selalu campuran: beberapa rute lebih hemat dengan FTL, beberapa dengan LTL, dan beberapa dengan konsolidasi terjadwal.</p>'
+                    .'<p>Ingin tahu titik impas di rute Anda sendiri? Kirimkan data pengiriman tiga bulan terakhir, dan tim kami akan menghitung perbandingan per rute tanpa kewajiban apa pun. <a href="/kontak">Minta analisis biaya pengiriman</a>.</p>',
+                'en' => '<p>Almost every procurement team we meet asks the same question in the first meeting: is it cheaper to send a full truck, or to combine our goods with other customers\' loads? The answer is often settled by habit, such as "under two tonnes, use LTL". Rules of thumb like that are sometimes right, but they are often well off the mark, especially for goods that are light and bulky.</p>'
+                    .'<p>This article walks through how we work it out for customers, step by step. All figures below are illustrative examples, not Arus rates, because real rates depend on the lane, the truck type and your shipping pattern.</p>'
+                    .'<h2>Two ways to pay for space on a truck</h2>'
+                    .'<p><strong>FTL</strong> (full truckload) means you hire a whole truck for one trip. You pay per truck per lane, whether the truck is full or half empty. Goods are loaded at your warehouse and unloaded straight at the destination, with no stops in between.</p>'
+                    .'<p><strong>LTL</strong> (less than truckload) means you pay only for the space you use. Your goods are collected, taken to a hub, combined with other shipments heading the same way, then unloaded again at the destination hub before final delivery. You pay per kilogram, with one important catch: the billable weight is the greater of the actual weight and the volumetric weight.</p>'
+                    .'<h3>Volumetric weight, the most common surprise</h3>'
+                    .'<p>A truck can fill up long before it reaches its weight limit. That is why LTL providers convert volume into weight using a conversion factor, typically somewhere between 200 and 330 kg per m³ depending on the provider and the mode. In this example we use 250 kg per m³. So one cubic metre of crisps that weighs only 80 kg is still billed as 250 kg.</p>'
+                    .'<h2>Finding the break-even point</h2>'
+                    .'<p>Take a Jakarta to Surabaya lane with these illustrative figures:</p>'
                     .'<ul>'
-                    .'<li>Menunggu tanggal jatuh tempo untuk mencoba fitur baru pertama kali.</li>'
-                    .'<li>Mengandalkan satu orang yang memahami seluruh alur, tanpa dokumentasi.</li>'
-                    .'<li>Menganggap data yang terisi otomatis pasti benar.</li>'
-                    .'<li>Tidak menyimpan bukti unggah dan bukti penerimaan secara terstruktur.</li>'
-                    .'<li>Membiarkan selisih kecil di akun wajib pajak sampai menumpuk menjadi besar.</li>'
+                    .'<li>FTL in a wingbox truck with about 40 m³ of load space: Rp9.5 million per trip.</li>'
+                    .'<li>LTL: Rp4,000 per billable kilogram.</li>'
                     .'</ul>'
-                    .'<blockquote>Coretax tidak membuat kepatuhan menjadi lebih sulit. Ia membuat ketidakrapian lebih cepat terlihat.</blockquote>'
-                    .'<p>Perusahaan yang sudah tertib sebelum Coretax umumnya merasakan pekerjaan menjadi lebih ringan setelah masa adaptasi. Yang paling terdampak adalah perusahaan yang selama ini menambal selisih di akhir tahun.</p>'
-                    .'<h2>Daftar periksa 30 hari untuk direktur keuangan</h2>'
-                    .'<p>Jika Anda hanya punya waktu sebulan untuk memperkuat kesiapan, fokuskan pada lima hal ini:</p>'
-                    .'<ul>'
-                    .'<li>Tetapkan PIC beserta cadangannya, lalu dokumentasikan matriks peran.</li>'
-                    .'<li>Bersihkan data master untuk pelanggan dan pemasok terbesar.</li>'
-                    .'<li>Uji ekspor faktur dari ERP dengan sampel transaksi nyata.</li>'
-                    .'<li>Jadwalkan rekonsiliasi akun wajib pajak sebagai bagian penutupan bulanan.</li>'
-                    .'<li>Latih minimal dua orang untuk setiap proses kritis: faktur, bukti potong, dan SPT.</li>'
-                    .'</ul>'
-                    .'<p>Pekerjaan ini tidak menarik, tetapi justru di sinilah risiko terbesar dikendalikan.</p>'
-                    .'<p>Ingin tahu seberapa siap tim Anda? Kami menjalankan diagnosis kesiapan Coretax dalam dua minggu, lengkap dengan peta risiko dan rencana kerja. <a href="/kontak">Jadwalkan konsultasi 30 menit</a> dengan tim kami.</p>',
-                'en' => '<p>Since 1 January 2025, the Directorate General of Taxes (DGT) has run Coretax, its new core tax administration system. Registration, invoicing, withholding slips, payments and returns now sit in a single portal. For mid-sized companies, the change goes well beyond a new login screen. Coretax changes who holds access, which data must be clean from day one, and how your tax team works each month.</p>'
-                    .'<p>This guide draws on our work taking companies with one to five entities through the transition. It is deliberately practical: what has changed, where the risks sit, and what you can start on this week.</p>'
-                    .'<h2>Why Coretax is more than a new application</h2>'
-                    .'<p>Until recently, companies juggled separate tools: e-Faktur for VAT, e-Bupot for withholding slips, DJP Online for filing and a billing system for payments. Each tool kept its own data, and mismatches between them often surfaced only during a tax audit.</p>'
-                    .'<p>Coretax reverses that logic. Every tax transaction is recorded in a single taxpayer account, including payment history, liabilities and overpayments. The DGT now sees a fuller picture of your company, and sees it sooner. Inconsistencies between invoices, withholding slips and returns are easier to detect, often before any letter is sent.</p>'
-                    .'<p>The implication is simple: clean data is no longer a year-end exercise. It has to happen every month.</p>'
-                    .'<h2>Five changes you will feel most</h2>'
-                    .'<h3>1. A new taxpayer identity</h3>'
-                    .'<p>Corporate tax ID numbers (NPWP) now use a 16-digit format, and each branch or place of business is identified by its own NITKU. Counterparty data in your accounting system has to follow suit. Invoices and withholding slips carrying invalid identifiers may be rejected, or your customers may be unable to credit the input VAT.</p>'
-                    .'<h3>2. Tax invoices are issued inside Coretax</h3>'
-                    .'<p>Output VAT invoices are now created in Coretax, by direct entry, file upload or integration through an authorised tax application provider. High-volume issuers need to check that their ERP exports match the latest templates, and test them well before any critical date.</p>'
-                    .'<h3>3. Centralised withholding slips</h3>'
-                    .'<p>Withholding slips for Article 21, 23 and 26 income tax, and for final tax under Article 4(2), are issued from Coretax. The recipient sees them straight away, so a wrong rate or identifier quickly becomes a problem for both parties.</p>'
-                    .'<h3>4. Partly pre-filled returns</h3>'
-                    .'<p>Monthly returns are partly populated from invoices and slips already in the system. That saves time, but it also means a return is only as good as its source data. Your team still needs to reconcile it against the general ledger before signing off.</p>'
-                    .'<h3>5. The taxpayer account as a ledger</h3>'
-                    .'<p>Coretax shows balances of liabilities and payments for each tax type. A payment made under the wrong code or period appears as an underpayment in one place and an overpayment in another. Reconciling this account belongs in your monthly close.</p>'
-                    .'<h2>Roles and access: who holds the keys</h2>'
-                    .'<p>In Coretax, a company is represented by a registered officer acting as its person in charge (PIC). Other employees reach the company account through their own personal accounts and are given roles that match their duties. Documents are signed with an electronic certificate or a DGT authorisation code.</p>'
-                    .'<p>The design is more secure, but it raises governance questions that are easy to miss:</p>'
-                    .'<ul>'
-                    .'<li>Which director is the PIC, and what happens if they are unavailable or step down?</li>'
-                    .'<li>Who may issue invoices, who may approve returns, and are those duties kept separate?</li>'
-                    .'<li>How is access revoked when someone in the tax team changes role?</li>'
-                    .'<li>Do advisers or proxies have limited access, and who reviews it regularly?</li>'
-                    .'</ul>'
-                    .'<p>We recommend a written role matrix, approved by the board of directors, reviewed every quarter and kept alongside your other internal control documents.</p>'
-                    .'<h2>Master data: the most underestimated workstream</h2>'
-                    .'<p>Most of the transition problems we handle do not originate in Coretax. They start in ERP master data: customer tax IDs still in the old format, branch addresses that do not match the NITKU, or goods and service codes that were never mapped.</p>'
-                    .'<p>Clean up in three layers:</p>'
+                    .'<p>The break-even point is Rp9,500,000 divided by Rp4,000, or 2,375 kg of billable weight. For light goods, that equals 2,375 divided by 250, about 9.5 m³. In other words, once your shipment takes up less than a quarter of the truck, FTL is already competitive on rate alone.</p>'
+                    .'<p>Two examples show why the "under two tonnes" rule misleads:</p>'
                     .'<ol>'
-                    .'<li><strong>Customers and suppliers.</strong> Validate 16-digit NPWPs, national ID numbers (NIK) for individuals, and NITKUs for counterparties with branches.</li>'
-                    .'<li><strong>Your own entities and branches.</strong> Make sure every location that issues invoices or withholds tax is registered correctly.</li>'
-                    .'<li><strong>Transaction codes.</strong> Map the transaction types, VAT facilities and income tax objects in your ERP to the codes Coretax uses.</li>'
+                    .'<li><strong>Snack foods, 14 m³, actual weight 2,100 kg.</strong> The volumetric weight is 3,500 kg, so the LTL bill comes to Rp14 million. FTL at Rp9.5 million is Rp4.5 million cheaper, even though the actual weight is under two tonnes.</li>'
+                    .'<li><strong>Spare parts, 6 m³, actual weight 1,200 kg.</strong> The volumetric weight is 1,500 kg, so the LTL bill is Rp6 million. Here LTL is Rp3.5 million cheaper than FTL.</li>'
                     .'</ol>'
-                    .'<p>For a company with thousands of customers, this can take several weeks. Start with the 20% of customers that generate most of your revenue.</p>'
-                    .'<h2>A new monthly rhythm for the tax team</h2>'
-                    .'<p>Coretax rewards teams that work steadily each week rather than sprinting on the last day. The rhythm we put in place for clients looks like this:</p>'
+                    .'<h2>The costs that never appear on a quote</h2>'
+                    .'<p>The rate is only half the story. To compare fairly, add these four components to each option.</p>'
+                    .'<h3>1. Extra transit time</h3>'
+                    .'<p>LTL goes through consolidation at the origin and destination hubs, so it usually takes one to three days longer than a direct FTL run. During that time your goods are capital sitting on the road. The simple formula: goods value times annual cost of capital times extra days, divided by 365.</p>'
+                    .'<p>For Rp150 million of spare parts at a 12% annual cost of capital and two extra days, that comes to about Rp99 thousand, which is small. For Rp2 billion of electronics with three extra days, it is already close to Rp2 million per shipment.</p>'
+                    .'<h3>2. Number of touches</h3>'
+                    .'<p>An FTL shipment is usually loaded once and unloaded once. An LTL shipment can be moved four times or more. Every move adds a chance of damage, shortage or misdelivery. If your claims history shows 0.3% of goods value for LTL and 0.1% for FTL, the 0.2% difference on Rp150 million of goods is Rp300 thousand.</p>'
+                    .'<h3>3. Minimum charges and surcharges</h3>'
+                    .'<p>Many LTL tariffs carry a minimum billable weight per shipment, plus charges for pick-up, handling or delivery to certain areas. For small, frequent shipments these can add up to more than the base rate.</p>'
+                    .'<h3>4. What happens at the receiving end</h3>'
+                    .'<p>Distributors and modern retailers often have tight unloading windows and penalties for late or incomplete deliveries. If one late arrival means the truck is turned away and has to be rebooked, that cost belongs in the calculation, not in a column marked "bad luck".</p>'
+                    .'<blockquote>The rate per kilogram is only half the story. The other half is in transit days, the number of touches, and who is waiting for your goods at the end of the lane.</blockquote>'
+                    .'<h2>When LTL is the better choice</h2>'
+                    .'<ul>'
+                    .'<li>Small, dense shipments well below the break-even point on both volume and weight.</li>'
+                    .'<li>Low to mid-value goods that can handle being loaded and unloaded several times.</li>'
+                    .'<li>Consignees with flexible receiving hours, such as your own warehouse or shops that accept goods any time during business hours.</li>'
+                    .'<li>Irregular volumes that make it hard to fill a truck consistently.</li>'
+                    .'</ul>'
+                    .'<h2>When FTL is the better choice</h2>'
+                    .'<ul>'
+                    .'<li>Light, bulky goods, where volumetric weight makes LTL expensive.</li>'
+                    .'<li>High-value, fragile or temperature-controlled goods.</li>'
+                    .'<li>Consignees with strict unloading windows and late-delivery penalties.</li>'
+                    .'<li>Regular volumes on the same lane, so trucks can run on a fixed schedule.</li>'
+                    .'</ul>'
+                    .'<h2>The middle routes that often save the most</h2>'
+                    .'<p>The choice is not always one or the other. Two approaches often give the best result:</p>'
+                    .'<ul>'
+                    .'<li><strong>Multi-drop FTL.</strong> One full truck with several unloading points on a single route, for example three distributors in East Java. You get the speed and minimal handling of FTL without having to fill a truck for a single consignee.</li>'
+                    .'<li><strong>Planned consolidation.</strong> Instead of sending small quantities every day, orders for one region are pooled and shipped on fixed days, such as Monday and Thursday. Your customers know when goods will arrive, and trucks leave fuller.</li>'
+                    .'</ul>'
+                    .'<h2>What about inter-island shipments?</h2>'
+                    .'<p>The same logic applies to sea freight, only the terms change: FCL (full container load) for a whole container, and LCL (less than container load) for sharing a container with other shippers. The difference is that inter-island LCL consolidation usually follows the vessel schedule, so goods can wait several days in a consolidation warehouse before loading. For destinations in eastern Indonesia, that extra time often matters more than the rate difference, so build it into the cost-of-capital calculation shown above.</p>'
+                    .'<h2>Five sets of data to prepare</h2>'
                     .'<ol>'
-                    .'<li><strong>Week one:</strong> reconcile last month\'s input invoices with the data in Coretax and chase supplier invoices that have not yet appeared.</li>'
-                    .'<li><strong>Week two:</strong> review withholding slips issued and received, and match them to the expense and revenue ledgers.</li>'
-                    .'<li><strong>Week three:</strong> prepare draft monthly returns, review the pre-filled figures and generate billing codes.</li>'
-                    .'<li><strong>Week four:</strong> approve the returns, reconcile the taxpayer account and document any open differences.</li>'
+                    .'<li>Weight and volume of every shipment for at least the last three months, by lane.</li>'
+                    .'<li>Packaging dimensions and whether goods can be stacked.</li>'
+                    .'<li>Shipment frequency and which days they go out.</li>'
+                    .'<li>Unloading windows and penalty rules from your main consignees.</li>'
+                    .'<li>Average goods value per shipment and your damage claims history.</li>'
                     .'</ol>'
-                    .'<p>The result is a calmer month-end, with every figure backed by a trail you can produce when asked.</p>'
-                    .'<h2>Common mistakes we see</h2>'
-                    .'<ul>'
-                    .'<li>Trying a new feature for the first time on the filing deadline.</li>'
-                    .'<li>Relying on one person who understands the whole process, with nothing written down.</li>'
-                    .'<li>Assuming pre-filled data must be correct.</li>'
-                    .'<li>Failing to keep upload and receipt evidence in a structured way.</li>'
-                    .'<li>Letting small differences in the taxpayer account pile up until they become large ones.</li>'
-                    .'</ul>'
-                    .'<blockquote>Coretax does not make compliance harder. It makes untidiness visible sooner.</blockquote>'
-                    .'<p>Companies that were already disciplined before Coretax usually find the work lighter once the adjustment period is over. The hardest hit are those that used to patch over differences at year-end.</p>'
-                    .'<h2>A 30-day checklist for finance directors</h2>'
-                    .'<p>If you only have a month to strengthen your readiness, focus on these five things:</p>'
-                    .'<ul>'
-                    .'<li>Appoint the PIC and a back-up, then document the role matrix.</li>'
-                    .'<li>Clean the master data for your largest customers and suppliers.</li>'
-                    .'<li>Test invoice exports from your ERP using real transaction samples.</li>'
-                    .'<li>Schedule taxpayer account reconciliation as part of the monthly close.</li>'
-                    .'<li>Train at least two people on every critical process: invoices, withholding slips and returns.</li>'
-                    .'</ul>'
-                    .'<p>None of this is glamorous, but this is exactly where the biggest risks are brought under control.</p>'
-                    .'<p>Want to know how ready your team really is? We run a two-week Coretax readiness diagnostic, complete with a risk map and a work plan. <a href="/en/contact">Book a 30-minute consultation</a> with our team.</p>',
+                    .'<p>With that data, comparing FTL and LTL stops being a debate and becomes a calculation. The answer is almost always a mix: some lanes are cheaper by FTL, some by LTL, and some by scheduled consolidation.</p>'
+                    .'<p>Want to know the break-even point on your own lanes? Send us your last three months of shipment data and our team will work out a lane-by-lane comparison, with no obligation. <a href="/en/contact">Request a freight cost analysis</a>.</p>',
             ],
             'seo' => [
                 'title' => [
-                    'id' => 'Panduan Coretax untuk Perusahaan Menengah | Saka',
-                    'en' => 'Coretax Guide for Mid-Sized Companies | Saka',
+                    'id' => 'FTL atau LTL: Cara Menghitung yang Lebih Hemat | Arus',
+                    'en' => 'FTL or LTL: How to Work Out Which Is Cheaper | Arus',
                 ],
                 'description' => [
-                    'id' => 'Apa yang berubah dengan Coretax DJP dan cara menyiapkan tim pajak Anda: akses PIC, data master, ritme kerja bulanan, dan daftar periksa 30 hari.',
-                    'en' => 'What Coretax changes for mid-sized companies in Indonesia and how to prepare your tax team: PIC access, master data, a monthly rhythm, 30-day checklist.',
+                    'id' => 'Cara menghitung titik impas FTL dan LTL, termasuk berat volumetrik, waktu transit, risiko kerusakan, dan denda penerima yang tidak tercantum di penawaran tarif.',
+                    'en' => 'How to find the FTL versus LTL break-even point, including volumetric weight, transit time, damage risk and consignee penalties that never appear on a rate quote.',
                 ],
             ],
         ],
 
         // GANTI: artikel contoh; penulis adalah anggota tim fiktif dari team.php.
         [
-            'category' => 'regulasi',
-            'author' => 'Benedictus Tarigan',
+            'category' => 'rantai-pasok',
+            'author' => 'Meiliana Tan, M.Sc.',
             'featured' => false,
-            'published_days_ago' => 19,
+            'published_days_ago' => 21,
             'title' => [
-                'id' => 'Menerima SP2DK? 7 langkah tenang agar tidak berujung pemeriksaan',
-                'en' => 'Received an SP2DK? Seven calm steps to keep it from becoming a tax audit',
+                'id' => 'Mengukur OTIF dengan benar: empat keputusan sebelum angka pertama',
+                'en' => 'Measuring OTIF properly: four decisions before the first number',
             ],
             'slug' => [
-                'id' => 'menerima-sp2dk-7-langkah-tenang',
-                'en' => 'received-an-sp2dk-seven-calm-steps',
+                'id' => 'mengukur-otif-dengan-benar',
+                'en' => 'measuring-otif-properly',
             ],
             'excerpt' => [
-                'id' => 'SP2DK bukan ketetapan pajak, tetapi cara Anda menanggapinya menentukan apakah urusan selesai atau berlanjut ke pemeriksaan. Tujuh langkah praktis dari mantan pemeriksa pajak.',
-                'en' => 'An SP2DK is not a tax assessment, but how you respond decides whether the matter closes or moves to an audit. Seven practical steps from a former tax auditor.',
+                'id' => 'Dua perusahaan bisa sama-sama melaporkan OTIF 95% padahal kinerjanya jauh berbeda. Penyebabnya ada di definisi. Ini empat keputusan yang perlu disepakati sebelum OTIF bisa dipercaya.',
+                'en' => 'Two companies can both report 95% OTIF while performing very differently. The cause is in the definition. Here are four decisions to agree before OTIF can be trusted.',
             ],
             'body' => [
-                'id' => '<p>Surat Permintaan Penjelasan atas Data dan/atau Keterangan, atau SP2DK, termasuk surat DJP yang paling sering diterima perusahaan menengah. Banyak direktur keuangan membacanya sebagai tanda pemeriksaan sudah dimulai. Itu keliru. SP2DK adalah undangan untuk menjelaskan. Namun, tanggapan yang terburu-buru, tidak lengkap, atau defensif bisa mendorong Account Representative (AR) mengusulkan pemeriksaan.</p>'
-                    .'<p>Sebelum ikut mendirikan Saka, saya bertahun-tahun bekerja sebagai pemeriksa pajak. Dari sisi meja itu, pola yang sama terus berulang: perusahaan yang menjawab dengan data rapi dan penjelasan singkat jarang berlanjut ke tahap berikutnya. Berikut cara kami membantu klien sampai di sana.</p>'
-                    .'<h2>Apa sebenarnya SP2DK</h2>'
-                    .'<p>SP2DK diterbitkan ketika DJP memiliki data atau keterangan yang menunjukkan kemungkinan kewajiban perpajakan belum dipenuhi sepenuhnya. Data itu bisa berasal dari SPT Anda sendiri, faktur pajak lawan transaksi, bukti potong, data instansi lain, atau pertukaran informasi keuangan.</p>'
-                    .'<p>Secara status, SP2DK bukan ketetapan pajak. Belum ada pajak terutang yang ditetapkan, dan belum ada sanksi yang dijatuhkan. Hasil akhirnya biasanya salah satu dari empat kemungkinan:</p>'
+                'id' => '<p>OTIF (<em>on time in full</em>) adalah metrik pengiriman yang paling sering muncul di kontrak logistik dan rapat direksi. Masalahnya, angka yang sama bisa berarti hal yang sangat berbeda. Kami pernah melihat dua pemasok yang sama-sama melaporkan OTIF 95% kepada satu pelanggan. Setelah dihitung ulang dengan definisi yang sama, salah satunya ternyata berada di 88%.</p>'
+                    .'<p>Artikel ini menjelaskan cara menyusun definisi OTIF yang jujur dan berguna, berdasarkan pengalaman kami membangun pelaporan untuk pelanggan manufaktur, FMCG, dan e-commerce.</p>'
+                    .'<h2>Apa yang sebenarnya diukur OTIF</h2>'
+                    .'<p>Sebuah pesanan dihitung berhasil hanya jika dua syarat terpenuhi sekaligus: tiba dalam jendela waktu yang disepakati, dan lengkap sesuai jumlah dan jenis barang yang dipesan. Gagal salah satu, pesanan itu gagal OTIF.</p>'
+                    .'<p>Karena itu OTIF tidak sama dengan persentase tepat waktu dikali persentase lengkap. Contohnya, dari 1.000 pesanan dalam sebulan:</p>'
                     .'<ul>'
-                    .'<li>penjelasan diterima dan permintaan dinyatakan selesai;</li>'
-                    .'<li>wajib pajak melakukan pembetulan SPT secara sukarela;</li>'
-                    .'<li>AR mengusulkan pemeriksaan;</li>'
-                    .'<li>dalam kasus tertentu, diusulkan pemeriksaan bukti permulaan.</li>'
+                    .'<li>25 pesanan terlambat tetapi lengkap.</li>'
+                    .'<li>15 pesanan tepat waktu tetapi kurang.</li>'
+                    .'<li>15 pesanan terlambat sekaligus kurang.</li>'
                     .'</ul>'
-                    .'<p>Tujuan Anda jelas: berada di dua kemungkinan pertama, dengan biaya serendah mungkin.</p>'
-                    .'<h2>Pemicu SP2DK yang paling sering kami temui</h2>'
+                    .'<p>Tingkat tepat waktu adalah 96% dan tingkat kelengkapan 97%. Namun pesanan yang gagal OTIF berjumlah 55, sehingga OTIF-nya 94,5%. Melaporkan dua angka terpisah tanpa angka gabungan membuat kinerja tampak lebih baik dari kenyataannya.</p>'
+                    .'<h2>Empat keputusan definisi</h2>'
+                    .'<h3>1. Satuan ukur: pesanan, baris, atau unit</h3>'
+                    .'<p>OTIF bisa dihitung per pesanan, per baris pesanan (satu jenis barang dalam pesanan), atau per unit. Pesanan berisi 10 baris dengan satu baris kurang dihitung gagal di tingkat pesanan, tetapi 90% di tingkat baris, dan mungkin 99% di tingkat unit. Ketiganya sah, tetapi hanya satu yang mencerminkan pengalaman penerima. Untuk peritel yang menolak seluruh pesanan jika ada barang kurang, gunakan tingkat pesanan.</p>'
+                    .'<h3>2. Arti "tepat waktu"</h3>'
+                    .'<p>Tepat waktu terhadap apa? Tanggal yang diminta pelanggan, tanggal yang dijanjikan saat pesanan dikonfirmasi, atau jendela jam bongkar di gudang penerima? Lalu, apakah tiba lebih awal dihitung berhasil? Banyak pusat distribusi menolak truk yang datang di luar jadwal, sehingga tiba terlalu awal sama merugikannya dengan terlambat. Tuliskan toleransinya secara eksplisit, misalnya tiba dalam jendela jam yang dijadwalkan, tanpa toleransi lebih awal.</p>'
+                    .'<h3>3. Arti "lengkap"</h3>'
+                    .'<p>Apakah kekurangan satu karton dari 500 masih dihitung lengkap? Bagaimana dengan barang pengganti yang disetujui, atau barang yang tiba rusak? Kami menyarankan definisi yang ketat: lengkap berarti jumlah yang diterima dalam kondisi baik sama dengan jumlah yang dipesan, kecuali ada perubahan tertulis dari pelanggan sebelum barang dikirim.</p>'
+                    .'<h3>4. Titik pengukuran</h3>'
+                    .'<p>Kapan waktu tiba dicatat: saat truk masuk gerbang, saat bongkar selesai, atau saat penerima menandatangani bukti serah terima (POD)? Selisihnya bisa berjam-jam di gudang yang padat. Pilih titik yang bisa dibuktikan dengan data, idealnya POD elektronik dengan stempel waktu dan lokasi.</p>'
+                    .'<blockquote>OTIF yang tinggi tetapi tidak bisa dijelaskan sama tidak bergunanya dengan OTIF yang rendah. Nilai sebenarnya ada pada kode alasan di balik setiap pesanan yang gagal.</blockquote>'
+                    .'<h2>Kode alasan: dari angka rapor menjadi alat perbaikan</h2>'
+                    .'<p>Angka OTIF memberi tahu seberapa sering Anda gagal. Kode alasan memberi tahu mengapa. Setiap pesanan yang gagal sebaiknya diberi satu kode utama dari daftar yang pendek dan disepakati. Contoh pengelompokan yang kami pakai:</p>'
                     .'<ul>'
-                    .'<li>Selisih antara omzet di SPT Tahunan PPh Badan dan total penyerahan di SPT Masa PPN.</li>'
-                    .'<li>Pajak masukan yang dikreditkan dari pemasok yang tidak melaporkan fakturnya.</li>'
-                    .'<li>Biaya jasa yang tidak diikuti bukti potong PPh 23 atau PPh 26.</li>'
-                    .'<li>Pembayaran ke pihak afiliasi di luar negeri tanpa dokumentasi yang memadai.</li>'
-                    .'<li>Rasio laba atau margin yang jauh di bawah perusahaan sejenis.</li>'
-                    .'<li>Aset atau transaksi yang terlihat dari data pihak ketiga tetapi tidak tercermin di SPT.</li>'
+                    .'<li><strong>Gudang:</strong> stok tidak tersedia, salah ambil, pemuatan terlambat.</li>'
+                    .'<li><strong>Transportasi:</strong> truk terlambat berangkat, kendala di jalan, kerusakan armada.</li>'
+                    .'<li><strong>Penerima:</strong> gudang penerima penuh, jadwal bongkar berubah, penerima tidak ada di tempat.</li>'
+                    .'<li><strong>Data dan pesanan:</strong> alamat salah, pesanan diubah setelah batas waktu, jumlah di sistem tidak sesuai.</li>'
                     .'</ul>'
-                    .'<p>Dengan Coretax, pencocokan data semacam ini makin cepat. Jumlah SP2DK yang diterima perusahaan belum tentu bertambah, tetapi jarak waktu antara transaksi dan pertanyaan cenderung makin pendek.</p>'
-                    .'<h2>Tujuh langkah menanggapi SP2DK</h2>'
-                    .'<h3>1. Catat tanggal dan tenggat sejak hari pertama</h3>'
-                    .'<p>Perhatikan tanggal surat dan jangka waktu tanggapan yang tercantum di dalamnya, umumnya 14 hari. Jika data yang diminta banyak, ajukan permohonan perpanjangan secara tertulis sebelum tenggat lewat. Diam adalah pilihan terburuk.</p>'
-                    .'<h3>2. Pahami persis apa yang ditanyakan</h3>'
-                    .'<p>Baca lampiran SP2DK baris demi baris. Pisahkan pertanyaan per jenis pajak dan per masa. Sering kali satu surat berisi beberapa temuan sekaligus dengan bobot yang sangat berbeda.</p>'
-                    .'<h3>3. Rekonsiliasi sebelum menjelaskan</h3>'
-                    .'<p>Susun rekonsiliasi antara data DJP dan pembukuan Anda. Untuk selisih omzet, misalnya, uraikan perbedaan karena uang muka, retur, penyerahan yang tidak terutang PPN, atau perbedaan waktu pengakuan. Angka yang bisa ditelusuri jauh lebih meyakinkan daripada narasi panjang.</p>'
-                    .'<h3>4. Kumpulkan bukti pendukung yang relevan saja</h3>'
-                    .'<p>Lampirkan kontrak, faktur, rekening koran, atau bukti potong yang langsung menjawab pertanyaan. Mengirim seluruh arsip justru membuka pertanyaan baru dan memperlambat penyelesaian.</p>'
-                    .'<h3>5. Tentukan posisi untuk setiap temuan</h3>'
-                    .'<p>Untuk setiap temuan, putuskan apakah Anda setuju, setuju sebagian, atau tidak setuju. Temuan yang memang benar lebih baik diselesaikan dengan pembetulan. Temuan yang keliru dijelaskan dengan dasar hukum dan bukti.</p>'
-                    .'<h3>6. Tanggapi secara tertulis, lalu siapkan pertemuan</h3>'
-                    .'<p>Kirim tanggapan tertulis yang ringkas, terstruktur per temuan, dan ditandatangani pihak yang berwenang. Jika AR mengundang Anda ke pertemuan atau melakukan kunjungan, hadirlah dengan orang yang memahami angka, bukan hanya yang memahami prosedur. Mintalah salinan berita acara dan pastikan isinya sesuai dengan pembicaraan.</p>'
-                    .'<h3>7. Dokumentasikan dan tindak lanjuti</h3>'
-                    .'<p>Simpan seluruh korespondensi, bukti kirim, dan berita acara dalam satu berkas. Tanyakan status secara sopan jika tidak ada kabar. Pelajari akar masalahnya agar pertanyaan yang sama tidak muncul tahun depan.</p>'
-                    .'<h2>Siapa yang sebaiknya terlibat</h2>'
-                    .'<p>SP2DK jarang bisa dijawab oleh tim pajak sendirian. Data yang diminta biasanya tersebar di beberapa fungsi, dan setiap fungsi punya tenggatnya masing-masing. Bentuk tim kecil dengan peran yang jelas:</p>'
+                    .'<p>Setelah tiga bulan, pola biasanya terlihat jelas. Di salah satu pelanggan FMCG kami, lebih dari separuh kegagalan ternyata berasal dari pesanan yang diubah setelah batas waktu, bukan dari armada. Perbaikannya adalah aturan batas waktu yang lebih jelas, bukan truk tambahan.</p>'
+                    .'<h2>Data yang Anda butuhkan</h2>'
+                    .'<p>OTIF yang andal membutuhkan tiga sumber data yang bisa dihubungkan satu sama lain:</p>'
+                    .'<ol>'
+                    .'<li><strong>Data pesanan</strong> dari ERP atau sistem pesanan: apa yang dipesan, kapan, dan untuk kapan.</li>'
+                    .'<li><strong>Data gudang</strong> dari WMS (warehouse management system): apa yang diambil, dikemas, dan dimuat.</li>'
+                    .'<li><strong>Data transportasi</strong> dari TMS (transport management system) dan aplikasi pengemudi: kapan berangkat, kapan tiba, dan apa yang diterima.</li>'
+                    .'</ol>'
+                    .'<p>Jika ketiganya tidak memakai nomor pesanan yang sama, sebagian besar waktu analis akan habis untuk mencocokkan data, bukan untuk memperbaiki kinerja.</p>'
+                    .'<h2>Lima kesalahan yang sering kami temui</h2>'
                     .'<ul>'
-                    .'<li><strong>Direktur keuangan</strong> sebagai pengambil keputusan atas posisi setiap temuan dan penandatangan tanggapan.</li>'
-                    .'<li><strong>Tax manager</strong> sebagai koordinator, penyusun rekonsiliasi, dan satu-satunya pintu komunikasi dengan AR.</li>'
-                    .'<li><strong>Akuntansi, penjualan, atau pengadaan</strong> sebagai penyedia data dan dokumen sumber sesuai temuan.</li>'
-                    .'<li><strong>Konsultan atau kuasa</strong> untuk menguji argumen, terutama jika temuan menyentuh transfer pricing atau nilai yang material.</li>'
+                    .'<li><strong>Mengecualikan kegagalan "di luar kendali".</strong> Banjir dan penutupan jalan memang terjadi, tetapi bagi penerima barang tetap tidak datang. Laporkan angka mentah dan angka setelah pengecualian berdampingan.</li>'
+                    .'<li><strong>Menggeser tanggal janji.</strong> Jika tanggal dijanjikan boleh diubah setelah pesanan dikonfirmasi, OTIF akan selalu tampak baik.</li>'
+                    .'<li><strong>Mengukur per truk, bukan per pesanan.</strong> Satu truk terlambat yang membawa 40 pesanan adalah 40 kegagalan, bukan satu.</li>'
+                    .'<li><strong>Hanya melapor bulanan.</strong> Masalah yang baru terlihat di akhir bulan sudah terlambat untuk diperbaiki.</li>'
+                    .'<li><strong>Definisi berbeda di setiap pihak.</strong> Pemasok, penyedia logistik, dan pelanggan menghitung dengan cara masing-masing, lalu berdebat soal angka, bukan soal perbaikan.</li>'
                     .'</ul>'
-                    .'<p>Satu pintu komunikasi mencegah penjelasan yang saling bertentangan, masalah yang paling sering memperpanjang proses.</p>'
-                    .'<h2>Kapan sebaiknya melakukan pembetulan SPT</h2>'
-                    .'<p>Pembetulan bukan pengakuan kalah. Ini keputusan bisnis. Pembetulan sukarela pada tahap SP2DK umumnya menimbulkan sanksi administrasi yang lebih ringan daripada ketetapan hasil pemeriksaan, dan menutup temuan dengan cepat.</p>'
-                    .'<p>Pertimbangkan pembetulan jika:</p>'
+                    .'<h2>Jangan mengejar 100% di semua pesanan</h2>'
+                    .'<p>Setiap kenaikan satu poin OTIF di atas 95% biasanya lebih mahal dari poin sebelumnya: stok pengaman yang lebih besar, truk cadangan, atau jadwal bongkar yang lebih longgar. Karena itu target sebaiknya dibedakan menurut akibat kegagalannya. Pesanan ke pusat distribusi peritel dengan denda keterlambatan layak mendapat target tertinggi. Pengisian ulang stok ke gudang sendiri mungkin cukup dengan target yang lebih rendah, asalkan konsisten dan bisa direncanakan. Yang penting, target dan biayanya diputuskan bersama, bukan ditetapkan sepihak.</p>'
+                    .'<h2>Cara kami melaporkannya</h2>'
+                    .'<p>Di Arus, definisi OTIF ditulis di SLA (<em>service level agreement</em>) setiap pelanggan sebelum kiriman pertama: satuan ukur, jendela waktu, toleransi, titik pengukuran, dan daftar kode alasan. Angka OTIF 98,6% yang kami laporkan dihitung per pesanan berdasarkan definisi masing-masing SLA itu. Pelanggan bisa melihat dasbor harian per rute dan per gudang, dan kami meninjau kegagalan pekan sebelumnya dalam rapat 30 menit setiap minggu.</p>'
+                    .'<h2>Memulai dalam lima langkah</h2>'
+                    .'<ol>'
+                    .'<li>Sepakati satuan ukur dan titik pengukuran dengan pelanggan utama Anda.</li>'
+                    .'<li>Tuliskan definisi tepat waktu dan lengkap, termasuk toleransinya.</li>'
+                    .'<li>Susun daftar kode alasan yang pendek, maksimal 12 kode.</li>'
+                    .'<li>Hubungkan data pesanan, gudang, dan transportasi dengan satu nomor pesanan.</li>'
+                    .'<li>Tinjau kegagalan setiap minggu, bukan hanya angka rata-rata setiap bulan.</li>'
+                    .'</ol>'
+                    .'<p>Sedang menyusun SLA dengan penyedia logistik, atau ingin memeriksa apakah angka OTIF Anda sekarang bisa dipercaya? <a href="/kontak">Diskusikan definisi OTIF dan SLA Anda</a> dengan tim kami.</p>',
+                'en' => '<p>OTIF (on time in full) is the delivery metric that shows up most often in logistics contracts and board meetings. The trouble is that the same number can mean very different things. We once saw two suppliers both report 95% OTIF to the same customer. Recalculated on a common definition, one of them turned out to be at 88%.</p>'
+                    .'<p>This article explains how to build an OTIF definition that is honest and useful, based on our experience setting up reporting for manufacturing, FMCG and e-commerce customers.</p>'
+                    .'<h2>What OTIF actually measures</h2>'
+                    .'<p>An order counts as a success only if two conditions are met together: it arrives within the agreed time window, and it is complete in the quantity and items ordered. Miss either one and the order fails OTIF.</p>'
+                    .'<p>That is why OTIF is not the on-time rate multiplied by the in-full rate. Take 1,000 orders in a month:</p>'
                     .'<ul>'
-                    .'<li>temuan didukung data yang jelas dan Anda tidak memiliki bukti sebaliknya;</li>'
-                    .'<li>nilai pajaknya kecil dibanding biaya waktu dan risiko pemeriksaan;</li>'
-                    .'<li>temuan bersifat teknis, misalnya salah kode atau salah masa.</li>'
+                    .'<li>25 orders arrived late but complete.</li>'
+                    .'<li>15 orders arrived on time but short.</li>'
+                    .'<li>15 orders arrived both late and short.</li>'
                     .'</ul>'
-                    .'<p>Sebaliknya, jangan membetulkan SPT hanya agar urusan cepat selesai jika posisi Anda kuat. Pembetulan yang tidak perlu bisa menjadi preseden untuk tahun-tahun berikutnya.</p>'
-                    .'<h2>Hal-hal yang sebaiknya tidak dilakukan</h2>'
+                    .'<p>The on-time rate is 96% and the in-full rate is 97%. But 55 orders failed OTIF, so OTIF is 94.5%. Reporting two separate figures without the combined one makes performance look better than it is.</p>'
+                    .'<h2>Four definition decisions</h2>'
+                    .'<h3>1. Unit of measure: order, line or unit</h3>'
+                    .'<p>OTIF can be measured per order, per order line (one item within an order), or per unit. An order of ten lines with one line short fails at order level, scores 90% at line level, and perhaps 99% at unit level. All three are valid, but only one reflects what the consignee experiences. For a retailer that rejects the whole order if anything is missing, measure at order level.</p>'
+                    .'<h3>2. What "on time" means</h3>'
+                    .'<p>On time against what? The date the customer requested, the date promised when the order was confirmed, or the unloading slot at the receiving warehouse? And does arriving early count as a success? Many distribution centres turn away trucks that show up outside their slot, so arriving too early can hurt as much as arriving late. Write the tolerance down explicitly, for example arrival within the booked slot with no early tolerance.</p>'
+                    .'<h3>3. What "in full" means</h3>'
+                    .'<p>Is one carton short out of 500 still complete? What about an approved substitute, or goods that arrive damaged? We recommend a strict definition: in full means the quantity received in good condition equals the quantity ordered, unless the customer changed the order in writing before dispatch.</p>'
+                    .'<h3>4. Point of measurement</h3>'
+                    .'<p>When is arrival recorded: when the truck enters the gate, when unloading finishes, or when the consignee signs the proof of delivery (POD)? The gap can be hours at a busy warehouse. Choose a point you can prove with data, ideally an electronic POD with a time and location stamp. Whichever you choose, use the same point for every customer and every lane, so the numbers can be compared.</p>'
+                    .'<blockquote>A high OTIF that cannot be explained is as useless as a low one. The real value lies in the reason code behind every failed order.</blockquote>'
+                    .'<h2>Reason codes: from report card to improvement tool</h2>'
+                    .'<p>The OTIF figure tells you how often you fail. Reason codes tell you why. Every failed order should carry one main code from a short, agreed list. Here is the grouping we use:</p>'
                     .'<ul>'
-                    .'<li>Mengabaikan surat atau menunggu sampai tenggat hampir habis.</li>'
-                    .'<li>Menjawab dengan nada defensif atau menyalahkan sistem.</li>'
-                    .'<li>Memberikan penjelasan lisan yang berbeda dengan tanggapan tertulis.</li>'
-                    .'<li>Menyerahkan dokumen yang tidak diminta dan belum ditinjau.</li>'
-                    .'<li>Menyerahkan seluruh urusan kepada staf junior tanpa pengawasan.</li>'
+                    .'<li><strong>Warehouse:</strong> stock not available, wrong pick, late loading.</li>'
+                    .'<li><strong>Transport:</strong> late departure, problems on the road, vehicle breakdown.</li>'
+                    .'<li><strong>Consignee:</strong> receiving warehouse full, unloading slot changed, nobody available to receive.</li>'
+                    .'<li><strong>Data and orders:</strong> wrong address, order changed after cut-off, system quantities out of line.</li>'
                     .'</ul>'
-                    .'<blockquote>Dari sisi pemeriksa, tanggapan yang rapi dan konsisten adalah sinyal bahwa perusahaan memiliki pengendalian yang baik. Sinyal itu sering lebih menentukan daripada besarnya angka.</blockquote>'
-                    .'<h2>Setelah SP2DK selesai</h2>'
-                    .'<p>Penyelesaian SP2DK adalah kesempatan untuk memperbaiki proses. Kami biasanya menutup setiap pendampingan dengan tiga hal: catatan akar masalah, perbaikan rekonsiliasi bulanan, dan daftar risiko serupa di jenis pajak lain. Perusahaan yang melakukan ini jarang menerima pertanyaan yang sama dua kali.</p>'
-                    .'<p>Jika SP2DK tetap berlanjut ke pemeriksaan, pekerjaan yang sudah Anda siapkan tidak sia-sia. Rekonsiliasi, bukti, dan posisi per temuan menjadi fondasi pembelaan di tahap pemeriksaan, keberatan, hingga banding.</p>'
-                    .'<p>Baru menerima SP2DK? Kirimkan salinannya kepada kami. Dalam 1×24 jam kerja, partner kami memberi penilaian awal atas risiko dan langkah yang perlu diambil. <a href="/kontak">Jadwalkan konsultasi 30 menit</a>.</p>',
-                'en' => '<p>An SP2DK, a formal request for an explanation of data or information, is one of the letters mid-sized companies most often receive from the Directorate General of Taxes (DGT). Many finance directors read it as a sign that a tax audit has already begun. It has not. An SP2DK is an invitation to explain. Even so, a rushed, incomplete or defensive reply can push the Account Representative (AR) to recommend an audit.</p>'
-                    .'<p>Before co-founding Saka, I spent years working as a tax auditor. From that side of the table, the same pattern repeated itself: companies that replied with clean data and a short, clear explanation rarely went any further. This is how we help clients get there.</p>'
-                    .'<h2>What an SP2DK actually is</h2>'
-                    .'<p>The DGT issues an SP2DK when it holds data or information suggesting that a tax obligation may not have been met in full. That data can come from your own returns, your counterparties\' tax invoices, withholding slips, other government agencies or the exchange of financial information.</p>'
-                    .'<p>In status terms, an SP2DK is not a tax assessment. No tax has been assessed and no penalty imposed. The outcome is usually one of four things:</p>'
+                    .'<p>After three months the pattern is usually clear. At one of our FMCG customers, more than half of all failures turned out to come from orders changed after cut-off, not from the fleet. The fix was a clearer cut-off rule, not more trucks.</p>'
+                    .'<h2>The data you need</h2>'
+                    .'<p>Reliable OTIF depends on three data sources that can be linked to one another:</p>'
+                    .'<ol>'
+                    .'<li><strong>Order data</strong> from your ERP or order system: what was ordered, when, and for when.</li>'
+                    .'<li><strong>Warehouse data</strong> from the WMS (warehouse management system): what was picked, packed and loaded.</li>'
+                    .'<li><strong>Transport data</strong> from the TMS (transport management system) and driver app: when the truck left, when it arrived, and what was received.</li>'
+                    .'</ol>'
+                    .'<p>If all three do not share the same order number, most of your analysts\' time goes into matching data rather than improving performance.</p>'
+                    .'<h2>Five mistakes we see often</h2>'
                     .'<ul>'
-                    .'<li>the explanation is accepted and the request is closed;</li>'
-                    .'<li>the taxpayer voluntarily amends the return;</li>'
-                    .'<li>the AR recommends a tax audit;</li>'
-                    .'<li>in certain cases, a preliminary criminal investigation is proposed.</li>'
+                    .'<li><strong>Excluding failures "beyond our control".</strong> Floods and road closures do happen, but for the consignee the goods still did not arrive. Report the raw figure and the adjusted figure side by side.</li>'
+                    .'<li><strong>Moving the promise date.</strong> If the promised date can be changed after the order is confirmed, OTIF will always look good.</li>'
+                    .'<li><strong>Measuring per truck instead of per order.</strong> One late truck carrying 40 orders is 40 failures, not one.</li>'
+                    .'<li><strong>Reporting only monthly.</strong> A problem that only shows up at month end is already too late to fix.</li>'
+                    .'<li><strong>Different definitions on each side.</strong> Supplier, logistics provider and customer each count their own way, then argue about the numbers instead of the fixes.</li>'
                     .'</ul>'
-                    .'<p>Your objective is clear: land in one of the first two outcomes, at the lowest possible cost.</p>'
-                    .'<h2>The triggers we see most often</h2>'
-                    .'<ul>'
-                    .'<li>A gap between turnover in the annual corporate income tax return and total deliveries in the monthly VAT returns.</li>'
-                    .'<li>Input VAT credited on invoices from suppliers who never reported them.</li>'
-                    .'<li>Service fees paid without the corresponding Article 23 or Article 26 withholding slips.</li>'
-                    .'<li>Payments to overseas affiliates without adequate documentation.</li>'
-                    .'<li>Profit ratios or margins well below those of comparable businesses.</li>'
-                    .'<li>Assets or transactions visible in third-party data but missing from the return.</li>'
-                    .'</ul>'
-                    .'<p>With Coretax, this kind of data matching happens faster. Companies are not necessarily receiving more SP2DKs, but the gap between a transaction and the question about it is getting shorter.</p>'
-                    .'<h2>Seven steps to respond</h2>'
-                    .'<h3>1. Log the dates and the deadline on day one</h3>'
-                    .'<p>Note the date of the letter and the response period stated in it, usually 14 days. If a lot of data is requested, apply in writing for an extension before the deadline passes. Silence is the worst option.</p>'
-                    .'<h3>2. Understand exactly what is being asked</h3>'
-                    .'<p>Read the SP2DK attachment line by line. Separate the questions by tax type and by period. A single letter often contains several findings of very different weight.</p>'
-                    .'<h3>3. Reconcile before you explain</h3>'
-                    .'<p>Build a reconciliation between the DGT\'s data and your books. For a turnover gap, for example, break the difference down into advance payments, returns, deliveries not subject to VAT and timing differences in revenue recognition. Figures that can be traced are far more persuasive than long narratives.</p>'
-                    .'<h3>4. Gather only the evidence that matters</h3>'
-                    .'<p>Attach the contracts, invoices, bank statements or withholding slips that answer the question directly. Sending your entire archive only invites new questions and slows everything down.</p>'
-                    .'<h3>5. Take a position on each finding</h3>'
-                    .'<p>For every finding, decide whether you agree, partly agree or disagree. Findings that are correct are best resolved through an amended return. Findings that are wrong should be answered with the legal basis and supporting evidence.</p>'
-                    .'<h3>6. Reply in writing, then prepare for the meeting</h3>'
-                    .'<p>Send a concise written response, structured finding by finding and signed by an authorised officer. If the AR invites you to a meeting or makes a site visit, bring people who understand the numbers, not just the procedure. Ask for a copy of the minutes and make sure they reflect what was actually said.</p>'
-                    .'<h3>7. Document everything and follow up</h3>'
-                    .'<p>Keep all correspondence, proof of delivery and meeting minutes in a single file. If you hear nothing, follow up politely on the status. Then find the root cause so that the same question does not come back next year.</p>'
-                    .'<h2>Who should be involved</h2>'
-                    .'<p>An SP2DK can rarely be answered by the tax team alone. The data requested is usually spread across several functions, each with its own deadlines. Form a small team with clear roles:</p>'
-                    .'<ul>'
-                    .'<li><strong>The finance director</strong>, who decides the position on each finding and signs the response.</li>'
-                    .'<li><strong>The tax manager</strong>, who coordinates, builds the reconciliations and acts as the single point of contact with the AR.</li>'
-                    .'<li><strong>Accounting, sales or procurement</strong>, who supply the source data and documents for each finding.</li>'
-                    .'<li><strong>An adviser or authorised proxy</strong>, to stress-test the arguments, especially where findings touch transfer pricing or material amounts.</li>'
-                    .'</ul>'
-                    .'<p>A single point of contact prevents contradictory explanations, the problem that most often drags the process out.</p>'
-                    .'<h2>When an amended return makes sense</h2>'
-                    .'<p>Amending a return is not an admission of defeat. It is a business decision. A voluntary amendment at the SP2DK stage generally attracts lighter administrative penalties than an assessment issued after an audit, and it closes the finding quickly.</p>'
-                    .'<p>Consider amending when:</p>'
-                    .'<ul>'
-                    .'<li>the finding is supported by clear data and you have no evidence to the contrary;</li>'
-                    .'<li>the tax at stake is small compared with the time and risk of an audit;</li>'
-                    .'<li>the finding is technical, such as a wrong code or the wrong period.</li>'
-                    .'</ul>'
-                    .'<p>On the other hand, do not amend simply to make the matter go away if your position is strong. An unnecessary amendment can set a precedent for the years that follow.</p>'
-                    .'<h2>What not to do</h2>'
-                    .'<ul>'
-                    .'<li>Ignore the letter, or wait until the deadline is almost up.</li>'
-                    .'<li>Reply defensively or blame the system.</li>'
-                    .'<li>Give a verbal explanation that differs from your written response.</li>'
-                    .'<li>Hand over documents that were not requested and have not been reviewed.</li>'
-                    .'<li>Leave the whole matter to junior staff without supervision.</li>'
-                    .'</ul>'
-                    .'<blockquote>From an auditor\'s seat, a tidy and consistent response signals that a company has good controls. That signal often matters more than the size of the numbers.</blockquote>'
-                    .'<h2>After the SP2DK is closed</h2>'
-                    .'<p>Closing an SP2DK is a chance to fix the underlying process. We usually end every engagement with three things: a root-cause note, improvements to the monthly reconciliation, and a list of similar risks across other tax types. Companies that do this rarely receive the same question twice.</p>'
-                    .'<p>If the SP2DK does move to an audit, the work you have done is not wasted. Your reconciliations, evidence and position on each finding become the foundation of your defence through the audit, objection and, if needed, appeal stages.</p>'
-                    .'<p>Just received an SP2DK? Send us a copy. Within one working day, one of our partners will give you an initial view of the risk and the steps to take. <a href="/en/contact">Book a 30-minute consultation</a>.</p>',
+                    .'<h2>Do not chase 100% on every order</h2>'
+                    .'<p>Every extra point of OTIF above 95% usually costs more than the one before it: bigger safety stock, standby trucks or looser unloading schedules. That is why targets should vary with the consequence of failure. Orders into a retailer\'s distribution centre with late-delivery penalties deserve the highest target. Stock replenishment into your own warehouse may be fine with a lower target, as long as it is consistent and predictable. What matters is that the target and its cost are agreed together, not set by one side.</p>'
+                    .'<h2>How we report it</h2>'
+                    .'<p>At Arus, the OTIF definition is written into each customer\'s SLA (service level agreement) before the first shipment: unit of measure, time window, tolerances, point of measurement and the list of reason codes. The 98.6% OTIF figure we report is calculated per order against each of those SLA definitions. Customers see a daily dashboard by lane and by warehouse, and we review the previous week\'s failures in a 30-minute meeting every week.</p>'
+                    .'<h2>Getting started in five steps</h2>'
+                    .'<ol>'
+                    .'<li>Agree the unit of measure and the point of measurement with your main customers.</li>'
+                    .'<li>Write down what on time and in full mean, including tolerances.</li>'
+                    .'<li>Draw up a short list of reason codes, no more than twelve.</li>'
+                    .'<li>Link order, warehouse and transport data through a single order number.</li>'
+                    .'<li>Review failures every week, not just the monthly average.</li>'
+                    .'</ol>'
+                    .'<p>Drafting an SLA with a logistics provider, or want to check whether your current OTIF figure can be trusted? <a href="/en/contact">Discuss your OTIF definition and SLA</a> with our team.</p>',
             ],
             'seo' => [
                 'title' => [
-                    'id' => 'Menerima SP2DK? 7 Langkah Menanggapinya | Saka',
-                    'en' => 'Received an SP2DK? Seven Steps to Respond | Saka',
+                    'id' => 'Mengukur OTIF dengan Benar: Definisi dan Kode Alasan | Arus',
+                    'en' => 'Measuring OTIF Properly: Definitions and Reason Codes | Arus',
                 ],
                 'description' => [
-                    'id' => 'SP2DK bukan ketetapan pajak. Tujuh langkah praktis dari mantan pemeriksa pajak agar tanggapan Anda menutup permintaan, bukan membuka pemeriksaan.',
-                    'en' => 'An SP2DK is not a tax assessment. Seven practical steps from a former tax auditor to make sure your response closes the request rather than opening an audit.',
+                    'id' => 'Empat keputusan definisi OTIF, cara menghitungnya per pesanan, kode alasan kegagalan, dan kesalahan umum yang membuat angka OTIF tampak lebih baik dari kenyataan.',
+                    'en' => 'Four OTIF definition decisions, how to calculate it per order, failure reason codes, and the common mistakes that make OTIF look better than reality.',
                 ],
             ],
         ],
 
         // GANTI: artikel contoh; penulis adalah anggota tim fiktif dari team.php.
         [
-            'category' => 'strategi',
-            'author' => 'Ayu Laksmi Pradnyani',
+            'category' => 'kepabeanan',
+            'author' => 'Ruth Sihombing',
             'featured' => false,
-            'published_days_ago' => 40,
+            'published_days_ago' => 38,
             'title' => [
-                'id' => 'Dokumentasi transfer pricing untuk grup usaha menengah: kapan wajib dan bagaimana menyusunnya',
-                'en' => 'Transfer pricing documentation for mid-sized groups: when it is required and how to prepare it',
+                'id' => 'Mempercepat clearance impor: dokumen yang paling sering bermasalah',
+                'en' => 'Faster import clearance: the documents that most often cause trouble',
             ],
             'slug' => [
-                'id' => 'dokumentasi-transfer-pricing-grup-usaha-menengah',
-                'en' => 'transfer-pricing-documentation-mid-sized-groups',
+                'id' => 'mempercepat-clearance-impor-dokumen-bermasalah',
+                'en' => 'faster-import-clearance-problem-documents',
             ],
             'excerpt' => [
-                'id' => 'Grup usaha menengah makin sering diminta menunjukkan Master File dan Local File. Kenali pemicu kewajibannya, isi minimalnya, dan cara menyusunnya tanpa membebani tim.',
-                'en' => 'Mid-sized groups are increasingly asked to produce a Master File and Local File. Learn what triggers the obligation, what they must contain and how to prepare them efficiently.',
+                'id' => 'Kiriman impor jarang tertahan karena satu masalah besar. Biasanya penyebabnya dokumen kecil yang tidak cocok satu sama lain. Ini enam dokumen yang paling sering bermasalah dan cara memeriksanya sebelum kapal berangkat.',
+                'en' => 'Import shipments rarely get held because of one big problem. Usually it is small documents that do not match each other. Here are the six documents that cause the most trouble and how to check them before the vessel sails.',
             ],
             'body' => [
-                'id' => '<p>Transfer pricing dulu dianggap urusan perusahaan multinasional besar. Kenyataannya, banyak grup usaha keluarga yang memiliki pabrik, distributor, dan perusahaan jasa dalam satu kepemilikan sudah masuk radar. Setiap kali ada penjualan barang antarentitas, biaya manajemen, sewa aset, atau pinjaman pemegang saham, ada harga yang ditetapkan. DJP berhak menguji apakah harga itu wajar.</p>'
-                    .'<p>Dokumentasi transfer pricing adalah cara Anda menunjukkan bahwa harga tersebut sesuai dengan prinsip kewajaran dan kelaziman usaha (<em>arm\'s length principle</em>). Tanpa dokumen yang memadai, pemeriksa dapat menentukan harga wajar menurut analisisnya sendiri, dan beban untuk membantahnya ada di pihak Anda.</p>'
-                    .'<h2>Mengapa grup menengah tidak bisa lagi menunda</h2>'
-                    .'<p>Ada tiga alasan. Pertama, transaksi afiliasi kini lebih mudah dipetakan melalui lampiran SPT Tahunan dan data administrasi DJP yang makin terintegrasi. Kedua, koreksi transfer pricing termasuk sengketa bernilai besar karena langsung menambah penghasilan kena pajak, dan dapat diikuti penyesuaian lanjutan atas pihak yang menerima manfaat. Ketiga, investor dan bank makin sering meminta bukti bahwa kebijakan harga intragrup dapat dipertanggungjawabkan.</p>'
-                    .'<p>Bagi grup yang sedang menyiapkan masuknya investor, dokumentasi yang kuat juga mempercepat <em>due diligence</em> dan mengurangi potongan valuasi akibat risiko pajak yang tidak terukur.</p>'
-                    .'<h2>Tiga lapis dokumentasi</h2>'
-                    .'<p>Indonesia menerapkan pendekatan tiga lapis yang sejalan dengan standar OECD/G20 BEPS Action 13.</p>'
-                    .'<h3>Master File</h3>'
-                    .'<p>Gambaran grup secara keseluruhan: struktur kepemilikan, kegiatan usaha, aset tak berwujud, kebijakan pendanaan intragrup, laporan keuangan konsolidasi, serta kebijakan transfer pricing grup.</p>'
-                    .'<h3>Local File</h3>'
-                    .'<p>Fokus pada entitas Indonesia: profil usaha, rincian transaksi afiliasi, analisis fungsi, aset, dan risiko, pemilihan metode, data pembanding, dan kesimpulan kewajaran. Inilah dokumen yang paling sering diuji pemeriksa.</p>'
-                    .'<h3>Laporan per negara (CbCR)</h3>'
-                    .'<p>Alokasi pendapatan, laba, pajak, dan aktivitas usaha per yurisdiksi. Kewajiban ini hanya berlaku bagi grup yang peredaran bruto konsolidasinya melampaui batas tertentu yang sangat tinggi, sehingga sebagian besar grup menengah domestik tidak terkena. Namun, anak usaha dari grup multinasional besar tetap perlu memastikan posisinya, termasuk kewajiban notifikasi.</p>'
-                    .'<h2>Kapan Anda wajib menyusunnya</h2>'
-                    .'<p>Kewajiban menyelenggarakan Master File dan Local File dipicu oleh kombinasi ukuran usaha dan transaksi afiliasi. Secara garis besar, periksa apakah:</p>'
-                    .'<ul>'
-                    .'<li>peredaran bruto tahun pajak sebelumnya melampaui batas yang ditetapkan;</li>'
-                    .'<li>nilai transaksi afiliasi, baik barang berwujud maupun jasa, bunga, royalti, dan transaksi lain, melampaui batas tertentu;</li>'
-                    .'<li>terdapat transaksi dengan pihak afiliasi di yurisdiksi yang tarif pajaknya lebih rendah daripada Indonesia.</li>'
-                    .'</ul>'
-                    .'<p>Satu kriteria saja cukup untuk memicu kewajiban. Karena batasnya dapat berubah, kami menyarankan pengecekan setiap tahun berdasarkan angka final laporan keuangan, bukan perkiraan. Perlu diingat juga: walaupun tidak wajib menyusun dokumentasi, setiap transaksi afiliasi tetap harus memenuhi prinsip kewajaran.</p>'
-                    .'<p>Dari sisi waktu, dokumen harus sudah tersedia paling lambat empat bulan setelah tahun pajak berakhir, ikhtisarnya dilampirkan pada SPT Tahunan PPh Badan, dan dokumen lengkap diserahkan dalam waktu singkat setelah diminta DJP. Menyusun dokumen setelah surat permintaan datang hampir selalu menghasilkan kualitas yang lebih rendah.</p>'
-                    .'<h2>Menyusun Local File langkah demi langkah</h2>'
+                'id' => '<p>Ketika kontainer impor tertahan lebih lama dari perkiraan, reaksi pertama biasanya menyalahkan pelabuhan atau petugas. Dari pengalaman tim kami menangani ribuan dokumen impor setiap tahun, penyebab yang paling sering justru lebih sederhana: dokumen yang tidak saling cocok, informasi yang terlalu umum, atau izin yang belum siap saat barang tiba.</p>'
+                    .'<p>Artikel ini membahas dokumen yang paling sering menimbulkan masalah dan kebiasaan yang membantu mencegahnya. Ketentuan kepabeanan dapat berubah dan berbeda untuk setiap jenis barang, jadi gunakan artikel ini sebagai panduan umum dan selalu periksa ketentuan terbaru bersama PPJK (Pengusaha Pengurusan Jasa Kepabeanan) Anda.</p>'
+                    .'<h2>Alur clearance impor secara garis besar</h2>'
+                    .'<p>Secara sederhana, clearance impor berjalan dalam beberapa tahap:</p>'
                     .'<ol>'
-                    .'<li><strong>Petakan transaksi afiliasi.</strong> Daftar semua transaksi, nilai, pihak lawan, dan dasar kontraknya. Cocokkan dengan buku besar, bukan hanya dengan ingatan manajemen.</li>'
-                    .'<li><strong>Wawancarai pemilik proses.</strong> Analisis fungsi, aset, dan risiko (FAR) memerlukan cerita nyata: siapa memutuskan harga, siapa menanggung risiko persediaan, siapa mengelola pelanggan.</li>'
-                    .'<li><strong>Karakterisasi entitas.</strong> Tentukan apakah entitas Anda manufaktur penuh, manufaktur kontrak, distributor dengan risiko terbatas, atau penyedia jasa. Karakterisasi menentukan tingkat laba yang wajar.</li>'
-                    .'<li><strong>Pilih metode yang paling tepat.</strong> Pertimbangkan metode perbandingan harga antarpihak independen (CUP), harga penjualan kembali, biaya-plus, pembagian laba, atau metode laba bersih transaksional (TNMM), sesuai ketersediaan data.</li>'
-                    .'<li><strong>Lakukan analisis pembanding.</strong> Cari pembanding independen yang relevan, dokumentasikan kriteria seleksi dan alasan penolakan, lalu hitung rentang kewajaran.</li>'
-                    .'<li><strong>Siapkan data keuangan tersegmentasi.</strong> Jika entitas melakukan transaksi afiliasi dan independen sekaligus, pisahkan laba per segmen dengan dasar alokasi yang dapat dijelaskan.</li>'
-                    .'<li><strong>Tulis kesimpulan yang dapat dibela.</strong> Hubungkan fakta, analisis, dan angka dalam argumen yang konsisten dengan kontrak dan praktik sehari-hari.</li>'
+                    .'<li>Barang tiba dan tercatat dalam manifes pengangkut.</li>'
+                    .'<li>Importir atau PPJK menyampaikan pemberitahuan pabean impor beserta dokumen pendukung melalui sistem elektronik.</li>'
+                    .'<li>Bea masuk dan pajak impor dibayar sesuai perhitungan.</li>'
+                    .'<li>Sistem menetapkan jalur pemeriksaan berdasarkan profil risiko importir dan barang. Ada jalur yang langsung mendapat persetujuan, ada yang perlu pemeriksaan dokumen, dan ada yang perlu pemeriksaan fisik.</li>'
+                    .'<li>Setelah persetujuan pengeluaran terbit, barang bisa keluar dari kawasan pabean.</li>'
                     .'</ol>'
-                    .'<h2>Transaksi yang paling sering dipersoalkan</h2>'
-                    .'<h3>Jasa intragrup dan biaya manajemen</h3>'
-                    .'<p>Pemeriksa akan menanyakan apakah jasa benar-benar diterima dan memberi manfaat. Siapkan bukti konkret: laporan, notulen, korespondensi, dan daftar personel yang terlibat. Kontrak saja tidak cukup.</p>'
-                    .'<h3>Royalti dan penggunaan merek</h3>'
-                    .'<p>Pembayaran royalti kepada pemilik merek dalam grup harus didukung analisis tentang siapa yang mengembangkan dan memelihara nilai merek, serta manfaat ekonomis yang diterima pembayar.</p>'
-                    .'<h3>Pinjaman pemegang saham dan afiliasi</h3>'
-                    .'<p>Selain tingkat bunga yang wajar, perhatikan ketentuan perbandingan utang dan modal, kemampuan membayar kembali, dan apakah pinjaman tersebut memang berkarakter utang, bukan modal terselubung.</p>'
-                    .'<h2>Kesalahan yang membuat dokumentasi lemah</h2>'
+                    .'<p>Hampir semua penundaan terjadi di tahap kedua dan keempat: dokumen yang tidak lengkap atau tidak konsisten memicu pertanyaan, koreksi, atau pemeriksaan yang lebih dalam.</p>'
+                    .'<h2>Enam dokumen yang paling sering bermasalah</h2>'
+                    .'<h3>1. Commercial invoice</h3>'
+                    .'<p>Masalah paling umum adalah deskripsi barang yang terlalu umum, misalnya "spare parts" atau "accessories", tanpa jenis, bahan, atau fungsi. Deskripsi seperti itu menyulitkan klasifikasi dan sering memicu permintaan penjelasan. Masalah lain adalah nilai yang tidak sesuai dengan bukti pembayaran, atau syarat penyerahan (incoterms) yang tidak tercantum sehingga komponen biaya angkut dan asuransi tidak jelas.</p>'
+                    .'<h3>2. Packing list</h3>'
+                    .'<p>Jumlah koli, berat kotor, dan berat bersih di packing list harus sama dengan yang tercantum di invoice dan dokumen angkut. Selisih kecil, misalnya 120 koli di packing list dan 118 di bill of lading, cukup untuk menimbulkan pertanyaan. Untuk kiriman campuran, packing list sebaiknya merinci isi setiap koli.</p>'
+                    .'<h3>3. Bill of lading atau airway bill</h3>'
+                    .'<p>Nama dan alamat penerima di dokumen angkut harus sama persis dengan data importir yang terdaftar. Perbedaan singkatan, ejaan, atau nama perusahaan lama yang belum diperbarui sering menjadi sumber koreksi. Pastikan juga nomor kontainer dan segel sesuai dengan yang tercatat.</p>'
+                    .'<h3>4. Klasifikasi pos tarif (HS code)</h3>'
+                    .'<p>Klasifikasi menentukan tarif bea masuk, pajak, dan apakah barang memerlukan izin khusus. Barang baru yang belum pernah diimpor, barang multifungsi, dan barang dalam bentuk set paling rawan salah klasifikasi. Kesalahan bisa berujung pada tagihan kekurangan bayar, denda, atau barang tertahan karena izin yang ternyata diperlukan.</p>'
+                    .'<h3>5. Izin larangan dan pembatasan (lartas)</h3>'
+                    .'<p>Sejumlah jenis barang memerlukan izin atau persetujuan dari instansi teknis sebelum boleh diimpor, misalnya untuk alasan keamanan, kesehatan, atau standar mutu. Masalah yang paling sering bukan izin yang ditolak, melainkan izin yang belum terbit ketika barang sudah tiba, atau izin yang data barangnya tidak sama dengan invoice.</p>'
+                    .'<h3>6. Surat keterangan asal (certificate of origin)</h3>'
+                    .'<p>Jika Anda ingin memanfaatkan tarif preferensi dari perjanjian perdagangan, surat keterangan asal harus memenuhi format, tanda tangan, dan ketentuan waktu yang berlaku. Dokumen yang terlambat, salah format, atau datanya berbeda dengan invoice dapat membuat tarif preferensi tidak bisa digunakan, sehingga bea masuk dihitung dengan tarif umum.</p>'
+                    .'<blockquote>Petugas tidak membaca dokumen Anda satu per satu; ia membandingkannya. Satu angka yang tidak cocok cukup untuk menahan seluruh kiriman.</blockquote>'
+                    .'<h2>Pola yang sama: konsistensi lintas dokumen</h2>'
+                    .'<p>Jika diperhatikan, sebagian besar masalah di atas bukan soal dokumen yang hilang, melainkan dokumen yang tidak sepakat satu sama lain. Sebelum pengajuan, tim kami selalu mencocokkan lima hal di semua dokumen:</p>'
                     .'<ul>'
-                    .'<li>Menyalin dokumen tahun lalu tanpa memperbarui fakta dan angka.</li>'
-                    .'<li>Analisis FAR yang tidak sesuai dengan kontrak atau praktik nyata.</li>'
-                    .'<li>Pembanding yang tidak sebanding dari sisi industri, fungsi, atau skala.</li>'
-                    .'<li>Tidak ada rekonsiliasi antara angka di dokumen dan laporan keuangan.</li>'
-                    .'<li>Kebijakan harga yang baru dirumuskan setelah tahun buku berakhir.</li>'
+                    .'<li>Nama dan alamat importir serta pemasok.</li>'
+                    .'<li>Deskripsi barang dan pos tarifnya.</li>'
+                    .'<li>Jumlah koli, berat kotor, dan berat bersih.</li>'
+                    .'<li>Nilai barang, mata uang, dan syarat penyerahan.</li>'
+                    .'<li>Negara asal barang.</li>'
                     .'</ul>'
-                    .'<blockquote>Dokumentasi transfer pricing yang baik tidak dimulai dari laporan. Ia dimulai dari kebijakan harga yang ditetapkan sebelum transaksi terjadi.</blockquote>'
-                    .'<p>Kami sering menemukan grup dengan dokumen tebal yang tetap kalah di pemeriksaan karena isinya bertentangan dengan email dan notulen internal. Konsistensi lebih penting daripada ketebalan.</p>'
-                    .'<h2>Menjadikan dokumentasi alat manajemen</h2>'
-                    .'<p>Dokumentasi yang disusun dengan benar memberi manfaat di luar kepatuhan. Direksi mendapat peta yang jelas tentang di mana laba grup tercipta. Tim keuangan memiliki kebijakan harga yang bisa diterapkan setiap bulan, bukan disesuaikan di akhir tahun. Investor melihat risiko yang terukur.</p>'
-                    .'<p>Untuk grup menengah, kami menyarankan siklus tahunan sederhana: tinjau kebijakan harga di awal tahun, pantau margin aktual setiap kuartal, dan lakukan penyesuaian sebelum tutup buku, bukan sesudahnya.</p>'
-                    .'<p>Siklus ini juga memudahkan penyesuaian harga di akhir tahun (<em>year-end adjustment</em>) bila margin aktual keluar dari rentang kewajaran. Penyesuaian yang dilakukan sebelum laporan keuangan final, didukung kebijakan tertulis dan faktur yang benar, jauh lebih mudah dipertahankan daripada koreksi yang baru dibuat setelah pemeriksa bertanya. Dokumentasikan setiap penyesuaian beserta dasar perhitungannya.</p>'
-                    .'<p>Belum yakin apakah grup Anda wajib menyusun dokumentasi transfer pricing tahun ini? Kami bisa memetakan kewajiban dan risikonya dalam satu sesi. <a href="/kontak">Jadwalkan konsultasi 30 menit</a> dengan partner transfer pricing kami.</p>',
-                'en' => '<p>Transfer pricing used to be seen as a concern for large multinationals. In practice, many family-owned groups with a factory, a distributor and a service company under common ownership are already on the radar. Every sale of goods between entities, every management fee, asset lease or shareholder loan involves a price that someone has set. The Directorate General of Taxes (DGT) is entitled to test whether that price is fair.</p>'
-                    .'<p>Transfer pricing documentation is how you show that those prices follow the <em>arm\'s length principle</em>. Without adequate documents, an auditor can determine an arm\'s length price based on their own analysis, and the burden of disproving it falls on you.</p>'
-                    .'<h2>Why mid-sized groups can no longer wait</h2>'
-                    .'<p>There are three reasons. First, related-party transactions are now easier to map through the attachments to the annual return and the DGT\'s increasingly integrated data. Second, transfer pricing adjustments tend to be high-value disputes because they add directly to taxable income, and they can be followed by secondary adjustments on the party that benefited. Third, investors and lenders increasingly ask for evidence that intragroup pricing policies can be defended.</p>'
-                    .'<p>For groups preparing for an investor, solid documentation also speeds up due diligence and reduces the valuation discount that unquantified tax risk tends to attract.</p>'
-                    .'<h2>Three tiers of documentation</h2>'
-                    .'<p>Indonesia follows a three-tier approach in line with the OECD/G20 BEPS Action 13 standard.</p>'
-                    .'<h3>Master File</h3>'
-                    .'<p>An overview of the group as a whole: ownership structure, business activities, intangible assets, intragroup financing, consolidated financial statements and the group\'s transfer pricing policy.</p>'
-                    .'<h3>Local File</h3>'
-                    .'<p>A focus on the Indonesian entity: business profile, details of related-party transactions, functional, asset and risk analysis, choice of method, comparables and the arm\'s length conclusion. This is the document auditors test most often.</p>'
-                    .'<h3>Country-by-Country Report (CbCR)</h3>'
-                    .'<p>An allocation of revenue, profit, tax and business activity by jurisdiction. The obligation applies only to groups whose consolidated revenue exceeds a very high threshold, so most domestic mid-sized groups are not caught. Indonesian subsidiaries of large multinational groups, however, still need to confirm their position, including any notification requirement.</p>'
-                    .'<h2>When you are required to prepare it</h2>'
-                    .'<p>The obligation to maintain a Master File and Local File is triggered by a combination of business size and related-party activity. Broadly, check whether:</p>'
-                    .'<ul>'
-                    .'<li>gross revenue in the previous tax year exceeded the prescribed threshold;</li>'
-                    .'<li>the value of related-party transactions, whether tangible goods or services, interest, royalties and other transactions, exceeded set thresholds;</li>'
-                    .'<li>you transact with affiliates in jurisdictions whose tax rate is lower than Indonesia\'s.</li>'
-                    .'</ul>'
-                    .'<p>Meeting any single criterion is enough. Because the thresholds can change, we recommend checking every year against final financial statement figures rather than estimates. Bear in mind, too, that even where documentation is not mandatory, every related-party transaction must still be priced at arm\'s length.</p>'
-                    .'<p>On timing, the documents must be in place no later than four months after the end of the tax year, a summary must be attached to the annual corporate income tax return, and the full documents must be handed over at short notice when the DGT asks. Documentation written after a request arrives is almost always weaker.</p>'
-                    .'<h2>Building a Local File step by step</h2>'
+                    .'<h2>Periksa sebelum kapal berangkat, bukan setelah tiba</h2>'
+                    .'<p>Kebiasaan paling efektif yang kami terapkan adalah meminta draf dokumen dari pemasok sebelum barang dikapalkan. Dengan begitu, koreksi masih bisa dilakukan di sumbernya dengan satu email, bukan dengan surat perbaikan setelah barang tertahan. Langkahnya:</p>'
                     .'<ol>'
-                    .'<li><strong>Map related-party transactions.</strong> List every transaction, its value, the counterparty and the contractual basis. Reconcile the list to the general ledger, not to management\'s memory.</li>'
-                    .'<li><strong>Interview the process owners.</strong> A functional, asset and risk (FAR) analysis needs the real story: who sets prices, who bears inventory risk, who manages customers.</li>'
-                    .'<li><strong>Characterise the entity.</strong> Decide whether your entity is a fully fledged manufacturer, a contract manufacturer, a limited-risk distributor or a service provider. Characterisation drives the level of profit that is appropriate.</li>'
-                    .'<li><strong>Select the most appropriate method.</strong> Consider the comparable uncontrolled price (CUP), resale price, cost plus, profit split or transactional net margin method (TNMM), depending on the data available.</li>'
-                    .'<li><strong>Run the comparability analysis.</strong> Find relevant independent comparables, document your selection and rejection criteria, and calculate the arm\'s length range.</li>'
-                    .'<li><strong>Prepare segmented financials.</strong> If the entity deals with both related and independent parties, separate profit by segment using an allocation basis you can explain.</li>'
-                    .'<li><strong>Write a conclusion you can defend.</strong> Connect facts, analysis and numbers in an argument that is consistent with your contracts and day-to-day practice.</li>'
+                    .'<li>Minta draf invoice, packing list, dan dokumen angkut minimal tiga hari sebelum keberangkatan.</li>'
+                    .'<li>Cocokkan kelima hal di atas dan kirim daftar koreksi ke pemasok.</li>'
+                    .'<li>Untuk barang baru, tetapkan klasifikasi pos tarif dan kebutuhan izin sebelum pesanan pembelian dikonfirmasi.</li>'
+                    .'<li>Simpan kalender masa berlaku izin dan kuota, agar tidak ada izin yang kedaluwarsa di tengah jalan.</li>'
+                    .'<li>Pastikan dana untuk bea masuk dan pajak sudah siap sebelum barang tiba.</li>'
                     .'</ol>'
-                    .'<h2>The transactions most often challenged</h2>'
-                    .'<h3>Intragroup services and management fees</h3>'
-                    .'<p>Auditors will ask whether the services were actually received and whether they delivered a benefit. Prepare concrete evidence: reports, minutes, correspondence and a list of the people involved. A contract alone is not enough.</p>'
-                    .'<h3>Royalties and brand use</h3>'
-                    .'<p>Royalties paid to a brand owner within the group must be supported by an analysis of who develops and maintains the value of the brand, and of the economic benefit the payer receives.</p>'
-                    .'<h3>Shareholder and affiliate loans</h3>'
-                    .'<p>Beyond an arm\'s length interest rate, look at debt-to-equity rules, the borrower\'s capacity to repay and whether the loan genuinely behaves like debt rather than disguised equity.</p>'
-                    .'<h2>Mistakes that weaken documentation</h2>'
+                    .'<h2>Jika kiriman terkena pemeriksaan fisik</h2>'
+                    .'<p>Pemeriksaan fisik bukan tanda kesalahan; kadang kiriman terpilih karena profil risiko atau jenis barangnya. Yang bisa Anda kendalikan adalah seberapa cepat pemeriksaan selesai. Packing list yang merinci isi setiap koli memungkinkan petugas langsung membuka koli yang relevan. Kemasan yang mudah dibuka dan ditutup kembali mempercepat proses. Siapkan juga brosur, lembar spesifikasi, atau foto produk untuk barang yang fungsinya tidak jelas dari tampilannya, dan pastikan ada perwakilan PPJK di lokasi saat jadwal pemeriksaan ditetapkan.</p>'
+                    .'<h2>Berapa biaya satu hari tertahan</h2>'
+                    .'<p>Biaya keterlambatan clearance jarang terlihat dalam satu tagihan. Ada biaya penumpukan di terminal, biaya keterlambatan pengembalian kontainer kepada pelayaran, dan biaya angkutan yang harus dijadwalkan ulang. Biaya terbesar sering kali justru tidak tertagih sama sekali: lini produksi yang menunggu bahan baku, atau rak toko yang kosong saat kampanye penjualan.</p>'
+                    .'<p>Untuk salah satu pelanggan kami, importir elektronik, kombinasi pemeriksaan draf sebelum keberangkatan dan klasifikasi barang baru sejak awal memangkas rata-rata waktu clearance dari sekitar 6 hari menjadi 2,5 hari. Hasil setiap importir akan berbeda, tergantung jenis barang, profil risiko, dan kesiapan pemasok.</p>'
+                    .'<h2>Daftar periksa untuk tim pembelian</h2>'
                     .'<ul>'
-                    .'<li>Copying last year\'s document without updating the facts and figures.</li>'
-                    .'<li>A FAR analysis that contradicts the contracts or actual practice.</li>'
-                    .'<li>Comparables that differ in industry, function or scale.</li>'
-                    .'<li>No reconciliation between the figures in the document and the financial statements.</li>'
-                    .'<li>A pricing policy that is written only after the financial year has closed.</li>'
+                    .'<li>Apakah deskripsi barang di invoice cukup rinci untuk diklasifikasikan tanpa penjelasan tambahan?</li>'
+                    .'<li>Apakah jumlah koli dan berat sama di invoice, packing list, dan dokumen angkut?</li>'
+                    .'<li>Apakah nama penerima di dokumen angkut sama persis dengan data importir?</li>'
+                    .'<li>Apakah barang ini memerlukan izin, dan apakah izinnya sudah terbit dan masih berlaku?</li>'
+                    .'<li>Jika memakai tarif preferensi, apakah surat keterangan asal sudah diterima dan sesuai format?</li>'
                     .'</ul>'
-                    .'<blockquote>Good transfer pricing documentation does not start with a report. It starts with a pricing policy set before the transactions take place.</blockquote>'
-                    .'<p>We regularly meet groups with thick binders that still lose at audit because the contents contradict their own emails and board minutes. Consistency matters more than volume.</p>'
-                    .'<h2>Turning documentation into a management tool</h2>'
-                    .'<p>Properly prepared documentation pays off beyond compliance. The board gets a clear map of where the group actually earns its profit. The finance team has a pricing policy it can apply every month instead of adjusting at year-end. Investors see risk that has been measured.</p>'
-                    .'<p>For mid-sized groups, we recommend a simple annual cycle: review pricing policies at the start of the year, monitor actual margins every quarter, and make adjustments before the books close, not after.</p>'
-                    .'<p>This cycle also makes year-end price adjustments easier when actual margins drift outside the arm\'s length range. An adjustment made before the financial statements are final, backed by a written policy and correct invoicing, is far easier to defend than a correction made only after an auditor starts asking. Document every adjustment and how it was calculated.</p>'
-                    .'<p>Not sure whether your group needs transfer pricing documentation this year? We can map your obligations and exposure in a single session. <a href="/en/contact">Book a 30-minute consultation</a> with our transfer pricing partner.</p>',
+                    .'<p>Punya kiriman impor yang sering tertahan, atau akan mengimpor barang baru? Tim kepabeanan kami bisa meninjau satu set dokumen Anda dan menandai titik rawannya. <a href="/kontak">Minta tinjauan dokumen impor</a>.</p>',
+                'en' => '<p>When an import container is held longer than expected, the first instinct is to blame the port or the officers. From our team\'s experience handling thousands of import filings every year, the most common cause is simpler: documents that do not match one another, descriptions that are too vague, or permits that are not ready when the cargo lands.</p>'
+                    .'<p>This article covers the documents that cause the most trouble and the habits that help prevent it. Customs rules change and differ by type of goods, so treat this as general guidance and always check the current requirements with your customs broker.</p>'
+                    .'<h2>The import clearance flow in outline</h2>'
+                    .'<p>Put simply, import clearance runs through a few stages:</p>'
+                    .'<ol>'
+                    .'<li>The goods arrive and are recorded on the carrier\'s manifest.</li>'
+                    .'<li>The importer or customs broker files the import declaration and supporting documents through the electronic system.</li>'
+                    .'<li>Import duty and import taxes are paid according to the calculation.</li>'
+                    .'<li>The system assigns an inspection channel based on the risk profile of the importer and the goods. Some shipments are released straight away, some need a document check, and some need a physical inspection.</li>'
+                    .'<li>Once the release approval is issued, the goods can leave the customs area.</li>'
+                    .'</ol>'
+                    .'<p>Almost all delays happen at stages two and four: incomplete or inconsistent documents trigger questions, corrections or a deeper inspection.</p>'
+                    .'<h2>The six documents that cause the most trouble</h2>'
+                    .'<h3>1. Commercial invoice</h3>'
+                    .'<p>The most common problem is a description that is too general, such as "spare parts" or "accessories", with no type, material or function. Descriptions like that make classification difficult and often lead to requests for clarification. Other issues include a value that does not match the payment records, or missing delivery terms (Incoterms), which leaves freight and insurance costs unclear.</p>'
+                    .'<h3>2. Packing list</h3>'
+                    .'<p>The number of packages, gross weight and net weight on the packing list must match the invoice and the transport document. A small gap, such as 120 packages on the packing list and 118 on the bill of lading, is enough to raise questions. For mixed shipments, the packing list should detail the contents of each package.</p>'
+                    .'<h3>3. Bill of lading or air waybill</h3>'
+                    .'<p>The consignee\'s name and address on the transport document must match the registered importer data exactly. Differences in abbreviations, spelling or an old company name that was never updated are a frequent source of corrections. Also make sure container and seal numbers match the records.</p>'
+                    .'<h3>4. Tariff classification (HS code)</h3>'
+                    .'<p>Classification decides the duty rate, the taxes and whether the goods need a special permit. New products that have never been imported, multi-function goods and goods sold as sets are the most likely to be misclassified. Mistakes can lead to underpayment bills, penalties, or goods held because a permit turned out to be required.</p>'
+                    .'<h3>5. Import restriction permits</h3>'
+                    .'<p>Some categories of goods need a permit or approval from a technical agency before they can be imported, for reasons such as safety, health or quality standards. The most common problem is not a refused permit, but a permit that has not been issued by the time the goods arrive, or one whose product details do not match the invoice.</p>'
+                    .'<h3>6. Certificate of origin</h3>'
+                    .'<p>If you want to use a preferential tariff under a trade agreement, the certificate of origin must meet the applicable format, signature and timing rules. A certificate that is late, in the wrong format or inconsistent with the invoice can mean the preferential rate cannot be applied, and duty is charged at the general rate.</p>'
+                    .'<blockquote>Officers do not read your documents one by one; they compare them. One figure that does not match is enough to hold the entire shipment.</blockquote>'
+                    .'<h2>The common pattern: consistency across documents</h2>'
+                    .'<p>Look closely and most of the problems above are not about missing documents but about documents that disagree with each other. Before filing, our team always checks five things across every document:</p>'
+                    .'<ul>'
+                    .'<li>The names and addresses of the importer and the supplier.</li>'
+                    .'<li>The description of the goods and its tariff code.</li>'
+                    .'<li>The number of packages, gross weight and net weight.</li>'
+                    .'<li>The value, currency and delivery terms.</li>'
+                    .'<li>The country of origin.</li>'
+                    .'</ul>'
+                    .'<h2>Check before the vessel sails, not after it lands</h2>'
+                    .'<p>The most effective habit we use is asking the supplier for draft documents before the goods are shipped. That way, corrections can still be made at source with one email, rather than through a formal amendment after the cargo is held. The steps:</p>'
+                    .'<ol>'
+                    .'<li>Request draft invoices, packing lists and transport documents at least three days before departure.</li>'
+                    .'<li>Check the five items above and send the supplier a list of corrections.</li>'
+                    .'<li>For new products, settle the tariff classification and any permit needs before the purchase order is confirmed.</li>'
+                    .'<li>Keep a calendar of permit and quota expiry dates, so nothing lapses mid-shipment.</li>'
+                    .'<li>Make sure funds for duty and taxes are ready before the goods arrive.</li>'
+                    .'</ol>'
+                    .'<h2>If your shipment is selected for physical inspection</h2>'
+                    .'<p>A physical inspection is not a sign that something is wrong; sometimes a shipment is selected because of its risk profile or the type of goods. What you can control is how quickly the inspection is finished. A packing list that details the contents of each package lets officers open the relevant packages straight away. Packaging that is easy to open and reseal speeds things up. Have brochures, specification sheets or product photos ready for goods whose function is not obvious from their appearance, and make sure a broker representative is on site when the inspection is scheduled.</p>'
+                    .'<h2>What one day on hold really costs</h2>'
+                    .'<p>The cost of a clearance delay rarely shows up on a single invoice. There are terminal storage charges, fees for returning containers late to the shipping line, and trucking that has to be rebooked. The biggest cost is often never invoiced at all: a production line waiting for raw materials, or empty shelves in the middle of a sales campaign.</p>'
+                    .'<p>For one of our customers, an electronics importer, combining pre-departure draft checks with early classification of new products cut average clearance time from about six days to two and a half. Results will differ for every importer, depending on the goods, the risk profile and how ready the suppliers are.</p>'
+                    .'<h2>A checklist for your purchasing team</h2>'
+                    .'<ul>'
+                    .'<li>Is the description on the invoice detailed enough to classify the goods without further explanation?</li>'
+                    .'<li>Do package counts and weights match across the invoice, packing list and transport document?</li>'
+                    .'<li>Does the consignee name on the transport document match the importer data exactly?</li>'
+                    .'<li>Do these goods need a permit, and has it been issued and is it still valid?</li>'
+                    .'<li>If you are claiming a preferential tariff, has the certificate of origin arrived and is it in the right format?</li>'
+                    .'</ul>'
+                    .'<p>Do your import shipments keep getting held, or are you about to import a new product? Our customs team can review a set of your documents and mark the weak points. <a href="/en/contact">Request an import document review</a>.</p>',
             ],
             'seo' => [
                 'title' => [
-                    'id' => 'Dokumentasi Transfer Pricing Grup Menengah | Saka',
-                    'en' => 'Transfer Pricing Documentation for Mid-Sized Groups',
+                    'id' => 'Mempercepat Clearance Impor: Dokumen yang Sering Bermasalah | Arus',
+                    'en' => 'Faster Import Clearance: Documents That Cause Trouble | Arus',
                 ],
                 'description' => [
-                    'id' => 'Kapan grup usaha menengah wajib menyusun Master File dan Local File, apa isinya, dan cara menyusunnya agar tahan uji saat pemeriksaan pajak oleh DJP.',
-                    'en' => 'When mid-sized groups in Indonesia must prepare a Master File and Local File, what they must contain, and how to build documentation that stands up at audit.',
+                    'id' => 'Enam dokumen impor yang paling sering membuat kiriman tertahan, pola ketidaksesuaian di antaranya, dan cara memeriksanya sebelum kapal berangkat.',
+                    'en' => 'The six import documents that most often get shipments held, the mismatches between them, and how to check them before the vessel sails.',
                 ],
             ],
         ],

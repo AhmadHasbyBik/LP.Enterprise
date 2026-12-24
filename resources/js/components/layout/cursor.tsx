@@ -73,13 +73,13 @@ export function Cursor({ enabled = true }: { enabled?: boolean }) {
     return (
         <div aria-hidden="true" className={cn('pointer-events-none fixed inset-0 z-[95] transition-opacity duration-300', visible ? 'opacity-100' : 'opacity-0')}>
             <div ref={dot} className="absolute top-0 left-0">
-                <span className={cn('-ml-1 -mt-1 block h-2 w-2 rounded-full bg-vermilion-500 transition-transform duration-300', label && 'scale-0')} />
+                <span className={cn('-ml-1 -mt-1 block h-2 w-2 rounded-full bg-cargo-500 transition-transform duration-300', label && 'scale-0')} />
             </div>
             <div ref={ring} className="absolute top-0 left-0">
                 <span
                     className={cn(
-                        'grid -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full font-mono text-[0.7rem] font-medium tracking-[0.12em] uppercase transition-[width,height,background-color,border-color] duration-500 ease-[var(--ease-saka-out)]',
-                        label ? 'h-24 w-24 bg-vermilion-500 text-ink-950' : 'h-9 w-9 border border-ink-950/30 mix-blend-difference',
+                        'grid -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full font-mono text-[0.7rem] font-medium tracking-[0.12em] uppercase transition-[width,height,background-color,border-color] duration-500 ease-[var(--ease-brand-out)]',
+                        label ? 'h-24 w-24 bg-cargo-500 text-ink-950' : 'h-9 w-9 border border-ink-950/30 mix-blend-difference',
                     )}
                 >
                     {label}

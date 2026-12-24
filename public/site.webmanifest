@@ -1,14 +1,26 @@
 {
-    "name": "Saka Fiskal Nusantara",
-    "short_name": "Saka",
-    "description": "Konsultan pajak untuk perusahaan menengah Indonesia.",
+    "name": "Arus Logistik Nusantara",
+    "short_name": "Arus",
+    "description": "Logistik terintegrasi B2B: darat, laut, udara, gudang, kepabeanan, dan rantai dingin.",
     "start_url": "/",
     "display": "browser",
-    "background_color": "#f3efe6",
-    "theme_color": "#0b1310",
+    "background_color": "#eff1f6",
+    "theme_color": "#2f3bcc",
     "icons": [
-        { "src": "/images/icon-192.png", "sizes": "192x192", "type": "image/png" },
-        { "src": "/images/icon-512.png", "sizes": "512x512", "type": "image/png" },
-        { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+        {
+            "src": "/images/icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "/images/icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        },
+        {
+            "src": "/favicon.svg",
+            "sizes": "any",
+            "type": "image/svg+xml"
+        }
     ]
 }

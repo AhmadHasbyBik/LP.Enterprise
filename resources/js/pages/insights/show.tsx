@@ -83,7 +83,7 @@ export default function InsightShow({ post, related, preview }: { post: PostDeta
     return (
         <>
             <PreviewBanner show={preview} />
-            <m.div aria-hidden="true" className="fixed inset-x-0 top-0 z-[60] h-[3px] origin-left bg-vermilion-500" style={{ scaleX: progress }} />
+            <m.div aria-hidden="true" className="fixed inset-x-0 top-0 z-[60] h-[3px] origin-left bg-cargo-500" style={{ scaleX: progress }} />
 
             <article>
                 <header className="pt-[calc(var(--header-h)+clamp(2rem,5vw,5rem))]">
@@ -126,7 +126,7 @@ export default function InsightShow({ post, related, preview }: { post: PostDeta
                                                         scrollToTarget(`#${h.id}`);
                                                         history.replaceState(null, '', `#${h.id}`);
                                                     }}
-                                                    className={cn('-ml-px block border-l py-1.5 pl-4 transition-colors', activeId === h.id ? 'border-vermilion-500 text-[var(--site-fg)]' : 'border-transparent text-[var(--site-muted)] hover:text-[var(--site-fg)]')}
+                                                    className={cn('-ml-px block border-l py-1.5 pl-4 transition-colors', activeId === h.id ? 'border-cargo-500 text-[var(--site-fg)]' : 'border-transparent text-[var(--site-muted)] hover:text-[var(--site-fg)]')}
                                                     aria-current={activeId === h.id ? 'location' : undefined}
                                                 >
                                                     {h.text}
@@ -143,7 +143,7 @@ export default function InsightShow({ post, related, preview }: { post: PostDeta
                         <RichText html={post.body} />
                         {post.authorDetail && (
                             <div className="mt-16 flex items-start gap-5 rounded-[var(--radius-md)] bg-paper-50 p-6 ring-1 ring-ink-950/6">
-                                <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-saka-700 font-mono text-paper-100">{post.authorDetail.initials}</span>
+                                <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-ocean-700 font-mono text-paper-100">{post.authorDetail.initials}</span>
                                 <div>
                                     <p className="eyebrow mb-1">{t('insights.written_by')}</p>
                                     <p className="font-medium">{post.authorDetail.name}</p>

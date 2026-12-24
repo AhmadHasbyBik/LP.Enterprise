@@ -1,4 +1,4 @@
-# Saka Fiskal — Situs Perusahaan & Panel Admin
+# Arus Logistik Nusantara — Situs Perusahaan & Panel Admin
 
 Situs perusahaan dwibahasa (ID/EN) dengan panel admin kustom. Dibuat untuk hosting **cPanel** (PHP + MySQL, tanpa Node.js di server).
 
@@ -17,7 +17,7 @@ Dokumen lain:
 - [docs/SKRIP-VIDEO-ADMIN.md](docs/SKRIP-VIDEO-ADMIN.md): skrip video tutorial admin 5 menit
 - [docs/KRITIK-DAN-PERBAIKAN.md](docs/KRITIK-DAN-PERBAIKAN.md): hasil tinjauan kritis & perbaikan yang diterapkan
 
-> **Konten contoh.** Semua teks, angka, nama klien, testimoni, dan gambar adalah contoh untuk perusahaan fiktif "Saka Fiskal" dan bertanda **GANTI**. Lihat [Daftar GANTI](#daftar-ganti) sebelum situs diluncurkan.
+> **Konten contoh.** Semua teks, angka, nama klien, testimoni, dan gambar adalah contoh untuk perusahaan fiktif "Arus Logistik Nusantara" dan bertanda **GANTI**. Lihat [Daftar GANTI](#daftar-ganti) sebelum situs diluncurkan.
 
 ---
 
@@ -42,8 +42,8 @@ Di lingkungan **non-produksi**, seeder juga membuat akun demo per peran dan cont
 | Peran | Email | Sandi |
 |---|---|---|
 | Super Admin | nilai `ADMIN_EMAIL` | nilai `ADMIN_PASSWORD` |
-| Editor | `editor@sakafiskal.co.id` | `Demo!2026saka` |
-| Sales | `sales@sakafiskal.co.id`, `sinta@sakafiskal.co.id` | `Demo!2026saka` |
+| Editor | `editor@aruslogistik.co.id` | `Demo!2026arus` |
+| Sales | `sales@aruslogistik.co.id`, `sinta@aruslogistik.co.id` | `Demo!2026arus` |
 
 Akun demo dan prospek contoh **tidak** dibuat bila `APP_ENV=production`.
 
@@ -81,18 +81,18 @@ Kompres seluruh folder proyek **kecuali**: `node_modules/`, `.env`, `tests/`, `d
    *Select PHP Version / PHP Extensions* → aktifkan `intl`, `gd`, `pdo_mysql`, `mbstring`, `fileinfo`, `zip`, `exif`, `bcmath`.
    *MultiPHP INI Editor*: `memory_limit = 256M`, `upload_max_filesize = 16M`, `post_max_size = 20M`.
 2. **Database:** *MySQL® Databases* → buat database dan user, beri user **ALL PRIVILEGES** pada database tersebut.
-3. **Unggah:** *File Manager* → unggah zip ke `/home/USERCPANEL/` (di **luar** `public_html`), lalu ekstrak, misalnya ke `/home/USERCPANEL/saka`.
-4. **Document root:** *Domains* → domain → *Manage* → ubah **Document Root** menjadi `saka/public`.
+3. **Unggah:** *File Manager* → unggah zip ke `/home/USERCPANEL/` (di **luar** `public_html`), lalu ekstrak, misalnya ke `/home/USERCPANEL/arus`.
+4. **Document root:** *Domains* → domain → *Manage* → ubah **Document Root** menjadi `arus/public`.
    Bila hosting tidak mengizinkan, ganti `public_html` dengan symlink lewat Terminal:
    ```bash
-   mv ~/public_html ~/public_html.bak && ln -s ~/saka/public ~/public_html
+   mv ~/public_html ~/public_html.bak && ln -s ~/arus/public ~/public_html
    ```
 5. **SSL:** *SSL/TLS Status* → jalankan **AutoSSL**. Lalu di *Domains*, aktifkan **Force HTTPS Redirect**.
 
 ### 2.3 Konfigurasi & instalasi (cPanel → Terminal)
 
 ```bash
-cd ~/saka
+cd ~/arus
 cp .env.example .env
 nano .env        # isi semua baris bertanda GANTI: APP_URL, DB_*, MAIL_*, ADMIN_*, LEAD_NOTIFICATION_EMAIL
 php artisan key:generate --force
@@ -112,7 +112,7 @@ chmod -R 775 storage bootstrap/cache
 *Cron Jobs* → **Once Per Minute** (`* * * * *`):
 
 ```
-cd /home/USERCPANEL/saka && /opt/cpanel/ea-php83/root/usr/bin/php artisan schedule:run >> /dev/null 2>&1
+cd /home/USERCPANEL/arus && /opt/cpanel/ea-php83/root/usr/bin/php artisan schedule:run >> /dev/null 2>&1
 ```
 
 Satu cron ini menjalankan:
@@ -145,7 +145,7 @@ npm run build && composer install --no-dev --optimize-autoloader
 # unggah berkas yang berubah (minimal: app/, config/, database/, resources/, routes/, public/build/, vendor/ bila dependensi berubah)
 
 # server (Terminal)
-cd ~/saka
+cd ~/arus
 php artisan down --render="errors::503"
 php artisan migrate --force
 php artisan optimize:clear && php artisan optimize && php artisan filament:optimize

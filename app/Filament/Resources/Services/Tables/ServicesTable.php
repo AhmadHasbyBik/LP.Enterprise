@@ -27,7 +27,7 @@ class ServicesTable
                     ->conversion('thumb')
                     ->imageWidth(64)
                     ->imageHeight(48)
-                    ->extraImgAttributes(['class' => 'saka-thumb']),
+                    ->extraImgAttributes(['class' => 'ar-thumb']),
                 Columns::translated('title', 'Layanan'),
                 Publishing::statusColumn(),
                 IconColumn::make('is_featured')->label('Unggulan')->boolean()->alignCenter(),
