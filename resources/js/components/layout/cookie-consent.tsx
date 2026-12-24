@@ -48,7 +48,7 @@ export function CookieConsent() {
                             </Link>
                         </p>
                         <div className="mt-3 flex gap-2 md:mt-4">
-                            <button type="button" onClick={() => choose('granted')} className="h-10 flex-1 rounded-full bg-ink-950 px-4 text-sm font-medium text-paper-100 transition-colors hover:bg-saka-700">
+                            <button type="button" onClick={() => choose('granted')} className="h-10 flex-1 rounded-full bg-ink-950 px-4 text-sm font-medium text-paper-100 transition-colors hover:bg-steel-700">
                                 {t('cookie.accept')}
                             </button>
                             <button type="button" onClick={() => choose('denied')} className="h-10 flex-1 rounded-full border border-ink-950/20 px-4 text-sm font-medium transition-colors hover:border-ink-950">

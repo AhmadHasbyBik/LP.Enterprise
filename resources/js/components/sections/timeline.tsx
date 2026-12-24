@@ -52,11 +52,11 @@ export function Timeline({ items }: { items: Milestone[] }) {
     return (
         <ol ref={root} className="relative">
             <span aria-hidden="true" className="absolute top-0 bottom-0 left-[0.4375rem] w-px bg-[var(--site-line)] md:left-1/2">
-                <span ref={line} className="block h-full w-full origin-top bg-vermilion-500" />
+                <span ref={line} className="block h-full w-full origin-top bg-signal-500" />
             </span>
             {items.map((m, i) => (
                 <li key={m.year + m.title} data-milestone className="relative grid gap-4 pb-16 pl-10 md:grid-cols-2 md:gap-16 md:pl-0">
-                    <span data-dot aria-hidden="true" className="absolute top-3 left-0 h-[0.9375rem] w-[0.9375rem] rounded-full border-2 border-vermilion-500 bg-[var(--site-bg)] md:left-1/2 md:-translate-x-1/2" />
+                    <span data-dot aria-hidden="true" className="absolute top-3 left-0 h-[0.9375rem] w-[0.9375rem] rounded-full border-2 border-signal-500 bg-[var(--site-bg)] md:left-1/2 md:-translate-x-1/2" />
                     <div className={i % 2 === 0 ? 'md:text-right' : 'md:order-last'}>
                         <p data-reveal className="num text-[clamp(2.5rem,6vw,5rem)] leading-none text-[var(--site-accent)]">
                             {m.year}

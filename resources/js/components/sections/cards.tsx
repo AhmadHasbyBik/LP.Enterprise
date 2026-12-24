@@ -15,7 +15,7 @@ export function CaseCard({ item, index = 0, className, sizes = '(min-width: 1024
         <TiltCard className={className}>
             <Link href={item.url} data-cursor={t('common.view')} className="group block">
                 <div className="relative">
-                    <Picture image={item.image} seed={item.id + 3} sizes={sizes} className="aspect-[4/3] rounded-[var(--radius-md)]" imgClassName="transition-transform duration-[1.2s] ease-[var(--ease-saka-out)] group-hover:scale-[1.05]" alt={item.title} />
+                    <Picture image={item.image} seed={item.id + 3} sizes={sizes} className="aspect-[4/3] rounded-[var(--radius-md)]" imgClassName="transition-transform duration-[1.2s] ease-[var(--ease-brand-out)] group-hover:scale-[1.05]" alt={item.title} />
                     {item.headline && (
                         <div className="absolute bottom-4 left-4 rounded-[var(--radius-sm)] bg-paper-50 px-4 py-3 text-ink-950 shadow-e2">
                             <Counter className="text-2xl font-medium" value={item.headline.value} decimals={item.headline.decimals} prefix={item.headline.prefix} suffix={item.headline.suffix} />
@@ -44,9 +44,9 @@ export function ServiceRow({ item, index }: { item: ServiceCardType; index: numb
         <Link href={item.url} className="group relative grid grid-cols-[auto_1fr_auto] items-start gap-x-5 gap-y-2 border-b hairline py-8 md:grid-cols-12 md:gap-x-8 md:py-10">
             <span className="num pt-2 text-sm text-[var(--site-muted)] md:col-span-1">{String(index + 1).padStart(2, '0')}</span>
             <div className="md:col-span-6">
-                <h3 className="display text-display-md transition-transform duration-700 ease-[var(--ease-saka-out)] group-hover:translate-x-3">{item.title}</h3>
+                <h3 className="display text-display-md transition-transform duration-700 ease-[var(--ease-brand-out)] group-hover:translate-x-3">{item.title}</h3>
             </div>
-            <span className="row-span-2 grid h-12 w-12 place-items-center rounded-full border hairline transition-colors duration-500 group-hover:border-transparent group-hover:bg-vermilion-500 group-hover:text-ink-950 md:order-last md:col-span-1 md:row-span-1 md:justify-self-end">
+            <span className="row-span-2 grid h-12 w-12 place-items-center rounded-full border hairline transition-colors duration-500 group-hover:border-transparent group-hover:bg-signal-500 group-hover:text-ink-950 md:order-last md:col-span-1 md:row-span-1 md:justify-self-end">
                 <ArrowUpRight className="h-5 w-5 transition-transform duration-500 group-hover:rotate-45" aria-hidden="true" />
             </span>
             <div className="col-start-2 md:col-span-4 md:col-start-auto">
@@ -65,7 +65,7 @@ export function PostCard({ item, className, large = false }: { item: PostCardTyp
 
     return (
         <article className={cn('group relative', className)}>
-            <Picture image={item.image} seed={item.id + 11} sizes={large ? '(min-width:1024px) 60vw, 92vw' : '(min-width:1024px) 30vw, 92vw'} className={cn('rounded-[var(--radius-md)]', large ? 'aspect-[16/10]' : 'aspect-[4/3]')} imgClassName="transition-transform duration-[1.2s] ease-[var(--ease-saka-out)] group-hover:scale-[1.04]" alt={item.title} />
+            <Picture image={item.image} seed={item.id + 11} sizes={large ? '(min-width:1024px) 60vw, 92vw' : '(min-width:1024px) 30vw, 92vw'} className={cn('rounded-[var(--radius-md)]', large ? 'aspect-[16/10]' : 'aspect-[4/3]')} imgClassName="transition-transform duration-[1.2s] ease-[var(--ease-brand-out)] group-hover:scale-[1.04]" alt={item.title} />
             <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-[var(--site-muted)]">
                 {item.category && <span className="text-[var(--site-accent)] uppercase tracking-[0.12em]">{item.category.name}</span>}
                 {item.dateLabel && <time dateTime={item.date ?? undefined}>{item.dateLabel}</time>}

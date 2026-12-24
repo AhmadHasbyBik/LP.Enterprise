@@ -1,11 +1,10 @@
-# BRAND-DIRECTION — Saka Fiskal
+# BRAND-DIRECTION — Rangka Bangun
 
 > **GANTI:** Brief klien diterima dengan semua isian kosong. Sesuai aturan brief
 > ("Data kosong → seed dengan konten contoh berkualitas tinggi"), seluruh identitas di
-> bawah adalah **asumsi kerja** yang memakai contoh bidang dari brief sendiri
-> (*konsultan pajak tepercaya untuk perusahaan menengah*). Nama, angka, klien, dan orang
-> bersifat fiktif. Semuanya bisa diganti dari panel admin tanpa menyentuh kode, kecuali
-> palet & font (lihat `DESIGN-SYSTEM.md`).
+> bawah adalah **asumsi kerja** untuk sebuah *kontraktor umum & rancang-bangun* bangunan
+> industri dan komersial. Nama, angka, klien, proyek, dan orang bersifat fiktif. Semuanya
+> bisa diganti dari panel admin tanpa menyentuh kode, kecuali palet & font (lihat `DESIGN-SYSTEM.md`).
 
 ---
 
@@ -13,121 +12,124 @@
 
 | Item | Isi kerja |
 |---|---|
-| Nama | **PT Saka Fiskal Nusantara** — merek dagang **Saka** *(GANTI)* |
-| Bidang | Konsultan pajak & kepatuhan fiskal |
-| Positioning | *Konsultan pajak yang dipimpin partner untuk perusahaan menengah Indonesia: setara mutu firma global, dengan kecepatan & biaya yang masuk akal.* |
-| Janji merek | **"Kepastian fiskal, dirancang."** / *"Fiscal certainty, by design."* |
-| Asal nama | *Saka guru*: empat tiang utama rumah joglo yang menopang seluruh atap. Saka ingin menjadi tiang yang menopang keputusan keuangan klien. |
-| Domain kerja | `sakafiskal.co.id` *(GANTI)* |
+| Nama | **PT Rangka Bangun Nusantara** — merek dagang **Rangka** *(GANTI)* |
+| Bidang | Kontraktor umum & rancang-bangun (*design & build*): pabrik, gudang, cold storage, gedung kantor, infrastruktur kawasan, MEP, perkuatan struktur |
+| Positioning | *Kontraktor rancang-bangun untuk pemilik pabrik dan gedung yang tidak mau menebak: biaya terkunci sejak desain, jadwal diukur mingguan, K3 tanpa kompromi.* |
+| Janji merek | **"Dibangun tepat, diserahkan tuntas."** / *"Built right. Handed over complete."* |
+| Asal nama | *Rangka*: kerangka struktur yang menahan seluruh bangunan sebelum dinding dan atap dipasang. Rangka ingin menjadi struktur yang menahan rencana investasi klien. |
+| Berdiri / kantor | 2009 · Jakarta (pusat, Cakung), Surabaya, Batam *(alamat fiktif, GANTI)* |
+| Domain kerja | `rangkabangun.co.id` *(GANTI)*; `halo@`, `tender@` (prospek), `karier@` |
 
 ### Visi
-Menjadi tiang kepastian fiskal bagi 1.000 perusahaan menengah Indonesia pada 2030.
+Menjadi kontraktor rancang-bangun paling tepercaya di kawasan industri Indonesia pada 2030, diukur dari proyek yang selesai tepat waktu dan pekerja yang pulang dengan selamat.
 
 ### Misi
-1. Membuat kepatuhan pajak dapat diprediksi, terdokumentasi, dan bebas kejutan.
-2. Menempatkan partner senior di setiap perikatan, bukan hanya di tahap penjualan.
-3. Menerjemahkan regulasi yang berubah cepat (Coretax, PMK baru, transfer pricing) menjadi langkah praktis.
+1. Mengunci biaya dan jadwal sejak tahap desain, lalu melaporkan realisasinya setiap minggu.
+2. Menempatkan keselamatan kerja di atas jadwal, di setiap lokasi dan untuk setiap subkontraktor.
+3. Menyerahkan bangunan lengkap dengan dokumen, pelatihan, dan dukungan pemeliharaan, bukan sekadar kunci.
 
-### Nilai (4 saka)
-1. **Lurus**: integritas tanpa kompromi; kami menolak skema agresif.
-2. **Terang**: biaya, risiko, dan rekomendasi disampaikan apa adanya.
-3. **Tuntas**: pekerjaan selesai sampai berkas diterima, bukan sampai laporan dikirim.
-4. **Dekat**: respons 1×24 jam kerja, satu partner sebagai titik kontak.
+### Nilai (4 batang rangka)
+1. **Presisi**: gambar, volume, dan jadwal diukur, bukan diperkirakan.
+2. **Selamat**: K3 di atas jadwal; siapa pun berhak menghentikan pekerjaan yang tidak aman.
+3. **Terbuka**: RAB dan progres dibuka apa adanya, termasuk saat ada pekerjaan yang tertinggal.
+4. **Tuntas**: selesai sampai serah terima dan masa pemeliharaan, bukan sampai tagihan terakhir.
 
 ---
 
 ## 2. Persona
 
-### P1 — Rina, Direktur Keuangan (CFO) perusahaan manufaktur/distribusi, 42 th
-- **Konteks:** omzet Rp150–800 M, 3 entitas, tim pajak internal 2 orang.
-- **Kebutuhan:** kepatuhan bulanan rapi, kesiapan pemeriksaan, restitusi PPN yang tidak tertahan, transisi Coretax.
-- **Keberatan utama:** *"Firma besar terlalu mahal dan yang turun junior; konsultan kecil bergantung pada satu orang."*
-- **Yang meyakinkannya:** studi kasus dengan angka, nama partner yang jelas, model biaya tetap, SLA respons.
+### P1 — Pak Gunawan, Direktur Operasi / pemilik pabrik manufaktur, 49 th
+- **Konteks:** pabrik berjalan di kawasan industri Jawa Barat, butuh lini produksi atau gudang baru 10.000–25.000 m² *(contoh)*.
+- **Kebutuhan:** satu pihak yang bertanggung jawab dari desain sampai serah terima, tanggal operasi yang bisa dipegang, izin (PBG/SLF) yang tidak menghambat.
+- **Keberatan utama:** *"Harga tender murah, lalu pekerjaan tambahnya membengkak dan jadwal molor."*
+- **Yang meyakinkannya:** studi kasus dengan angka (bulan, %, pekerjaan tambah terhadap nilai kontrak), proses empat tahap yang jelas, nama manajer proyek.
 
-### P2 — Hendra, CEO/pemilik generasi kedua bisnis keluarga, 38 th
-- **Konteks:** ekspansi ke anak usaha baru, menyiapkan masuknya investor atau IPO dalam 2–3 tahun.
-- **Kebutuhan:** restrukturisasi grup, transfer pricing, *tax due diligence*, perencanaan suksesi.
-- **Keberatan utama:** *"Konsultan hanya menambah biaya dan kerumitan."*
-- **Yang meyakinkannya:** bahasa bisnis (bukan pasal), dampak ke valuasi & arus kas, kredibilitas visual setara bank investasi.
+### P2 — Ibu Meliana, Manajer Pengadaan / Project Owner Representative, 38 th
+- **Konteks:** mengelola tender untuk grup usaha atau pengembang properti; harus membandingkan beberapa kontraktor secara adil.
+- **Kebutuhan:** kualifikasi badan usaha, sistem K3 & mutu, rekam jejak proyek sejenis, struktur RAB yang dapat diaudit.
+- **Keberatan utama:** *"Profil perusahaan kontraktor isinya sama semua; sulit memverifikasi klaimnya."*
+- **Yang meyakinkannya:** halaman sertifikasi yang rinci, data proyek terstruktur (luas, lokasi, durasi), formulir yang menanyakan hal teknis yang relevan.
 
-### P3 — Dimas, Tax Manager / Kepala Akuntansi, 33 th
-- **Konteks:** pengguna harian, yang mencari dan mengisi formulir kontak.
-- **Kebutuhan:** jawaban cepat, *review* SPT, pendampingan SP2DK, pelatihan tim.
-- **Keberatan utama:** *"Apakah mereka paham operasional industri kami dan cepat merespons?"*
-- **Yang meyakinkannya:** halaman layanan yang spesifik per industri, FAQ teknis, artikel wawasan yang tajam, WhatsApp langsung.
+### P3 — Andi, Site/Facility Engineer di pihak pemilik, 31 th
+- **Konteks:** pengguna harian yang mencari referensi teknis dan biasanya mengisi formulir kontak pertama kali.
+- **Kebutuhan:** jawaban teknis cepat (lantai gudang, rangka baja, MEP, perkuatan struktur), contoh spesifikasi, kontak insinyur.
+- **Keberatan utama:** *"Apakah tim mereka benar-benar insinyur yang paham lapangan, bukan hanya tim penjualan?"*
+- **Yang meyakinkannya:** artikel wawasan yang teknis, FAQ per layanan, tim dengan gelar & pengalaman, WhatsApp langsung.
 
 ---
 
 ## 3. Lanskap pesaing & pembeda
 
-Brief tidak menyebut pesaing. Analisis memakai tiga **kategori** pesaing di pasar Indonesia:
+Brief tidak menyebut pesaing. Analisis memakai empat **kategori** pesaing di pasar Indonesia:
 
 | Kategori | Kesan web umum | Kelemahan yang kami manfaatkan |
 |---|---|---|
-| Firma global (Big Four & jaringan internasional) | Korporat, biru, foto stok jabat tangan, konten global | Terasa jauh & mahal; tidak bicara ke perusahaan menengah |
-| Kantor konsultan pajak lokal | Template, daftar layanan generik, foto gedung | Tidak terlihat sistematis; kredibilitas visual rendah |
-| SaaS pajak / e-Faktur tools | Produk, terang, ilustrasi flat | Tidak ada *judgment* & pendampingan pemeriksaan |
+| Kontraktor besar nasional / BUMN Karya | Korporat, foto udara proyek infrastruktur, laporan tahunan | Terasa jauh; proyek pabrik menengah bukan prioritas mereka |
+| Kontraktor EPC & rancang-bangun asing | Rapi, global, berbahasa Inggris | Mahal; tim inti jarang berada di lokasi |
+| Kontraktor lokal skala menengah | Template, galeri foto tanpa data, daftar layanan generik | Tidak terlihat sistematis; klaim tanpa angka |
+| Vendor bangunan baja pra-rekayasa (PEB) | Katalog produk, render 3D | Hanya struktur; tidak menangani MEP, sipil, dan izin |
 
-**Pembeda Saka di web:**
-1. **Editorial, bukan brosur.** Tipografi besar dan angka hasil nyata sebagai pahlawan visual, tanpa foto jabat tangan.
-2. **Bukti kuantitatif di mana-mana:** setiap layanan dan studi kasus menampilkan angka (restitusi, risiko yang dihindari, hari kerja).
-3. **Proses yang terlihat:** section proses dipin dan berganti tahap saat discroll; pembeli melihat *cara kerja*, bukan sekadar janji.
-4. **Partner-led:** tim manajemen tampil dengan jabatan, kredensial, dan bio.
-5. **Akses langsung:** WhatsApp, formulir 3 langkah, SLA 1×24 jam.
+**Pembeda Rangka di web:**
+1. **Gambar kerja, bukan brosur.** Tipografi tegas dan gambar teknik (rangka, garis ukur, grid) menggantikan foto stok helm dan jabat tangan.
+2. **Bukti kuantitatif di mana-mana:** setiap layanan dan studi kasus menampilkan angka (bulan, m², jam kerja tanpa LTI, % pekerjaan tambah).
+3. **Proses yang terlihat:** Survei → Rancang → Bangun → Serahkan, dipin dan berganti tahap saat discroll.
+4. **K3 sebagai bukti, bukan slogan:** jam kerja tanpa kecelakaan hilang waktu dan sertifikasi tampil berdampingan dengan hasil proyek.
+5. **Akses langsung:** formulir 3 langkah, WhatsApp, balasan 1×24 jam kerja, survei lokasi awal.
 
 ---
 
 ## 4. Tiga arah visual alternatif
 
-### Arah A — "Buku Besar Editorial" (*Editorial Ledger*)
-- **Mood:** majalah bisnis premium bertemu kertas kerja akuntan. Tenang, presisi, percaya diri.
-- **Palet:** Kertas `#F3EFE6`, Tinta hijau-hitam `#0C1412`, Hijau Saka `#134235`, aksen Vermilion `#E5532D`.
-- **Font:** *Fraunces* (serif display, sumbu optik) + *Geist* (sans UI) + *Geist Mono* (angka & label).
-- **Treatment hero:** headline serif raksasa "Kepastian fiskal, dirancang." muncul per baris di atas garis-garis *ledger* tipis yang tergambar dari kiri ke kanan. Di sisi kanan, komposisi tiang (saka) berlapis dengan parallax dan angka yang menghitung naik. Grain halus.
-- **Kekuatan:** kredibel untuk direktur, sangat berbeda dari firma biru-korporat, memberi ruang bagi angka besar.
-- **Risiko:** bisa terasa "tenang" jika ritme kurang. Diatasi dengan section gelap dramatis & motion.
+### Arah A — "Gambar Kerja" (*Working Drawing*)
+- **Mood:** lembar gambar teknik dan cetak biru: presisi, tenang, terukur.
+- **Palet:** Beton `#ECEBE6`, Tinta arang `#101214`, Biru baja `#264F78`, aksen Oranye keselamatan `#F26A0F`.
+- **Font:** *Archivo* (display, sumbu lebar dipersempit ±75–78 %) + *IBM Plex Sans* (UI & isi) + *JetBrains Mono* (angka & label).
+- **Treatment hero:** headline tebal-sempit "Dibangun tepat, diserahkan tuntas." muncul per baris di atas grid kertas gambar yang tergambar dari kiri ke kanan. Di sisi kanan, rangka gedung bertingkat tergambar lantai demi lantai dengan pengaku silang oranye dan garis ukur.
+- **Kekuatan:** kredibel untuk pemilik dan pengadaan, langsung terbaca sebagai "konstruksi" tanpa klise, memberi ruang bagi angka besar.
+- **Risiko:** bisa terasa dingin/teknis. Diatasi dengan section gelap dan biru baja yang dramatis, grain halus, serta foto proyek nyata.
 
-### Arah B — "Kas Malam" (*Ledger Noir*)
-- **Mood:** gelap, sinematik, seperti terminal finansial premium.
-- **Palet:** Hitam `#0A0A0A`, Kuningan `#C9A45C`, Abu `#8A8F98`, aksen Hijau neon tipis `#3DDC97`.
-- **Font:** *Space Grotesk* + *JetBrains Mono*.
-- **Treatment hero:** kolom angka mengalir vertikal (seperti tabel kas) yang memadat menjadi headline.
-- **Kekuatan:** dramatis, memorable, cocok untuk motion.
-- **Risiko:** terasa fintech/kripto; kurang hangat dan kurang "aman" bagi CFO konservatif; aksesibilitas teks abu di latar gelap.
+### Arah B — "Alat Berat" (*Heavy Duty*)
+- **Mood:** lokasi proyek: hitam, kuning keselamatan, strip bahaya.
+- **Palet:** Hitam `#0D0D0D`, Kuning `#FFC20E`, Abu baja `#6B7178`.
+- **Font:** *Barlow Condensed* + *Inter*.
+- **Treatment hero:** video alat berat layar penuh, strip bahaya di tepi section.
+- **Kekuatan:** energik, langsung dikenali.
+- **Risiko:** klise; terasa seperti penyewaan alat atau toko bahan bangunan; kuning di atas putih tidak lolos kontras; video berat untuk LCP.
 
-### Arah C — "Saka Guru" (*Heritage Modern*)
-- **Mood:** arsitektur Jawa kontemporer: kayu jati, batu kapur, nila.
-- **Palet:** Jati `#6B4429`, Kapur `#EFE8DC`, Nila `#24345C`, Kunyit `#D99A2B`.
-- **Font:** *Cormorant Garamond* + *Manrope*.
-- **Treatment hero:** ilustrasi garis tiang joglo yang "dibangun" saat halaman dimuat, latar tekstur kayu.
-- **Kekuatan:** cerita lokal yang kuat, hangat.
-- **Risiko:** mudah jatuh ke klise etnik/ornamen; kurang tajam untuk audiens berbahasa Inggris & investor; teks serif tipis kurang terbaca di layar kecil.
+### Arah C — "Tropis Modern" (*Tropical Modern*)
+- **Mood:** studio arsitektur: terakota, kayu, tanaman, foto bercahaya hangat.
+- **Palet:** Terakota `#B5583A`, Krem `#F4EDE3`, Hijau daun `#3F5E45`.
+- **Font:** *Cormorant* + *Manrope*.
+- **Treatment hero:** foto bangunan selesai besar dengan headline serif tipis.
+- **Kekuatan:** hangat, aspiratif.
+- **Risiko:** terbaca sebagai biro arsitek atau pengembang perumahan, bukan kontraktor pabrik; bergantung penuh pada pemotretan yang belum ada.
 
 ---
 
-## 5. Keputusan: **Arah A — Buku Besar Editorial**, dengan dua pinjaman
+## 5. Keputusan: **Arah A — Gambar Kerja**, dengan dua pinjaman
 
 **Dipilih karena:**
-1. **Kredibilitas untuk pembeli utama (P1 & P2).** Kertas hangat + tinta gelap + serif editorial berbicara seperti laporan tahunan dan media bisnis tepercaya, yang memang dibaca oleh direktur keuangan.
-2. **Pembeda paling tajam** dari firma global yang biru-korporat dan konsultan lokal yang serba template.
-3. **Ruang paling besar untuk angka**, aset persuasi utama konsultan pajak.
-4. **Aksesibilitas:** kontras tinta di atas kertas ≥ 12:1; aksen dipakai untuk elemen besar atau dengan teks gelap.
+1. **Kredibilitas untuk pembeli utama (P1 & P2).** Bahasa visual gambar teknik berbicara seperti dokumen tender dan laporan progres yang memang mereka baca.
+2. **Pembeda paling tajam** dari kontraktor besar yang korporat dan kontraktor lokal yang serba template.
+3. **Ruang paling besar untuk angka**, aset persuasi utama kontraktor (durasi, luas, jam kerja aman).
+4. **Aksesibilitas:** tinta di atas beton ±15,7:1; teks aksen kecil memakai `signal-600` (≥ 5:1).
 
 **Dipinjam dari arah lain:**
-- Dari **B**: *section* gelap penuh layar (tinta hijau-hitam) sebagai jeda dramatis (proses kerja, studi kasus, CTA), serta tipografi mono untuk angka dan label.
-- Dari **C**: motif **tiang/saka** sebagai elemen struktural (logo, garis vertikal grid, komposisi hero, pemisah section), tanpa ornamen etnik.
+- Dari **B**: *section* gelap penuh layar (arang & biru baja) sebagai jeda dramatis, serta **strip bahaya** (`.hazard`) sebagai aksen kecil saja, bukan pola dominan.
+- Dari **C**: pendekatan **foto proyek nyata** setelah pemotretan tersedia. Ilustrasi vektor yang ada sekarang hanya pengganti sementara.
 
-**Yang secara sadar dihindari:** gradien ungu-biru, glassmorphism, foto stok jabat tangan/gedung kaca, ikon emoji, animasi memantul.
+**Yang secara sadar dihindari:** foto stok helm & jabat tangan, render 3D mengilap, gradien ungu-biru, glassmorphism, ikon emoji, animasi memantul, kuning keselamatan sebagai latar.
 
 ---
 
 ## 6. Suara & gaya bahasa (UX writing)
 
-- **Bahasa Indonesia baku yang hangat**; "Anda", bukan "kamu". Kalimat pendek, kata kerja aktif.
-- **Bicara dampak dulu, pasal kemudian.** Contoh: *"Restitusi PPN Rp12,4 M cair dalam 9 bulan"*, bukan *"Pendampingan restitusi sesuai PMK…"*.
-- **Tanpa jargon kosong** ("solusi terintegrasi", "sinergi"). Setiap klaim diberi angka atau contoh.
-- CTA spesifik: *"Jadwalkan konsultasi 30 menit"*, *"Kirim kebutuhan Anda"*, *"Bicara di WhatsApp"*.
-- Bahasa Inggris: *British-neutral business English*, tidak diterjemahkan kata per kata.
+- **Lugas dan teknis**; "Anda", bukan "kamu". Kalimat pendek, kata kerja aktif.
+- **Angka lebih dulu.** Contoh: *"Cold storage 18.000 m², beroperasi 11 bulan sejak desain konsep"* *(contoh)*, bukan *"Kami berpengalaman membangun cold storage berkualitas"*.
+- **Istilah teknik dijelaskan singkat** saat pertama muncul: RAB, MEP, LTI, *value engineering*, masa pemeliharaan.
+- **Tanpa janji mutlak** ("pasti", "dijamin 100%", "tanpa risiko"); setiap klaim diberi angka, sumber, atau contoh proyek.
+- CTA spesifik: *"Jadwalkan survei lokasi"*, *"Lihat studi kasus"*, *"Chat dengan kami di WhatsApp"*.
+- **Dwibahasa ID/EN.** Bahasa Inggris natural untuk pembaca bisnis (bukan terjemahan kata per kata): *"Built right. Handed over complete."*, *"Book a site survey"*.
 
 ---
 

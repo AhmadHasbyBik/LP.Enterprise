@@ -36,7 +36,7 @@ class CaseStudyForm
                                 Fields::slug($locale, $locale === 'id' ? '/studi-kasus/' : '/en/case-studies/'),
                                 Grid::make(['default' => 1, 'md' => 2])->schema([
                                     TextInput::make("industry.{$locale}")->label('Industri')->maxLength(120),
-                                    TextInput::make("duration.{$locale}")->label('Durasi perikatan')->placeholder($locale === 'id' ? '9 bulan' : '9 months')->maxLength(60),
+                                    TextInput::make("duration.{$locale}")->label('Durasi proyek')->placeholder($locale === 'id' ? '9 bulan' : '9 months')->maxLength(60),
                                 ]),
                                 Textarea::make("summary.{$locale}")->label('Ringkasan')->rows(3)->maxLength(500)->required($required),
                                 Fields::richText("challenge.{$locale}", 'Tantangan'),

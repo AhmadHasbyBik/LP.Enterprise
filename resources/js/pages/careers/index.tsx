@@ -44,7 +44,7 @@ export default function CareersIndex({ page, jobs }: { page: PageData<CareersCon
                     <Stagger className="grid gap-px overflow-hidden rounded-[var(--radius-md)] bg-paper-100/10 sm:grid-cols-2 lg:grid-cols-3">
                         {c.benefits.map((b) => (
                             <m.div key={b.title} variants={staggerItem} className="bg-ink-950 p-8">
-                                <DynamicIcon name={b.icon} className="h-7 w-7 text-vermilion-400" />
+                                <DynamicIcon name={b.icon} className="h-7 w-7 text-signal-400" />
                                 <h3 className="mt-8 text-heading-md font-medium">{b.title}</h3>
                                 <p className="mt-3 text-paper-100/70">{b.text}</p>
                             </m.div>
@@ -65,7 +65,7 @@ export default function CareersIndex({ page, jobs }: { page: PageData<CareersCon
                                     <Link href={job.url} className="group grid gap-4 border-b hairline py-8 md:grid-cols-12 md:items-center">
                                         <div className="md:col-span-6">
                                             <p className="eyebrow mb-2">{job.department}</p>
-                                            <h3 className="display text-heading-lg transition-transform duration-700 ease-[var(--ease-saka-out)] group-hover:translate-x-2">{job.title}</h3>
+                                            <h3 className="display text-heading-lg transition-transform duration-700 ease-[var(--ease-brand-out)] group-hover:translate-x-2">{job.title}</h3>
                                         </div>
                                         <div className="flex flex-wrap gap-2 text-sm md:col-span-5">
                                             {job.location && (
@@ -78,7 +78,7 @@ export default function CareersIndex({ page, jobs }: { page: PageData<CareersCon
                                             <span className="rounded-full border hairline px-3 py-1">{job.mode}</span>
                                             {job.closesAt && <span className="px-1 py-1 font-mono text-xs text-[var(--site-muted)]">{t('careers.deadline')}: {job.closesAt}</span>}
                                         </div>
-                                        <span className="grid h-12 w-12 place-items-center justify-self-start rounded-full border hairline transition-colors group-hover:border-transparent group-hover:bg-vermilion-500 md:col-span-1 md:justify-self-end">
+                                        <span className="grid h-12 w-12 place-items-center justify-self-start rounded-full border hairline transition-colors group-hover:border-transparent group-hover:bg-signal-500 md:col-span-1 md:justify-self-end">
                                             <ArrowUpRight className="h-5 w-5" aria-hidden="true" />
                                         </span>
                                     </Link>

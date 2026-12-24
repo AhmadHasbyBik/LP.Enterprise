@@ -36,16 +36,16 @@ class CaseStudiesTable
                         ->imageWidth('100%')
                         ->imageHeight(176)
                         ->defaultImageUrl(asset('images/admin/placeholder-cover.svg'))
-                        ->extraImgAttributes(['class' => 'saka-card-cover', 'loading' => 'lazy']),
+                        ->extraImgAttributes(['class' => 'rk-card-cover', 'loading' => 'lazy']),
                     Stack::make([
                         TextColumn::make('client_name')
                             ->label('Klien')
                             ->searchable()
                             ->size('xs')
                             ->color('gray')
-                            ->extraAttributes(['class' => 'saka-card-eyebrow']),
+                            ->extraAttributes(['class' => 'rk-card-eyebrow']),
                         Columns::translated('title', 'Judul', withEnglish: false, limit: 90)
-                            ->extraAttributes(['class' => 'saka-card-title']),
+                            ->extraAttributes(['class' => 'rk-card-title']),
                         Split::make([
                             Publishing::statusColumn(),
                             IconColumn::make('is_featured')
@@ -55,7 +55,7 @@ class CaseStudiesTable
                                 ->tooltip('Unggulan'),
                             TextColumn::make('year')->label('Tahun')->color('gray')->size('xs')->alignEnd(),
                         ]),
-                    ])->space(2)->extraAttributes(['class' => 'saka-card-body']),
+                    ])->space(2)->extraAttributes(['class' => 'rk-card-body']),
                 ])->space(3),
             ])
             ->filters([
@@ -69,7 +69,7 @@ class CaseStudiesTable
             ->toolbarActions([BulkActionGroup::make([DeleteBulkAction::make()])])
             ->paginationPageOptions([12, 24, 48])
             ->defaultPaginationPageOption(12)
-            ->extraAttributes(['class' => 'saka-card-grid'])
+            ->extraAttributes(['class' => 'rk-card-grid'])
             ->emptyStateIcon(EmptyState::illustration('media'))
             ->emptyStateHeading('Belum ada studi kasus')
             ->emptyStateDescription('Ceritakan hasil kerja untuk klien, lengkap dengan angka.');

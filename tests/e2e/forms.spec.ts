@@ -10,7 +10,7 @@ test('formulir konsultasi 3 langkah sampai halaman terima kasih', async ({ page 
     await page.getByRole('button', { name: 'Lanjut' }).click();
     await expect(page.getByRole('alert').first()).toBeVisible();
 
-    await page.getByRole('checkbox', { name: /Kepatuhan rutin/ }).check({ force: true });
+    await page.getByRole('checkbox', { name: /Bangun baru/ }).check({ force: true });
     await page.getByRole('button', { name: 'Lanjut' }).click();
 
     // Langkah 2

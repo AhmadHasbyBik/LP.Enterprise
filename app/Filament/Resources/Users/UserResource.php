@@ -81,7 +81,7 @@ class UserResource extends Resource
     public static function initialsAvatar(string $name): string
     {
         $initials = e(collect(explode(' ', $name))->filter()->take(2)->map(fn (string $p): string => mb_strtoupper(mb_substr($p, 0, 1)))->implode(''));
-        $svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#164536"/><text x="50%" y="54%" text-anchor="middle" dominant-baseline="middle" font-family="Georgia,serif" font-size="26" fill="#f3efe6">'.$initials.'</text></svg>';
+        $svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#15304b"/><text x="50%" y="54%" text-anchor="middle" dominant-baseline="middle" font-family="Arial Narrow,Arial,sans-serif" font-weight="700" font-size="26" fill="#ecebe6">'.$initials.'</text></svg>';
 
         return 'data:image/svg+xml;base64,'.base64_encode($svg);
     }

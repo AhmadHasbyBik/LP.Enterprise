@@ -114,10 +114,10 @@ export default function CareerShow({ job, preview }: { job: JobDetail; preview?:
                     <div className="col-span-4 md:col-span-7 md:col-start-6">
                         <AnimatePresence mode="wait">
                             {flash.applied ? (
-                                <m.div key="done" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: ease.out }} className="rounded-[var(--radius-lg)] bg-saka-800 p-10" role="status">
-                                    <CheckCircle2 className="h-10 w-10 text-vermilion-400" aria-hidden="true" />
+                                <m.div key="done" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: ease.out }} className="rounded-[var(--radius-lg)] bg-steel-800 p-10" role="status">
+                                    <CheckCircle2 className="h-10 w-10 text-signal-400" aria-hidden="true" />
                                     <p className="display mt-6 text-heading-lg">{t('careers.applied')}</p>
-                                    <p className="mt-3 text-saka-100">{t('careers.applied_text')}</p>
+                                    <p className="mt-3 text-steel-100">{t('careers.applied_text')}</p>
                                     <Link href={nav.routes['insights.index']} className="link-underline-static mt-6 inline-block">
                                         {t('nav.insights')} →
                                     </Link>
@@ -148,7 +148,7 @@ export default function CareerShow({ job, preview }: { job: JobDetail; preview?:
 
                                     <div className="sm:col-span-2">
                                         <p id="cv-label" className="mb-2 text-sm font-medium text-paper-100/70">
-                                            {t('careers.fields.cv')} <span className="text-vermilion-400">*</span>
+                                            {t('careers.fields.cv')} <span className="text-signal-400">*</span>
                                         </p>
                                         <button
                                             type="button"
@@ -162,7 +162,7 @@ export default function CareerShow({ job, preview }: { job: JobDetail; preview?:
                                             }}
                                             onDragLeave={() => setDragging(false)}
                                             onDrop={onDrop}
-                                            className={cn('flex w-full items-center gap-5 rounded-[var(--radius-md)] border border-dashed p-6 text-left transition-colors', dragging ? 'border-vermilion-400 bg-paper-100/5' : e.cv ? 'border-vermilion-400' : 'border-paper-100/25 hover:border-paper-100/60')}
+                                            className={cn('flex w-full items-center gap-5 rounded-[var(--radius-md)] border border-dashed p-6 text-left transition-colors', dragging ? 'border-signal-400 bg-paper-100/5' : e.cv ? 'border-signal-400' : 'border-paper-100/25 hover:border-paper-100/60')}
                                         >
                                             <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-paper-100/10">{form.data.cv ? <FileText className="h-5 w-5" aria-hidden="true" /> : <Upload className="h-5 w-5" aria-hidden="true" />}</span>
                                             <span>
@@ -174,22 +174,22 @@ export default function CareerShow({ job, preview }: { job: JobDetail; preview?:
                                         </button>
                                         <input ref={fileInput} type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" className="sr-only" tabIndex={-1} onChange={(ev) => pick(ev.target.files?.[0])} />
                                         {e.cv && (
-                                            <p role="alert" className="mt-2 text-sm text-vermilion-300">
+                                            <p role="alert" className="mt-2 text-sm text-signal-300">
                                                 {e.cv}
                                             </p>
                                         )}
                                     </div>
 
                                     <label className="flex items-start gap-3 text-sm text-paper-100/80 sm:col-span-2">
-                                        <input type="checkbox" checked={form.data.consent} onChange={(ev) => form.setData('consent', ev.target.checked)} className="mt-0.5 h-5 w-5 shrink-0 accent-vermilion-500" aria-invalid={!!e.consent} />
+                                        <input type="checkbox" checked={form.data.consent} onChange={(ev) => form.setData('consent', ev.target.checked)} className="mt-0.5 h-5 w-5 shrink-0 accent-signal-500" aria-invalid={!!e.consent} />
                                         <span>
                                             {t('contact.consent', { policy: t('contact.consent_policy') })}
-                                            {e.consent && <span className="mt-1 block text-vermilion-300">{e.consent}</span>}
+                                            {e.consent && <span className="mt-1 block text-signal-300">{e.consent}</span>}
                                         </span>
                                     </label>
 
                                     {(e.form || e.website) && (
-                                        <p role="alert" className="text-sm text-vermilion-300 sm:col-span-2">
+                                        <p role="alert" className="text-sm text-signal-300 sm:col-span-2">
                                             {e.form || e.website}
                                         </p>
                                     )}
@@ -198,7 +198,7 @@ export default function CareerShow({ job, preview }: { job: JobDetail; preview?:
                                         <Button type="submit" variant="light" size="lg" icon disabled={form.processing} cta="job_apply">
                                             {form.processing ? t('careers.fields.sending') : t('careers.fields.submit')}
                                         </Button>
-                                        {form.progress && <progress value={form.progress.percentage} max={100} className="mt-4 block h-1 w-full accent-vermilion-500" />}
+                                        {form.progress && <progress value={form.progress.percentage} max={100} className="mt-4 block h-1 w-full accent-signal-500" />}
                                     </div>
                                 </m.form>
                             )}

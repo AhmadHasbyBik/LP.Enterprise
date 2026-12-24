@@ -149,7 +149,7 @@ class Settings extends Page
                         ]),
                         Tab::make('SEO & Analitik')->icon(Heroicon::OutlinedChartBar)->schema([
                             Section::make('SEO')->schema([
-                                TextInput::make('seo_title_suffix')->label('Akhiran judul halaman')->placeholder(' — Saka')->helperText('Ditambahkan di belakang setiap judul halaman.'),
+                                TextInput::make('seo_title_suffix')->label('Akhiran judul halaman')->placeholder(' — Rangka')->helperText('Ditambahkan di belakang setiap judul halaman.'),
                                 TextInput::make('google_site_verification')->label('Kode verifikasi Google Search Console')->maxLength(120),
                                 FileUpload::make('default_og_image')
                                     ->label('Gambar berbagi bawaan (1200×630)')

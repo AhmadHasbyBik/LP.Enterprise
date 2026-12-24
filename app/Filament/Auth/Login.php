@@ -27,6 +27,6 @@ class Login extends BaseLogin
             return 'Masukkan kode dari aplikasi autentikator Anda.';
         }
 
-        return 'Masuk untuk mengelola konten, prospek, dan karier Saka.';
+        return 'Masuk untuk mengelola konten, prospek, dan karier Rangka.';
     }
 }

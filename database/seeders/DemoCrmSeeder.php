@@ -31,15 +31,15 @@ class DemoCrmSeeder extends Seeder
         $admin = User::query()->first();
         $statuses = [LeadStatus::New, LeadStatus::New, LeadStatus::Contacted, LeadStatus::Contacted, LeadStatus::Negotiation, LeadStatus::Won, LeadStatus::Lost];
         $sources = [LeadSource::Website, LeadSource::Website, LeadSource::Website, LeadSource::Website, LeadSource::Whatsapp, LeadSource::Referral, LeadSource::Event];
-        $companies = ['PT Cahaya Baja Mandiri', 'PT Lintas Pangan Sejahtera', 'PT Mitra Kemasan Nusantara', 'PT Sinar Tekstil Abadi', 'CV Karya Logistik', 'PT Bumi Kimia Utama', 'PT Nusa Retail Prima', 'PT Tirta Energi Lestari', 'PT Delta Medika Sarana', 'PT Graha Konstruksi Andalan', 'PT Selaras Agro Makmur', 'PT Arta Digital Solusi'];
-        $positions = ['Direktur Keuangan', 'CFO', 'Tax Manager', 'Finance Manager', 'Direktur Utama', 'Kepala Akuntansi'];
+        $companies = ['PT Cahaya Baja Mandiri', 'PT Lintas Pangan Sejahtera', 'PT Mitra Kemasan Nusantara', 'PT Sinar Tekstil Abadi', 'CV Karya Logistik', 'PT Bumi Kimia Utama', 'PT Nusa Retail Prima', 'PT Tirta Energi Lestari', 'PT Delta Medika Sarana', 'PT Kawasan Industri Puncak Jaya', 'PT Selaras Agro Makmur', 'PT Arta Data Center Indonesia'];
+        $positions = ['Direktur Utama', 'Direktur Operasional', 'Plant Manager', 'Manajer Proyek', 'Kepala Engineering', 'Manajer Pengadaan'];
         $messages = [
-            'Kami menerima SP2DK atas PPN tahun 2024 dan perlu pendampingan segera.',
-            'Butuh review kepatuhan bulanan dan persiapan SPT Tahunan badan.',
-            'Grup kami punya 3 entitas dengan transaksi afiliasi, perlu dokumentasi TP.',
-            'Restitusi PPN kami tertahan lebih dari setahun. Bisa dibantu?',
-            'Kami sedang persiapan masuknya investor, perlu tax due diligence.',
-            'Tim kami kesulitan dengan Coretax, perlu pendampingan implementasi.',
+            'Rencana gudang distribusi 8.000 m² di Cikarang, lahan sudah matang. Mohon estimasi biaya dan jadwal.',
+            'Kami butuh perluasan pabrik sekitar 4.500 m² tanpa menghentikan lini produksi yang berjalan.',
+            'Gedung kantor 6 lantai di Surabaya, desain awal sudah ada. Tertarik skema rancang-bangun.',
+            'Lantai gudang lama retak di banyak titik. Perlu kajian dan perkuatan sebelum rak baru dipasang.',
+            'Cold storage 2.000 ton untuk produk beku, target beroperasi kuartal III tahun depan.',
+            'Kawasan 20 ha perlu jalan, drainase, dan pematangan lahan. Kami sedang menyiapkan tender.',
         ];
 
         for ($i = 0; $i < 56; $i++) {
@@ -62,11 +62,11 @@ class DemoCrmSeeder extends Seeder
                 'status' => $status,
                 'sort' => $i,
                 'source' => $sources[array_rand($sources)],
-                'utm' => mt_rand(0, 2) === 0 ? ['utm_source' => 'google', 'utm_medium' => 'cpc', 'utm_campaign' => 'coretax-2026'] : null,
+                'utm' => mt_rand(0, 2) === 0 ? ['utm_source' => 'google', 'utm_medium' => 'cpc', 'utm_campaign' => 'rancang-bangun-2026'] : null,
                 'landing_page' => '/layanan',
                 'locale' => mt_rand(0, 5) === 0 ? 'en' : 'id',
                 'assigned_to' => $status !== LeadStatus::New && $sales ? $sales[array_rand($sales)] : null,
-                'value_estimate' => in_array($status, [LeadStatus::Negotiation, LeadStatus::Won], true) ? mt_rand(6, 60) * 10_000_000 : null,
+                'value_estimate' => in_array($status, [LeadStatus::Negotiation, LeadStatus::Won], true) ? mt_rand(5, 120) * 1_000_000_000 : null,
             ]);
 
             $lead->forceFill(['created_at' => $created, 'updated_at' => $created])->saveQuietly();
@@ -75,7 +75,7 @@ class DemoCrmSeeder extends Seeder
                 $lead->notes()->create([
                     'user_id' => $lead->assigned_to ?? $admin?->id,
                     'type' => NoteType::Call,
-                    'body' => 'Panggilan awal: kebutuhan dikonfirmasi, kirim proposal biaya tetap.',
+                    'body' => 'Panggilan awal: kebutuhan dan lokasi dikonfirmasi, jadwalkan survei lokasi minggu depan.',
                 ]);
             }
 
@@ -83,7 +83,7 @@ class DemoCrmSeeder extends Seeder
                 $lead->notes()->create([
                     'user_id' => $lead->assigned_to ?? $admin?->id,
                     'type' => NoteType::Meeting,
-                    'body' => 'Rapat dengan direksi. Proposal direvisi sesuai ruang lingkup 3 entitas.',
+                    'body' => 'Rapat dengan direksi setelah survei. Penawaran direvisi: lingkup MEP ditambahkan, jadwal 10 bulan.',
                 ]);
             }
         }
@@ -97,7 +97,7 @@ class DemoCrmSeeder extends Seeder
                 'email' => $faker->unique()->safeEmail(),
                 'phone' => '08'.mt_rand(1100000000, 1399999999),
                 'linkedin_url' => 'https://www.linkedin.com/',
-                'cover_letter' => 'Saya tertarik bergabung karena fokus Saka pada perusahaan menengah dan pendekatan berbasis data.',
+                'cover_letter' => 'Saya tertarik bergabung karena Rangka menangani proyek industri secara rancang-bangun dan menempatkan K3 di atas jadwal.',
                 'status' => [ApplicationStatus::New, ApplicationStatus::Reviewing, ApplicationStatus::Interview][$n % 3],
                 'locale' => 'id',
             ])->forceFill(['created_at' => now()->subDays($n * 2)])->saveQuietly();

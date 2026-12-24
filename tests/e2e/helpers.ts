@@ -1,14 +1,14 @@
 import type { Page } from '@playwright/test';
 
-export const ADMIN_EMAIL = process.env.E2E_ADMIN_EMAIL ?? 'admin@sakafiskal.co.id';
+export const ADMIN_EMAIL = process.env.E2E_ADMIN_EMAIL ?? 'admin@rangkabangun.co.id';
 export const ADMIN_PASSWORD = process.env.E2E_ADMIN_PASSWORD ?? 'GantiSegera!2026';
 
 /** Lewati banner cookie & preloader agar uji stabil. */
 export async function prepare(page: Page) {
     await page.addInitScript(() => {
-        document.cookie = 'saka_consent=denied; path=/';
+        document.cookie = 'rangka_consent=denied; path=/';
         try {
-            sessionStorage.setItem('saka:visited', '1');
+            sessionStorage.setItem('rangka:visited', '1');
         } catch {}
     });
 }

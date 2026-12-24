@@ -54,7 +54,7 @@ export default function About({ page, team, recognition }: { page: PageData<Abou
                     <ol className="mt-16 grid gap-8 md:grid-cols-3">
                         {c.mission.map((mi, i) => (
                             <Reveal as="li" key={mi} delay={i * 0.08} className="border-t border-paper-100/15 pt-6">
-                                <span className="num text-sm text-vermilion-400">{String(i + 1).padStart(2, '0')}</span>
+                                <span className="num text-sm text-signal-400">{String(i + 1).padStart(2, '0')}</span>
                                 <p className="mt-4 text-paper-100/85">{mi}</p>
                             </Reveal>
                         ))}
@@ -69,7 +69,7 @@ export default function About({ page, team, recognition }: { page: PageData<Abou
                             <m.div key={v.title} variants={staggerItem} className="bg-paper-100 p-8">
                                 <span aria-hidden="true" className="flex h-16 items-end gap-1.5">
                                     {Array.from({ length: i + 1 }, (_, k) => (
-                                        <span key={k} className={k === i ? 'block w-2.5 bg-vermilion-500' : 'block w-2.5 bg-saka-700'} style={{ height: `${40 + k * 18}%` }} />
+                                        <span key={k} className={k === i ? 'block w-2.5 bg-signal-500' : 'block w-2.5 bg-steel-700'} style={{ height: `${40 + k * 18}%` }} />
                                     ))}
                                 </span>
                                 <h3 className="display mt-8 text-heading-lg">{v.title}</h3>

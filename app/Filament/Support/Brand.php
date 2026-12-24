@@ -5,7 +5,7 @@ namespace App\Filament\Support;
 use Filament\Support\Colors\Color;
 
 /**
- * Palet merek Saka untuk Filament (lihat resources/css/tokens.css).
+ * Palet merek Rangka untuk Filament (lihat resources/css/tokens.css).
  */
 final class Brand
 {
@@ -13,27 +13,28 @@ final class Brand
     public static function colors(): array
     {
         return [
-            // Hijau Saka
+            // Biru baja (cetak biru)
             'primary' => [
-                50 => '#eef5f1', 100 => '#d6e7dd', 200 => '#afcfbd', 300 => '#80b198', 400 => '#4f8c70',
-                500 => '#2f6e55', 600 => '#1f5744', 700 => '#164536', 800 => '#11362b', 900 => '#0d2921', 950 => '#071812',
+                50 => '#eef3f8', 100 => '#d7e2ee', 200 => '#afc5dc', 300 => '#84a5c6', 400 => '#5a84ac',
+                500 => '#3a6690', 600 => '#264f78', 700 => '#1d3f60', 800 => '#15304b', 900 => '#0f2438', 950 => '#091726',
             ],
-            // Netral hangat (stone) dengan ujung gelap bernuansa tinta hijau-hitam.
+            // Netral abu beton dengan ujung gelap arang.
             'gray' => [
-                50 => '#f7f7f4', 100 => '#ecece7', 200 => '#d9dad3', 300 => '#bdbfb6', 400 => '#999c92',
-                500 => '#787c72', 600 => '#5e6259', 700 => '#3a4740', 800 => '#1a2823', 900 => '#111c18', 950 => '#0b1310',
+                50 => '#f6f6f5', 100 => '#ebebe9', 200 => '#d8d8d5', 300 => '#bcbdb9', 400 => '#999a96',
+                500 => '#787975', 600 => '#5b5c59', 700 => '#3a4047', 800 => '#1f2327', 900 => '#16191c', 950 => '#101214',
             ],
-            // Vermilion
+            // Merah bata (bahaya), dibedakan dari oranye aksen.
             'danger' => [
-                50 => '#fff2ed', 100 => '#ffe1d6', 200 => '#ffc0aa', 300 => '#ff9773', 400 => '#f6703f',
-                500 => '#e5532d', 600 => '#b0361a', 700 => '#a33318', 800 => '#842b18', 900 => '#6c2717', 950 => '#3d130a',
+                50 => '#fef3f2', 100 => '#fee4e2', 200 => '#fecdca', 300 => '#fda29b', 400 => '#f97066',
+                500 => '#e04530', 600 => '#c23b22', 700 => '#b42318', 800 => '#912018', 900 => '#7a271a', 950 => '#55160c',
             ],
-            // Oker / kunyit
-            'warning' => Color::hex('#c98a1b'),
-            // Hijau daun (lebih segar dari primer)
-            'success' => Color::hex('#3a9a62'),
-            // Biru petrol (bukan ungu-biru)
-            'info' => Color::hex('#3b7d8f'),
+            // Oranye keselamatan
+            'warning' => [
+                50 => '#fff4ec', 100 => '#ffe4cf', 200 => '#ffc89f', 300 => '#ffa766', 400 => '#ff8a35',
+                500 => '#f26a0f', 600 => '#a94400', 700 => '#933b00', 800 => '#763104', 900 => '#5c2707', 950 => '#3a1803',
+            ],
+            'success' => Color::hex('#2f8a57'),
+            'info' => Color::hex('#2f7d95'),
         ];
     }
 }

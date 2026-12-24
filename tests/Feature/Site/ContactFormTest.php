@@ -14,13 +14,13 @@ class ContactFormTest extends SiteTestCase
     private function payload(array $overrides = []): array
     {
         return array_replace([
-            'needs' => ['compliance', 'audit'],
+            'needs' => ['new_build', 'mep'],
             'service_id' => Service::query()->value('id'),
             'company' => 'PT Uji Coba',
             'company_size' => array_key_first(Lead::COMPANY_SIZES),
             'budget' => array_key_first(Lead::BUDGETS),
             'timeline' => array_key_first(Lead::TIMELINES),
-            'message' => 'Kami butuh pendampingan SP2DK.',
+            'message' => 'Kami butuh gudang 10.000 m² di Cikarang.',
             'name' => 'Budi Santoso',
             'email' => 'Budi@Example.com ',
             'phone' => '0812-3456-7890',

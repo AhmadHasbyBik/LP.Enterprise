@@ -37,7 +37,7 @@ const STEP_FIELDS: string[][] = [
 
 function readUtm(): Record<string, string> {
     try {
-        const stored = JSON.parse(sessionStorage.getItem('saka:utm') ?? '{}');
+        const stored = JSON.parse(sessionStorage.getItem('rangka:utm') ?? '{}');
         const params = new URLSearchParams(window.location.search);
         ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'fbclid'].forEach((k) => {
             const v = params.get(k);
@@ -46,7 +46,7 @@ function readUtm(): Record<string, string> {
                 stored[k] = v;
             }
         });
-        sessionStorage.setItem('saka:utm', JSON.stringify(stored));
+        sessionStorage.setItem('rangka:utm', JSON.stringify(stored));
 
         return stored;
     } catch {
@@ -88,7 +88,7 @@ export default function Contact({ page, services, needs, sizes, budgets, timelin
         form.setData((d) => ({
             ...d,
             utm: readUtm(),
-            landing_page: sessionStorage.getItem('saka:landing') ?? window.location.pathname,
+            landing_page: sessionStorage.getItem('rangka:landing') ?? window.location.pathname,
             referrer: document.referrer.slice(0, 400),
         }));
         // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -238,7 +238,7 @@ export default function Contact({ page, services, needs, sizes, budgets, timelin
                                                         ))}
                                                     </div>
                                                     {errors.needs && (
-                                                        <p role="alert" className="mt-3 text-sm text-vermilion-700">
+                                                        <p role="alert" className="mt-3 text-sm text-signal-700">
                                                             {errors.needs}
                                                         </p>
                                                     )}
@@ -295,7 +295,7 @@ export default function Contact({ page, services, needs, sizes, budgets, timelin
                                                             <a href={nav.routes.privacy} target="_blank" rel="noopener" className="underline underline-offset-2">
                                                                 {t('contact.consent_policy')}
                                                             </a>
-                                                            {errors.consent && <span className="mt-1 block text-vermilion-700">{errors.consent}</span>}
+                                                            {errors.consent && <span className="mt-1 block text-signal-700">{errors.consent}</span>}
                                                         </span>
                                                     </label>
                                                 </fieldset>
@@ -305,7 +305,7 @@ export default function Contact({ page, services, needs, sizes, budgets, timelin
                                 </div>
 
                                 {(serverErrors.form || serverErrors.website) && (
-                                    <p role="alert" className="mt-6 rounded-[var(--radius-sm)] bg-vermilion-50 p-3 text-sm text-vermilion-800">
+                                    <p role="alert" className="mt-6 rounded-[var(--radius-sm)] bg-signal-50 p-3 text-sm text-signal-800">
                                         {serverErrors.form || serverErrors.website}
                                     </p>
                                 )}
@@ -329,11 +329,11 @@ export default function Contact({ page, services, needs, sizes, budgets, timelin
 
                     <aside className="col-span-4 space-y-10 md:col-span-4 md:col-start-9">
                         {site.whatsapp && (
-                            <Reveal className="rounded-[var(--radius-lg)] bg-saka-800 p-8 text-paper-100" >
-                                <WhatsAppIcon className="h-8 w-8 text-vermilion-300" />
+                            <Reveal className="rounded-[var(--radius-lg)] bg-steel-800 p-8 text-paper-100" >
+                                <WhatsAppIcon className="h-8 w-8 text-signal-300" />
                                 <p className="display mt-6 text-heading-lg">{t('contact.whatsapp')}</p>
-                                <p className="mt-2 text-sm text-saka-100">{t('contact.whatsapp_text')}</p>
-                                <a href={site.whatsapp.url} target="_blank" rel="noopener noreferrer" data-cta-location="contact_aside" className="mt-6 inline-flex h-12 items-center rounded-full bg-paper-100 px-6 font-medium text-ink-950 transition-colors hover:bg-vermilion-400">
+                                <p className="mt-2 text-sm text-steel-100">{t('contact.whatsapp_text')}</p>
+                                <a href={site.whatsapp.url} target="_blank" rel="noopener noreferrer" data-cta-location="contact_aside" className="mt-6 inline-flex h-12 items-center rounded-full bg-paper-100 px-6 font-medium text-ink-950 transition-colors hover:bg-signal-400">
                                     WhatsApp ↗
                                 </a>
                             </Reveal>

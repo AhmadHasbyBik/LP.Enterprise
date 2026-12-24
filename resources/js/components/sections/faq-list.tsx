@@ -28,7 +28,7 @@ export function FaqList({ faqs, className }: { faqs: Faq[]; className?: string }
                                 className="group flex w-full items-start justify-between gap-6 py-6 text-left text-heading-md"
                             >
                                 <span className="transition-colors group-hover:text-[var(--site-accent)]">{f.question}</span>
-                                <span className={cn('mt-1 grid h-8 w-8 shrink-0 place-items-center rounded-full border hairline transition-transform duration-500 ease-[var(--ease-saka-out)]', isOpen && 'rotate-45 bg-[var(--site-fg)] text-[var(--site-bg)]')}>
+                                <span className={cn('mt-1 grid h-8 w-8 shrink-0 place-items-center rounded-full border hairline transition-transform duration-500 ease-[var(--ease-brand-out)]', isOpen && 'rotate-45 bg-[var(--site-fg)] text-[var(--site-bg)]')}>
                                     <Plus className="h-4 w-4" aria-hidden="true" />
                                 </span>
                             </button>

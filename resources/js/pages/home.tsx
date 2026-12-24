@@ -84,7 +84,7 @@ export default function Home({ page, services, cases, clients, testimonials, pos
                                     <span className="num text-sm text-[var(--site-accent)]">{String(i + 1).padStart(2, '0')}</span>
                                     <h3 className="mt-10 text-heading-md font-medium">{v.title}</h3>
                                     <p className="mt-3 text-[var(--site-muted)]">{v.text}</p>
-                                    <span aria-hidden="true" className="absolute bottom-0 left-0 h-[2px] w-full origin-left scale-x-0 bg-vermilion-500 transition-transform duration-700 ease-[var(--ease-saka-out)] group-hover:scale-x-100" />
+                                    <span aria-hidden="true" className="absolute bottom-0 left-0 h-[2px] w-full origin-left scale-x-0 bg-signal-500 transition-transform duration-700 ease-[var(--ease-brand-out)] group-hover:scale-x-100" />
                                 </m.div>
                             ))}
                         </Stagger>
@@ -95,12 +95,12 @@ export default function Home({ page, services, cases, clients, testimonials, pos
             {/* Bagian di bawah lipatan dirender bertahap setelah hero dilukis (lihat Deferred). */}
             <Deferred placeholder="20rem">
                 {/* Angka pencapaian */}
-                <section data-tone="green" data-section="stats" className="grain relative overflow-hidden bg-saka-800 text-paper-100">
+                <section data-tone="steel" data-section="stats" className="grain relative overflow-hidden bg-steel-800 text-paper-100">
                     <div className="container-site relative z-[2] grid grid-cols-2 gap-y-12 py-[var(--spacing-section-sm)] md:grid-cols-4">
                         {c.stats.map((s, i) => (
                             <Reveal key={s.label} delay={i * 0.08} className="border-l border-paper-100/15 pl-5 md:pl-8">
                                 <Counter value={s.value} decimals={s.decimals} prefix={s.prefix} suffix={s.suffix} className="text-[clamp(2.25rem,5vw,4.5rem)] leading-none" />
-                                <p className="mt-4 max-w-[20ch] text-sm text-saka-100">{s.label}</p>
+                                <p className="mt-4 max-w-[20ch] text-sm text-steel-100">{s.label}</p>
                             </Reveal>
                         ))}
                     </div>

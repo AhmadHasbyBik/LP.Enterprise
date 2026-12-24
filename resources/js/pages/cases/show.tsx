@@ -113,11 +113,11 @@ export default function CaseShow({ caseStudy: c, next, preview }: { caseStudy: C
             )}
 
             {c.testimonial && (
-                <section data-tone="green" className="grain relative overflow-hidden bg-saka-800 text-paper-100">
+                <section data-tone="steel" className="grain relative overflow-hidden bg-steel-800 text-paper-100">
                     <figure className="container-site section relative z-[2] max-w-5xl">
-                        <span aria-hidden="true" className="display block text-[8rem] leading-[0.6] text-vermilion-400">“</span>
+                        <span aria-hidden="true" className="display block text-[8rem] leading-[0.6] text-signal-400">“</span>
                         <SplitReveal as="blockquote" text={c.testimonial.quote} className="display mt-4 text-display-md" />
-                        <figcaption className="mt-10 text-saka-100">
+                        <figcaption className="mt-10 text-steel-100">
                             <span className="block font-medium text-paper-100">{c.testimonial.name}</span>
                             {c.testimonial.role}
                         </figcaption>
@@ -130,9 +130,9 @@ export default function CaseShow({ caseStudy: c, next, preview }: { caseStudy: C
                     <Link href={next.url} data-cursor={t('common.view')} className="group container-site flex flex-col gap-6 py-[var(--spacing-section-sm)] md:flex-row md:items-end md:justify-between">
                         <div>
                             <p className="eyebrow mb-5">{t('cases.next')}</p>
-                            <p className="display max-w-[24ch] text-display-md transition-transform duration-700 ease-[var(--ease-saka-out)] group-hover:translate-x-3">{next.title}</p>
+                            <p className="display max-w-[24ch] text-display-md transition-transform duration-700 ease-[var(--ease-brand-out)] group-hover:translate-x-3">{next.title}</p>
                         </div>
-                        <span className="grid h-20 w-20 shrink-0 place-items-center rounded-full bg-ink-950 text-paper-100 transition-colors duration-500 group-hover:bg-vermilion-500 group-hover:text-ink-950">
+                        <span className="grid h-20 w-20 shrink-0 place-items-center rounded-full bg-ink-950 text-paper-100 transition-colors duration-500 group-hover:bg-signal-500 group-hover:text-ink-950">
                             <ArrowUpRight className="h-7 w-7 transition-transform duration-500 group-hover:rotate-45" aria-hidden="true" />
                         </span>
                     </Link>

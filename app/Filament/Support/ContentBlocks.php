@@ -84,9 +84,11 @@ final class ContentBlocks
 
     /** Ikon yang tersedia di situs publik (lihat resources/js/components/ui/icon.tsx). */
     public const ICONS = [
-        'ArrowUpRight', 'Award', 'BadgeCheck', 'Banknote', 'BookOpen', 'Briefcase', 'Building2', 'Calculator', 'ClipboardCheck', 'Clock',
-        'Compass', 'Cpu', 'FileText', 'GraduationCap', 'HeartHandshake', 'HeartPulse', 'Landmark', 'Laptop', 'LineChart', 'Network',
-        'PiggyBank', 'Plane', 'ReceiptText', 'Scale', 'ShieldCheck', 'Sparkles', 'Sprout', 'Users', 'Wallet',
+        'ArrowUpRight', 'Award', 'BadgeCheck', 'Banknote', 'BookOpen', 'Briefcase', 'Building2', 'Calculator', 'ClipboardCheck',
+        'Clock', 'Compass', 'Construction', 'Cpu', 'DraftingCompass', 'Factory', 'FileText', 'Gauge', 'GraduationCap', 'Hammer',
+        'HardHat', 'HeartHandshake', 'HeartPulse', 'Landmark', 'Laptop', 'Layers', 'LineChart', 'Network', 'PiggyBank', 'Plane',
+        'ReceiptText', 'Route', 'Ruler', 'Scale', 'ShieldCheck', 'Sparkles', 'Sprout', 'Timer', 'Truck', 'Users', 'Wallet',
+        'Warehouse', 'Wrench', 'Zap',
     ];
 
     /**

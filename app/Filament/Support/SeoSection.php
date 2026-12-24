@@ -123,7 +123,7 @@ final class SeoSection
             'socialTitle' => $title,
             'description' => Str::limit(trim(preg_replace('/\s+/', ' ', (string) $description)), 160),
             'url' => $link,
-            'host' => parse_url((string) $link, PHP_URL_HOST) ?: 'sakafiskal.co.id',
+            'host' => parse_url((string) $link, PHP_URL_HOST) ?: 'rangkabangun.co.id',
             'breadcrumb' => trim((string) parse_url((string) $link, PHP_URL_PATH), '/'),
             'image' => $image,
             'titleLength' => mb_strlen($title.$suffix),

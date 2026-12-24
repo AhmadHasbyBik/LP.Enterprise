@@ -1,59 +1,63 @@
 /*
- * SAKA DESIGN TOKENS — satu sumber kebenaran untuk situs publik & tema Filament.
+ * RANGKA DESIGN TOKENS — satu sumber kebenaran untuk situs publik & tema Filament.
  * Lihat DESIGN-SYSTEM.md untuk aturan pemakaian.
  */
 @theme {
     /* ---------- Warna merek ---------- */
-    --color-ink-950: #0b1310;
-    --color-ink-900: #111c18;
-    --color-ink-800: #1a2823;
-    --color-ink-700: #26362f;
-    --color-ink-600: #34463e;
+    /* Tinta arang dingin */
+    --color-ink-950: #101214;
+    --color-ink-900: #16191c;
+    --color-ink-800: #1f2327;
+    --color-ink-700: #2b3035;
+    --color-ink-600: #3a4047;
 
-    --color-paper-50: #fbfaf6;
-    --color-paper-100: #f3efe6;
-    --color-paper-200: #ebe5d8;
-    --color-paper-300: #ddd4c2;
+    /* Beton: latar "kertas" bernada semen */
+    --color-paper-50: #f8f7f4;
+    --color-paper-100: #ecebe6;
+    --color-paper-200: #dfddd6;
+    --color-paper-300: #cbc8bf;
 
-    --color-saka-50: #eef5f1;
-    --color-saka-100: #d6e7dd;
-    --color-saka-200: #afcfbd;
-    --color-saka-300: #80b198;
-    --color-saka-400: #4f8c70;
-    --color-saka-500: #2f6e55;
-    --color-saka-600: #1f5744;
-    --color-saka-700: #164536;
-    --color-saka-800: #11362b;
-    --color-saka-900: #0d2921;
-    --color-saka-950: #071812;
+    /* Biru baja / cetak biru: warna merek */
+    --color-steel-50: #eef3f8;
+    --color-steel-100: #d7e2ee;
+    --color-steel-200: #afc5dc;
+    --color-steel-300: #84a5c6;
+    --color-steel-400: #5a84ac;
+    --color-steel-500: #3a6690;
+    --color-steel-600: #264f78;
+    --color-steel-700: #1d3f60;
+    --color-steel-800: #15304b;
+    --color-steel-900: #0f2438;
+    --color-steel-950: #091726;
 
-    --color-vermilion-50: #fff2ed;
-    --color-vermilion-100: #ffe1d6;
-    --color-vermilion-200: #ffc0aa;
-    --color-vermilion-300: #ff9773;
-    --color-vermilion-400: #f6703f;
-    --color-vermilion-500: #e5532d;
-    --color-vermilion-600: #b0361a; /* teks aksen: ≥ 4,9:1 di atas paper (WCAG AA) */
-    --color-vermilion-700: #a33318;
-    --color-vermilion-800: #842b18;
-    --color-vermilion-900: #6c2717;
+    /* Oranye keselamatan: aksen */
+    --color-signal-50: #fff4ec;
+    --color-signal-100: #ffe4cf;
+    --color-signal-200: #ffc89f;
+    --color-signal-300: #ffa766;
+    --color-signal-400: #ff8a35;
+    --color-signal-500: #f26a0f;
+    --color-signal-600: #a94400; /* teks aksen: ≥ 4,9:1 di atas beton (WCAG AA) */
+    --color-signal-700: #933b00;
+    --color-signal-800: #763104;
+    --color-signal-900: #5c2707;
 
-    /* Netral hangat (abu kehijauan) */
-    --color-stone-50: #f7f7f4;
-    --color-stone-100: #ecece7;
-    --color-stone-200: #d9dad3;
-    --color-stone-300: #bdbfb6;
-    --color-stone-400: #999c92;
-    --color-stone-500: #787c72;
-    --color-stone-600: #5e6259;
-    --color-stone-700: #4a4e46;
-    --color-stone-800: #33372f;
-    --color-stone-900: #1f221d;
+    /* Netral abu beton (sedikit dingin) */
+    --color-stone-50: #f6f6f5;
+    --color-stone-100: #ebebe9;
+    --color-stone-200: #d8d8d5;
+    --color-stone-300: #bcbdb9;
+    --color-stone-400: #999a96;
+    --color-stone-500: #787975;
+    --color-stone-600: #5b5c59;
+    --color-stone-700: #474845;
+    --color-stone-800: #313230;
+    --color-stone-900: #1e1f1d;
 
     /* ---------- Tipografi ---------- */
-    --font-display: 'Fraunces Variable', 'Fraunces', ui-serif, Georgia, 'Times New Roman', serif;
-    --font-sans: 'Geist Variable', 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-    --font-mono: 'Geist Mono Variable', 'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+    --font-display: 'Archivo Variable', 'Archivo', ui-sans-serif, 'Arial Narrow', system-ui, sans-serif;
+    --font-sans: 'IBM Plex Sans Variable', 'IBM Plex Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
 
     /* Skala fluida (clamp) — 360px → 1600px */
     --text-display-2xl: clamp(3.25rem, 1.6rem + 7.4vw, 10.5rem);
@@ -88,24 +92,24 @@
     --container-prose: 42rem;
 
     /* ---------- Radius ---------- */
-    --radius-xs: 2px;
-    --radius-sm: 4px;
-    --radius-md: 10px;
-    --radius-lg: 18px;
-    --radius-xl: 28px;
-    --radius-2xl: 40px;
+    --radius-xs: 1px;
+    --radius-sm: 2px;
+    --radius-md: 4px;
+    --radius-lg: 8px;
+    --radius-xl: 12px;
+    --radius-2xl: 16px;
 
     /* ---------- Elevasi ---------- */
-    --shadow-e1: 0 1px 2px rgb(11 19 16 / 0.06), 0 1px 1px rgb(11 19 16 / 0.04);
-    --shadow-e2: 0 4px 12px -2px rgb(11 19 16 / 0.08), 0 2px 4px -2px rgb(11 19 16 / 0.06);
-    --shadow-e3: 0 18px 40px -12px rgb(11 19 16 / 0.18), 0 6px 12px -6px rgb(11 19 16 / 0.08);
-    --shadow-e4: 0 40px 80px -24px rgb(11 19 16 / 0.32);
-    --shadow-ring: 0 0 0 1px rgb(11 19 16 / 0.08);
+    --shadow-e1: 0 1px 2px rgb(16 18 20 / 0.06), 0 1px 1px rgb(16 18 20 / 0.04);
+    --shadow-e2: 0 4px 12px -2px rgb(16 18 20 / 0.08), 0 2px 4px -2px rgb(16 18 20 / 0.06);
+    --shadow-e3: 0 18px 40px -12px rgb(16 18 20 / 0.18), 0 6px 12px -6px rgb(16 18 20 / 0.08);
+    --shadow-e4: 0 40px 80px -24px rgb(16 18 20 / 0.32);
+    --shadow-ring: 0 0 0 1px rgb(16 18 20 / 0.08);
 
     /* ---------- Motion ---------- */
-    --ease-saka-out: cubic-bezier(0.16, 1, 0.3, 1);
-    --ease-saka-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-    --ease-saka-emphasis: cubic-bezier(0.83, 0, 0.17, 1);
+    --ease-brand-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-brand-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+    --ease-brand-emphasis: cubic-bezier(0.83, 0, 0.17, 1);
     --duration-instant: 120ms;
     --duration-fast: 200ms;
     --duration-base: 400ms;

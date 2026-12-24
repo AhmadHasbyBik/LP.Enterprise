@@ -8,30 +8,30 @@
 return [
     'categories' => [
         [
-            'key' => 'regulasi',
-            'name' => ['id' => 'Regulasi', 'en' => 'Regulation'],
-            'slug' => ['id' => 'regulasi', 'en' => 'regulation'],
+            'key' => 'proyek',
+            'name' => ['id' => 'Manajemen Proyek', 'en' => 'Project Delivery'],
+            'slug' => ['id' => 'manajemen-proyek', 'en' => 'project-delivery'],
             'description' => [
-                'id' => 'Perubahan aturan pajak dan dampaknya bagi operasional perusahaan, dijelaskan dengan bahasa bisnis.',
-                'en' => 'Changes to tax rules and what they mean for your operations, explained in business terms.',
+                'id' => 'Model kontrak, jadwal, dan pengendalian biaya: cara membangun pabrik dan gedung tanpa kejutan di tengah jalan.',
+                'en' => 'Contract models, scheduling and cost control: how to build factories and buildings without surprises halfway through.',
             ],
         ],
         [
-            'key' => 'strategi',
-            'name' => ['id' => 'Strategi Fiskal', 'en' => 'Tax Strategy'],
-            'slug' => ['id' => 'strategi-fiskal', 'en' => 'tax-strategy'],
+            'key' => 'teknik',
+            'name' => ['id' => 'Teknik', 'en' => 'Engineering'],
+            'slug' => ['id' => 'teknik', 'en' => 'engineering'],
             'description' => [
-                'id' => 'Perencanaan, restrukturisasi, dan transfer pricing untuk keputusan bisnis yang lebih pasti.',
-                'en' => 'Planning, restructuring and transfer pricing for business decisions you can stand behind.',
+                'id' => 'Struktur, lantai industri, MEP, dan detail teknis yang menentukan umur bangunan, dijelaskan untuk pemilik proyek.',
+                'en' => 'Structures, industrial floors, MEP and the technical details that decide how long a building lasts, explained for owners.',
             ],
         ],
         [
-            'key' => 'teknologi',
-            'name' => ['id' => 'Teknologi Pajak', 'en' => 'Tax Technology'],
-            'slug' => ['id' => 'teknologi-pajak', 'en' => 'tax-technology'],
+            'key' => 'k3',
+            'name' => ['id' => 'K3 & Mutu', 'en' => 'Safety & Quality'],
+            'slug' => ['id' => 'k3-dan-mutu', 'en' => 'safety-and-quality'],
             'description' => [
-                'id' => 'Coretax, faktur elektronik, dan otomasi pajak: cara menyiapkan sistem dan tim Anda.',
-                'en' => 'Coretax, e-invoicing and tax automation: how to prepare your systems and your team.',
+                'id' => 'Keselamatan kerja, pengendalian mutu, dan kebiasaan lapangan yang membuat proyek selesai tanpa korban.',
+                'en' => 'Site safety, quality control and the daily habits that get projects finished without anyone getting hurt.',
             ],
         ],
     ],
@@ -39,472 +39,390 @@ return [
     'posts' => [
         // GANTI: artikel contoh; penulis adalah anggota tim fiktif dari team.php.
         [
-            'category' => 'teknologi',
-            'author' => 'Teuku Fikri Ramadhan',
+            'category' => 'proyek',
+            'author' => 'Bonifasius Sinaga, S.T., MBA',
             'featured' => true,
-            'published_days_ago' => 5,
+            'published_days_ago' => 6,
             'title' => [
-                'id' => 'Panduan Coretax untuk perusahaan menengah: apa yang berubah dan cara menyiapkan tim',
-                'en' => 'A Coretax guide for mid-sized companies: what has changed and how to prepare your team',
+                'id' => 'Rancang-bangun atau tender terpisah: mana yang tepat untuk pabrik Anda?',
+                'en' => 'Design-build or a separate tender: which is right for your factory?',
             ],
             'slug' => [
-                'id' => 'panduan-coretax-perusahaan-menengah',
-                'en' => 'coretax-guide-for-mid-sized-companies',
+                'id' => 'rancang-bangun-atau-tender-terpisah',
+                'en' => 'design-build-or-separate-tender',
             ],
             'excerpt' => [
-                'id' => 'Coretax mengubah cara faktur dibuat, bukti potong diterbitkan, dan SPT dilaporkan. Ini yang perlu disiapkan tim keuangan Anda, dari akses PIC sampai rekonsiliasi bulanan.',
-                'en' => 'Coretax changes how invoices are issued, withholding slips are produced and returns are filed. Here is what your finance team needs in place, from PIC access to monthly reconciliation.',
+                'id' => 'Pilihan model kontrak menentukan siapa menanggung risiko desain, kapan harga terkunci, dan berapa bulan sampai pabrik beroperasi. Ini cara menimbangnya sebelum Anda menunjuk siapa pun.',
+                'en' => 'Your choice of contract model decides who carries design risk, when the price is fixed and how many months pass before the plant runs. Here is how to weigh it before you appoint anyone.',
             ],
             'body' => [
-                'id' => '<p>Sejak 1 Januari 2025, Direktorat Jenderal Pajak (DJP) menjalankan Coretax, sistem inti administrasi perpajakan yang menyatukan pendaftaran, pembuatan faktur, bukti potong, pembayaran, dan pelaporan dalam satu portal. Bagi perusahaan menengah, perubahan ini tidak berhenti di layar login. Coretax mengubah siapa yang memegang akses, data apa yang harus rapi sejak awal, dan bagaimana tim pajak bekerja setiap bulan.</p>'
-                    .'<p>Panduan ini merangkum pengalaman kami mendampingi perusahaan dengan satu sampai lima entitas melewati masa transisi. Fokusnya praktis: apa yang berubah, di mana risiko muncul, dan langkah apa yang bisa Anda mulai minggu ini.</p>'
-                    .'<h2>Mengapa Coretax bukan sekadar aplikasi baru</h2>'
-                    .'<p>Sebelumnya, perusahaan memakai beberapa aplikasi terpisah: e-Faktur untuk PPN, e-Bupot untuk bukti potong, DJP Online untuk pelaporan, dan sistem billing untuk pembayaran. Setiap aplikasi menyimpan datanya sendiri. Ketidakcocokan antaraplikasi sering baru terlihat saat pemeriksaan.</p>'
-                    .'<p>Coretax membalik logika itu. Semua transaksi perpajakan tercatat dalam satu akun wajib pajak, termasuk riwayat pembayaran, kewajiban, dan kelebihan bayar. Artinya, DJP melihat gambaran yang lebih utuh tentang perusahaan Anda, dan lebih cepat. Data yang tidak konsisten antara faktur, bukti potong, dan SPT kini lebih mudah terdeteksi, sering kali sebelum ada surat yang dikirim.</p>'
-                    .'<p>Konsekuensinya sederhana: kerapian data bukan lagi pekerjaan akhir tahun. Ia harus terjadi setiap bulan.</p>'
-                    .'<h2>Lima perubahan yang paling terasa</h2>'
-                    .'<h3>1. Identitas wajib pajak yang baru</h3>'
-                    .'<p>NPWP badan kini memakai format 16 digit, dan setiap cabang atau tempat kegiatan usaha diidentifikasi dengan NITKU. Data lawan transaksi di sistem akuntansi Anda perlu menyesuaikan. Faktur dan bukti potong dengan identitas yang tidak valid bisa ditolak, atau pajak masukannya tidak dapat dikreditkan oleh pembeli.</p>'
-                    .'<h3>2. Faktur pajak dibuat di dalam Coretax</h3>'
-                    .'<p>Pembuatan faktur keluaran pindah ke Coretax, baik melalui input langsung, unggah berkas, maupun integrasi melalui penyedia jasa aplikasi perpajakan. Perusahaan dengan volume faktur tinggi perlu memastikan format ekspor dari ERP sesuai dengan templat terbaru, lalu mengujinya jauh sebelum tanggal penting.</p>'
-                    .'<h3>3. Bukti potong terpusat</h3>'
-                    .'<p>Bukti potong PPh 21, PPh 23, PPh 26, dan PPh Pasal 4 ayat (2) diterbitkan dari Coretax. Bukti potong yang Anda terbitkan langsung terlihat oleh penerima penghasilan, sehingga kesalahan tarif atau identitas cepat menjadi masalah dua pihak.</p>'
-                    .'<h3>4. SPT yang terisi sebagian secara otomatis</h3>'
-                    .'<p>Sebagian data SPT Masa terisi dari faktur dan bukti potong yang sudah ada di sistem. Ini menghemat waktu, tetapi juga berarti angka di SPT hanya sebaik data sumbernya. Tim tetap harus merekonsiliasi dengan buku besar sebelum menyetujui.</p>'
-                    .'<h3>5. Akun wajib pajak sebagai buku besar</h3>'
-                    .'<p>Coretax menampilkan saldo kewajiban dan pembayaran per jenis pajak. Pembayaran yang salah kode atau salah masa akan terlihat sebagai kurang bayar di satu sisi dan lebih bayar di sisi lain. Rekonsiliasi akun ini sebaiknya masuk ke penutupan buku bulanan.</p>'
-                    .'<h2>Peran dan akses: siapa memegang kunci</h2>'
-                    .'<p>Di Coretax, perusahaan diwakili oleh pengurus yang terdaftar sebagai penanggung jawab (PIC). Pegawai lain mengakses akun perusahaan menggunakan akun pribadinya, lalu diberi peran sesuai tugas. Penandatanganan dokumen memakai sertifikat elektronik atau kode otorisasi DJP.</p>'
-                    .'<p>Desain ini lebih aman, tetapi menimbulkan pertanyaan tata kelola yang sering terlewat:</p>'
+                'id' => '<p>Setiap pemilik pabrik yang akan membangun menghadapi pertanyaan yang sama sebelum gambar pertama dibuat: apakah desain dan konstruksi diserahkan ke satu pihak, atau desain dikerjakan konsultan perencana lalu konstruksinya ditenderkan terpisah? Kedua jalur sama-sama lazim dan sama-sama bisa berhasil. Bedanya ada pada siapa yang menanggung risiko, kapan Anda tahu harga akhirnya, dan berapa lama sampai mesin pertama bisa dipasang.</p>'
+                    .'<p>Artikel ini merangkum pengalaman kami di lebih dari seratus proyek pabrik dan gudang, baik sebagai kontraktor rancang-bangun maupun sebagai kontraktor pelaksana hasil tender. Tujuannya bukan meyakinkan Anda memilih satu model, melainkan membantu Anda memilih dengan sadar.</p>'
+                    .'<h2>Dua model dalam dua paragraf</h2>'
+                    .'<p><strong>Tender terpisah</strong> (sering disebut <em>design-bid-build</em>) berjalan berurutan. Anda menunjuk konsultan perencana untuk menyusun desain rinci (DED), gambar kerja, spesifikasi teknis, dan daftar kuantitas. Dokumen itu ditenderkan ke beberapa kontraktor, lalu pemenang membangun sesuai gambar. Selama konstruksi, Anda berdiri di tengah: kontraktor bertanggung jawab atas mutu pelaksanaan, perencana bertanggung jawab atas desain.</p>'
+                    .'<p><strong>Rancang-bangun</strong> (<em>design-build</em>) menyatukan keduanya dalam satu kontrak. Anda menetapkan kebutuhan, misalnya luas bangunan, tinggi bebas, beban lantai, kapasitas dok bongkar muat, dan target suhu ruang, lalu satu kontraktor bertanggung jawab merancang sekaligus membangun hingga serah terima. Jika ada kesalahan desain, tidak ada pihak lain yang bisa disalahkan.</p>'
+                    .'<h2>Di mana risiko berpindah</h2>'
+                    .'<p>Perbedaan terpenting kedua model bukan harga, melainkan alokasi risiko. Ada tiga risiko yang paling sering menjadi sengketa:</p>'
+                    .'<h3>1. Risiko desain yang tidak lengkap</h3>'
+                    .'<p>Pada tender terpisah, kontraktor menawar berdasarkan gambar. Setiap gambar yang kurang, berubah, atau saling bertentangan menjadi pekerjaan tambah, dan pekerjaan tambah hampir selalu lebih mahal daripada jika dihitung sejak awal. Pada rancang-bangun, kelengkapan desain adalah tanggung jawab kontraktor. Gambar yang kurang tidak otomatis menjadi tagihan baru, selama kebutuhan Anda tidak berubah.</p>'
+                    .'<h3>2. Risiko koordinasi antardisiplin</h3>'
+                    .'<p>Pabrik adalah pertemuan struktur, arsitektur, mekanikal, elektrikal, plambing, dan sering kali utilitas proses. Benturan antara balok dan jalur ducting, atau antara pondasi mesin dan saluran drainase, biasanya baru terlihat di lapangan. Pada tender terpisah, menyelesaikan benturan itu berarti rapat tiga pihak dan sering kali biaya tambahan. Pada rancang-bangun, benturan diselesaikan di dalam satu tim, idealnya di model BIM sebelum besi pertama dipotong.</p>'
+                    .'<h3>3. Risiko harga</h3>'
+                    .'<p>Tender terpisah memberi Anda harga kompetitif untuk lingkup yang sama, tetapi harga itu baru diketahui setelah desain selesai, biasanya 4 sampai 8 bulan setelah proyek dimulai. Rancang-bangun memungkinkan harga dikunci lebih awal, umumnya setelah desain konsep dan kriteria kinerja disepakati. Konsekuensinya, kontraktor memasukkan cadangan risiko ke dalam harga, dan Anda perlu cara untuk memeriksa bahwa cadangan itu wajar.</p>'
+                    .'<h2>Jadwal: tumpang tindih yang tidak bisa dilakukan model berurutan</h2>'
+                    .'<p>Keunggulan rancang-bangun yang paling terukur adalah waktu. Karena desain dan konstruksi berada di tangan yang sama, pekerjaan bisa dimulai bertahap. Pematangan lahan dan uji tanah berjalan saat desain struktur atas masih difinalkan. Pondasi dicor saat fabrikasi baja dipesan. Desain MEP diselesaikan saat rangka atap dipasang.</p>'
+                    .'<p>Pada proyek gudang dan pabrik yang kami tangani, tumpang tindih ini umumnya memangkas 2 sampai 4 bulan dibanding jalur berurutan untuk bangunan yang sama. Angka itu bergantung pada ukuran proyek, kesiapan perizinan, dan seberapa cepat pemilik mengambil keputusan, sehingga perlakukan sebagai kisaran, bukan janji.</p>'
+                    .'<h2>Kapan tender terpisah lebih tepat</h2>'
+                    .'<p>Rancang-bangun bukan jawaban untuk semua proyek. Kami sendiri menyarankan tender terpisah jika:</p>'
                     .'<ul>'
-                    .'<li>Siapa anggota direksi yang menjadi PIC, dan apa rencananya jika ia berhalangan atau mengundurkan diri?</li>'
-                    .'<li>Siapa yang boleh membuat faktur, siapa yang boleh menyetujui SPT, dan apakah kedua tugas itu dipisahkan?</li>'
-                    .'<li>Bagaimana akses dicabut saat staf pajak berpindah tugas?</li>'
-                    .'<li>Apakah konsultan atau kuasa diberi akses terbatas, dan siapa yang meninjaunya secara berkala?</li>'
+                    .'<li>Organisasi Anda terikat aturan pengadaan yang mewajibkan tender terbuka atas dokumen desain lengkap.</li>'
+                    .'<li>Anda memiliki tim teknik internal yang kuat dan ingin mengendalikan setiap detail desain sendiri.</li>'
+                    .'<li>Desain sangat ditentukan oleh proses atau citra merek, misalnya ruang bersih farmasi dengan spesifikasi prinsipal, atau gedung kantor dengan arsitektur ikonik.</li>'
+                    .'<li>Desain sudah selesai dan matang, misalnya bangunan tipikal yang pernah Anda bangun di lokasi lain.</li>'
+                    .'<li>Prioritas utama Anda adalah perbandingan harga apel-ke-apel dari banyak penawar, dan jadwal tidak terlalu ketat.</li>'
                     .'</ul>'
-                    .'<p>Kami menyarankan matriks peran tertulis yang disetujui direksi, ditinjau setiap kuartal, dan disimpan bersama dokumen pengendalian internal lainnya.</p>'
-                    .'<h2>Data master: pekerjaan yang paling sering diremehkan</h2>'
-                    .'<p>Sebagian besar masalah transisi yang kami tangani tidak berasal dari Coretax, melainkan dari data master di ERP. Contohnya: NPWP pelanggan yang masih berformat lama, alamat cabang yang tidak sesuai NITKU, atau kode barang dan jasa yang belum dipetakan.</p>'
-                    .'<p>Lakukan pembersihan dalam tiga lapis:</p>'
+                    .'<h2>Kapan rancang-bangun lebih tepat</h2>'
+                    .'<ul>'
+                    .'<li>Pabrik harus beroperasi pada tanggal tertentu, misalnya mengikuti kontrak pasokan atau jadwal kedatangan mesin.</li>'
+                    .'<li>Kebutuhan Anda jelas pada tingkat kinerja, tetapi Anda tidak ingin mengelola konsultan perencana dan kontraktor secara terpisah.</li>'
+                    .'<li>Tim proyek internal Anda kecil, dan Anda membutuhkan satu titik tanggung jawab.</li>'
+                    .'<li>Anggaran perlu dikunci sejak awal untuk persetujuan investasi direksi atau pemberi pinjaman.</li>'
+                    .'</ul>'
+                    .'<h2>Kelemahan rancang-bangun dan cara menutupnya</h2>'
+                    .'<p>Kekhawatiran yang paling sering kami dengar adalah wajar: jika kontraktor juga mendesain, apa yang mencegahnya memilih spesifikasi paling murah? Ada empat pengaman yang kami sarankan, dan kami terapkan sendiri di kontrak kami:</p>'
                     .'<ol>'
-                    .'<li><strong>Pelanggan dan pemasok.</strong> Validasi NPWP 16 digit, NIK untuk orang pribadi, dan NITKU untuk lawan transaksi yang memiliki cabang.</li>'
-                    .'<li><strong>Entitas dan cabang sendiri.</strong> Pastikan setiap lokasi yang menerbitkan faktur atau memotong pajak terdaftar dengan benar.</li>'
-                    .'<li><strong>Kode transaksi.</strong> Petakan jenis transaksi, fasilitas PPN, dan objek PPh di ERP ke kode yang dipakai Coretax.</li>'
+                    .'<li><strong>Dokumen kebutuhan pemilik yang tertulis.</strong> Tetapkan kriteria kinerja yang terukur: beban lantai dalam kN/m², kerataan lantai, umur rencana atap, tingkat kebisingan, suhu dan kelembapan ruang, serta merek atau standar minimum untuk peralatan utama.</li>'
+                    .'<li><strong>Gerbang tinjauan desain.</strong> Sepakati titik persetujuan, misalnya desain konsep, desain rinci 60%, dan 90%, dengan hak Anda untuk menolak sebelum pekerjaan terkait dimulai.</li>'
+                    .'<li><strong>Pengawas independen.</strong> Tunjuk konsultan pengawas atau <em>owner\'s engineer</em> yang bekerja untuk Anda, bukan untuk kontraktor. Biayanya kecil dibanding nilai proyek.</li>'
+                    .'<li><strong>Harga terbuka.</strong> Pertimbangkan harga maksimum yang disepakati dengan RAB terbuka, di mana penghematan di bawah batas dibagi antara Anda dan kontraktor. Model ini membuat kedua pihak punya kepentingan yang sama.</li>'
                     .'</ol>'
-                    .'<p>Pada perusahaan dengan ribuan pelanggan, pekerjaan ini bisa memakan beberapa minggu. Mulailah dari 20% pelanggan yang menyumbang sebagian besar omzet.</p>'
-                    .'<h2>Ritme bulanan baru untuk tim pajak</h2>'
-                    .'<p>Coretax menguntungkan tim yang bekerja konsisten setiap minggu, bukan yang berlari di hari terakhir. Ritme yang kami terapkan pada klien terlihat seperti ini:</p>'
+                    .'<blockquote>Model kontrak tidak membuat proyek berhasil. Yang menentukan adalah seberapa jelas risiko dibagi sebelum kontrak ditandatangani.</blockquote>'
+                    .'<h2>Jalan tengah yang sering terlupakan</h2>'
+                    .'<p>Pilihannya tidak selalu hitam-putih. Dua varian yang sering cocok untuk pabrik menengah:</p>'
+                    .'<ul>'
+                    .'<li><strong>Rancang-bangun dengan desain awal dari pemilik.</strong> Konsultan Anda menyusun desain konsep dan kriteria teknis, lalu kontraktor rancang-bangun ditenderkan untuk menyelesaikan desain rinci dan membangun. Anda tetap mendapat perbandingan harga, tetapi tanggung jawab desain rinci berada di satu pihak.</li>'
+                    .'<li><strong>Keterlibatan kontraktor sejak dini.</strong> Pada tender terpisah, kontraktor diundang memberi masukan metode kerja dan biaya saat desain masih berjalan. Ini mengurangi gambar yang sulit dibangun dan pekerjaan tambah di kemudian hari.</li>'
+                    .'</ul>'
+                    .'<h2>Lima pertanyaan sebelum Anda memutuskan</h2>'
                     .'<ol>'
-                    .'<li><strong>Minggu pertama:</strong> rekonsiliasi faktur masukan bulan lalu dengan data di Coretax, lalu tindak lanjuti faktur pemasok yang belum muncul.</li>'
-                    .'<li><strong>Minggu kedua:</strong> tinjau bukti potong yang diterbitkan dan diterima, lalu cocokkan dengan buku besar beban dan pendapatan.</li>'
-                    .'<li><strong>Minggu ketiga:</strong> siapkan draf SPT Masa, tinjau angka yang terisi otomatis, dan buat kode billing.</li>'
-                    .'<li><strong>Minggu keempat:</strong> setujui SPT, rekonsiliasi akun wajib pajak, dan dokumentasikan selisih yang belum selesai.</li>'
+                    .'<li>Seberapa pasti kebutuhan Anda hari ini, dan seberapa besar kemungkinan berubah dalam enam bulan?</li>'
+                    .'<li>Tanggal operasi berapa yang benar-benar tidak bisa digeser, dan apa biaya setiap bulan keterlambatan?</li>'
+                    .'<li>Siapa di tim Anda yang mampu memeriksa gambar dan perhitungan teknis?</li>'
+                    .'<li>Aturan pengadaan atau persyaratan pemberi pinjaman apa yang mengikat Anda?</li>'
+                    .'<li>Seberapa dalam Anda ingin terlibat dalam detail desain, dibanding hanya menyetujui hasil?</li>'
                     .'</ol>'
-                    .'<p>Ritme ini membuat penutupan bulanan lebih tenang, dan setiap angka punya jejak yang bisa ditunjukkan saat diminta.</p>'
-                    .'<h2>Kesalahan umum yang kami temui</h2>'
+                    .'<p>Jika jawaban Anda condong ke kepastian jadwal dan satu titik tanggung jawab, rancang-bangun layak dipertimbangkan serius. Jika condong ke kendali desain penuh dan persaingan harga, tender terpisah sering lebih tepat. Yang penting, putuskan sebelum menunjuk konsultan atau kontraktor, karena berpindah model di tengah jalan hampir selalu mahal.</p>'
+                    .'<p>Masih ragu model mana yang cocok? Kami bisa memetakan kebutuhan, jadwal, dan risiko proyek Anda dalam satu sesi, tanpa kewajiban menunjuk kami. <a href="/kontak">Jadwalkan diskusi 60 menit</a> dengan tim proyek kami.</p>',
+                'en' => '<p>Every factory owner planning a build faces the same question before the first drawing exists: hand design and construction to one party, or have a design consultant prepare the drawings and tender the construction separately? Both routes are common and both can succeed. The difference lies in who carries the risk, when you learn the final price, and how long it takes before the first machine goes in.</p>'
+                    .'<p>This article draws on more than a hundred factory and warehouse projects, some delivered as design-build contractor and some as the main contractor after a tender. The aim is not to talk you into one model, but to help you choose with your eyes open.</p>'
+                    .'<h2>Two models in two paragraphs</h2>'
+                    .'<p><strong>A separate tender</strong> (design-bid-build) runs in sequence. You appoint a design consultant to produce detailed design, working drawings, specifications and a bill of quantities. Those documents go out to tender, and the winning contractor builds to the drawings. During construction you sit in the middle: the contractor answers for workmanship, the designer for the design.</p>'
+                    .'<p><strong>Design-build</strong> puts both into one contract. You set out what you need, such as floor area, clear height, floor loading, loading dock capacity and room temperature targets, and a single contractor designs and builds through to handover. If the design is wrong, there is nobody else to point at.</p>'
+                    .'<h2>Where the risk moves</h2>'
+                    .'<p>The most important difference between the two models is not price but how risk is allocated. Three risks cause most disputes:</p>'
+                    .'<h3>1. Incomplete design</h3>'
+                    .'<p>In a separate tender, contractors price the drawings. Every missing, changed or conflicting drawing becomes a variation, and variations almost always cost more than work priced at the outset. In design-build, completing the design is the contractor\'s job. A missing drawing does not automatically become a new invoice, as long as your requirements have not changed.</p>'
+                    .'<h3>2. Coordination between disciplines</h3>'
+                    .'<p>A factory is where structure, architecture, mechanical, electrical, plumbing and often process utilities meet. Clashes between a beam and a duct run, or between a machine foundation and a drain, usually show up on site. In a separate tender, resolving them means a three-way meeting and often extra cost. In design-build they are solved within one team, ideally in the BIM model before any steel is cut.</p>'
+                    .'<h3>3. Price</h3>'
+                    .'<p>A separate tender gives you competitive prices for an identical scope, but you only see them once design is finished, typically four to eight months into the project. Design-build lets you fix the price earlier, usually once the concept design and performance criteria are agreed. The trade-off is that the contractor prices in a risk allowance, and you need a way to check that allowance is reasonable.</p>'
+                    .'<h2>Schedule: the overlap a sequential model cannot offer</h2>'
+                    .'<p>The most measurable advantage of design-build is time. Because design and construction sit with the same team, work can start in stages. Site preparation and soil investigation run while the superstructure design is being finalised. Foundations are poured while steel is ordered for fabrication. MEP design is completed while the roof frame goes up.</p>'
+                    .'<p>On the warehouses and factories we have delivered, this overlap typically saves two to four months against a sequential route for the same building. The figure depends on project size, how ready the permits are and how quickly the owner makes decisions, so treat it as a range, not a promise.</p>'
+                    .'<h2>When a separate tender is the better choice</h2>'
+                    .'<p>Design-build is not the answer for every project. We recommend a separate tender ourselves when:</p>'
                     .'<ul>'
-                    .'<li>Menunggu tanggal jatuh tempo untuk mencoba fitur baru pertama kali.</li>'
-                    .'<li>Mengandalkan satu orang yang memahami seluruh alur, tanpa dokumentasi.</li>'
-                    .'<li>Menganggap data yang terisi otomatis pasti benar.</li>'
-                    .'<li>Tidak menyimpan bukti unggah dan bukti penerimaan secara terstruktur.</li>'
-                    .'<li>Membiarkan selisih kecil di akun wajib pajak sampai menumpuk menjadi besar.</li>'
+                    .'<li>Your organisation is bound by procurement rules that require an open tender on complete design documents.</li>'
+                    .'<li>You have a strong in-house engineering team that wants to control every design detail.</li>'
+                    .'<li>The design is driven by process or brand, such as a pharmaceutical cleanroom built to a licensor\'s specification, or an office building with signature architecture.</li>'
+                    .'<li>The design is already complete and proven, for example a standard building you have built elsewhere.</li>'
+                    .'<li>Your top priority is a like-for-like price comparison across many bidders, and the schedule has some slack.</li>'
                     .'</ul>'
-                    .'<blockquote>Coretax tidak membuat kepatuhan menjadi lebih sulit. Ia membuat ketidakrapian lebih cepat terlihat.</blockquote>'
-                    .'<p>Perusahaan yang sudah tertib sebelum Coretax umumnya merasakan pekerjaan menjadi lebih ringan setelah masa adaptasi. Yang paling terdampak adalah perusahaan yang selama ini menambal selisih di akhir tahun.</p>'
-                    .'<h2>Daftar periksa 30 hari untuk direktur keuangan</h2>'
-                    .'<p>Jika Anda hanya punya waktu sebulan untuk memperkuat kesiapan, fokuskan pada lima hal ini:</p>'
+                    .'<h2>When design-build is the better choice</h2>'
                     .'<ul>'
-                    .'<li>Tetapkan PIC beserta cadangannya, lalu dokumentasikan matriks peran.</li>'
-                    .'<li>Bersihkan data master untuk pelanggan dan pemasok terbesar.</li>'
-                    .'<li>Uji ekspor faktur dari ERP dengan sampel transaksi nyata.</li>'
-                    .'<li>Jadwalkan rekonsiliasi akun wajib pajak sebagai bagian penutupan bulanan.</li>'
-                    .'<li>Latih minimal dua orang untuk setiap proses kritis: faktur, bukti potong, dan SPT.</li>'
+                    .'<li>The plant must run by a fixed date, for instance to meet a supply contract or the arrival of equipment.</li>'
+                    .'<li>Your requirements are clear at a performance level, but you do not want to manage a designer and a contractor separately.</li>'
+                    .'<li>Your in-house project team is small and you need one point of responsibility.</li>'
+                    .'<li>The budget has to be fixed early for board investment approval or for lenders.</li>'
                     .'</ul>'
-                    .'<p>Pekerjaan ini tidak menarik, tetapi justru di sinilah risiko terbesar dikendalikan.</p>'
-                    .'<p>Ingin tahu seberapa siap tim Anda? Kami menjalankan diagnosis kesiapan Coretax dalam dua minggu, lengkap dengan peta risiko dan rencana kerja. <a href="/kontak">Jadwalkan konsultasi 30 menit</a> dengan tim kami.</p>',
-                'en' => '<p>Since 1 January 2025, the Directorate General of Taxes (DGT) has run Coretax, its new core tax administration system. Registration, invoicing, withholding slips, payments and returns now sit in a single portal. For mid-sized companies, the change goes well beyond a new login screen. Coretax changes who holds access, which data must be clean from day one, and how your tax team works each month.</p>'
-                    .'<p>This guide draws on our work taking companies with one to five entities through the transition. It is deliberately practical: what has changed, where the risks sit, and what you can start on this week.</p>'
-                    .'<h2>Why Coretax is more than a new application</h2>'
-                    .'<p>Until recently, companies juggled separate tools: e-Faktur for VAT, e-Bupot for withholding slips, DJP Online for filing and a billing system for payments. Each tool kept its own data, and mismatches between them often surfaced only during a tax audit.</p>'
-                    .'<p>Coretax reverses that logic. Every tax transaction is recorded in a single taxpayer account, including payment history, liabilities and overpayments. The DGT now sees a fuller picture of your company, and sees it sooner. Inconsistencies between invoices, withholding slips and returns are easier to detect, often before any letter is sent.</p>'
-                    .'<p>The implication is simple: clean data is no longer a year-end exercise. It has to happen every month.</p>'
-                    .'<h2>Five changes you will feel most</h2>'
-                    .'<h3>1. A new taxpayer identity</h3>'
-                    .'<p>Corporate tax ID numbers (NPWP) now use a 16-digit format, and each branch or place of business is identified by its own NITKU. Counterparty data in your accounting system has to follow suit. Invoices and withholding slips carrying invalid identifiers may be rejected, or your customers may be unable to credit the input VAT.</p>'
-                    .'<h3>2. Tax invoices are issued inside Coretax</h3>'
-                    .'<p>Output VAT invoices are now created in Coretax, by direct entry, file upload or integration through an authorised tax application provider. High-volume issuers need to check that their ERP exports match the latest templates, and test them well before any critical date.</p>'
-                    .'<h3>3. Centralised withholding slips</h3>'
-                    .'<p>Withholding slips for Article 21, 23 and 26 income tax, and for final tax under Article 4(2), are issued from Coretax. The recipient sees them straight away, so a wrong rate or identifier quickly becomes a problem for both parties.</p>'
-                    .'<h3>4. Partly pre-filled returns</h3>'
-                    .'<p>Monthly returns are partly populated from invoices and slips already in the system. That saves time, but it also means a return is only as good as its source data. Your team still needs to reconcile it against the general ledger before signing off.</p>'
-                    .'<h3>5. The taxpayer account as a ledger</h3>'
-                    .'<p>Coretax shows balances of liabilities and payments for each tax type. A payment made under the wrong code or period appears as an underpayment in one place and an overpayment in another. Reconciling this account belongs in your monthly close.</p>'
-                    .'<h2>Roles and access: who holds the keys</h2>'
-                    .'<p>In Coretax, a company is represented by a registered officer acting as its person in charge (PIC). Other employees reach the company account through their own personal accounts and are given roles that match their duties. Documents are signed with an electronic certificate or a DGT authorisation code.</p>'
-                    .'<p>The design is more secure, but it raises governance questions that are easy to miss:</p>'
-                    .'<ul>'
-                    .'<li>Which director is the PIC, and what happens if they are unavailable or step down?</li>'
-                    .'<li>Who may issue invoices, who may approve returns, and are those duties kept separate?</li>'
-                    .'<li>How is access revoked when someone in the tax team changes role?</li>'
-                    .'<li>Do advisers or proxies have limited access, and who reviews it regularly?</li>'
-                    .'</ul>'
-                    .'<p>We recommend a written role matrix, approved by the board of directors, reviewed every quarter and kept alongside your other internal control documents.</p>'
-                    .'<h2>Master data: the most underestimated workstream</h2>'
-                    .'<p>Most of the transition problems we handle do not originate in Coretax. They start in ERP master data: customer tax IDs still in the old format, branch addresses that do not match the NITKU, or goods and service codes that were never mapped.</p>'
-                    .'<p>Clean up in three layers:</p>'
+                    .'<h2>The weaknesses of design-build, and how to cover them</h2>'
+                    .'<p>The concern we hear most is a fair one: if the contractor also designs, what stops it from picking the cheapest specification? We recommend four safeguards, and we use them in our own contracts:</p>'
                     .'<ol>'
-                    .'<li><strong>Customers and suppliers.</strong> Validate 16-digit NPWPs, national ID numbers (NIK) for individuals, and NITKUs for counterparties with branches.</li>'
-                    .'<li><strong>Your own entities and branches.</strong> Make sure every location that issues invoices or withholds tax is registered correctly.</li>'
-                    .'<li><strong>Transaction codes.</strong> Map the transaction types, VAT facilities and income tax objects in your ERP to the codes Coretax uses.</li>'
+                    .'<li><strong>Written owner\'s requirements.</strong> Set measurable performance criteria: floor loading in kN/m², floor flatness, roof design life, noise levels, room temperature and humidity, and minimum brands or standards for major equipment.</li>'
+                    .'<li><strong>Design review gates.</strong> Agree approval points, such as concept design and detailed design at 60% and 90%, with your right to reject before the related work starts.</li>'
+                    .'<li><strong>An independent reviewer.</strong> Appoint a supervising consultant or owner\'s engineer who works for you, not for the contractor. The fee is small relative to the project value.</li>'
+                    .'<li><strong>Open-book pricing.</strong> Consider a guaranteed maximum price with an open cost breakdown, where savings below the cap are shared between you and the contractor. It gives both sides the same interest.</li>'
                     .'</ol>'
-                    .'<p>For a company with thousands of customers, this can take several weeks. Start with the 20% of customers that generate most of your revenue.</p>'
-                    .'<h2>A new monthly rhythm for the tax team</h2>'
-                    .'<p>Coretax rewards teams that work steadily each week rather than sprinting on the last day. The rhythm we put in place for clients looks like this:</p>'
+                    .'<blockquote>A contract model does not make a project succeed. What matters is how clearly risk is divided before the contract is signed.</blockquote>'
+                    .'<h2>The middle routes people forget</h2>'
+                    .'<p>The choice is not always black and white. Two variants often suit mid-sized factories:</p>'
+                    .'<ul>'
+                    .'<li><strong>Design-build on an owner\'s concept.</strong> Your consultant prepares the concept design and technical criteria, then design-build contractors are tendered to complete the detailed design and build. You still get a price comparison, but detailed design responsibility sits with one party.</li>'
+                    .'<li><strong>Early contractor involvement.</strong> In a separate tender, a contractor is brought in to advise on construction methods and cost while design is still under way. It reduces hard-to-build details and variations later.</li>'
+                    .'</ul>'
+                    .'<h2>Five questions to answer before you decide</h2>'
                     .'<ol>'
-                    .'<li><strong>Week one:</strong> reconcile last month\'s input invoices with the data in Coretax and chase supplier invoices that have not yet appeared.</li>'
-                    .'<li><strong>Week two:</strong> review withholding slips issued and received, and match them to the expense and revenue ledgers.</li>'
-                    .'<li><strong>Week three:</strong> prepare draft monthly returns, review the pre-filled figures and generate billing codes.</li>'
-                    .'<li><strong>Week four:</strong> approve the returns, reconcile the taxpayer account and document any open differences.</li>'
+                    .'<li>How certain are your requirements today, and how likely are they to change in the next six months?</li>'
+                    .'<li>Which operating date truly cannot move, and what does each month of delay cost you?</li>'
+                    .'<li>Who on your team can review drawings and engineering calculations?</li>'
+                    .'<li>Which procurement rules or lender requirements apply to you?</li>'
+                    .'<li>How involved do you want to be in design detail, as opposed to approving outcomes?</li>'
                     .'</ol>'
-                    .'<p>The result is a calmer month-end, with every figure backed by a trail you can produce when asked.</p>'
-                    .'<h2>Common mistakes we see</h2>'
-                    .'<ul>'
-                    .'<li>Trying a new feature for the first time on the filing deadline.</li>'
-                    .'<li>Relying on one person who understands the whole process, with nothing written down.</li>'
-                    .'<li>Assuming pre-filled data must be correct.</li>'
-                    .'<li>Failing to keep upload and receipt evidence in a structured way.</li>'
-                    .'<li>Letting small differences in the taxpayer account pile up until they become large ones.</li>'
-                    .'</ul>'
-                    .'<blockquote>Coretax does not make compliance harder. It makes untidiness visible sooner.</blockquote>'
-                    .'<p>Companies that were already disciplined before Coretax usually find the work lighter once the adjustment period is over. The hardest hit are those that used to patch over differences at year-end.</p>'
-                    .'<h2>A 30-day checklist for finance directors</h2>'
-                    .'<p>If you only have a month to strengthen your readiness, focus on these five things:</p>'
-                    .'<ul>'
-                    .'<li>Appoint the PIC and a back-up, then document the role matrix.</li>'
-                    .'<li>Clean the master data for your largest customers and suppliers.</li>'
-                    .'<li>Test invoice exports from your ERP using real transaction samples.</li>'
-                    .'<li>Schedule taxpayer account reconciliation as part of the monthly close.</li>'
-                    .'<li>Train at least two people on every critical process: invoices, withholding slips and returns.</li>'
-                    .'</ul>'
-                    .'<p>None of this is glamorous, but this is exactly where the biggest risks are brought under control.</p>'
-                    .'<p>Want to know how ready your team really is? We run a two-week Coretax readiness diagnostic, complete with a risk map and a work plan. <a href="/en/contact">Book a 30-minute consultation</a> with our team.</p>',
+                    .'<p>If your answers lean towards schedule certainty and a single point of responsibility, design-build deserves serious consideration. If they lean towards full design control and price competition, a separate tender is often the better fit. Either way, decide before you appoint a consultant or contractor, because switching models midway is almost always expensive.</p>'
+                    .'<p>Still unsure which model fits? We can map your requirements, schedule and risks in a single session, with no obligation to appoint us. <a href="/en/contact">Book a 60-minute discussion</a> with our project team.</p>',
             ],
             'seo' => [
                 'title' => [
-                    'id' => 'Panduan Coretax untuk Perusahaan Menengah | Saka',
-                    'en' => 'Coretax Guide for Mid-Sized Companies | Saka',
+                    'id' => 'Rancang-Bangun atau Tender Terpisah untuk Pabrik | Rangka',
+                    'en' => 'Design-Build or Separate Tender for a Factory | Rangka',
                 ],
                 'description' => [
-                    'id' => 'Apa yang berubah dengan Coretax DJP dan cara menyiapkan tim pajak Anda: akses PIC, data master, ritme kerja bulanan, dan daftar periksa 30 hari.',
-                    'en' => 'What Coretax changes for mid-sized companies in Indonesia and how to prepare your tax team: PIC access, master data, a monthly rhythm, 30-day checklist.',
+                    'id' => 'Perbandingan rancang-bangun dan tender terpisah untuk pabrik dan gudang: alokasi risiko, jadwal, harga, dan kapan tender tradisional justru lebih tepat.',
+                    'en' => 'Design-build versus design-bid-build for factories and warehouses: risk allocation, schedule, price, and when a traditional tender is the better choice.',
                 ],
             ],
         ],
 
         // GANTI: artikel contoh; penulis adalah anggota tim fiktif dari team.php.
         [
-            'category' => 'regulasi',
-            'author' => 'Benedictus Tarigan',
+            'category' => 'teknik',
+            'author' => 'Dr. Ir. Larasati Wulandari, M.T.',
             'featured' => false,
-            'published_days_ago' => 19,
+            'published_days_ago' => 21,
             'title' => [
-                'id' => 'Menerima SP2DK? 7 langkah tenang agar tidak berujung pemeriksaan',
-                'en' => 'Received an SP2DK? Seven calm steps to keep it from becoming a tax audit',
+                'id' => 'Lantai gudang yang tidak retak: spesifikasi yang sering terlewat',
+                'en' => 'Warehouse floors that do not crack: the specification details people miss',
             ],
             'slug' => [
-                'id' => 'menerima-sp2dk-7-langkah-tenang',
-                'en' => 'received-an-sp2dk-seven-calm-steps',
+                'id' => 'lantai-gudang-tidak-retak-spesifikasi',
+                'en' => 'warehouse-floors-that-do-not-crack',
             ],
             'excerpt' => [
-                'id' => 'SP2DK bukan ketetapan pajak, tetapi cara Anda menanggapinya menentukan apakah urusan selesai atau berlanjut ke pemeriksaan. Tujuh langkah praktis dari mantan pemeriksa pajak.',
-                'en' => 'An SP2DK is not a tax assessment, but how you respond decides whether the matter closes or moves to an audit. Seven practical steps from a former tax auditor.',
+                'id' => 'Retak pada lantai gudang jarang disebabkan beton yang buruk. Penyebabnya biasanya detail kecil: tanah dasar, jarak sambungan, waktu potong gergaji, dan perawatan beton. Ini yang perlu tertulis di spesifikasi Anda.',
+                'en' => 'Cracked warehouse floors are rarely caused by bad concrete. The cause is usually a small detail: the subgrade, joint spacing, saw-cut timing or curing. Here is what your specification needs to say.',
             ],
             'body' => [
-                'id' => '<p>Surat Permintaan Penjelasan atas Data dan/atau Keterangan, atau SP2DK, termasuk surat DJP yang paling sering diterima perusahaan menengah. Banyak direktur keuangan membacanya sebagai tanda pemeriksaan sudah dimulai. Itu keliru. SP2DK adalah undangan untuk menjelaskan. Namun, tanggapan yang terburu-buru, tidak lengkap, atau defensif bisa mendorong Account Representative (AR) mengusulkan pemeriksaan.</p>'
-                    .'<p>Sebelum ikut mendirikan Saka, saya bertahun-tahun bekerja sebagai pemeriksa pajak. Dari sisi meja itu, pola yang sama terus berulang: perusahaan yang menjawab dengan data rapi dan penjelasan singkat jarang berlanjut ke tahap berikutnya. Berikut cara kami membantu klien sampai di sana.</p>'
-                    .'<h2>Apa sebenarnya SP2DK</h2>'
-                    .'<p>SP2DK diterbitkan ketika DJP memiliki data atau keterangan yang menunjukkan kemungkinan kewajiban perpajakan belum dipenuhi sepenuhnya. Data itu bisa berasal dari SPT Anda sendiri, faktur pajak lawan transaksi, bukti potong, data instansi lain, atau pertukaran informasi keuangan.</p>'
-                    .'<p>Secara status, SP2DK bukan ketetapan pajak. Belum ada pajak terutang yang ditetapkan, dan belum ada sanksi yang dijatuhkan. Hasil akhirnya biasanya salah satu dari empat kemungkinan:</p>'
+                'id' => '<p>Lantai adalah bagian gudang yang paling keras bekerja dan paling sering diremehkan. Ia menahan kaki rak setinggi 10 meter, roda forklift yang melintas ribuan kali sehari, dan palet yang dijatuhkan tanpa perasaan. Ketika lantai retak atau sambungannya gompal, biayanya bukan hanya perbaikan: roda forklift cepat aus, barang bergetar saat diangkut, dan sebagian area harus ditutup selama perbaikan.</p>'
+                    .'<p>Dari pengalaman kami membangun dan memperbaiki lantai gudang, sebagian besar masalah tidak bermula dari mutu beton. Masalah bermula dari spesifikasi yang terlalu singkat, misalnya hanya berbunyi "lantai beton K-350 tebal 15 cm dengan floor hardener". Berikut detail yang sebaiknya tertulis jelas sebelum lantai dicor.</p>'
+                    .'<h2>Mengapa lantai beton retak</h2>'
+                    .'<p>Beton menyusut saat mengering. Pelat lantai seluas lapangan sepak bola bisa memendek beberapa milimeter per beberapa meter panjangnya. Jika penyusutan itu ditahan, oleh gesekan dengan tanah dasar, oleh kolom, atau oleh pit yang menyatu dengan pelat, beton akan retak di titik terlemahnya. Tugas spesifikasi adalah menentukan di mana titik lemah itu berada, yaitu di sambungan yang direncanakan, bukan di tempat acak.</p>'
+                    .'<p>Penyebab kedua adalah beban yang melampaui daya dukung: kaki rak yang menekan pelat tipis, atau tanah dasar yang turun tidak seragam. Penyebab ketiga adalah pelengkungan tepi (curling), ketika permukaan atas mengering lebih cepat daripada bagian bawah sehingga tepi panel terangkat dan pecah saat dilindas forklift.</p>'
+                    .'<h2>1. Tanah dasar: fondasi dari fondasi</h2>'
+                    .'<p>Pelat setebal apa pun tidak akan bertahan di atas tanah dasar yang lemah atau tidak seragam. Spesifikasi perlu memuat:</p>'
                     .'<ul>'
-                    .'<li>penjelasan diterima dan permintaan dinyatakan selesai;</li>'
-                    .'<li>wajib pajak melakukan pembetulan SPT secara sukarela;</li>'
-                    .'<li>AR mengusulkan pemeriksaan;</li>'
-                    .'<li>dalam kasus tertentu, diusulkan pemeriksaan bukti permulaan.</li>'
+                    .'<li><strong>Daya dukung yang disyaratkan</strong>, misalnya nilai CBR minimum tanah dasar atau modulus reaksi tanah dari uji pelat beban, sesuai asumsi desain pelat.</li>'
+                    .'<li><strong>Pemadatan per lapis</strong>, umumnya tebal lapis 20 sampai 30 cm dengan kepadatan minimal 95% dari kepadatan kering maksimum hasil uji Proctor, diuji di lapangan pada setiap lapis.</li>'
+                    .'<li><strong>Lapis pondasi agregat</strong> dengan tebal dan gradasi tertentu, serta toleransi elevasi permukaannya. Lapis pondasi yang bergelombang membuat tebal pelat tidak seragam.</li>'
+                    .'<li><strong>Uji gilas (proof rolling)</strong> sebelum pengecoran untuk menemukan titik lunak yang lolos dari uji kepadatan.</li>'
                     .'</ul>'
-                    .'<p>Tujuan Anda jelas: berada di dua kemungkinan pertama, dengan biaya serendah mungkin.</p>'
-                    .'<h2>Pemicu SP2DK yang paling sering kami temui</h2>'
+                    .'<p>Lapisan plastik di bawah pelat juga perlu diputuskan dengan sadar. Ia mengurangi gesekan dan menahan uap air dari tanah, tetapi bisa memperbesar risiko pelengkungan tepi karena air pada beton hanya bisa menguap ke atas. Pilihannya bergantung pada jenis penutup lantai dan barang yang disimpan.</p>'
+                    .'<h2>2. Tebal dan campuran beton dihitung, bukan ditebak</h2>'
+                    .'<p>Tebal pelat harus dihitung dari beban nyata: beban kaki rak terberat beserta luas pelat dasarnya, beban roda forklift beserta jenis rodanya, dan beban merata di area tumpukan. Roda poliuretan yang keras pada forklift gudang modern memberi tekanan kontak jauh lebih tinggi daripada roda pneumatik, sehingga sambungan menjadi lebih rawan.</p>'
+                    .'<p>Untuk campuran beton, yang lebih penting daripada angka kekuatan adalah perilaku susut. Batasi rasio air-semen, gunakan agregat bergradasi baik, dan tetapkan slump yang cukup untuk pengerjaan. Satu aturan yang perlu ditegakkan di lapangan: tidak ada penambahan air ke truk molen tanpa persetujuan tertulis. Air tambahan memudahkan pengecoran hari itu dan memperbesar susut selama bertahun-tahun.</p>'
+                    .'<h2>3. Jarak sambungan dan waktu potong gergaji</h2>'
+                    .'<p>Inilah detail yang paling sering menentukan nasib lantai. Sambungan susut dibuat dengan memotong permukaan beton memakai gergaji, sehingga retak terjadi lurus di bawah potongan.</p>'
                     .'<ul>'
-                    .'<li>Selisih antara omzet di SPT Tahunan PPh Badan dan total penyerahan di SPT Masa PPN.</li>'
-                    .'<li>Pajak masukan yang dikreditkan dari pemasok yang tidak melaporkan fakturnya.</li>'
-                    .'<li>Biaya jasa yang tidak diikuti bukti potong PPh 23 atau PPh 26.</li>'
-                    .'<li>Pembayaran ke pihak afiliasi di luar negeri tanpa dokumentasi yang memadai.</li>'
-                    .'<li>Rasio laba atau margin yang jauh di bawah perusahaan sejenis.</li>'
-                    .'<li>Aset atau transaksi yang terlihat dari data pihak ketiga tetapi tidak tercermin di SPT.</li>'
+                    .'<li><strong>Jarak sambungan.</strong> Pedoman yang lazim dipakai adalah 24 sampai 36 kali tebal pelat untuk pelat tanpa serat, dengan batas atas sekitar 6 meter pada pelat tipikal gudang. Panel sebaiknya mendekati bujur sangkar, dengan perbandingan sisi panjang dan pendek tidak lebih dari 1,5.</li>'
+                    .'<li><strong>Kedalaman potongan.</strong> Umumnya seperempat sampai sepertiga tebal pelat untuk gergaji konvensional.</li>'
+                    .'<li><strong>Waktu potong.</strong> Potong secepat beton cukup keras agar tepi potongan tidak gompal, umumnya beberapa jam setelah finishing, bergantung suhu dan campuran. Gergaji khusus potong awal memungkinkan pemotongan lebih cepat. Terlambat beberapa jam saja, retak acak bisa sudah terbentuk lebih dulu.</li>'
+                    .'<li><strong>Sambungan isolasi</strong> di sekeliling kolom, pit, dan dinding, agar pelat bisa bergerak tanpa tertahan. Sudut masuk di sekitar kolom adalah tempat favorit retak diagonal.</li>'
                     .'</ul>'
-                    .'<p>Dengan Coretax, pencocokan data semacam ini makin cepat. Jumlah SP2DK yang diterima perusahaan belum tentu bertambah, tetapi jarak waktu antara transaksi dan pertanyaan cenderung makin pendek.</p>'
-                    .'<h2>Tujuh langkah menanggapi SP2DK</h2>'
-                    .'<h3>1. Catat tanggal dan tenggat sejak hari pertama</h3>'
-                    .'<p>Perhatikan tanggal surat dan jangka waktu tanggapan yang tercantum di dalamnya, umumnya 14 hari. Jika data yang diminta banyak, ajukan permohonan perpanjangan secara tertulis sebelum tenggat lewat. Diam adalah pilihan terburuk.</p>'
-                    .'<h3>2. Pahami persis apa yang ditanyakan</h3>'
-                    .'<p>Baca lampiran SP2DK baris demi baris. Pisahkan pertanyaan per jenis pajak dan per masa. Sering kali satu surat berisi beberapa temuan sekaligus dengan bobot yang sangat berbeda.</p>'
-                    .'<h3>3. Rekonsiliasi sebelum menjelaskan</h3>'
-                    .'<p>Susun rekonsiliasi antara data DJP dan pembukuan Anda. Untuk selisih omzet, misalnya, uraikan perbedaan karena uang muka, retur, penyerahan yang tidak terutang PPN, atau perbedaan waktu pengakuan. Angka yang bisa ditelusuri jauh lebih meyakinkan daripada narasi panjang.</p>'
-                    .'<h3>4. Kumpulkan bukti pendukung yang relevan saja</h3>'
-                    .'<p>Lampirkan kontrak, faktur, rekening koran, atau bukti potong yang langsung menjawab pertanyaan. Mengirim seluruh arsip justru membuka pertanyaan baru dan memperlambat penyelesaian.</p>'
-                    .'<h3>5. Tentukan posisi untuk setiap temuan</h3>'
-                    .'<p>Untuk setiap temuan, putuskan apakah Anda setuju, setuju sebagian, atau tidak setuju. Temuan yang memang benar lebih baik diselesaikan dengan pembetulan. Temuan yang keliru dijelaskan dengan dasar hukum dan bukti.</p>'
-                    .'<h3>6. Tanggapi secara tertulis, lalu siapkan pertemuan</h3>'
-                    .'<p>Kirim tanggapan tertulis yang ringkas, terstruktur per temuan, dan ditandatangani pihak yang berwenang. Jika AR mengundang Anda ke pertemuan atau melakukan kunjungan, hadirlah dengan orang yang memahami angka, bukan hanya yang memahami prosedur. Mintalah salinan berita acara dan pastikan isinya sesuai dengan pembicaraan.</p>'
-                    .'<h3>7. Dokumentasikan dan tindak lanjuti</h3>'
-                    .'<p>Simpan seluruh korespondensi, bukti kirim, dan berita acara dalam satu berkas. Tanyakan status secara sopan jika tidak ada kabar. Pelajari akar masalahnya agar pertanyaan yang sama tidak muncul tahun depan.</p>'
-                    .'<h2>Siapa yang sebaiknya terlibat</h2>'
-                    .'<p>SP2DK jarang bisa dijawab oleh tim pajak sendirian. Data yang diminta biasanya tersebar di beberapa fungsi, dan setiap fungsi punya tenggatnya masing-masing. Bentuk tim kecil dengan peran yang jelas:</p>'
+                    .'<h2>4. Dowel dan pelindung sambungan</h2>'
+                    .'<p>Di sambungan konstruksi, yaitu batas antara dua hari pengecoran, beban roda harus berpindah dari satu panel ke panel lain tanpa kejutan. Fungsi itu dijalankan dowel. Dowel bulat harus terpasang lurus dan sejajar, dengan satu sisi bebas bergerak. Dowel pelat lebih toleran terhadap gerakan menyamping dan sering lebih cocok untuk gudang. Di jalur forklift padat, pertimbangkan sambungan berpelindung baja yang menahan tepi beton dari benturan roda.</p>'
+                    .'<p>Isi sambungan dengan pengisi semi-kaku seperti epoksi atau poliurea, bukan sealant elastis, karena pengisi inilah yang menopang tepi beton saat roda melintas. Pengisian sebaiknya ditunda sampai sebagian besar susut terjadi, umumnya beberapa minggu sampai beberapa bulan, lalu diisi ulang bila perlu.</p>'
+                    .'<h2>5. Tulangan yang ada di tempat yang benar</h2>'
+                    .'<p>Wiremesh yang terinjak pekerja dan jatuh ke dasar pelat tidak bekerja sama sekali. Tetapkan posisi tulangan dan wajibkan kursi tulangan dengan jarak rapat. Sebagai alternatif, serat baja di dalam campuran beton dapat menggantikan sebagian tulangan dan memperbaiki ketahanan retak, tetapi desain dan jarak sambungannya harus disesuaikan. Pelat tanpa sambungan dengan jarak panel sangat lebar memungkinkan, tetapi memerlukan desain khusus dan pengendalian mutu yang lebih ketat.</p>'
+                    .'<h2>6. Floor hardener dan permukaan</h2>'
+                    .'<p>Floor hardener bertabur kering meningkatkan ketahanan aus permukaan. Ia tidak mencegah retak. Hardener ditaburkan saat beton masih plastis, setelah air permukaan (bleeding) hilang, dengan dosis sesuai rekomendasi pabrikan, umumnya beberapa kilogram per meter persegi. Finishing yang terlalu cepat mengunci air di bawah lapisan atas dan menyebabkan permukaan mengelupas. Untuk area dengan lalu lintas ringan, densifier cair bisa menjadi alternatif yang lebih ekonomis.</p>'
+                    .'<h2>7. Kerataan yang diukur, bukan dilihat</h2>'
+                    .'<p>Kerataan lantai menentukan seberapa tinggi rak bisa dipasang dan seberapa cepat forklift bisa bergerak. Untuk lalu lintas acak, kerataan lazim dinyatakan dengan angka F, yaitu FF untuk kerataan dan FL untuk kedataran, yang diukur dengan alat ukur setelah pengecoran. Untuk gudang dengan rak sangat tinggi dan lorong sempit, kerataan diukur khusus di jalur roda forklift dengan kriteria yang lebih ketat. Tetapkan angka target, metode ukur, dan waktu pengukuran di kontrak, idealnya dalam beberapa hari setelah pengecoran agar perbaikan masih mungkin. Laser screed membantu, tetapi tidak menggantikan pengukuran.</p>'
+                    .'<h2>8. Perawatan beton di iklim tropis</h2>'
+                    .'<p>Di Indonesia, matahari dan angin bisa menguapkan air dari permukaan beton dalam hitungan jam. Mulai perawatan segera setelah finishing dan pertahankan minimal 7 hari, dengan lembar plastik, geotekstil basah, atau senyawa perawatan yang kompatibel dengan hardener. Sedapat mungkin, cor lantai setelah atap dan dinding terpasang, sehingga beton terlindung dari panas langsung dan hujan. Pengecoran pada malam atau dini hari juga mengurangi retak susut plastis.</p>'
+                    .'<blockquote>Lantai gudang jarang retak karena betonnya buruk. Ia retak karena satu dari sepuluh detail kecil dibiarkan mengikuti kebiasaan.</blockquote>'
+                    .'<h2>Daftar periksa spesifikasi lantai gudang</h2>'
+                    .'<p>Sebelum menyetujui spesifikasi atau penawaran lantai, pastikan sepuluh hal ini tertulis:</p>'
+                    .'<ol>'
+                    .'<li>Beban desain: kaki rak, roda forklift, dan beban merata.</li>'
+                    .'<li>Daya dukung tanah dasar dan syarat pemadatan per lapis.</li>'
+                    .'<li>Tebal dan toleransi lapis pondasi agregat.</li>'
+                    .'<li>Tebal pelat, mutu beton, rasio air-semen maksimum, dan larangan menambah air.</li>'
+                    .'<li>Denah sambungan lengkap: jarak, kedalaman potong, dan sambungan isolasi.</li>'
+                    .'<li>Batas waktu potong gergaji setelah pengecoran.</li>'
+                    .'<li>Jenis dowel dan pelindung sambungan di jalur forklift.</li>'
+                    .'<li>Jenis dan dosis floor hardener.</li>'
+                    .'<li>Target kerataan, metode ukur, dan waktu pengukuran.</li>'
+                    .'<li>Metode dan durasi perawatan beton, serta jenis dan waktu pengisian sambungan.</li>'
+                    .'</ol>'
+                    .'<p>Daftar ini tidak membuat lantai bebas masalah selamanya, tetapi memindahkan risiko dari kebetulan ke perencanaan.</p>'
+                    .'<p>Sedang merencanakan gudang baru atau memperbaiki lantai yang sudah retak? Tim teknik kami bisa meninjau spesifikasi dan gambar lantai Anda sebelum pengecoran. <a href="/kontak">Jadwalkan konsultasi teknis 30 menit</a>.</p>',
+                'en' => '<p>The floor is the hardest-working part of a warehouse and the most underestimated. It carries rack legs ten metres tall, forklift wheels that pass thousands of times a day, and pallets dropped without ceremony. When a floor cracks or its joints spall, the cost goes beyond repair: forklift wheels wear faster, loads shake in transit, and areas have to be closed off while the work is done.</p>'
+                    .'<p>In our experience building and repairing warehouse floors, most problems do not start with concrete quality. They start with a specification that says too little, often no more than "350-grade concrete floor, 150 mm thick, with floor hardener". These are the details that should be written down clearly before the floor is poured.</p>'
+                    .'<h2>Why concrete floors crack</h2>'
+                    .'<p>Concrete shrinks as it dries. A slab the size of a football pitch can shorten by several millimetres over every few metres of its length. If that shrinkage is restrained, by friction with the subgrade, by columns or by a pit cast into the slab, the concrete cracks at its weakest point. The job of a specification is to decide where that weak point is: at a planned joint, not somewhere random.</p>'
+                    .'<p>The second cause is load beyond capacity: rack legs punching into a slab that is too thin, or a subgrade that settles unevenly. The third is curling, when the top surface dries faster than the underside, so panel edges lift and then break under forklift traffic.</p>'
+                    .'<h2>1. Subgrade: the foundation under the foundation</h2>'
+                    .'<p>No slab, however thick, will last on a weak or uneven subgrade. The specification should cover:</p>'
                     .'<ul>'
-                    .'<li><strong>Direktur keuangan</strong> sebagai pengambil keputusan atas posisi setiap temuan dan penandatangan tanggapan.</li>'
-                    .'<li><strong>Tax manager</strong> sebagai koordinator, penyusun rekonsiliasi, dan satu-satunya pintu komunikasi dengan AR.</li>'
-                    .'<li><strong>Akuntansi, penjualan, atau pengadaan</strong> sebagai penyedia data dan dokumen sumber sesuai temuan.</li>'
-                    .'<li><strong>Konsultan atau kuasa</strong> untuk menguji argumen, terutama jika temuan menyentuh transfer pricing atau nilai yang material.</li>'
+                    .'<li><strong>Required bearing capacity</strong>, such as a minimum subgrade CBR or a modulus of subgrade reaction from a plate load test, matching the assumptions in the slab design.</li>'
+                    .'<li><strong>Compaction in layers</strong>, typically 200 to 300 mm per layer compacted to at least 95% of maximum dry density from a Proctor test, with field testing on every layer.</li>'
+                    .'<li><strong>A granular sub-base</strong> of defined thickness and grading, with a surface level tolerance. An uneven sub-base means an uneven slab thickness.</li>'
+                    .'<li><strong>Proof rolling</strong> before the pour, to find soft spots that density tests missed.</li>'
                     .'</ul>'
-                    .'<p>Satu pintu komunikasi mencegah penjelasan yang saling bertentangan, masalah yang paling sering memperpanjang proses.</p>'
-                    .'<h2>Kapan sebaiknya melakukan pembetulan SPT</h2>'
-                    .'<p>Pembetulan bukan pengakuan kalah. Ini keputusan bisnis. Pembetulan sukarela pada tahap SP2DK umumnya menimbulkan sanksi administrasi yang lebih ringan daripada ketetapan hasil pemeriksaan, dan menutup temuan dengan cepat.</p>'
-                    .'<p>Pertimbangkan pembetulan jika:</p>'
+                    .'<p>A polythene membrane under the slab is a decision to make deliberately. It reduces friction and blocks ground moisture, but it can increase curling because water in the concrete can only escape upwards. The right choice depends on the floor finish and what you will store.</p>'
+                    .'<h2>2. Slab thickness and mix are calculated, not guessed</h2>'
+                    .'<p>Slab thickness should be calculated from real loads: the heaviest rack leg load and its base plate size, forklift wheel loads and wheel type, and distributed loads in block-stacking areas. The hard polyurethane wheels on modern warehouse forklifts apply far higher contact pressure than pneumatic tyres, which makes joints more vulnerable.</p>'
+                    .'<p>For the mix, shrinkage behaviour matters more than the strength figure. Limit the water-cement ratio, use well-graded aggregate and set a slump that is workable but no wetter. One rule must be enforced on site: no water is added to the mixer truck without written approval. Extra water makes the pour easier on the day and the shrinkage worse for years.</p>'
+                    .'<h2>3. Joint spacing and saw-cut timing</h2>'
+                    .'<p>This is the detail that most often decides a floor\'s fate. Contraction joints are made by saw-cutting the surface, so the slab cracks neatly beneath the cut.</p>'
                     .'<ul>'
-                    .'<li>temuan didukung data yang jelas dan Anda tidak memiliki bukti sebaliknya;</li>'
-                    .'<li>nilai pajaknya kecil dibanding biaya waktu dan risiko pemeriksaan;</li>'
-                    .'<li>temuan bersifat teknis, misalnya salah kode atau salah masa.</li>'
+                    .'<li><strong>Joint spacing.</strong> A common guideline is 24 to 36 times the slab thickness for slabs without fibre, with an upper limit of around 6 metres for typical warehouse slabs. Panels should be close to square, with the long side no more than 1.5 times the short side.</li>'
+                    .'<li><strong>Cut depth.</strong> Usually a quarter to a third of the slab thickness with conventional saws.</li>'
+                    .'<li><strong>Cut timing.</strong> Cut as soon as the concrete is hard enough for the edges not to ravel, typically a few hours after finishing, depending on temperature and mix. Early-entry saws allow even earlier cutting. Leave it a few hours too long and random cracks may already have formed.</li>'
+                    .'<li><strong>Isolation joints</strong> around columns, pits and walls, so the slab can move without restraint. Re-entrant corners around columns are a favourite spot for diagonal cracks.</li>'
                     .'</ul>'
-                    .'<p>Sebaliknya, jangan membetulkan SPT hanya agar urusan cepat selesai jika posisi Anda kuat. Pembetulan yang tidak perlu bisa menjadi preseden untuk tahun-tahun berikutnya.</p>'
-                    .'<h2>Hal-hal yang sebaiknya tidak dilakukan</h2>'
-                    .'<ul>'
-                    .'<li>Mengabaikan surat atau menunggu sampai tenggat hampir habis.</li>'
-                    .'<li>Menjawab dengan nada defensif atau menyalahkan sistem.</li>'
-                    .'<li>Memberikan penjelasan lisan yang berbeda dengan tanggapan tertulis.</li>'
-                    .'<li>Menyerahkan dokumen yang tidak diminta dan belum ditinjau.</li>'
-                    .'<li>Menyerahkan seluruh urusan kepada staf junior tanpa pengawasan.</li>'
-                    .'</ul>'
-                    .'<blockquote>Dari sisi pemeriksa, tanggapan yang rapi dan konsisten adalah sinyal bahwa perusahaan memiliki pengendalian yang baik. Sinyal itu sering lebih menentukan daripada besarnya angka.</blockquote>'
-                    .'<h2>Setelah SP2DK selesai</h2>'
-                    .'<p>Penyelesaian SP2DK adalah kesempatan untuk memperbaiki proses. Kami biasanya menutup setiap pendampingan dengan tiga hal: catatan akar masalah, perbaikan rekonsiliasi bulanan, dan daftar risiko serupa di jenis pajak lain. Perusahaan yang melakukan ini jarang menerima pertanyaan yang sama dua kali.</p>'
-                    .'<p>Jika SP2DK tetap berlanjut ke pemeriksaan, pekerjaan yang sudah Anda siapkan tidak sia-sia. Rekonsiliasi, bukti, dan posisi per temuan menjadi fondasi pembelaan di tahap pemeriksaan, keberatan, hingga banding.</p>'
-                    .'<p>Baru menerima SP2DK? Kirimkan salinannya kepada kami. Dalam 1×24 jam kerja, partner kami memberi penilaian awal atas risiko dan langkah yang perlu diambil. <a href="/kontak">Jadwalkan konsultasi 30 menit</a>.</p>',
-                'en' => '<p>An SP2DK, a formal request for an explanation of data or information, is one of the letters mid-sized companies most often receive from the Directorate General of Taxes (DGT). Many finance directors read it as a sign that a tax audit has already begun. It has not. An SP2DK is an invitation to explain. Even so, a rushed, incomplete or defensive reply can push the Account Representative (AR) to recommend an audit.</p>'
-                    .'<p>Before co-founding Saka, I spent years working as a tax auditor. From that side of the table, the same pattern repeated itself: companies that replied with clean data and a short, clear explanation rarely went any further. This is how we help clients get there.</p>'
-                    .'<h2>What an SP2DK actually is</h2>'
-                    .'<p>The DGT issues an SP2DK when it holds data or information suggesting that a tax obligation may not have been met in full. That data can come from your own returns, your counterparties\' tax invoices, withholding slips, other government agencies or the exchange of financial information.</p>'
-                    .'<p>In status terms, an SP2DK is not a tax assessment. No tax has been assessed and no penalty imposed. The outcome is usually one of four things:</p>'
-                    .'<ul>'
-                    .'<li>the explanation is accepted and the request is closed;</li>'
-                    .'<li>the taxpayer voluntarily amends the return;</li>'
-                    .'<li>the AR recommends a tax audit;</li>'
-                    .'<li>in certain cases, a preliminary criminal investigation is proposed.</li>'
-                    .'</ul>'
-                    .'<p>Your objective is clear: land in one of the first two outcomes, at the lowest possible cost.</p>'
-                    .'<h2>The triggers we see most often</h2>'
-                    .'<ul>'
-                    .'<li>A gap between turnover in the annual corporate income tax return and total deliveries in the monthly VAT returns.</li>'
-                    .'<li>Input VAT credited on invoices from suppliers who never reported them.</li>'
-                    .'<li>Service fees paid without the corresponding Article 23 or Article 26 withholding slips.</li>'
-                    .'<li>Payments to overseas affiliates without adequate documentation.</li>'
-                    .'<li>Profit ratios or margins well below those of comparable businesses.</li>'
-                    .'<li>Assets or transactions visible in third-party data but missing from the return.</li>'
-                    .'</ul>'
-                    .'<p>With Coretax, this kind of data matching happens faster. Companies are not necessarily receiving more SP2DKs, but the gap between a transaction and the question about it is getting shorter.</p>'
-                    .'<h2>Seven steps to respond</h2>'
-                    .'<h3>1. Log the dates and the deadline on day one</h3>'
-                    .'<p>Note the date of the letter and the response period stated in it, usually 14 days. If a lot of data is requested, apply in writing for an extension before the deadline passes. Silence is the worst option.</p>'
-                    .'<h3>2. Understand exactly what is being asked</h3>'
-                    .'<p>Read the SP2DK attachment line by line. Separate the questions by tax type and by period. A single letter often contains several findings of very different weight.</p>'
-                    .'<h3>3. Reconcile before you explain</h3>'
-                    .'<p>Build a reconciliation between the DGT\'s data and your books. For a turnover gap, for example, break the difference down into advance payments, returns, deliveries not subject to VAT and timing differences in revenue recognition. Figures that can be traced are far more persuasive than long narratives.</p>'
-                    .'<h3>4. Gather only the evidence that matters</h3>'
-                    .'<p>Attach the contracts, invoices, bank statements or withholding slips that answer the question directly. Sending your entire archive only invites new questions and slows everything down.</p>'
-                    .'<h3>5. Take a position on each finding</h3>'
-                    .'<p>For every finding, decide whether you agree, partly agree or disagree. Findings that are correct are best resolved through an amended return. Findings that are wrong should be answered with the legal basis and supporting evidence.</p>'
-                    .'<h3>6. Reply in writing, then prepare for the meeting</h3>'
-                    .'<p>Send a concise written response, structured finding by finding and signed by an authorised officer. If the AR invites you to a meeting or makes a site visit, bring people who understand the numbers, not just the procedure. Ask for a copy of the minutes and make sure they reflect what was actually said.</p>'
-                    .'<h3>7. Document everything and follow up</h3>'
-                    .'<p>Keep all correspondence, proof of delivery and meeting minutes in a single file. If you hear nothing, follow up politely on the status. Then find the root cause so that the same question does not come back next year.</p>'
-                    .'<h2>Who should be involved</h2>'
-                    .'<p>An SP2DK can rarely be answered by the tax team alone. The data requested is usually spread across several functions, each with its own deadlines. Form a small team with clear roles:</p>'
-                    .'<ul>'
-                    .'<li><strong>The finance director</strong>, who decides the position on each finding and signs the response.</li>'
-                    .'<li><strong>The tax manager</strong>, who coordinates, builds the reconciliations and acts as the single point of contact with the AR.</li>'
-                    .'<li><strong>Accounting, sales or procurement</strong>, who supply the source data and documents for each finding.</li>'
-                    .'<li><strong>An adviser or authorised proxy</strong>, to stress-test the arguments, especially where findings touch transfer pricing or material amounts.</li>'
-                    .'</ul>'
-                    .'<p>A single point of contact prevents contradictory explanations, the problem that most often drags the process out.</p>'
-                    .'<h2>When an amended return makes sense</h2>'
-                    .'<p>Amending a return is not an admission of defeat. It is a business decision. A voluntary amendment at the SP2DK stage generally attracts lighter administrative penalties than an assessment issued after an audit, and it closes the finding quickly.</p>'
-                    .'<p>Consider amending when:</p>'
-                    .'<ul>'
-                    .'<li>the finding is supported by clear data and you have no evidence to the contrary;</li>'
-                    .'<li>the tax at stake is small compared with the time and risk of an audit;</li>'
-                    .'<li>the finding is technical, such as a wrong code or the wrong period.</li>'
-                    .'</ul>'
-                    .'<p>On the other hand, do not amend simply to make the matter go away if your position is strong. An unnecessary amendment can set a precedent for the years that follow.</p>'
-                    .'<h2>What not to do</h2>'
-                    .'<ul>'
-                    .'<li>Ignore the letter, or wait until the deadline is almost up.</li>'
-                    .'<li>Reply defensively or blame the system.</li>'
-                    .'<li>Give a verbal explanation that differs from your written response.</li>'
-                    .'<li>Hand over documents that were not requested and have not been reviewed.</li>'
-                    .'<li>Leave the whole matter to junior staff without supervision.</li>'
-                    .'</ul>'
-                    .'<blockquote>From an auditor\'s seat, a tidy and consistent response signals that a company has good controls. That signal often matters more than the size of the numbers.</blockquote>'
-                    .'<h2>After the SP2DK is closed</h2>'
-                    .'<p>Closing an SP2DK is a chance to fix the underlying process. We usually end every engagement with three things: a root-cause note, improvements to the monthly reconciliation, and a list of similar risks across other tax types. Companies that do this rarely receive the same question twice.</p>'
-                    .'<p>If the SP2DK does move to an audit, the work you have done is not wasted. Your reconciliations, evidence and position on each finding become the foundation of your defence through the audit, objection and, if needed, appeal stages.</p>'
-                    .'<p>Just received an SP2DK? Send us a copy. Within one working day, one of our partners will give you an initial view of the risk and the steps to take. <a href="/en/contact">Book a 30-minute consultation</a>.</p>',
+                    .'<h2>4. Dowels and joint protection</h2>'
+                    .'<p>At construction joints, where one day\'s pour meets the next, wheel loads must pass from one panel to the next without a jolt. Dowels do that job. Round dowels must be installed straight and parallel, with one side free to slide. Plate dowels tolerate sideways movement better and often suit warehouses. On busy forklift routes, consider steel-armoured joints that protect the concrete edges from wheel impact.</p>'
+                    .'<p>Fill joints with a semi-rigid filler such as epoxy or polyurea, not an elastic sealant, because the filler is what supports the concrete edge as wheels cross. Filling should wait until most of the shrinkage has taken place, usually several weeks to a few months, with a top-up later if needed.</p>'
+                    .'<h2>5. Reinforcement that stays where it belongs</h2>'
+                    .'<p>Mesh that is trodden down to the bottom of the slab does nothing. Specify its position and require bar chairs at close spacing. Alternatively, steel fibres in the mix can replace some conventional reinforcement and improve crack resistance, but slab design and joint spacing must be adjusted to suit. Jointless or large-panel slabs are possible, but they need specific design and tighter quality control.</p>'
+                    .'<h2>6. Floor hardener and surface finish</h2>'
+                    .'<p>A dry-shake floor hardener improves surface abrasion resistance. It does not prevent cracking. It is broadcast while the concrete is still plastic, after the bleed water has gone, at the dosage the manufacturer recommends, typically a few kilograms per square metre. Finishing too early traps water beneath the surface and leads to delamination. For lighter traffic areas, a liquid densifier can be a more economical alternative.</p>'
+                    .'<h2>7. Flatness that is measured, not eyeballed</h2>'
+                    .'<p>Floor flatness decides how high racking can go and how fast forklifts can travel. For random traffic, flatness is usually expressed with F-numbers, FF for flatness and FL for levelness, measured with survey equipment after the pour. For very high-bay warehouses with narrow aisles, flatness is measured along the forklift wheel tracks against stricter criteria. Write the target numbers, the measurement method and the timing into the contract, ideally within a few days of the pour while correction is still possible. A laser screed helps, but it does not replace measurement.</p>'
+                    .'<h2>8. Curing in a tropical climate</h2>'
+                    .'<p>In Indonesia, sun and wind can pull water out of a concrete surface within hours. Start curing immediately after finishing and keep it going for at least seven days, using polythene sheets, wet geotextile or a curing compound compatible with the hardener. Wherever possible, pour the floor after the roof and walls are up, so the concrete is shielded from direct heat and rain. Pouring at night or early morning also reduces plastic shrinkage cracking.</p>'
+                    .'<blockquote>Warehouse floors rarely crack because the concrete is bad. They crack because one of ten small details was left to habit.</blockquote>'
+                    .'<h2>A warehouse floor specification checklist</h2>'
+                    .'<p>Before you approve a floor specification or quotation, make sure these ten items are written down:</p>'
+                    .'<ol>'
+                    .'<li>Design loads: rack legs, forklift wheels and distributed loads.</li>'
+                    .'<li>Subgrade bearing capacity and layer-by-layer compaction requirements.</li>'
+                    .'<li>Sub-base thickness and tolerance.</li>'
+                    .'<li>Slab thickness, concrete grade, maximum water-cement ratio and a ban on added water.</li>'
+                    .'<li>A full joint layout: spacing, cut depth and isolation joints.</li>'
+                    .'<li>A time limit for saw-cutting after the pour.</li>'
+                    .'<li>Dowel type and joint protection on forklift routes.</li>'
+                    .'<li>Floor hardener type and dosage.</li>'
+                    .'<li>Flatness targets, measurement method and timing.</li>'
+                    .'<li>Curing method and duration, plus joint filler type and filling time.</li>'
+                    .'</ol>'
+                    .'<p>This list will not make a floor trouble-free forever, but it moves the risk from chance to planning.</p>'
+                    .'<p>Planning a new warehouse or dealing with a floor that has already cracked? Our engineering team can review your floor specification and drawings before the pour. <a href="/en/contact">Book a 30-minute technical consultation</a>.</p>',
             ],
             'seo' => [
                 'title' => [
-                    'id' => 'Menerima SP2DK? 7 Langkah Menanggapinya | Saka',
-                    'en' => 'Received an SP2DK? Seven Steps to Respond | Saka',
+                    'id' => 'Spesifikasi Lantai Gudang agar Tidak Retak | Rangka',
+                    'en' => 'Warehouse Floor Specification to Prevent Cracks | Rangka',
                 ],
                 'description' => [
-                    'id' => 'SP2DK bukan ketetapan pajak. Tujuh langkah praktis dari mantan pemeriksa pajak agar tanggapan Anda menutup permintaan, bukan membuka pemeriksaan.',
-                    'en' => 'An SP2DK is not a tax assessment. Seven practical steps from a former tax auditor to make sure your response closes the request rather than opening an audit.',
+                    'id' => 'Tanah dasar, jarak sambungan, waktu potong gergaji, dowel, floor hardener, kerataan FF/FL, dan perawatan beton: detail spesifikasi lantai gudang yang sering terlewat.',
+                    'en' => 'Subgrade, joint spacing, saw-cut timing, dowels, floor hardener, FF/FL flatness and curing: the warehouse floor specification details that are often missed.',
                 ],
             ],
         ],
 
         // GANTI: artikel contoh; penulis adalah anggota tim fiktif dari team.php.
         [
-            'category' => 'strategi',
-            'author' => 'Ayu Laksmi Pradnyani',
+            'category' => 'k3',
+            'author' => 'Nadia Prameswari, S.K.M., M.K.K.K.',
             'featured' => false,
-            'published_days_ago' => 40,
+            'published_days_ago' => 38,
             'title' => [
-                'id' => 'Dokumentasi transfer pricing untuk grup usaha menengah: kapan wajib dan bagaimana menyusunnya',
-                'en' => 'Transfer pricing documentation for mid-sized groups: when it is required and how to prepare it',
+                'id' => 'Nol kecelakaan bukan slogan: tujuh kebiasaan K3 di proyek kami',
+                'en' => 'Zero harm is not a slogan: seven safety habits on our sites',
             ],
             'slug' => [
-                'id' => 'dokumentasi-transfer-pricing-grup-usaha-menengah',
-                'en' => 'transfer-pricing-documentation-mid-sized-groups',
+                'id' => 'tujuh-kebiasaan-k3-di-proyek',
+                'en' => 'seven-safety-habits-on-our-sites',
             ],
             'excerpt' => [
-                'id' => 'Grup usaha menengah makin sering diminta menunjukkan Master File dan Local File. Kenali pemicu kewajibannya, isi minimalnya, dan cara menyusunnya tanpa membebani tim.',
-                'en' => 'Mid-sized groups are increasingly asked to produce a Master File and Local File. Learn what triggers the obligation, what they must contain and how to prepare them efficiently.',
+                'id' => 'Spanduk K3 tidak mencegah orang jatuh. Kebiasaan harianlah yang melakukannya. Tujuh praktik yang kami jalankan di setiap proyek, dan pertanyaan yang bisa Anda ajukan kepada kontraktor mana pun.',
+                'en' => 'Safety banners do not stop people falling. Daily habits do. Here are the seven practices we run on every site, and the questions you can put to any contractor.',
             ],
             'body' => [
-                'id' => '<p>Transfer pricing dulu dianggap urusan perusahaan multinasional besar. Kenyataannya, banyak grup usaha keluarga yang memiliki pabrik, distributor, dan perusahaan jasa dalam satu kepemilikan sudah masuk radar. Setiap kali ada penjualan barang antarentitas, biaya manajemen, sewa aset, atau pinjaman pemegang saham, ada harga yang ditetapkan. DJP berhak menguji apakah harga itu wajar.</p>'
-                    .'<p>Dokumentasi transfer pricing adalah cara Anda menunjukkan bahwa harga tersebut sesuai dengan prinsip kewajaran dan kelaziman usaha (<em>arm\'s length principle</em>). Tanpa dokumen yang memadai, pemeriksa dapat menentukan harga wajar menurut analisisnya sendiri, dan beban untuk membantahnya ada di pihak Anda.</p>'
-                    .'<h2>Mengapa grup menengah tidak bisa lagi menunda</h2>'
-                    .'<p>Ada tiga alasan. Pertama, transaksi afiliasi kini lebih mudah dipetakan melalui lampiran SPT Tahunan dan data administrasi DJP yang makin terintegrasi. Kedua, koreksi transfer pricing termasuk sengketa bernilai besar karena langsung menambah penghasilan kena pajak, dan dapat diikuti penyesuaian lanjutan atas pihak yang menerima manfaat. Ketiga, investor dan bank makin sering meminta bukti bahwa kebijakan harga intragrup dapat dipertanggungjawabkan.</p>'
-                    .'<p>Bagi grup yang sedang menyiapkan masuknya investor, dokumentasi yang kuat juga mempercepat <em>due diligence</em> dan mengurangi potongan valuasi akibat risiko pajak yang tidak terukur.</p>'
-                    .'<h2>Tiga lapis dokumentasi</h2>'
-                    .'<p>Indonesia menerapkan pendekatan tiga lapis yang sejalan dengan standar OECD/G20 BEPS Action 13.</p>'
-                    .'<h3>Master File</h3>'
-                    .'<p>Gambaran grup secara keseluruhan: struktur kepemilikan, kegiatan usaha, aset tak berwujud, kebijakan pendanaan intragrup, laporan keuangan konsolidasi, serta kebijakan transfer pricing grup.</p>'
-                    .'<h3>Local File</h3>'
-                    .'<p>Fokus pada entitas Indonesia: profil usaha, rincian transaksi afiliasi, analisis fungsi, aset, dan risiko, pemilihan metode, data pembanding, dan kesimpulan kewajaran. Inilah dokumen yang paling sering diuji pemeriksa.</p>'
-                    .'<h3>Laporan per negara (CbCR)</h3>'
-                    .'<p>Alokasi pendapatan, laba, pajak, dan aktivitas usaha per yurisdiksi. Kewajiban ini hanya berlaku bagi grup yang peredaran bruto konsolidasinya melampaui batas tertentu yang sangat tinggi, sehingga sebagian besar grup menengah domestik tidak terkena. Namun, anak usaha dari grup multinasional besar tetap perlu memastikan posisinya, termasuk kewajiban notifikasi.</p>'
-                    .'<h2>Kapan Anda wajib menyusunnya</h2>'
-                    .'<p>Kewajiban menyelenggarakan Master File dan Local File dipicu oleh kombinasi ukuran usaha dan transaksi afiliasi. Secara garis besar, periksa apakah:</p>'
+                'id' => '<p>Hampir setiap proyek konstruksi memasang spanduk "Utamakan Keselamatan" di gerbangnya. Spanduk itu tidak salah, tetapi tidak pernah mencegah seorang pekerja jatuh dari perancah. Yang mencegahnya adalah rangkaian kebiasaan kecil yang dijalankan setiap hari, bahkan saat jadwal sedang tertekan dan pemilik proyek menelepon menanyakan progres.</p>'
+                    .'<p>Bagi pemilik proyek, K3 bukan hanya urusan kontraktor. Kecelakaan serius di lokasi Anda bisa menghentikan pekerjaan berminggu-minggu, memicu pemeriksaan pihak berwenang, dan meninggalkan beban moral yang tidak bisa dihitung. Berikut tujuh kebiasaan yang kami jalankan di setiap proyek Rangka, beserta alasannya.</p>'
+                    .'<h2>1. Analisis keselamatan sebelum pekerjaan, disusun bersama mandor</h2>'
+                    .'<p>Setiap pekerjaan berisiko diawali Analisis Keselamatan Pekerjaan (Job Safety Analysis, JSA): pekerjaan dipecah menjadi langkah, bahaya di tiap langkah diidentifikasi, lalu pengendaliannya ditetapkan. Kuncinya adalah siapa yang menyusun. JSA yang ditulis petugas K3 di kantor sering tampak rapi tetapi tidak menggambarkan cara kerja sebenarnya. Di proyek kami, JSA disusun di lapangan bersama mandor dan pekerja yang akan melakukannya, lalu ditinjau ulang setiap kali metode kerja berubah.</p>'
+                    .'<h2>2. Izin kerja untuk pekerjaan berbahaya</h2>'
+                    .'<p>Pekerjaan tertentu tidak boleh dimulai tanpa izin kerja tertulis: bekerja di ketinggian, pekerjaan panas seperti pengelasan dan pemotongan di dekat bahan mudah terbakar, masuk ruang terbatas seperti tangki dan pit, pekerjaan listrik yang memerlukan isolasi energi, serta galian dalam. Izin memuat siapa yang bekerja, di mana, sampai jam berapa, dan pengendalian apa yang sudah diperiksa, misalnya uji gas sebelum masuk ruang terbatas atau penguncian panel listrik. Izin ditutup di akhir giliran kerja, dan area diperiksa sebelum ditinggalkan.</p>'
+                    .'<h2>3. Toolbox meeting setiap pagi, dengan topik dari kemarin</h2>'
+                    .'<p>Setiap regu memulai hari dengan rapat singkat 10 sampai 15 menit di lokasi kerja. Topiknya bukan materi umum yang dibaca ulang, melainkan hal nyata: temuan inspeksi kemarin, nyaris celaka yang dilaporkan, perubahan kondisi lokasi, atau pekerjaan berisiko yang akan dimulai hari itu. Kehadiran dicatat, dan pekerja didorong bertanya. Regu yang diam selama toolbox meeting biasanya bukan regu yang paling paham, melainkan yang paling sungkan.</p>'
+                    .'<h2>4. Kerja di ketinggian tanpa kompromi</h2>'
+                    .'<p>Jatuh dari ketinggian adalah penyebab kecelakaan fatal yang paling sering di proyek bangunan. Aturan kami sederhana dan tidak bisa ditawar:</p>'
                     .'<ul>'
-                    .'<li>peredaran bruto tahun pajak sebelumnya melampaui batas yang ditetapkan;</li>'
-                    .'<li>nilai transaksi afiliasi, baik barang berwujud maupun jasa, bunga, royalti, dan transaksi lain, melampaui batas tertentu;</li>'
-                    .'<li>terdapat transaksi dengan pihak afiliasi di yurisdiksi yang tarif pajaknya lebih rendah daripada Indonesia.</li>'
+                    .'<li>Perancah dipasang dan diperiksa oleh orang yang kompeten, lalu diberi label: hijau boleh dipakai, merah dilarang. Perancah diperiksa ulang setiap hari dan setelah hujan deras atau angin kencang.</li>'
+                    .'<li>Pekerja di atas ketinggian tertentu memakai full body harness dengan lanyard ganda, sehingga selalu ada satu kait yang terpasang saat berpindah titik.</li>'
+                    .'<li>Tali jangkar (lifeline) dan jaring pengaman dipasang sebelum pemasangan rangka atap dan penutup atap dimulai.</li>'
+                    .'<li>Setiap lubang di lantai ditutup dengan penutup yang kuat menahan beban dan ditandai, bukan hanya dipasangi pita peringatan.</li>'
                     .'</ul>'
-                    .'<p>Satu kriteria saja cukup untuk memicu kewajiban. Karena batasnya dapat berubah, kami menyarankan pengecekan setiap tahun berdasarkan angka final laporan keuangan, bukan perkiraan. Perlu diingat juga: walaupun tidak wajib menyusun dokumentasi, setiap transaksi afiliasi tetap harus memenuhi prinsip kewajaran.</p>'
-                    .'<p>Dari sisi waktu, dokumen harus sudah tersedia paling lambat empat bulan setelah tahun pajak berakhir, ikhtisarnya dilampirkan pada SPT Tahunan PPh Badan, dan dokumen lengkap diserahkan dalam waktu singkat setelah diminta DJP. Menyusun dokumen setelah surat permintaan datang hampir selalu menghasilkan kualitas yang lebih rendah.</p>'
-                    .'<h2>Menyusun Local File langkah demi langkah</h2>'
-                    .'<ol>'
-                    .'<li><strong>Petakan transaksi afiliasi.</strong> Daftar semua transaksi, nilai, pihak lawan, dan dasar kontraknya. Cocokkan dengan buku besar, bukan hanya dengan ingatan manajemen.</li>'
-                    .'<li><strong>Wawancarai pemilik proses.</strong> Analisis fungsi, aset, dan risiko (FAR) memerlukan cerita nyata: siapa memutuskan harga, siapa menanggung risiko persediaan, siapa mengelola pelanggan.</li>'
-                    .'<li><strong>Karakterisasi entitas.</strong> Tentukan apakah entitas Anda manufaktur penuh, manufaktur kontrak, distributor dengan risiko terbatas, atau penyedia jasa. Karakterisasi menentukan tingkat laba yang wajar.</li>'
-                    .'<li><strong>Pilih metode yang paling tepat.</strong> Pertimbangkan metode perbandingan harga antarpihak independen (CUP), harga penjualan kembali, biaya-plus, pembagian laba, atau metode laba bersih transaksional (TNMM), sesuai ketersediaan data.</li>'
-                    .'<li><strong>Lakukan analisis pembanding.</strong> Cari pembanding independen yang relevan, dokumentasikan kriteria seleksi dan alasan penolakan, lalu hitung rentang kewajaran.</li>'
-                    .'<li><strong>Siapkan data keuangan tersegmentasi.</strong> Jika entitas melakukan transaksi afiliasi dan independen sekaligus, pisahkan laba per segmen dengan dasar alokasi yang dapat dijelaskan.</li>'
-                    .'<li><strong>Tulis kesimpulan yang dapat dibela.</strong> Hubungkan fakta, analisis, dan angka dalam argumen yang konsisten dengan kontrak dan praktik sehari-hari.</li>'
-                    .'</ol>'
-                    .'<h2>Transaksi yang paling sering dipersoalkan</h2>'
-                    .'<h3>Jasa intragrup dan biaya manajemen</h3>'
-                    .'<p>Pemeriksa akan menanyakan apakah jasa benar-benar diterima dan memberi manfaat. Siapkan bukti konkret: laporan, notulen, korespondensi, dan daftar personel yang terlibat. Kontrak saja tidak cukup.</p>'
-                    .'<h3>Royalti dan penggunaan merek</h3>'
-                    .'<p>Pembayaran royalti kepada pemilik merek dalam grup harus didukung analisis tentang siapa yang mengembangkan dan memelihara nilai merek, serta manfaat ekonomis yang diterima pembayar.</p>'
-                    .'<h3>Pinjaman pemegang saham dan afiliasi</h3>'
-                    .'<p>Selain tingkat bunga yang wajar, perhatikan ketentuan perbandingan utang dan modal, kemampuan membayar kembali, dan apakah pinjaman tersebut memang berkarakter utang, bukan modal terselubung.</p>'
-                    .'<h2>Kesalahan yang membuat dokumentasi lemah</h2>'
+                    .'<h2>5. Rencana pengangkatan untuk setiap angkatan kritis</h2>'
+                    .'<p>Pemasangan rangka baja, panel beton pracetak, dan peralatan MEP berat melibatkan crane. Untuk setiap angkatan kritis, misalnya beban yang mendekati batas kapasitas crane, angkatan dengan dua crane, atau angkatan di atas area yang beroperasi, kami menyusun rencana pengangkatan tertulis. Isinya mencakup berat beban dan alat bantu angkat, radius dan konfigurasi crane, daya dukung tanah di bawah kaki outrigger beserta alas penyebar beban, titik ikat, batas kecepatan angin, area steril di bawah beban, serta nama operator, rigger, dan juru isyarat yang bersertifikat. Rencana ini dibahas dengan semua yang terlibat sebelum beban pertama terangkat.</p>'
+                    .'<h2>6. Siapa pun berhak menghentikan pekerjaan</h2>'
+                    .'<p>Di proyek kami, setiap orang, dari tukang hingga direktur dan termasuk perwakilan pemilik, berhak menghentikan pekerjaan yang dinilainya tidak aman tanpa takut ditegur. Hak ini tidak berarti apa-apa jika tidak dilindungi. Karena itu, setiap penghentian kerja dicatat, ditindaklanjuti, dan pelapornya diapresiasi di toolbox meeting, termasuk ketika ternyata kondisinya aman. Satu kali pekerja dimarahi karena menghentikan pekerjaan sudah cukup untuk membungkam seluruh proyek.</p>'
+                    .'<h2>7. Melaporkan nyaris celaka tanpa mencari kambing hitam</h2>'
+                    .'<p>Untuk setiap kecelakaan serius, ada puluhan kejadian nyaris celaka yang mendahuluinya: baut jatuh dari ketinggian, forklift yang hampir menyenggol pekerja, galian yang mulai longsor. Kejadian ini adalah peringatan gratis, tetapi hanya jika dilaporkan. Kami membuat pelaporan semudah mungkin, melalui formulir singkat atau pesan ke petugas K3, menjamin pelapor tidak disalahkan, dan menindaklanjuti setiap laporan dalam 48 jam. Jumlah laporan nyaris celaka yang naik justru tanda budaya yang sehat.</p>'
+                    .'<blockquote>Angka jam kerja tanpa kecelakaan adalah hasil. Yang kami ukur setiap minggu adalah kebiasaannya: berapa JSA ditinjau, berapa izin kerja diperiksa, berapa nyaris celaka dilaporkan dan ditutup.</blockquote>'
+                    .'<h2>Mengukur yang mendahului, bukan hanya yang terjadi</h2>'
+                    .'<p>Banyak perusahaan menilai K3 dari angka kecelakaan hilang waktu (LTI). Angka itu penting, tetapi ia indikator yang tertinggal: ia hanya bergerak setelah seseorang cedera. Di samping itu kami memantau indikator yang mendahului, seperti persentase pekerjaan berisiko yang memiliki JSA, temuan inspeksi yang ditutup tepat waktu, kehadiran toolbox meeting, dan jumlah laporan nyaris celaka. Indikator ini dilaporkan kepada pemilik proyek bersama laporan progres mingguan, bukan disimpan di arsip K3.</p>'
+                    .'<p>Sistem ini juga menjadi bagian dari Rencana Keselamatan Konstruksi yang kami susun untuk setiap proyek sesuai ketentuan sistem manajemen keselamatan konstruksi yang berlaku, dan diperbarui setiap kali lingkup atau metode kerja berubah.</p>'
+                    .'<h2>Pertanyaan yang bisa Anda ajukan kepada kontraktor mana pun</h2>'
+                    .'<p>Sebelum menunjuk kontraktor, atau saat meninjau proyek yang sedang berjalan, ajukan pertanyaan ini dan minta buktinya:</p>'
                     .'<ul>'
-                    .'<li>Menyalin dokumen tahun lalu tanpa memperbarui fakta dan angka.</li>'
-                    .'<li>Analisis FAR yang tidak sesuai dengan kontrak atau praktik nyata.</li>'
-                    .'<li>Pembanding yang tidak sebanding dari sisi industri, fungsi, atau skala.</li>'
-                    .'<li>Tidak ada rekonsiliasi antara angka di dokumen dan laporan keuangan.</li>'
-                    .'<li>Kebijakan harga yang baru dirumuskan setelah tahun buku berakhir.</li>'
+                    .'<li>Boleh saya melihat tiga JSA terbaru, dan siapa yang menyusunnya?</li>'
+                    .'<li>Pekerjaan apa saja yang memerlukan izin kerja, dan bagaimana izin ditutup?</li>'
+                    .'<li>Berapa laporan nyaris celaka bulan lalu, dan apa tindak lanjutnya?</li>'
+                    .'<li>Kapan terakhir kali pekerjaan dihentikan karena tidak aman, dan apa yang terjadi pada orang yang menghentikannya?</li>'
+                    .'<li>Siapa yang memeriksa perancah dan alat angkat, dan seberapa sering?</li>'
                     .'</ul>'
-                    .'<blockquote>Dokumentasi transfer pricing yang baik tidak dimulai dari laporan. Ia dimulai dari kebijakan harga yang ditetapkan sebelum transaksi terjadi.</blockquote>'
-                    .'<p>Kami sering menemukan grup dengan dokumen tebal yang tetap kalah di pemeriksaan karena isinya bertentangan dengan email dan notulen internal. Konsistensi lebih penting daripada ketebalan.</p>'
-                    .'<h2>Menjadikan dokumentasi alat manajemen</h2>'
-                    .'<p>Dokumentasi yang disusun dengan benar memberi manfaat di luar kepatuhan. Direksi mendapat peta yang jelas tentang di mana laba grup tercipta. Tim keuangan memiliki kebijakan harga yang bisa diterapkan setiap bulan, bukan disesuaikan di akhir tahun. Investor melihat risiko yang terukur.</p>'
-                    .'<p>Untuk grup menengah, kami menyarankan siklus tahunan sederhana: tinjau kebijakan harga di awal tahun, pantau margin aktual setiap kuartal, dan lakukan penyesuaian sebelum tutup buku, bukan sesudahnya.</p>'
-                    .'<p>Siklus ini juga memudahkan penyesuaian harga di akhir tahun (<em>year-end adjustment</em>) bila margin aktual keluar dari rentang kewajaran. Penyesuaian yang dilakukan sebelum laporan keuangan final, didukung kebijakan tertulis dan faktur yang benar, jauh lebih mudah dipertahankan daripada koreksi yang baru dibuat setelah pemeriksa bertanya. Dokumentasikan setiap penyesuaian beserta dasar perhitungannya.</p>'
-                    .'<p>Belum yakin apakah grup Anda wajib menyusun dokumentasi transfer pricing tahun ini? Kami bisa memetakan kewajiban dan risikonya dalam satu sesi. <a href="/kontak">Jadwalkan konsultasi 30 menit</a> dengan partner transfer pricing kami.</p>',
-                'en' => '<p>Transfer pricing used to be seen as a concern for large multinationals. In practice, many family-owned groups with a factory, a distributor and a service company under common ownership are already on the radar. Every sale of goods between entities, every management fee, asset lease or shareholder loan involves a price that someone has set. The Directorate General of Taxes (DGT) is entitled to test whether that price is fair.</p>'
-                    .'<p>Transfer pricing documentation is how you show that those prices follow the <em>arm\'s length principle</em>. Without adequate documents, an auditor can determine an arm\'s length price based on their own analysis, and the burden of disproving it falls on you.</p>'
-                    .'<h2>Why mid-sized groups can no longer wait</h2>'
-                    .'<p>There are three reasons. First, related-party transactions are now easier to map through the attachments to the annual return and the DGT\'s increasingly integrated data. Second, transfer pricing adjustments tend to be high-value disputes because they add directly to taxable income, and they can be followed by secondary adjustments on the party that benefited. Third, investors and lenders increasingly ask for evidence that intragroup pricing policies can be defended.</p>'
-                    .'<p>For groups preparing for an investor, solid documentation also speeds up due diligence and reduces the valuation discount that unquantified tax risk tends to attract.</p>'
-                    .'<h2>Three tiers of documentation</h2>'
-                    .'<p>Indonesia follows a three-tier approach in line with the OECD/G20 BEPS Action 13 standard.</p>'
-                    .'<h3>Master File</h3>'
-                    .'<p>An overview of the group as a whole: ownership structure, business activities, intangible assets, intragroup financing, consolidated financial statements and the group\'s transfer pricing policy.</p>'
-                    .'<h3>Local File</h3>'
-                    .'<p>A focus on the Indonesian entity: business profile, details of related-party transactions, functional, asset and risk analysis, choice of method, comparables and the arm\'s length conclusion. This is the document auditors test most often.</p>'
-                    .'<h3>Country-by-Country Report (CbCR)</h3>'
-                    .'<p>An allocation of revenue, profit, tax and business activity by jurisdiction. The obligation applies only to groups whose consolidated revenue exceeds a very high threshold, so most domestic mid-sized groups are not caught. Indonesian subsidiaries of large multinational groups, however, still need to confirm their position, including any notification requirement.</p>'
-                    .'<h2>When you are required to prepare it</h2>'
-                    .'<p>The obligation to maintain a Master File and Local File is triggered by a combination of business size and related-party activity. Broadly, check whether:</p>'
+                    .'<p>Kontraktor yang menjalankan K3 dengan sungguh-sungguh akan menjawab dengan dokumen dan contoh, bukan dengan sertifikat di dinding.</p>'
+                    .'<p>Ingin menilai kesiapan K3 proyek Anda, atau membahas rencana K3 untuk proyek yang akan datang? <a href="/kontak">Jadwalkan diskusi 30 menit</a> dengan tim K3 kami.</p>',
+                'en' => '<p>Almost every construction site hangs a "Safety First" banner at the gate. The banner is not wrong, but it has never stopped a worker falling from a scaffold. What stops that is a set of small habits practised every day, including the days when the schedule is under pressure and the client is calling to ask about progress.</p>'
+                    .'<p>For owners, safety is not just the contractor\'s problem. A serious accident on your site can halt work for weeks, trigger an investigation by the authorities and leave a moral weight that no one can put a number on. These are the seven habits we run on every Rangka project, and why.</p>'
+                    .'<h2>1. A safety analysis before the work, written with the foreman</h2>'
+                    .'<p>Every high-risk task starts with a Job Safety Analysis (JSA): the work is broken into steps, the hazards in each step are identified and the controls are agreed. What matters most is who writes it. A JSA drafted by a safety officer in the site office often looks tidy but does not reflect how the work is really done. On our projects, the JSA is written in the field with the foreman and the crew who will do the job, and reviewed again whenever the method changes.</p>'
+                    .'<h2>2. Permits to work for high-risk tasks</h2>'
+                    .'<p>Certain work cannot start without a written permit: working at height, hot work such as welding and cutting near combustible materials, confined space entry into tanks and pits, electrical work that needs energy isolation, and deep excavation. The permit states who is working, where, until what time, and which controls have been checked, such as gas testing before confined space entry or lockout of an electrical panel. Permits are closed at the end of each shift, and the area is inspected before it is left.</p>'
+                    .'<h2>3. A toolbox talk every morning, on yesterday\'s issues</h2>'
+                    .'<p>Every crew starts the day with a short 10 to 15-minute meeting at the workface. The topic is not generic material read aloud, but something real: yesterday\'s inspection findings, a reported near miss, a change in site conditions or a high-risk task starting that day. Attendance is recorded, and people are encouraged to ask questions. A crew that stays silent during a toolbox talk is rarely the one that understands most; usually it is the one least comfortable speaking up.</p>'
+                    .'<h2>4. Working at height, without compromise</h2>'
+                    .'<p>Falls from height are the most common cause of fatal accidents on building sites. Our rules are simple and not up for negotiation:</p>'
                     .'<ul>'
-                    .'<li>gross revenue in the previous tax year exceeded the prescribed threshold;</li>'
-                    .'<li>the value of related-party transactions, whether tangible goods or services, interest, royalties and other transactions, exceeded set thresholds;</li>'
-                    .'<li>you transact with affiliates in jurisdictions whose tax rate is lower than Indonesia\'s.</li>'
+                    .'<li>Scaffolds are erected and inspected by a competent person, then tagged: green means use, red means keep off. They are re-inspected daily and after heavy rain or strong wind.</li>'
+                    .'<li>People working above a set height wear a full body harness with a twin lanyard, so one hook is always attached when moving between anchor points.</li>'
+                    .'<li>Lifelines and safety nets go up before roof steel and roof sheeting work begins.</li>'
+                    .'<li>Every floor opening is covered with a load-bearing cover and marked, not just taped off.</li>'
                     .'</ul>'
-                    .'<p>Meeting any single criterion is enough. Because the thresholds can change, we recommend checking every year against final financial statement figures rather than estimates. Bear in mind, too, that even where documentation is not mandatory, every related-party transaction must still be priced at arm\'s length.</p>'
-                    .'<p>On timing, the documents must be in place no later than four months after the end of the tax year, a summary must be attached to the annual corporate income tax return, and the full documents must be handed over at short notice when the DGT asks. Documentation written after a request arrives is almost always weaker.</p>'
-                    .'<h2>Building a Local File step by step</h2>'
-                    .'<ol>'
-                    .'<li><strong>Map related-party transactions.</strong> List every transaction, its value, the counterparty and the contractual basis. Reconcile the list to the general ledger, not to management\'s memory.</li>'
-                    .'<li><strong>Interview the process owners.</strong> A functional, asset and risk (FAR) analysis needs the real story: who sets prices, who bears inventory risk, who manages customers.</li>'
-                    .'<li><strong>Characterise the entity.</strong> Decide whether your entity is a fully fledged manufacturer, a contract manufacturer, a limited-risk distributor or a service provider. Characterisation drives the level of profit that is appropriate.</li>'
-                    .'<li><strong>Select the most appropriate method.</strong> Consider the comparable uncontrolled price (CUP), resale price, cost plus, profit split or transactional net margin method (TNMM), depending on the data available.</li>'
-                    .'<li><strong>Run the comparability analysis.</strong> Find relevant independent comparables, document your selection and rejection criteria, and calculate the arm\'s length range.</li>'
-                    .'<li><strong>Prepare segmented financials.</strong> If the entity deals with both related and independent parties, separate profit by segment using an allocation basis you can explain.</li>'
-                    .'<li><strong>Write a conclusion you can defend.</strong> Connect facts, analysis and numbers in an argument that is consistent with your contracts and day-to-day practice.</li>'
-                    .'</ol>'
-                    .'<h2>The transactions most often challenged</h2>'
-                    .'<h3>Intragroup services and management fees</h3>'
-                    .'<p>Auditors will ask whether the services were actually received and whether they delivered a benefit. Prepare concrete evidence: reports, minutes, correspondence and a list of the people involved. A contract alone is not enough.</p>'
-                    .'<h3>Royalties and brand use</h3>'
-                    .'<p>Royalties paid to a brand owner within the group must be supported by an analysis of who develops and maintains the value of the brand, and of the economic benefit the payer receives.</p>'
-                    .'<h3>Shareholder and affiliate loans</h3>'
-                    .'<p>Beyond an arm\'s length interest rate, look at debt-to-equity rules, the borrower\'s capacity to repay and whether the loan genuinely behaves like debt rather than disguised equity.</p>'
-                    .'<h2>Mistakes that weaken documentation</h2>'
+                    .'<h2>5. A lifting plan for every critical lift</h2>'
+                    .'<p>Erecting steel frames, precast concrete panels and heavy MEP equipment involves cranes. For every critical lift, such as a load close to the crane\'s rated capacity, a tandem lift with two cranes or a lift over an operating area, we prepare a written lifting plan. It covers the weight of the load and rigging, crane radius and configuration, ground bearing capacity under the outriggers and the mats that spread the load, rigging points, a wind speed limit, an exclusion zone under the load, and the names of the certified operator, rigger and signaller. The plan is briefed to everyone involved before the first load leaves the ground.</p>'
+                    .'<h2>6. Anyone can stop the work</h2>'
+                    .'<p>On our sites, everyone, from labourer to director and including the client\'s representatives, has the right to stop work they believe is unsafe, without fear of reprimand. That right means nothing unless it is protected. So every stoppage is logged and followed up, and the person who called it is recognised at the toolbox talk, even when the conditions turn out to be safe. One worker told off for stopping a job is enough to silence an entire site.</p>'
+                    .'<h2>7. Reporting near misses without looking for someone to blame</h2>'
+                    .'<p>For every serious accident there are dozens of near misses before it: a bolt dropped from height, a forklift that almost clipped a worker, an excavation wall that started to slump. These are free warnings, but only if they are reported. We make reporting as easy as possible, with a short form or a message to the safety officer, guarantee that the person reporting is not blamed, and follow up every report within 48 hours. A rising number of near-miss reports is a sign of a healthy culture, not a failing one.</p>'
+                    .'<blockquote>Hours worked without a lost-time injury are an outcome. What we measure every week are the habits behind them: how many JSAs were reviewed, how many permits were checked, how many near misses were reported and closed.</blockquote>'
+                    .'<h2>Measuring what comes first, not only what happened</h2>'
+                    .'<p>Many companies judge safety by their lost-time injury (LTI) rate. That figure matters, but it is a lagging indicator: it only moves after someone has been hurt. Alongside it we track leading indicators, such as the share of high-risk tasks covered by a JSA, inspection findings closed on time, toolbox talk attendance and the number of near-miss reports. We share these with the owner in the weekly progress report, rather than filing them away in the safety office.</p>'
+                    .'<p>This system also forms part of the Construction Safety Plan we prepare for every project under the applicable construction safety management requirements, and it is updated whenever the scope or method of work changes.</p>'
+                    .'<h2>Questions you can put to any contractor</h2>'
+                    .'<p>Before appointing a contractor, or when reviewing a live project, ask these questions and ask to see the evidence:</p>'
                     .'<ul>'
-                    .'<li>Copying last year\'s document without updating the facts and figures.</li>'
-                    .'<li>A FAR analysis that contradicts the contracts or actual practice.</li>'
-                    .'<li>Comparables that differ in industry, function or scale.</li>'
-                    .'<li>No reconciliation between the figures in the document and the financial statements.</li>'
-                    .'<li>A pricing policy that is written only after the financial year has closed.</li>'
+                    .'<li>Can I see your three most recent JSAs, and who wrote them?</li>'
+                    .'<li>Which tasks need a permit to work, and how are permits closed out?</li>'
+                    .'<li>How many near misses were reported last month, and what was done about them?</li>'
+                    .'<li>When was work last stopped because it was unsafe, and what happened to the person who stopped it?</li>'
+                    .'<li>Who inspects scaffolds and lifting equipment, and how often?</li>'
                     .'</ul>'
-                    .'<blockquote>Good transfer pricing documentation does not start with a report. It starts with a pricing policy set before the transactions take place.</blockquote>'
-                    .'<p>We regularly meet groups with thick binders that still lose at audit because the contents contradict their own emails and board minutes. Consistency matters more than volume.</p>'
-                    .'<h2>Turning documentation into a management tool</h2>'
-                    .'<p>Properly prepared documentation pays off beyond compliance. The board gets a clear map of where the group actually earns its profit. The finance team has a pricing policy it can apply every month instead of adjusting at year-end. Investors see risk that has been measured.</p>'
-                    .'<p>For mid-sized groups, we recommend a simple annual cycle: review pricing policies at the start of the year, monitor actual margins every quarter, and make adjustments before the books close, not after.</p>'
-                    .'<p>This cycle also makes year-end price adjustments easier when actual margins drift outside the arm\'s length range. An adjustment made before the financial statements are final, backed by a written policy and correct invoicing, is far easier to defend than a correction made only after an auditor starts asking. Document every adjustment and how it was calculated.</p>'
-                    .'<p>Not sure whether your group needs transfer pricing documentation this year? We can map your obligations and exposure in a single session. <a href="/en/contact">Book a 30-minute consultation</a> with our transfer pricing partner.</p>',
+                    .'<p>A contractor that takes safety seriously will answer with documents and examples, not with certificates on the wall.</p>'
+                    .'<p>Want to assess the safety readiness of your project, or talk through the safety plan for an upcoming build? <a href="/en/contact">Book a 30-minute discussion</a> with our HSE team.</p>',
             ],
             'seo' => [
                 'title' => [
-                    'id' => 'Dokumentasi Transfer Pricing Grup Menengah | Saka',
-                    'en' => 'Transfer Pricing Documentation for Mid-Sized Groups',
+                    'id' => 'Tujuh Kebiasaan K3 di Proyek Konstruksi | Rangka',
+                    'en' => 'Seven Construction Site Safety Habits | Rangka',
                 ],
                 'description' => [
-                    'id' => 'Kapan grup usaha menengah wajib menyusun Master File dan Local File, apa isinya, dan cara menyusunnya agar tahan uji saat pemeriksaan pajak oleh DJP.',
-                    'en' => 'When mid-sized groups in Indonesia must prepare a Master File and Local File, what they must contain, and how to build documentation that stands up at audit.',
+                    'id' => 'JSA, izin kerja, toolbox meeting, kerja di ketinggian, rencana pengangkatan, hak menghentikan pekerjaan, dan pelaporan nyaris celaka: tujuh kebiasaan K3 di proyek Rangka.',
+                    'en' => 'JSAs, permits to work, toolbox talks, working at height, lifting plans, stop-work authority and near-miss reporting: the seven safety habits on every Rangka site.',
                 ],
             ],
         ],

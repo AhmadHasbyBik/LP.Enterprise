@@ -3,7 +3,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useMotion } from '@/components/motion/motion-context';
 import { ease } from '@/lib/motion';
 
-const KEY = 'saka:visited';
+const KEY = 'rangka:visited';
 
 /**
  * Preloader bermerek (< 1,2 dtk), hanya kunjungan pertama per sesi. Konten tetap dirender
@@ -89,14 +89,14 @@ export function Preloader({ enabled = true }: { enabled?: boolean }) {
                         {[0.55, 0.9, 0.7].map((h, i) => (
                             <m.span
                                 key={i}
-                                className={i === 1 ? 'block h-[var(--h)] w-3 origin-bottom bg-vermilion-500' : 'block h-[var(--h)] w-3 origin-bottom bg-paper-100'}
+                                className={i === 1 ? 'block h-[var(--h)] w-3 origin-bottom bg-signal-500' : 'block h-[var(--h)] w-3 origin-bottom bg-paper-100'}
                                 style={{ ['--h' as string]: `${h * 4.5}rem` }}
                                 initial={handoff ? false : { scaleY: 0 }}
                                 animate={{ scaleY: 1 }}
                                 transition={{ duration: 0.7, ease: ease.out, delay: i * 0.08 }}
                             />
                         ))}
-                        <span className="display ml-4 text-4xl leading-none">saka</span>
+                        <span className="display ml-4 text-4xl leading-none uppercase">Rangka</span>
                     </div>
                     <span ref={counter} className="num text-[clamp(3rem,10vw,8rem)] leading-none">
                         000

@@ -16,13 +16,13 @@ export default function ErrorPage({ status }: { status: number }) {
 
     return (
         <section data-tone="dark" className="grain relative flex min-h-[100svh] items-center overflow-hidden bg-ink-950 pt-[var(--header-h)] text-paper-100">
-            <div aria-hidden="true" className="ledger-columns pointer-events-none absolute inset-0 opacity-50" />
+            <div aria-hidden="true" className="column-lines pointer-events-none absolute inset-0 opacity-50" />
             <div className="container-site relative z-[2] py-20">
                 <div className="flex items-end gap-[2vw]" aria-hidden="true">
                     {digits.map((d, i) => (
                         <m.span
                             key={i}
-                            className={i === 1 ? 'num block text-[clamp(7rem,26vw,22rem)] leading-[0.8] text-vermilion-500' : 'num block text-[clamp(7rem,26vw,22rem)] leading-[0.8]'}
+                            className={i === 1 ? 'num block text-[clamp(7rem,26vw,22rem)] leading-[0.8] text-signal-500' : 'num block text-[clamp(7rem,26vw,22rem)] leading-[0.8]'}
                             initial={reduced ? false : { y: '-60%', rotate: i === 1 ? -14 : 8, opacity: 0 }}
                             animate={{ y: 0, rotate: i === 1 ? -6 : 0, opacity: 1 }}
                             transition={{ type: 'spring', stiffness: 120, damping: 12, delay: 0.1 + i * 0.12 }}

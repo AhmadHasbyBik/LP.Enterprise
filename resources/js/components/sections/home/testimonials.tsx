@@ -49,14 +49,14 @@ export function Testimonials({ eyebrow, title, items }: { eyebrow: string; title
                     </div>
                 </div>
                 <div className="relative col-span-4 min-h-[22rem] md:col-span-8 md:col-start-5">
-                    <span aria-hidden="true" className="display absolute -top-10 -left-2 text-[10rem] leading-none text-vermilion-500/80">“</span>
+                    <span aria-hidden="true" className="display absolute -top-10 -left-2 text-[10rem] leading-none text-signal-500/80">“</span>
                     <AnimatePresence mode="wait">
                         <m.figure key={item.id} initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -16 }} transition={{ duration: 0.7, ease: ease.out }} className="relative">
                             <blockquote className="display text-display-md text-balance" style={{ fontWeight: 330 }}>
                                 {item.quote}
                             </blockquote>
                             <figcaption className="mt-10 flex items-center gap-4">
-                                <span className="grid h-12 w-12 place-items-center rounded-full bg-saka-700 font-mono text-sm text-paper-100">
+                                <span className="grid h-12 w-12 place-items-center rounded-full bg-steel-700 font-mono text-sm text-paper-100">
                                     {item.name.split(' ').slice(0, 2).map((p) => p[0]).join('')}
                                 </span>
                                 <span>

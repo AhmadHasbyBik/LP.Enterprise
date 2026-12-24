@@ -91,7 +91,7 @@ class ClientResource extends Resource
             ->defaultSort('sort')
             ->columns([
                 SpatieMediaLibraryImageColumn::make('logo')->label('')->collection('logo')->conversion('thumb')->imageWidth(72)->imageHeight(40)
-                    ->extraImgAttributes(['class' => 'saka-logo-thumb']),
+                    ->extraImgAttributes(['class' => 'rk-logo-thumb']),
                 TextColumn::make('name')->label('Nama')->searchable()->sortable()->weight('medium')
                     ->description(fn (Client $record): ?string => $record->getTranslation('industry', 'id', false) ?: null),
                 TextColumn::make('type')->label('Jenis')->badge(),

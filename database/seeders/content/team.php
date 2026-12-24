@@ -4,105 +4,105 @@
 // Ganti dengan data tim asli dari panel admin sebelum situs dipublikasikan.
 
 return [
-    // GANTI: orang fiktif — Managing Partner & salah satu pendiri.
+    // GANTI: orang fiktif — Direktur Utama & salah satu pendiri.
     [
-        'name' => 'Ratna Kusumawardhani',
+        'name' => 'Ir. Hendarto Wibisono, IPU',
         'position' => [
-            'id' => 'Managing Partner & Pendiri',
-            'en' => 'Managing Partner & Co-founder',
+            'id' => 'Direktur Utama',
+            'en' => 'President Director',
         ],
         'bio' => [
-            'id' => 'Ratna mendirikan Saka pada 2012 setelah 10 tahun menangani klien korporasi di sebuah firma global. Ia memimpin perikatan kepatuhan dan perencanaan pajak untuk grup manufaktur dan distribusi, dan memastikan setiap klien ditangani langsung oleh partner. Lebih dari 22 tahun pengalaman di pajak korporat.',
-            'en' => 'Ratna co-founded Saka in 2012 after a decade advising corporate clients at a global firm. She leads compliance and tax planning engagements for manufacturing and distribution groups, and makes sure every client is served by a partner, not just sold to by one. She brings more than 22 years of corporate tax experience.',
+            'id' => 'Hendarto mendirikan Rangka pada 2009 setelah 12 tahun menjadi manajer proyek di kontraktor nasional. Ia sudah 26 tahun bekerja di proyek industri, dari pabrik semen hingga gudang berpendingin. Ia memegang satu prinsip: setiap proyek harus punya satu orang yang bertanggung jawab penuh, dari desain sampai masa pemeliharaan selesai.',
+            'en' => 'Hendarto founded Rangka in 2009 after twelve years as a project manager with a national contractor. He has spent 26 years on industrial projects, from cement plants to cold stores, and holds to one rule: every project needs a single person who owns it end to end, from design to the close of the defects liability period.',
         ],
-        'credentials' => 'Konsultan Pajak Tingkat C · CA · CPA',
+        'credentials' => 'Insinyur Profesional Utama (IPU) · SKK Ahli Utama Manajemen Konstruksi · Ir. Teknik Sipil',
         'linkedin_url' => 'https://www.linkedin.com/',
-        'email' => 'ratna@sakafiskal.co.id',
+        'email' => 'hendarto@rangkabangun.co.id',
         'is_leadership' => true,
     ],
 
-    // GANTI: orang fiktif — Partner Transfer Pricing.
+    // GANTI: orang fiktif — Direktur Teknik.
     [
-        'name' => 'Ayu Laksmi Pradnyani',
+        'name' => 'Dr. Ir. Larasati Wulandari, M.T.',
         'position' => [
-            'id' => 'Partner, Transfer Pricing',
-            'en' => 'Partner, Transfer Pricing',
+            'id' => 'Direktur Teknik',
+            'en' => 'Technical Director',
         ],
         'bio' => [
-            'id' => 'Ayu bergabung pada 2016 untuk membangun praktik transfer pricing Saka. Ia menyusun Master File dan Local File untuk grup usaha di sektor farmasi, consumer goods, dan agribisnis, serta mendampingi klien saat pemeriksaan transaksi afiliasi. Berpengalaman 16 tahun, termasuk di tim transfer pricing firma internasional di Singapura.',
-            'en' => 'Ayu joined in 2016 to build Saka\'s transfer pricing practice. She prepares Master Files and Local Files for groups in pharmaceuticals, consumer goods and agribusiness, and defends related-party positions when the tax office comes asking. She has 16 years of experience, including time with an international firm\'s transfer pricing team in Singapore.',
+            'id' => 'Larasati memimpin tim desain struktur dan MEP Rangka sejak 2013. Disertasinya membahas sambungan baja pada bangunan industri bentang lebar, dan ia masih mengajar perancangan struktur beton sebagai dosen tamu. Ia memeriksa sendiri setiap perhitungan struktur utama sebelum gambar diterbitkan untuk konstruksi.',
+            'en' => 'Larasati has led Rangka\'s structural and MEP design team since 2013. Her doctorate focused on steel connections in long-span industrial buildings, and she still teaches reinforced concrete design as a visiting lecturer. She personally reviews every primary structural calculation before drawings are issued for construction.',
         ],
-        'credentials' => 'Konsultan Pajak Tingkat C · ACCA · Ekonom (M.Ec.)',
+        'credentials' => 'Insinyur Profesional Madya (IPM) · SKK Ahli Utama Teknik Bangunan Gedung · Dr. Teknik Struktur',
         'linkedin_url' => 'https://www.linkedin.com/',
-        'email' => 'ayu@sakafiskal.co.id',
+        'email' => 'larasati@rangkabangun.co.id',
         'is_leadership' => true,
     ],
 
-    // GANTI: orang fiktif — Partner Sengketa Pajak & salah satu pendiri.
+    // GANTI: orang fiktif — Direktur Operasi.
     [
-        'name' => 'Benedictus Tarigan',
+        'name' => 'Bonifasius Sinaga, S.T., MBA',
         'position' => [
-            'id' => 'Partner, Sengketa Pajak & Pendiri',
-            'en' => 'Partner, Tax Disputes & Co-founder',
+            'id' => 'Direktur Operasi',
+            'en' => 'Operations Director',
         ],
         'bio' => [
-            'id' => 'Benedictus menghabiskan 9 tahun sebagai pemeriksa pajak di Direktorat Jenderal Pajak sebelum ikut mendirikan Saka. Kini ia memimpin pendampingan SP2DK, pemeriksaan, keberatan, dan banding di Pengadilan Pajak. Ia tahu pertanyaan apa yang akan diajukan pemeriksa, dan menyiapkan klien sebelum pertanyaan itu datang.',
-            'en' => 'Benedictus spent nine years as a tax auditor at the Directorate General of Taxes before co-founding Saka. He now leads the firm\'s work on SP2DK letters, tax audits, objections and Tax Court appeals. He knows what an auditor will ask, and prepares clients before the question arrives.',
+            'id' => 'Bonifasius mengawasi seluruh proyek berjalan Rangka di Jawa, Sumatra, dan Batam. Ia memulai karier sebagai site engineer pada 2004, lalu memimpin proyek pabrik dan pusat distribusi senilai hingga Rp400 miliar. Ia memperkenalkan rapat jadwal mingguan berbasis kurva-S dan look-ahead tiga minggu di semua proyek Rangka.',
+            'en' => 'Bonifasius oversees every live Rangka project across Java, Sumatra and Batam. He started as a site engineer in 2004 and went on to lead factory and distribution centre projects worth up to Rp400 billion. He introduced the weekly schedule review, built on an S-curve and a three-week look-ahead, that now runs on every Rangka site.',
         ],
-        'credentials' => 'Kuasa Hukum Pengadilan Pajak · Konsultan Pajak Tingkat C · S.H., M.Ak.',
+        'credentials' => 'SKK Ahli Madya Manajemen Proyek · PMP · MBA',
         'linkedin_url' => 'https://www.linkedin.com/',
-        'email' => 'benedictus@sakafiskal.co.id',
+        'email' => 'bonifasius@rangkabangun.co.id',
         'is_leadership' => true,
     ],
 
-    // GANTI: orang fiktif — Direktur Teknologi Pajak.
+    // GANTI: orang fiktif — Kepala K3 & Lingkungan.
     [
-        'name' => 'Teuku Fikri Ramadhan',
+        'name' => 'Nadia Prameswari, S.K.M., M.K.K.K.',
         'position' => [
-            'id' => 'Direktur, Teknologi Pajak',
-            'en' => 'Director, Tax Technology',
+            'id' => 'Kepala K3 & Lingkungan',
+            'en' => 'Head of HSE',
         ],
         'bio' => [
-            'id' => 'Fikri memimpin praktik Coretax dan teknologi pajak Saka. Sebelum bergabung pada 2021, ia 8 tahun mengimplementasikan modul keuangan ERP untuk perusahaan manufaktur dan ritel. Ia menjembatani tim pajak, tim TI, dan vendor ERP agar data transaksi sampai ke Coretax tanpa diketik ulang.',
-            'en' => 'Fikri leads Saka\'s Coretax and tax technology practice. Before joining in 2021, he spent eight years implementing ERP finance modules for manufacturers and retailers. He gets tax, IT and ERP vendors working from the same data, so transactions reach Coretax without being rekeyed.',
+            'id' => 'Nadia membangun sistem K3 dan lingkungan Rangka sejak bergabung pada 2015, setelah 7 tahun di bidang K3 proyek migas. Ia memimpin tim 20 petugas K3 lapangan dan memastikan setiap proyek punya rencana K3 sebelum alat berat pertama masuk. Di proyek Rangka, semua orang berhak menghentikan pekerjaan yang tidak aman.',
+            'en' => 'Nadia has built Rangka\'s health, safety and environment system since joining in 2015, after seven years in oil and gas project safety. She leads a team of 20 site HSE officers and makes sure every project has a safety plan in place before the first piece of heavy equipment arrives. On a Rangka site, anyone can stop unsafe work.',
         ],
-        'credentials' => 'Konsultan Pajak Tingkat B · CISA · SAP FI Certified',
+        'credentials' => 'Ahli K3 Konstruksi · Ahli K3 Umum · M.K.K.K.',
         'linkedin_url' => 'https://www.linkedin.com/',
-        'email' => 'fikri@sakafiskal.co.id',
+        'email' => 'nadia@rangkabangun.co.id',
         'is_leadership' => true,
     ],
 
-    // GANTI: orang fiktif — Senior Manager.
+    // GANTI: orang fiktif — Manajer Proyek Senior.
     [
-        'name' => 'Yohana Wenas',
+        'name' => 'Rizal Mahendra, S.T.',
         'position' => [
-            'id' => 'Senior Manager, PPN & Restitusi',
-            'en' => 'Senior Manager, VAT & Refunds',
+            'id' => 'Manajer Proyek Senior',
+            'en' => 'Senior Project Manager',
         ],
         'bio' => [
-            'id' => 'Yohana menangani restitusi PPN untuk eksportir dan perusahaan dengan lebih bayar berulang, dari rekonsiliasi faktur hingga pemeriksaan restitusi selesai. Ia telah 11 tahun berkarier di pajak tidak langsung, 6 di antaranya di Saka. Spesialisasinya: industri otomotif, kemasan, dan makanan olahan.',
-            'en' => 'Yohana runs VAT refund engagements for exporters and companies in a recurring overpayment position, from invoice reconciliation through to the close of the refund audit. She has 11 years in indirect tax, six of them at Saka, with particular depth in automotive, packaging and processed food.',
+            'id' => 'Rizal memimpin proyek gudang, cold storage, dan pabrik makanan dengan luas hingga 24.000 m². Ia bergabung dengan Rangka sebagai site engineer pada 2012 dan kini berbasis di kantor Surabaya. Kliennya mengenal laporan progres mingguannya: satu halaman, angka lebih dulu, tanpa istilah yang tidak perlu.',
+            'en' => 'Rizal leads warehouse, cold storage and food plant projects of up to 24,000 m². He joined Rangka as a site engineer in 2012 and is now based in our Surabaya office. Clients know his weekly progress report: one page, numbers first, no unnecessary jargon.',
         ],
-        'credentials' => 'Konsultan Pajak Tingkat B · Ak., CA',
+        'credentials' => 'SKK Ahli Madya Manajemen Pelaksanaan · S.T. Teknik Sipil',
         'linkedin_url' => 'https://www.linkedin.com/',
-        'email' => 'yohana@sakafiskal.co.id',
+        'email' => 'rizal@rangkabangun.co.id',
         'is_leadership' => false,
     ],
 
-    // GANTI: orang fiktif — Manager.
+    // GANTI: orang fiktif — Manajer Estimasi & Biaya.
     [
-        'name' => 'Gilang Pratama Hidayat',
+        'name' => 'Clara Situmorang, S.T.',
         'position' => [
-            'id' => 'Manager, Kepatuhan Korporat',
-            'en' => 'Manager, Corporate Compliance',
+            'id' => 'Manajer Estimasi & Biaya (Quantity Surveyor)',
+            'en' => 'Cost & Estimating Manager',
         ],
         'bio' => [
-            'id' => 'Gilang mengelola kalender kepatuhan bulanan dan tahunan untuk lebih dari 30 entitas klien, termasuk review SPT Masa PPh dan PPN serta SPT Tahunan Badan. Ia bergabung dengan Saka sebagai associate pada 2017 dan kini memimpin tim kepatuhan di kantor Surabaya.',
-            'en' => 'Gilang runs the monthly and annual compliance calendar for more than 30 client entities, including reviews of monthly withholding and VAT returns and annual corporate income tax returns. He joined Saka as an associate in 2017 and now leads the compliance team in Surabaya.',
+            'id' => 'Clara memimpin tim estimasi yang menyusun RAB dan mengendalikan biaya proyek, dari perkiraan biaya konseptual hingga perhitungan akhir. Ia telah 11 tahun berkarier sebagai quantity surveyor, 7 di antaranya di Rangka. Ia menghitung volume langsung dari model BIM agar angka di RAB bisa ditelusuri ke gambar.',
+            'en' => 'Clara leads the estimating team that builds bills of quantities and controls project costs, from the conceptual estimate through to the final account. She has 11 years as a quantity surveyor, seven of them at Rangka, and takes quantities straight from the BIM model so every figure in the estimate traces back to a drawing.',
         ],
-        'credentials' => 'Konsultan Pajak Tingkat B · S.Ak.',
+        'credentials' => 'SKK Ahli Madya Quantity Surveyor · S.T. Teknik Sipil',
         'linkedin_url' => 'https://www.linkedin.com/',
-        'email' => 'gilang@sakafiskal.co.id',
+        'email' => 'clara@rangkabangun.co.id',
         'is_leadership' => false,
     ],
 ];

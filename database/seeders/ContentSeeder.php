@@ -55,7 +55,7 @@ class ContentSeeder extends Seeder
             'ga4_id' => null,          // GANTI: G-XXXXXXXXXX
             'meta_pixel_id' => null,   // GANTI: ID Pixel
             'google_site_verification' => null,
-            'seo_title_suffix' => $s['brand_name'] ?? 'Saka',
+            'seo_title_suffix' => $s['brand_name'] ?? 'Rangka',
             'default_og_image' => null,
             'appearance' => Settings::defaults()['appearance'],
             'cookie_banner' => true,

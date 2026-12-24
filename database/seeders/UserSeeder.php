@@ -36,15 +36,15 @@ class UserSeeder extends Seeder
 
         // GANTI: akun contoh untuk demo role (hapus di produksi).
         $demo = [
-            ['Nadia Editor', 'editor@sakafiskal.co.id', User::ROLE_EDITOR],
-            ['Raka Sales', 'sales@sakafiskal.co.id', User::ROLE_SALES],
-            ['Sinta Sales', 'sinta@sakafiskal.co.id', User::ROLE_SALES],
+            ['Maya Editor', 'editor@rangkabangun.co.id', User::ROLE_EDITOR],
+            ['Raka Sales', 'sales@rangkabangun.co.id', User::ROLE_SALES],
+            ['Sinta Sales', 'sinta@rangkabangun.co.id', User::ROLE_SALES],
         ];
 
         foreach ($demo as [$name, $email, $role]) {
             User::query()->updateOrCreate(['email' => $email], [
                 'name' => $name,
-                'password' => 'Demo!2026saka',
+                'password' => 'Demo!2026rangka',
                 'is_active' => true,
                 'email_verified_at' => now(),
             ])->syncRoles([$role]);

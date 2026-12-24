@@ -59,7 +59,7 @@ class PostForm
                             Text::make(fn (?Post $record): string => $record
                                 ? 'Waktu baca ±'.$record->reading_time.' menit · Dilihat '.number_format((int) $record->views, 0, ',', '.').' kali'
                                 : 'Waktu baca dihitung otomatis dari isi Bahasa Indonesia.')
-                                ->extraAttributes(['class' => 'saka-muted-note']),
+                                ->extraAttributes(['class' => 'rk-muted-note']),
                         ]),
                     Section::make('Gambar sampul')
                         ->icon(Heroicon::OutlinedPhoto)

@@ -6,7 +6,7 @@
 
 | Waktu | Layar | Narasi |
 |---|---|---|
-| **0:00–0:20** | Halaman login admin (panel tiang di kiri) | "Halo! Dalam lima menit, kita akan melihat cara mengelola situs Saka: membalas prospek, memperbarui konten, dan mengatur situs. Semuanya dari satu tempat: alamat domain Anda, garis miring *admin*." |
+| **0:00–0:20** | Halaman login admin (gambar rangka baja di kiri) | "Halo! Dalam lima menit, kita akan melihat cara mengelola situs Rangka: membalas prospek, memperbarui konten, dan mengatur situs. Semuanya dari satu tempat: alamat domain Anda, garis miring *admin*." |
 | **0:20–0:45** | Isi email & sandi → masuk → klik inisial kanan atas → **Profil** → bagian 2FA | "Masuk dengan email dan sandi Anda. Langkah pertama yang wajib: aktifkan autentikasi dua faktor di menu Profil. Pindai kode QR dengan aplikasi authenticator, lalu simpan kode pemulihannya." |
 | **0:45–1:15** | **Ringkasan**: arahkan kursor ke kartu angka, grafik, tabel prospek terbaru | "Ini Ringkasan. Kartu di atas menunjukkan prospek minggu ini, yang menunggu dihubungi, nilai pipeline, dan rasio deal. Di bawahnya ada tren mingguan, sumber prospek, dan daftar prospek terbaru, lengkap dengan tombol WhatsApp." |
 | **1:15–2:15** | **CRM → Papan prospek**: seret kartu dari *Baru* ke *Dihubungi*; tunjukkan menu **Pindah**; klik nama → detail → **Tambah catatan** (jenis: Telepon) → simpan; tunjukkan **Riwayat** | "Setiap formulir dari halaman Kontak langsung masuk ke papan ini. Seret kartu untuk mengubah statusnya, atau pakai menu Pindah di kartu. Klik nama untuk melihat detail: kebutuhan, anggaran, bahkan kampanye iklan asalnya. Setiap kali Anda menelepon atau mengirim WhatsApp, tambahkan catatan agar seluruh tim tahu perkembangannya. Perubahan status tercatat otomatis di riwayat." |

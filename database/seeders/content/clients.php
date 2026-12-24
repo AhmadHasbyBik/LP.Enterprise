@@ -5,89 +5,89 @@ return [
     // hanya setelah ada persetujuan tertulis dari klien yang bersangkutan.
     'clients' => [
         // GANTI: klien fiktif.
-        ['name' => 'PT Prima Logam Sentosa', 'industry' => ['id' => 'Manufaktur Logam', 'en' => 'Metal Manufacturing'], 'url' => null],
+        ['name' => 'PT Cakra Logistik Terpadu', 'industry' => ['id' => 'Logistik Rantai Dingin', 'en' => 'Cold Chain Logistics'], 'url' => null],
         // GANTI: klien fiktif.
-        ['name' => 'PT Arunika Komponen Otomotif', 'industry' => ['id' => 'Komponen Otomotif', 'en' => 'Automotive Components'], 'url' => null],
+        ['name' => 'PT Sentosa Pangan Makmur', 'industry' => ['id' => 'Makanan Olahan', 'en' => 'Processed Food'], 'url' => null],
         // GANTI: klien fiktif.
-        ['name' => 'PT Bahtera Niaga Distribusindo', 'industry' => ['id' => 'Distribusi Barang Konsumsi', 'en' => 'Consumer Goods Distribution'], 'url' => null],
+        ['name' => 'PT Lintang Properti Jaya', 'industry' => ['id' => 'Pengembang Properti Komersial', 'en' => 'Commercial Property Development'], 'url' => null],
         // GANTI: klien fiktif.
-        ['name' => 'PT Kirana Medika Farma', 'industry' => ['id' => 'Farmasi', 'en' => 'Pharmaceuticals'], 'url' => null],
+        ['name' => 'PT Bumi Tekstil Prima', 'industry' => ['id' => 'Tekstil & Garmen', 'en' => 'Textiles & Garments'], 'url' => null],
         // GANTI: klien fiktif.
-        ['name' => 'PT Samudra Agro Nusantara', 'industry' => ['id' => 'Agribisnis Kelapa Sawit', 'en' => 'Palm Oil Agribusiness'], 'url' => null],
+        ['name' => 'PT Cipta Kawasan Industri Selaras', 'industry' => ['id' => 'Pengembang Kawasan Industri', 'en' => 'Industrial Estate Development'], 'url' => null],
         // GANTI: klien fiktif.
-        ['name' => 'PT Sinar Pangan Lestari', 'industry' => ['id' => 'Makanan Olahan', 'en' => 'Processed Food'], 'url' => null],
+        ['name' => 'PT Galangan Samudra Batam', 'industry' => ['id' => 'Galangan Kapal', 'en' => 'Shipbuilding'], 'url' => null],
         // GANTI: klien fiktif.
-        ['name' => 'PT Tirta Kemas Indah', 'industry' => ['id' => 'Kemasan Plastik', 'en' => 'Plastic Packaging'], 'url' => null],
+        ['name' => 'PT Kemasan Rapi Indonesia', 'industry' => ['id' => 'Kemasan', 'en' => 'Packaging'], 'url' => null],
         // GANTI: klien fiktif.
-        ['name' => 'PT Graha Lintas Logistik', 'industry' => ['id' => 'Logistik & Pergudangan', 'en' => 'Logistics & Warehousing'], 'url' => null],
+        ['name' => 'PT Mitra Ritel Nusantara', 'industry' => ['id' => 'Pusat Distribusi Ritel', 'en' => 'Retail Distribution'], 'url' => null],
         // GANTI: klien fiktif.
-        ['name' => 'PT Nara Data Teknologi', 'industry' => ['id' => 'Perangkat Lunak B2B', 'en' => 'B2B Software'], 'url' => null],
+        ['name' => 'PT Sumber Air Jernih', 'industry' => ['id' => 'Minuman', 'en' => 'Beverages'], 'url' => null],
         // GANTI: klien fiktif.
-        ['name' => 'PT Wijaya Keramik Mandiri', 'industry' => ['id' => 'Bahan Bangunan', 'en' => 'Building Materials'], 'url' => null],
+        ['name' => 'PT Elektrika Komponen Presisi', 'industry' => ['id' => 'Komponen Elektronik', 'en' => 'Electronic Components'], 'url' => null],
     ],
 
     'partners' => [
         // GANTI: mitra fiktif.
         [
-            'name' => 'Meridia Tax Alliance',
+            'name' => 'Adiwangsa Rekayasa Struktur',
             'description' => [
-                'id' => 'Jaringan firma pajak independen di 24 negara. Kami menjadi anggota Indonesia sejak 2019 untuk menangani transaksi lintas batas klien dan grup induk asing.',
-                'en' => 'An alliance of independent tax firms in 24 countries. We have been its Indonesian member since 2019, handling cross-border matters for clients and their foreign parents.',
+                'id' => 'Konsultan perencana struktur independen yang memeriksa ulang (peer review) desain struktur kami untuk bangunan bentang lebar dan gedung bertingkat.',
+                'en' => 'An independent structural engineering consultancy that peer-reviews our structural designs for wide-span and multi-storey buildings.',
             ],
-            'year' => 2019,
+            'year' => 2014,
             'url' => null,
         ],
         // GANTI: mitra fiktif.
         [
-            'name' => 'Hadinata & Rekan, Konsultan Hukum',
+            'name' => 'PT Baja Rakit Perkasa',
             'description' => [
-                'id' => 'Mitra hukum korporasi untuk restrukturisasi, merger, dan transaksi investasi yang membutuhkan opini pajak dan hukum sekaligus.',
-                'en' => 'Our corporate law partner on restructurings, mergers and investment deals that need tax and legal opinions side by side.',
+                'id' => 'Fabrikator baja PEB dan baja struktur dengan bengkel di Cikarang. Shop drawing disusun bersama tim kami agar rangka tiba di lokasi siap pasang.',
+                'en' => 'A PEB and structural steel fabricator with a workshop in Cikarang. Shop drawings are prepared with our team so frames arrive on site ready to erect.',
             ],
-            'year' => 2017,
+            'year' => 2012,
             'url' => null,
         ],
         // GANTI: mitra fiktif.
         [
-            'name' => 'PT Lumbung Data Sistem',
+            'name' => 'Lapis Digital Konstruksi',
             'description' => [
-                'id' => 'Mitra implementasi ERP yang bersama tim kami menghubungkan sistem akuntansi klien ke Coretax DJP.',
-                'en' => 'ERP implementation partner working with our team to connect client accounting systems to Coretax.',
+                'id' => 'Mitra BIM dan konstruksi digital untuk koordinasi model, deteksi bentrokan MEP, dan survei drone di proyek kawasan.',
+                'en' => 'Our BIM and digital construction partner for model coordination, MEP clash detection and drone surveys on estate projects.',
             ],
-            'year' => 2024,
+            'year' => 2021,
             'url' => null,
         ],
     ],
 
     'certifications' => [
-        // GANTI: pastikan sertifikasi dan tahunnya sesuai dokumen resmi.
+        // GANTI: pastikan kualifikasi, subklasifikasi, dan tahun sesuai SBU resmi.
         [
-            'name' => 'ISO/IEC 27001:2022 — Keamanan Informasi',
+            'name' => 'SBU Jasa Konstruksi Kualifikasi Besar',
             'description' => [
-                'id' => 'Sistem manajemen keamanan informasi kami tersertifikasi untuk penyimpanan dan pertukaran dokumen pajak klien.',
-                'en' => 'Our information security management system is certified for how we store and exchange client tax documents.',
+                'id' => 'Sertifikat Badan Usaha untuk pekerjaan konstruksi gedung dan bangunan sipil, termasuk subklasifikasi gedung industri dan perkantoran.',
+                'en' => 'Business entity certificate (SBU) for building and civil works, including the industrial and office building subclassifications.',
+            ],
+            'year' => 2023,
+            'url' => null,
+        ],
+        // GANTI: pastikan standar, lembaga sertifikasi, dan tahun sesuai sertifikat resmi.
+        [
+            'name' => 'ISO 9001, ISO 14001 & ISO 45001 — Sistem Manajemen Terintegrasi',
+            'description' => [
+                'id' => 'Mutu, lingkungan, serta keselamatan dan kesehatan kerja dikelola dalam satu sistem yang diaudit setiap tahun.',
+                'en' => 'Quality, environment, and occupational health and safety managed in one system, audited every year.',
+            ],
+            'year' => 2022,
+            'url' => null,
+        ],
+        // GANTI: pastikan tingkat penilaian dan tahun sesuai sertifikat resmi.
+        [
+            'name' => 'SMK3 Tingkat Lanjutan — Bendera Emas',
+            'description' => [
+                'id' => 'Penilaian Sistem Manajemen K3 dari Kementerian Ketenagakerjaan pada tingkat lanjutan.',
+                'en' => 'Advanced-level assessment of our occupational safety and health management system (SMK3) by the Ministry of Manpower.',
             ],
             'year' => 2024,
-            'url' => null,
-        ],
-        // GANTI: sesuaikan dengan izin praktik dan asosiasi yang benar.
-        [
-            'name' => 'Konsultan Pajak Terdaftar & Anggota Asosiasi Profesi',
-            'description' => [
-                'id' => 'Seluruh partner memegang izin praktik konsultan pajak dan menjadi anggota asosiasi profesi konsultan pajak yang diakui.',
-                'en' => 'Every partner holds a tax consultant practising licence and belongs to a recognised professional association of tax consultants.',
-            ],
-            'year' => 2012,
-            'url' => null,
-        ],
-        // GANTI: sesuaikan dengan izin kuasa hukum yang benar.
-        [
-            'name' => 'Izin Kuasa Hukum Pengadilan Pajak',
-            'description' => [
-                'id' => 'Partner sengketa kami berwenang mewakili wajib pajak dalam persidangan banding dan gugatan di Pengadilan Pajak.',
-                'en' => 'Our disputes partner is licensed to represent taxpayers in appeal and lawsuit hearings before the Tax Court.',
-            ],
-            'year' => 2014,
             'url' => null,
         ],
     ],
@@ -95,30 +95,30 @@ return [
     'awards' => [
         // GANTI: penghargaan fiktif — ganti dengan penghargaan asli atau hapus.
         [
-            'name' => 'Mid-Market Tax Advisory Firm of the Year — Asia Tax Review 2025 (GANTI)',
+            'name' => 'Industrial Project of the Year — Indonesia Construction Forum 2025 (GANTI)',
             'description' => [
-                'id' => 'Contoh penghargaan untuk praktik pajak di segmen perusahaan menengah.',
-                'en' => 'Sample award for tax advisory work in the mid-market segment.',
+                'id' => 'Contoh penghargaan untuk proyek cold storage rancang-bangun.',
+                'en' => 'Sample award for a design-build cold storage project.',
             ],
             'year' => 2025,
             'url' => null,
         ],
         // GANTI: penghargaan fiktif — ganti dengan penghargaan asli atau hapus.
         [
-            'name' => 'Transfer Pricing Team to Watch — Indonesia Tax Awards 2024 (GANTI)',
+            'name' => 'Zero Accident Contractor Recognition — Nusantara Safety Awards 2024 (GANTI)',
             'description' => [
-                'id' => 'Contoh penghargaan untuk praktik dokumentasi dan sengketa transfer pricing.',
-                'en' => 'Sample award for transfer pricing documentation and dispute work.',
+                'id' => 'Contoh penghargaan untuk catatan jam kerja tanpa kecelakaan hilang waktu.',
+                'en' => 'Sample award for a record of work hours without lost-time injuries.',
             ],
             'year' => 2024,
             'url' => null,
         ],
         // GANTI: penghargaan fiktif — ganti dengan penghargaan asli atau hapus.
         [
-            'name' => 'Tax Technology Initiative of the Year — Nusantara Finance Forum 2025 (GANTI)',
+            'name' => 'Structural Retrofit Excellence — Indonesian Building Review 2025 (GANTI)',
             'description' => [
-                'id' => 'Contoh penghargaan untuk program kesiapan Coretax bagi perusahaan menengah.',
-                'en' => 'Sample award for a Coretax readiness programme for mid-sized companies.',
+                'id' => 'Contoh penghargaan untuk perkuatan struktur bangunan industri yang tetap beroperasi.',
+                'en' => 'Sample award for strengthening an industrial building while it stayed in operation.',
             ],
             'year' => 2025,
             'url' => null,

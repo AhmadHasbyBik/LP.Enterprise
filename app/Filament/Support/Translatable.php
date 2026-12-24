@@ -60,7 +60,7 @@ final class Translatable
 
         return Tabs::make('Bahasa')
             ->key($id ?? 'translations')
-            ->extraAttributes(['class' => 'saka-locale-tabs'])
+            ->extraAttributes(['class' => 'rk-locale-tabs'])
             ->tabs($tabs);
     }
 

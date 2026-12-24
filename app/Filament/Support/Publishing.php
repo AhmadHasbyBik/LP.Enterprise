@@ -43,7 +43,7 @@ final class Publishing
                     ->helperText('Kosongkan untuk terbit segera. Isi tanggal mendatang untuk menjadwalkan.')
                     ->live(onBlur: true),
                 Text::make(fn (Get $get): string => self::stateLabel($get('status'), $get('published_at')))
-                    ->extraAttributes(['class' => 'saka-publish-state']),
+                    ->extraAttributes(['class' => 'rk-publish-state']),
                 ...$extra,
             ]);
     }

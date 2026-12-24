@@ -22,15 +22,15 @@ export default function Thanks({ page }: { page: PageData<{ thank_you_title: str
     }, [flash.leadSubmitted]);
 
     return (
-        <section data-tone="green" className="grain relative flex min-h-[100svh] items-center overflow-hidden bg-saka-800 pt-[var(--header-h)] text-paper-100">
+        <section data-tone="steel" className="grain relative flex min-h-[100svh] items-center overflow-hidden bg-steel-800 pt-[var(--header-h)] text-paper-100">
             <div className="container-site relative z-[2] grid-12 gap-y-12 py-20">
                 <div className="col-span-4 md:col-span-7">
-                    <m.svg viewBox="0 0 64 64" className="mb-10 h-16 w-16 text-vermilion-400" aria-hidden="true" initial="hidden" animate="show">
+                    <m.svg viewBox="0 0 64 64" className="mb-10 h-16 w-16 text-signal-400" aria-hidden="true" initial="hidden" animate="show">
                         <m.circle cx="32" cy="32" r="30" fill="none" stroke="currentColor" strokeWidth="2" variants={{ hidden: { pathLength: 0 }, show: { pathLength: 1, transition: { duration: 1, ease: ease.out } } }} />
                         <m.path d="M20 33l8 8 16-18" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" variants={{ hidden: { pathLength: 0 }, show: { pathLength: 1, transition: { duration: 0.6, delay: 0.7, ease: ease.out } } }} />
                     </m.svg>
                     <SplitReveal as="h1" text={c.thank_you_title || t('contact.thanks_title')} trigger="intro" className="display text-display-lg" />
-                    <p className="mt-6 max-w-[48ch] text-body-lg text-saka-100">{c.thank_you_text}</p>
+                    <p className="mt-6 max-w-[48ch] text-body-lg text-steel-100">{c.thank_you_text}</p>
                     <div className="mt-10 flex flex-wrap gap-3">
                         <ButtonLink href={nav.routes.home} variant="light">
                             {t('contact.thanks_home')}
@@ -48,7 +48,7 @@ export default function Thanks({ page }: { page: PageData<{ thank_you_title: str
                     <ol className="space-y-6">
                         {(c.thank_you_next ?? []).map((s, i) => (
                             <m.li key={s} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6 + i * 0.12, duration: 0.8, ease: ease.out }} className="flex gap-4 border-t border-paper-100/15 pt-4">
-                                <span className="num text-vermilion-300">{String(i + 1).padStart(2, '0')}</span>
+                                <span className="num text-signal-300">{String(i + 1).padStart(2, '0')}</span>
                                 <span className="text-paper-100/85">{s}</span>
                             </m.li>
                         ))}

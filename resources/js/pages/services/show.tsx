@@ -77,7 +77,7 @@ export default function ServiceShow({ service, cases, others, preview }: { servi
                 <section data-tone="dark" data-section="service_process" className="grain relative overflow-hidden bg-ink-950 text-paper-100">
                     <div className="container-site section relative z-[2]">
                         <h2 className="eyebrow mb-6 flex items-center gap-3">
-                            <span className="num text-vermilion-400">03</span>
+                            <span className="num text-signal-400">03</span>
                             {t('services.process')}
                         </h2>
                         <Stagger className="mt-12 grid gap-px overflow-hidden rounded-[var(--radius-md)] bg-paper-100/10 md:grid-cols-2 lg:grid-cols-4">
@@ -86,7 +86,7 @@ export default function ServiceShow({ service, cases, others, preview }: { servi
                                     <span className="num text-[4rem] leading-none text-paper-100/15">{String(i + 1).padStart(2, '0')}</span>
                                     <h3 className="display mt-6 text-heading-lg">{step.title}</h3>
                                     <p className="mt-3 text-paper-100/70">{step.text}</p>
-                                    {i < service.process.length - 1 && <span aria-hidden="true" className="absolute top-12 right-0 hidden h-px w-8 translate-x-1/2 bg-vermilion-400 lg:block" />}
+                                    {i < service.process.length - 1 && <span aria-hidden="true" className="absolute top-12 right-0 hidden h-px w-8 translate-x-1/2 bg-signal-400 lg:block" />}
                                 </m.div>
                             ))}
                         </Stagger>
@@ -102,7 +102,7 @@ export default function ServiceShow({ service, cases, others, preview }: { servi
                         <ul className="grid gap-3 sm:grid-cols-2">
                             {service.deliverables.map((d) => (
                                 <li key={d} className="flex gap-3">
-                                    <span aria-hidden="true" className="mt-2.5 h-px w-4 shrink-0 bg-vermilion-500" />
+                                    <span aria-hidden="true" className="mt-2.5 h-px w-4 shrink-0 bg-signal-500" />
                                     {d}
                                 </li>
                             ))}
@@ -112,14 +112,14 @@ export default function ServiceShow({ service, cases, others, preview }: { servi
             </Block>
 
             {service.highlights.length > 0 && (
-                <section data-tone="green" data-section="service_proof" className="grain relative overflow-hidden bg-saka-800 text-paper-100">
+                <section data-tone="steel" data-section="service_proof" className="grain relative overflow-hidden bg-steel-800 text-paper-100">
                     <div className="container-site relative z-[2] py-[var(--spacing-section-sm)]">
                         <p className="eyebrow mb-10">{t('services.proof')}</p>
                         <div className="grid gap-10 md:grid-cols-3">
                             {service.highlights.map((h, i) => (
                                 <Reveal key={h.label} delay={i * 0.08} className="border-l border-paper-100/15 pl-6">
                                     <Counter value={h.value} decimals={h.decimals} prefix={h.prefix} suffix={h.suffix} className="text-[clamp(2.5rem,6vw,5rem)] leading-none" />
-                                    <p className="mt-4 text-sm text-saka-100">{h.label}</p>
+                                    <p className="mt-4 text-sm text-steel-100">{h.label}</p>
                                 </Reveal>
                             ))}
                         </div>

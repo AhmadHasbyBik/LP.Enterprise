@@ -16,19 +16,20 @@ class Lead extends Model
 
     public const COMPANY_SIZES = ['1-50' => '1–50', '51-200' => '51–200', '201-500' => '201–500', '501-1000' => '501–1.000', '1000+' => '> 1.000'];
 
-    public const BUDGETS = ['<50' => '< Rp50 jt', '50-150' => 'Rp50–150 jt', '150-500' => 'Rp150–500 jt', '500+' => '> Rp500 jt', 'unknown' => 'Belum tahu'];
+    // Perkiraan nilai proyek konstruksi. Kunci harus sama dengan 'site.contact.budgets' di lang/*/site.php.
+    public const BUDGETS = ['<5b' => '< Rp5 M', '5-25b' => 'Rp5–25 M', '25-100b' => 'Rp25–100 M', '100b+' => '> Rp100 M', 'unknown' => 'Belum tahu'];
 
     public const TIMELINES = ['urgent' => 'Segera (< 2 minggu)', '1-month' => '1 bulan', '1-3-months' => '1–3 bulan', 'exploring' => 'Masih menjajaki'];
 
     public const NEEDS = [
-        'compliance' => ['id' => 'Kepatuhan rutin', 'en' => 'Routine compliance'],
-        'audit' => ['id' => 'Pemeriksaan / SP2DK', 'en' => 'Tax audit / SP2DK'],
-        'dispute' => ['id' => 'Keberatan & banding', 'en' => 'Objection & appeal'],
-        'transfer-pricing' => ['id' => 'Transfer pricing', 'en' => 'Transfer pricing'],
-        'refund' => ['id' => 'Restitusi', 'en' => 'Tax refund'],
-        'restructuring' => ['id' => 'Restrukturisasi / M&A', 'en' => 'Restructuring / M&A'],
-        'coretax' => ['id' => 'Coretax & sistem', 'en' => 'Coretax & systems'],
-        'training' => ['id' => 'Pelatihan tim', 'en' => 'Team training'],
+        'new_build' => ['id' => 'Bangun baru', 'en' => 'New build'],
+        'design_build' => ['id' => 'Rancang bangun', 'en' => 'Design & build'],
+        'expansion' => ['id' => 'Perluasan fasilitas', 'en' => 'Facility expansion'],
+        'mep' => ['id' => 'Pekerjaan MEP', 'en' => 'MEP works'],
+        'retrofit' => ['id' => 'Perkuatan / renovasi', 'en' => 'Retrofit / renovation'],
+        'civil' => ['id' => 'Infrastruktur kawasan', 'en' => 'Site & estate infrastructure'],
+        'estimate' => ['id' => 'Estimasi biaya / studi kelayakan', 'en' => 'Cost estimate / feasibility'],
+        'other' => ['id' => 'Lainnya', 'en' => 'Other'],
     ];
 
     protected $fillable = [

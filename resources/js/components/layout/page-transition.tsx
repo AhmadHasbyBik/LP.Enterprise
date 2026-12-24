@@ -73,12 +73,12 @@ export function PageTransition() {
     return (
         <m.div
             aria-hidden="true"
-            className="pointer-events-none fixed inset-0 z-[90] flex items-center justify-center bg-saka-800"
+            className="pointer-events-none fixed inset-0 z-[90] flex items-center justify-center bg-steel-800"
             initial={{ clipPath: 'inset(100% 0% 0% 0%)' }}
             animate={controls}
         >
-            <span className="display text-[clamp(3rem,8vw,6rem)] text-paper-100/90">saka</span>
-            <span className="absolute inset-x-0 bottom-0 h-1 bg-vermilion-500" />
+            <span className="display text-[clamp(3rem,8vw,6rem)] text-paper-100/90 uppercase">Rangka</span>
+            <span className="absolute inset-x-0 bottom-0 h-1 bg-signal-500" />
         </m.div>
     );
 }

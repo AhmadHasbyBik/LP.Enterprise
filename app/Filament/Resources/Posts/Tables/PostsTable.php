@@ -30,7 +30,7 @@ class PostsTable
                     ->conversion('thumb')
                     ->imageWidth(72)
                     ->imageHeight(52)
-                    ->extraImgAttributes(['class' => 'saka-thumb']),
+                    ->extraImgAttributes(['class' => 'rk-thumb']),
                 Columns::translated('title', 'Judul'),
                 TextColumn::make('category_name')
                     ->label('Kategori')

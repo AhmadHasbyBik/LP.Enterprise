@@ -24,7 +24,7 @@ test('ubah konten di admin → tampil di situs publik', async ({ page }) => {
     await page.waitForURL(/\/admin\/halaman\/\d+\/edit/);
     await page.waitForLoadState('networkidle');
 
-    const stamp = `Tentang Saka ${Date.now().toString().slice(-5)}`;
+    const stamp = `Tentang Rangka ${Date.now().toString().slice(-5)}`;
     const title = page.getByLabel('Judul halaman').first();
     const original = await title.inputValue();
     await title.fill(stamp);
@@ -67,7 +67,7 @@ test('Kanban: seret prospek ke kolom lain', async ({ page }) => {
 });
 
 test('sales hanya melihat menu CRM', async ({ page }) => {
-    await login(page, 'sales@sakafiskal.co.id', 'Demo!2026saka');
+    await login(page, 'sales@rangkabangun.co.id', 'Demo!2026rangka');
     await expect(page.locator('.fi-sidebar')).toContainText('Prospek');
     await expect(page.locator('.fi-sidebar')).not.toContainText('Layanan');
     const res = await page.goto('/admin/layanan');

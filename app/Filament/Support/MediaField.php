@@ -82,7 +82,7 @@ final class MediaField
                 ->schema([$altInput('id'), $altInput('en')])
                 ->visible(fn (Get $get): bool => filled($get($collection))),
         ])
-            ->extraAttributes(['class' => 'saka-media-field'])
+            ->extraAttributes(['class' => 'rk-media-field'])
             ->columnSpanFull()
             ->saveRelationshipsUsing(function (Model $record, Get $get) use ($collection, $multiple, $altPath): void {
                 if (! $record instanceof HasMedia) {

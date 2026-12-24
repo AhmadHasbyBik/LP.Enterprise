@@ -76,7 +76,7 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
                                 <li key={item.key} className="overflow-hidden">
                                     <m.div initial={{ y: '100%' }} animate={{ y: 0 }} transition={{ duration: 0.8, ease: ease.out, delay: 0.25 + i * 0.05 }}>
                                         <Link href={item.href} onClick={onClose} className="display flex items-baseline gap-4 py-1 text-[clamp(2.25rem,9vw,3.5rem)] leading-[1.05]">
-                                            <span className="num text-xs text-vermilion-400">{String(i + 1).padStart(2, '0')}</span>
+                                            <span className="num text-xs text-signal-400">{String(i + 1).padStart(2, '0')}</span>
                                             {item.label}
                                         </Link>
                                     </m.div>

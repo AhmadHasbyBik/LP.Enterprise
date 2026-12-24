@@ -116,7 +116,7 @@ class MediaResource extends Resource
                     TextEntry::make('preview')
                         ->hiddenLabel()
                         ->state(fn (Media $record): string => sprintf(
-                            '<img src="%s" alt="" class="saka-media-preview">',
+                            '<img src="%s" alt="" class="rk-media-preview">',
                             e(self::thumbUrl($record) ?? self::fileIconDataUri()),
                         ))
                         ->html(),
@@ -143,7 +143,7 @@ class MediaResource extends Resource
                     ->copyable()
                     ->copyMessage('URL disalin')
                     ->icon(Heroicon::OutlinedClipboardDocument)
-                    ->extraAttributes(['class' => 'saka-media-url']),
+                    ->extraAttributes(['class' => 'rk-media-url']),
                 TextInput::make('name')->label('Nama media')->required()->maxLength(255),
                 Grid::make(['default' => 1, 'md' => 2])->schema([
                     TextInput::make('alt_id')
@@ -188,15 +188,15 @@ class MediaResource extends Resource
             ->contentGrid(['default' => 1, 'sm' => 2, 'lg' => 3, 'xl' => 4, '2xl' => 5])
             ->paginationPageOptions([20, 40, 80])
             ->defaultPaginationPageOption(20)
-            ->recordClasses('saka-media-card')
+            ->recordClasses('rk-media-card')
             ->columns([
                 Stack::make([
                     ImageColumn::make('thumbnail')
                         ->state(fn (Media $record): ?string => self::thumbUrl($record))
                         ->defaultImageUrl(self::fileIconDataUri())
                         ->imageHeight(160)
-                        ->extraImgAttributes(['class' => 'saka-media-thumb', 'loading' => 'lazy'])
-                        ->extraAttributes(['class' => 'saka-media-thumb-wrap']),
+                        ->extraImgAttributes(['class' => 'rk-media-thumb', 'loading' => 'lazy'])
+                        ->extraAttributes(['class' => 'rk-media-thumb-wrap']),
                     Stack::make([
                         TextColumn::make('name')
                             ->label('Nama')
@@ -227,7 +227,7 @@ class MediaResource extends Resource
                                 ->color('gray')
                                 ->formatStateUsing(fn (?string $state): string => ModelLabels::model($state))
                                 ->grow(false),
-                        ])->extraAttributes(['class' => 'saka-media-badges']),
+                        ])->extraAttributes(['class' => 'rk-media-badges']),
                         TextColumn::make('size')
                             ->label('Ukuran')
                             ->size('xs')
@@ -239,7 +239,7 @@ class MediaResource extends Resource
                             ->badge()
                             ->color('danger')
                             ->icon(Heroicon::OutlinedExclamationTriangle),
-                    ])->space(1)->extraAttributes(['class' => 'saka-media-meta']),
+                    ])->space(1)->extraAttributes(['class' => 'rk-media-meta']),
                 ])->space(3),
             ])
             ->filters([

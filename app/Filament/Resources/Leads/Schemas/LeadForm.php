@@ -75,7 +75,7 @@ class LeadForm
                                 ->numeric()
                                 ->minValue(0)
                                 ->prefix('Rp')
-                                ->helperText('Perkiraan nilai perikatan (rupiah).'),
+                                ->helperText('Perkiraan nilai kontrak (rupiah).'),
                         ]),
                     Section::make('Sumber')
                         ->icon(Heroicon::OutlinedMegaphone)

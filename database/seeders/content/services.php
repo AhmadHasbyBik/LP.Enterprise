@@ -1,752 +1,752 @@
 <?php
 
 /*
- * Seed content: services (6 items, bilingual id/en).
- * All statistics, client names and outcomes are fictional sample content.
+ * Seed content: services (6 items, bilingual id/en) for Rangka (PT Rangka Bangun Nusantara),
+ * a fictional general contractor and design-build firm.
+ * All statistics, client names, project figures and outcomes are fictional sample content.
  */
 
 return [
     [
-        'key' => 'compliance',
-        'icon' => 'ClipboardCheck',
+        'key' => 'design-build',
+        'icon' => 'DraftingCompass',
         'featured' => true,
         'title' => [
-            'id' => 'Kepatuhan Pajak Korporat',
-            'en' => 'Corporate Tax Compliance',
+            'id' => 'Rancang Bangun (Design & Build)',
+            'en' => 'Design & Build',
         ],
         'slug' => [
-            'id' => 'kepatuhan-pajak-korporat',
-            'en' => 'corporate-tax-compliance',
+            'id' => 'rancang-bangun',
+            'en' => 'design-and-build',
         ],
         'excerpt' => [
-            'id' => 'SPT Masa dan Tahunan disiapkan, direview partner, dan dilaporkan tepat waktu. Tim Anda fokus pada bisnis, bukan pada tenggat.',
-            'en' => 'Monthly and annual returns prepared, partner-reviewed and filed on time, so your finance team runs the business instead of chasing deadlines.',
+            'id' => 'Satu kontrak dan satu penanggung jawab dari konsep hingga serah terima. Biaya dikunci sejak desain, bukan ditemukan saat konstruksi.',
+            'en' => 'One contract and one accountable team from first sketch to handover. Costs are settled during design, not discovered halfway through construction.',
         ],
         'problem' => [
-            'id' => '<p>Setiap bulan tim pajak Anda berpacu dengan tenggat: PPh 21, PPh 23/26, PPh 4(2), PPN, dan e-Faktur, sambil menutup buku. Rekonsiliasi sering tertunda, dan selisih kecil baru terlihat ketika SP2DK datang.</p><p>Tim internal dua orang tidak punya waktu untuk mengikuti setiap perubahan aturan. Satu kesalahan pemotongan atau satu faktur yang terlambat bisa berujung sanksi, koreksi, dan pertanyaan dari auditor laporan keuangan.</p>',
-            'en' => '<p>Every month your tax team races the calendar: employee withholding, PPh 23/26, final tax, VAT and e-Faktur, all while closing the books. Reconciliations slip, and small differences only surface when a clarification letter (SP2DK) arrives.</p><p>A two-person in-house team has no time to keep up with every rule change. One withholding error or one late invoice can turn into penalties, adjustments and awkward questions from your statutory auditor.</p>',
+            'id' => '<p>Pada pola tender terpisah, konsultan perencana menggambar, lalu kontraktor menawar gambar itu. Celah di antara keduanya baru terlihat di lapangan: detail yang sulit dibangun, volume yang meleset dari RAB (Rencana Anggaran Biaya), dan daftar pekerjaan tambah yang terus memanjang.</p><p>Pemilik proyek terjebak di tengah, menengahi dua pihak yang saling menunjuk. Jadwal mundur, anggaran membengkak, dan tidak ada satu pihak pun yang bertanggung jawab penuh atas bangunan yang akhirnya Anda terima.</p>',
+            'en' => '<p>In a traditional split tender, the designer draws and the contractor prices the drawings. The gaps between the two only show up on site: details that are hard to build, quantities that drift away from the budget, and a variation list that keeps growing.</p><p>The owner ends up in the middle, refereeing two parties who blame each other. The schedule slips, the budget swells, and nobody is fully answerable for the building you finally receive.</p>',
         ],
         'approach' => [
-            'id' => '<p>Kami memasang kalender kepatuhan per entitas, menyiapkan atau mereview setiap SPT, dan merekonsiliasi angka pajak dengan pembukuan sebelum dilaporkan. Partner yang sama menandatangani review setiap bulan, sehingga konteks bisnis Anda tidak hilang di tengah jalan.</p><ul><li>Kalender tenggat per entitas, dengan pengingat H-7 dan H-3</li><li>Rekonsiliasi bulanan PPN dan PPh potong pungut terhadap buku besar</li><li>Review SPT Tahunan PPh Badan, termasuk koreksi fiskal dan kredit pajak</li><li>Ekualisasi tahunan: peredaran usaha terhadap PPN, biaya terhadap objek PPh potong pungut</li></ul>',
-            'en' => '<p>We set up a compliance calendar for each entity, prepare or review every return, and reconcile the tax figures to your ledger before anything is filed. The same partner signs off the review every month, so the context of your business is never lost along the way.</p><ul><li>An entity-by-entity deadline calendar with reminders seven and three days out</li><li>Monthly reconciliation of VAT and withholding taxes to the general ledger</li><li>Review of the annual corporate income tax return, including fiscal adjustments and tax credits</li><li>Year-end equalisation: turnover against VAT, expenses against withholding tax bases</li></ul>',
+            'id' => '<p>Arsitek, insinyur struktur dan MEP, estimator biaya, dan manajer proyek kami bekerja sebagai satu tim sejak hari pertama. Setiap keputusan desain langsung dihitung biayanya, sehingga Anda memilih dengan angka di depan mata, bukan dengan perkiraan.</p><ul><li>Studi tapak dan desain konsep yang berangkat dari cara operasional Anda berjalan</li><li>Value engineering: alternatif material dan sistem struktur dibandingkan dari sisi biaya dan umur pakai</li><li>Model BIM (Building Information Modeling) terkoordinasi untuk menemukan benturan struktur dan MEP sebelum konstruksi</li><li>RAB terbuka dan harga kontrak lump sum yang dikunci setelah desain rinci (DED) Anda setujui</li><li>Pengurusan PBG (Persetujuan Bangunan Gedung) dan SLF (Sertifikat Laik Fungsi) oleh tim perizinan kami</li></ul>',
+            'en' => '<p>Our architects, structural and MEP engineers, cost estimators and project managers work as one team from day one. Every design decision is priced as it is made, so you choose with real numbers in front of you rather than estimates.</p><ul><li>A site study and concept design that start from how your operation actually runs</li><li>Value engineering: alternative materials and structural systems compared on cost and service life</li><li>A coordinated BIM (Building Information Modeling) model that catches structure and MEP clashes before anything is built</li><li>An open cost plan and a lump-sum contract price, fixed once you approve the detailed design</li><li>Building approval (PBG) and the certificate of occupancy (SLF) handled by our permitting team</li></ul>',
         ],
         'outcome' => [
-            'id' => '<p>Anda mendapatkan kepatuhan yang dapat diprediksi: setiap SPT dilaporkan sebelum tenggat, setiap angka punya kertas kerja, dan setiap selisih ditutup sebelum ditanyakan DJP.</p><p>Ketika SP2DK atau pemeriksaan datang, dokumen pendukung sudah tersusun, sehingga respons Anda cepat dan konsisten.</p>',
-            'en' => '<p>You get compliance you can predict: every return filed ahead of the deadline, every number backed by a working paper, and every difference explained before the tax office asks.</p><p>When a clarification letter or an audit notice arrives, the supporting documents are already in order, so your response is fast and consistent.</p>',
+            'id' => '<p>Anda mendapatkan satu titik tanggung jawab: bila ada masalah desain atau pelaksanaan, Rangka yang menyelesaikannya. Harga kontrak diketahui sebelum alat berat masuk, dan perubahan hanya terjadi bila Anda yang memintanya.</p><p>Karena desain dan konstruksi berjalan tumpang tindih, pekerjaan tanah dan fondasi bisa dimulai sementara detail arsitektur difinalkan. Bangunan umumnya siap dipakai lebih awal dibanding pola tender terpisah.</p>',
+            'en' => '<p>You get a single point of responsibility: if something goes wrong in design or on site, Rangka fixes it. The contract price is known before the first excavator arrives, and it only changes when you ask for a change.</p><p>Because design and construction overlap, earthworks and foundations can start while the architectural details are still being finalised. Buildings are usually ready for use sooner than under a split tender.</p>',
         ],
         'industries' => [
-            'id' => ['Manufaktur', 'Distribusi & Perdagangan', 'Logistik', 'Farmasi & Kesehatan', 'Teknologi'],
-            'en' => ['Manufacturing', 'Distribution & Trading', 'Logistics', 'Pharmaceuticals & Healthcare', 'Technology'],
+            'id' => ['Logistik & Pergudangan', 'Makanan & Minuman', 'Manufaktur', 'Properti Komersial', 'Ritel & Distribusi'],
+            'en' => ['Logistics & Warehousing', 'Food & Beverage', 'Manufacturing', 'Commercial Property', 'Retail & Distribution'],
         ],
         'deliverables' => [
             'id' => [
-                'Kalender kepatuhan per entitas',
-                'SPT Masa PPh dan PPN siap lapor',
-                'SPT Tahunan PPh Badan beserta koreksi fiskal',
-                'Kertas kerja rekonsiliasi bulanan',
-                'Laporan ekualisasi tahunan',
-                'Ringkasan risiko kuartalan untuk direksi',
+                'Studi tapak dan desain konsep',
+                'Gambar DED arsitektur, struktur, dan MEP',
+                'Model BIM terkoordinasi',
+                'RAB/BoQ terbuka dan kontrak lump sum',
+                'Dokumen permohonan PBG dan SLF',
+                'As-built drawing dan manual operasi & pemeliharaan',
             ],
             'en' => [
-                'Compliance calendar for each entity',
-                'Monthly income tax and VAT returns, ready to file',
-                'Annual corporate income tax return with fiscal adjustments',
-                'Monthly reconciliation working papers',
-                'Year-end equalisation report',
-                'Quarterly risk summary for the board',
+                'Site study and concept design',
+                'Detailed architectural, structural and MEP drawings',
+                'Coordinated BIM model',
+                'Open bill of quantities and a lump-sum contract',
+                'PBG and SLF application documents',
+                'As-built drawings and operation & maintenance manuals',
             ],
         ],
         'process' => [
             'id' => [
-                ['title' => 'Diagnosis', 'text' => 'Kami mereview SPT 12 bulan terakhir dan mencari selisih terhadap laporan keuangan. Hasilnya daftar prioritas perbaikan.'],
-                ['title' => 'Desain', 'text' => 'Kalender, pembagian peran, dan format data dari ERP disepakati bersama tim Anda.'],
-                ['title' => 'Eksekusi', 'text' => 'SPT disiapkan atau direview setiap bulan, direkonsiliasi, lalu dilaporkan sebelum tenggat.'],
-                ['title' => 'Kawal', 'text' => 'Ekualisasi tahunan, ringkasan risiko kuartalan, dan pembaruan regulasi yang relevan bagi bisnis Anda.'],
+                ['title' => 'Brief & Tapak', 'text' => 'Kami mempelajari kebutuhan operasional, alur barang dan orang, serta kondisi lahan lewat survei topografi dan penyelidikan tanah.'],
+                ['title' => 'Desain & Biaya', 'text' => 'Desain konsep dikembangkan hingga DED bersama estimasi biaya. Value engineering menutup selisih terhadap anggaran Anda.'],
+                ['title' => 'Bangun', 'text' => 'Konstruksi berjalan dengan kurva-S, laporan progres mingguan, dan inspeksi mutu di setiap tahap kritis.'],
+                ['title' => 'Serahkan', 'text' => 'Uji fungsi, serah terima pertama (PHO), as-built drawing, pelatihan tim Anda, lalu masa pemeliharaan.'],
             ],
             'en' => [
-                ['title' => 'Diagnose', 'text' => 'We review the last 12 months of returns against your financial statements and list the gaps to fix first.'],
-                ['title' => 'Design', 'text' => 'We agree the calendar, the division of roles and the data format from your ERP with your team.'],
-                ['title' => 'Deliver', 'text' => 'Every month, returns are prepared or reviewed, reconciled and filed ahead of the deadline.'],
-                ['title' => 'Safeguard', 'text' => 'Year-end equalisation, a quarterly risk summary and the regulatory updates that actually affect you.'],
+                ['title' => 'Brief & Site', 'text' => 'We study how you operate, how goods and people move, and what the land is like through a topographic survey and soil investigation.'],
+                ['title' => 'Design & Cost', 'text' => 'The concept is developed into detailed design with a live cost estimate. Value engineering closes any gap to your budget.'],
+                ['title' => 'Build', 'text' => 'Construction runs against an S-curve, with weekly progress reports and quality inspections at every critical stage.'],
+                ['title' => 'Hand Over', 'text' => 'Functional testing, provisional handover (PHO), as-built drawings, training for your team, then the maintenance period.'],
             ],
         ],
         // GANTI: statistik contoh (fiktif)
         'highlights' => [
-            ['value' => 1200, 'prefix' => '', 'suffix' => '+', 'decimals' => 0, 'label' => ['id' => 'SPT ditangani setiap tahun', 'en' => 'returns handled every year']],
-            ['value' => 100, 'prefix' => '', 'suffix' => '%', 'decimals' => 0, 'label' => ['id' => 'SPT klien retainer dilaporkan sebelum tenggat', 'en' => 'of retainer clients\' returns filed before the deadline']],
-            ['value' => 3, 'prefix' => '', 'suffix' => ['id' => ' hari', 'en' => ' days'], 'decimals' => 0, 'label' => ['id' => 'SPT Masa siap direview sebelum tenggat', 'en' => 'monthly returns ready for review before the deadline']],
+            ['value' => 60, 'prefix' => '', 'suffix' => '+', 'decimals' => 0, 'label' => ['id' => 'proyek rancang-bangun diserahkan sejak 2009', 'en' => 'design-build projects handed over since 2009']],
+            ['value' => 2.8, 'prefix' => '', 'suffix' => '%', 'decimals' => 1, 'label' => ['id' => 'rata-rata pekerjaan tambah terhadap nilai kontrak awal', 'en' => 'average variations against the original contract value']],
+            ['value' => 6, 'prefix' => '', 'suffix' => ['id' => ' minggu', 'en' => ' weeks'], 'decimals' => 0, 'label' => ['id' => 'dari brief ke desain konsep dan estimasi biaya awal', 'en' => 'from brief to concept design and a first cost estimate']],
         ],
         'faqs' => [
             [
                 'question' => [
-                    'id' => 'Apakah Saka mengambil alih seluruh pelaporan, atau hanya mereview?',
-                    'en' => 'Does Saka take over all filings, or only review them?',
+                    'id' => 'Apa bedanya rancang-bangun dengan tender terpisah?',
+                    'en' => 'How is design and build different from a split tender?',
                 ],
                 'answer' => [
-                    'id' => 'Keduanya bisa. Banyak klien memakai model review: tim internal menyiapkan, kami memeriksa dan memberi catatan sebelum dilaporkan. Untuk entitas tanpa staf pajak, kami menyiapkan dan melaporkan atas kuasa Anda. Model dan batas tanggung jawabnya ditetapkan di surat perikatan.',
-                    'en' => 'Either. Many clients use a review model: the in-house team prepares, and we check and comment before filing. For entities without tax staff, we prepare and file on your behalf under a power of attorney. The model and the limits of responsibility are set out in the engagement letter.',
+                    'id' => 'Pada tender terpisah, Anda mengontrak konsultan perencana dan kontraktor secara terpisah, sehingga risiko kesalahan gambar ada di pihak Anda. Pada rancang-bangun, desain dan pelaksanaan ada dalam satu kontrak dengan Rangka. Bila gambar tidak bisa dibangun atau volumenya kurang, itu menjadi tanggung jawab kami, bukan pekerjaan tambah untuk Anda.',
+                    'en' => 'In a split tender you hire the designer and the contractor separately, so the risk of drawing errors sits with you. In design and build, design and construction sit in one contract with Rangka. If a drawing cannot be built or a quantity was missed, that is our problem to solve, not a variation on your bill.',
                 ],
             ],
             [
                 'question' => [
-                    'id' => 'Apa itu ekualisasi dan mengapa penting?',
-                    'en' => 'What is equalisation and why does it matter?',
+                    'id' => 'Kami sudah punya arsitek. Apakah tetap bisa memakai rancang-bangun?',
+                    'en' => 'We already have an architect. Can we still use design and build?',
                 ],
                 'answer' => [
-                    'id' => 'Ekualisasi mencocokkan angka antar-jenis pajak dan laporan keuangan, misalnya DPP PPN Keluaran dengan peredaran usaha, atau biaya jasa dengan objek PPh 23. Selisih yang tidak dapat dijelaskan adalah salah satu pemicu SP2DK yang paling umum. Kami menyusunnya setiap tahun sebelum SPT Tahunan dilaporkan, lengkap dengan penjelasan per selisih.',
-                    'en' => 'Equalisation reconciles figures across tax types and the financial statements, for example the output VAT base against turnover, or service expenses against the PPh 23 withholding base. Unexplained differences are one of the most common triggers for a clarification letter. We prepare it every year before the annual return is filed, with an explanation for each difference.',
+                    'id' => 'Bisa. Kami mengambil desain konsep dari arsitek Anda, lalu mengembangkannya menjadi DED struktur dan MEP serta gambar kerja yang siap dibangun. Arsitek Anda tetap mengawal maksud desain dan menyetujui material tampak, sementara tanggung jawab teknis dan biaya ada di kami. Pembagian peran ini dituliskan di kontrak sejak awal.',
+                    'en' => 'Yes. We take your architect\'s concept and develop it into detailed structural and MEP design and buildable working drawings. Your architect keeps ownership of the design intent and approves visible finishes, while technical and cost responsibility stays with us. The split of roles is written into the contract from the start.',
                 ],
             ],
             [
                 'question' => [
-                    'id' => 'Bagaimana jika kami menemukan kesalahan pada SPT periode lalu?',
-                    'en' => 'What if we find an error in a past return?',
+                    'id' => 'Kapan harga kontrak benar-benar dikunci?',
+                    'en' => 'When is the contract price actually fixed?',
                 ],
                 'answer' => [
-                    'id' => 'SPT dapat dibetulkan selama DJP belum memulai pemeriksaan atas periode tersebut, dengan sanksi administrasi atas kekurangan bayar yang timbul. Kami menghitung dampaknya terlebih dahulu, lalu menyarankan apakah pembetulan perlu dilakukan dan kapan waktu yang tepat. Pembetulan atas inisiatif sendiri umumnya jauh lebih murah daripada koreksi hasil pemeriksaan.',
-                    'en' => 'A return can be amended as long as the tax office has not started an audit of that period, with administrative penalties on any resulting underpayment. We quantify the impact first, then advise whether to amend and when. A voluntary amendment is usually far cheaper than an audit adjustment.',
+                    'id' => 'Setelah DED Anda setujui. Sebelum itu kami memberikan estimasi bertahap yang makin akurat: pada tahap konsep rentangnya masih lebar, lalu menyempit di tahap pradesain. Setelah DED disetujui, harga lump sum berlaku dan hanya berubah bila Anda meminta perubahan lingkup secara tertulis.',
+                    'en' => 'Once you approve the detailed design. Before that we give staged estimates that tighten as the design develops: the range is wide at concept stage and narrows at schematic design. After approval the lump-sum price applies, and it only moves if you request a scope change in writing.',
                 ],
             ],
             [
                 'question' => [
-                    'id' => 'Data apa yang perlu kami kirim setiap bulan?',
-                    'en' => 'What data do we need to send each month?',
+                    'id' => 'Siapa yang mengawasi mutu bila desain dan konstruksi dari pihak yang sama?',
+                    'en' => 'Who checks quality when the same firm designs and builds?',
                 ],
                 'answer' => [
-                    'id' => 'Umumnya buku besar, daftar pembayaran ke vendor dan karyawan, data faktur keluaran dan masukan, serta bukti potong yang Anda terima. Kami menyepakati format ekspor dari ERP Anda sejak awal agar tidak ada input ulang. Batas kirim data ditetapkan beberapa hari sebelum tenggat lapor.',
-                    'en' => 'Typically the general ledger, payment listings for vendors and employees, output and input invoice data, and the withholding slips you have received. We agree an export format from your ERP at the start, so nothing is keyed in twice. The data cut-off is set a few days before each filing deadline.',
+                    'id' => 'Anda tetap bebas menunjuk konsultan manajemen konstruksi atau pengawas independen, dan kami menyarankannya untuk proyek besar. Rencana inspeksi dan pengujian, hasil uji beton dan baja, serta laporan mingguan kami dibuka penuh untuk mereka. Setiap tahap kritis, seperti pengecoran fondasi, baru berjalan setelah diperiksa bersama.',
+                    'en' => 'You are free to appoint an independent construction manager or site supervisor, and on larger projects we recommend it. Our inspection and test plan, concrete and steel test results and weekly reports are fully open to them. Critical stages, such as pouring foundations, only go ahead after a joint inspection.',
                 ],
             ],
         ],
         'seo' => [
             'title' => [
-                'id' => 'Kepatuhan Pajak Korporat untuk Perusahaan Menengah',
-                'en' => 'Corporate Tax Compliance for Mid-Sized Companies',
+                'id' => 'Kontraktor Rancang Bangun (Design & Build) Pabrik dan Gedung',
+                'en' => 'Design & Build Contractor for Factories and Buildings',
             ],
             'description' => [
-                'id' => 'SPT Masa dan Tahunan disiapkan, direkonsiliasi, dan direview partner sebelum tenggat. Kepatuhan pajak yang dapat diprediksi untuk perusahaan menengah.',
-                'en' => 'Monthly and annual tax returns prepared, reconciled and partner-reviewed before every deadline. Predictable tax compliance for mid-sized companies.',
+                'id' => 'Satu kontrak dari desain hingga serah terima: RAB terbuka, harga lump sum dikunci setelah DED, BIM terkoordinasi, dan pengurusan PBG serta SLF.',
+                'en' => 'One contract from design to handover: an open cost plan, a lump-sum price fixed after detailed design, coordinated BIM, and PBG and SLF approvals handled.',
             ],
         ],
     ],
 
     [
-        'key' => 'audit',
-        'icon' => 'Scale',
+        'key' => 'industrial',
+        'icon' => 'Factory',
         'featured' => true,
         'title' => [
-            'id' => 'Pendampingan Pemeriksaan & Sengketa',
-            'en' => 'Tax Audit & Dispute Resolution',
+            'id' => 'Pabrik & Gudang',
+            'en' => 'Factories & Warehouses',
         ],
         'slug' => [
-            'id' => 'pendampingan-pemeriksaan-sengketa-pajak',
-            'en' => 'tax-audit-dispute-resolution',
+            'id' => 'pabrik-dan-gudang',
+            'en' => 'factories-and-warehouses',
         ],
         'excerpt' => [
-            'id' => 'Dari SP2DK hingga Pengadilan Pajak, partner kami memimpin setiap tahap. Argumen disusun dari data, bukan dari asumsi.',
-            'en' => 'From the first clarification letter to the Tax Court, a partner leads every stage. Arguments are built on evidence, not assumptions.',
+            'id' => 'Pabrik, gudang distribusi, dan cold storage yang dirancang mengikuti alur produksi dan beban rak Anda, dengan lantai yang tetap rata setelah bertahun-tahun dilindas forklift.',
+            'en' => 'Factories, distribution centres and cold stores planned around your production flow and racking loads, with floors that stay flat after years of forklift traffic.',
         ],
         'problem' => [
-            'id' => '<p>Surat dari KPP datang dengan tenggat yang ketat: SP2DK, pemberitahuan pemeriksaan, atau SPHP berisi koreksi bernilai miliaran. Tim Anda harus menyiapkan dokumen beberapa tahun ke belakang sambil tetap menjalankan operasional.</p><p>Yang paling mengganggu bukan nilai koreksinya, melainkan ketidakpastiannya: argumen mana yang kuat, berapa eksposur terburuk, dan apakah perlu sampai keberatan atau banding.</p>',
-            'en' => '<p>A letter from the tax office lands with a tight deadline: a clarification request, an audit notice, or a notice of audit findings with adjustments running into billions of rupiah. Your team has to pull together years of records while keeping the business running.</p><p>What keeps you up at night is not the amount, but the uncertainty. Which arguments will hold, what is the worst case, and is it worth going to objection or appeal?</p>',
+            'id' => '<p>Bangunan industri jarang gagal di hal yang terlihat di brosur. Masalahnya ada di detail: lantai yang retak dan bergelombang di bawah rak tinggi, atap yang bocor di sambungan, kolom yang memotong jalur forklift, dan dock yang tidak pas dengan tinggi bak truk.</p><p>Setiap minggu keterlambatan berarti produksi yang tertunda atau sewa gudang sementara yang terus berjalan. Sementara itu, memperbaiki lantai atau fondasi setelah mesin dan rak terpasang hampir selalu lebih mahal daripada membangunnya dengan benar sejak awal.</p>',
+            'en' => '<p>Industrial buildings rarely fail at what shows up in the brochure. They fail at the details: floors that crack and undulate under high racking, roofs that leak at the laps, columns that cut across forklift aisles, and docks that do not match the truck bed height.</p><p>Every week of delay means deferred production or another month of temporary warehouse rent. And fixing a floor or a foundation after the machines and racking are in is almost always more expensive than getting it right the first time.</p>',
         ],
         'approach' => [
-            'id' => '<p>Partner yang memimpin perkara Anda pernah duduk di sisi pemeriksa. Kami memetakan setiap koreksi, menilai kekuatan argumennya, dan menyusun strategi sebelum pertemuan pertama dengan pemeriksa.</p><ul><li>Pemetaan koreksi beserta estimasi eksposur terburuk dan terbaik</li><li>Tanggapan tertulis atas SP2DK, SPHP, dan risalah pembahasan akhir</li><li>Pendampingan pada pembahasan akhir hasil pemeriksaan dan forum quality assurance</li><li>Keberatan, banding, dan representasi di Pengadilan Pajak oleh kuasa hukum berizin</li></ul>',
-            'en' => '<p>The partner leading your case has sat on the auditor\'s side of the table. We map every adjustment, test the strength of each argument and agree a strategy before the first meeting with the audit team.</p><ul><li>An adjustment map with best- and worst-case exposure</li><li>Written responses to clarification letters, audit findings and closing-conference minutes</li><li>Representation at the closing conference and the quality assurance review</li><li>Objections, appeals and Tax Court representation by a licensed tax attorney</li></ul>',
+            'id' => '<p>Kami mulai dari alur material Anda, bukan dari denah standar. Bentang kolom, tinggi bersih, posisi dock, dan beban lantai ditentukan oleh cara barang bergerak dan disimpan di dalam bangunan.</p><ul><li>Penyelidikan tanah (sondir dan bor) untuk menentukan fondasi, termasuk tiang pancang di lahan bertanah lunak</li><li>Rangka baja PEB (pre-engineered building), yaitu baja yang dirancang dan dipabrikasi khusus sehingga bentang lebar tanpa kolom tengah bisa dicapai dengan efisien</li><li>Lantai beton industri yang dihitung dari beban kaki rak dan roda forklift, lengkap dengan floor hardener (lapisan pengeras permukaan) dan pola siar yang terencana</li><li>Untuk cold storage: panel insulasi, penghalang uap, dan pemanas atau ventilasi bawah lantai agar tanah di bawahnya tidak membeku dan mengangkat lantai</li><li>Loading dock dengan dock leveler, area manuver truk, serta sistem hydrant dan sprinkler sesuai fungsi bangunan</li></ul>',
+            'en' => '<p>We start from your material flow, not from a standard floor plan. Column spacing, clear height, dock positions and floor loads are all set by how goods move and are stored inside the building.</p><ul><li>Soil investigation (cone penetration tests and boreholes) to choose the foundation, including driven piles on soft ground</li><li>A pre-engineered building (PEB) steel frame, designed and fabricated to order so wide column-free spans come at a sensible cost</li><li>An industrial concrete floor designed for rack leg and forklift wheel loads, with a floor hardener topping and a planned joint layout</li><li>For cold stores: insulated panels, a vapour barrier, and underfloor heating or ventilation so the ground below never freezes and heaves the slab</li><li>Loading docks with dock levellers, truck manoeuvring areas, and hydrant and sprinkler systems matched to the building\'s use</li></ul>',
         ],
-        // GANTI: hasil perkara contoh (fiktif)
         'outcome' => [
-            'id' => '<p>Anda tahu posisi Anda sejak minggu pertama: koreksi mana yang patut diterima, mana yang harus dilawan, dan berapa biayanya. Setiap tanggapan didukung dokumen yang dapat diuji.</p><p>Pada salah satu perkara terbaru, ketetapan Rp27,8 miliar berkurang 86% di tahap keberatan, tanpa perlu banding.</p>',
-            'en' => '<p>You know where you stand from week one: which adjustments to accept, which to contest, and what each path will cost. Every response is backed by documents that stand up to scrutiny.</p><p>In a recent case, an IDR 27.8 bn assessment was cut by 86% at objection, with no need to appeal.</p>',
+            'id' => '<p>Anda menerima bangunan yang siap beroperasi pada tanggal yang disepakati: lantai siap menerima rak tinggi, dock siap menerima truk, dan utilitas yang kapasitasnya sudah memperhitungkan rencana ekspansi.</p><p>Setiap pengecoran lantai, sambungan baja, dan lapisan atap punya catatan uji dan foto, sehingga tim fasilitas Anda tahu persis apa yang ada di bawah dan di atas mereka.</p>',
+            'en' => '<p>You receive a building that is ready to operate on the agreed date: floors ready for high-bay racking, docks ready for trucks, and utilities sized with your expansion plans already in mind.</p><p>Every slab pour, steel connection and roof layer comes with test records and photos, so your facilities team knows exactly what lies beneath and above them.</p>',
         ],
         'industries' => [
-            'id' => ['Distribusi & Perdagangan', 'Manufaktur', 'Properti & Konstruksi', 'Perkebunan & Agribisnis'],
-            'en' => ['Distribution & Trading', 'Manufacturing', 'Property & Construction', 'Plantations & Agribusiness'],
+            'id' => ['Makanan & Minuman', 'Logistik & Cold Chain', 'Otomotif & Komponen', 'Kemasan', 'Elektronik'],
+            'en' => ['Food & Beverage', 'Logistics & Cold Chain', 'Automotive & Components', 'Packaging', 'Electronics'],
         ],
         'deliverables' => [
             'id' => [
-                'Peta koreksi dan estimasi eksposur',
-                'Tanggapan tertulis atas SP2DK dan SPHP',
-                'Indeks dokumen pendukung dan kertas kerja',
-                'Surat keberatan dan memori banding',
-                'Representasi di Pengadilan Pajak',
+                'Tata letak bangunan dan studi alur material',
+                'Laporan penyelidikan tanah dan desain fondasi',
+                'Bangunan rangka baja PEB lengkap dengan atap dan dinding',
+                'Lantai beton industri dengan floor hardener',
+                'Loading dock, dock leveler, dan area manuver truk',
+                'Laporan uji material dan as-built drawing',
             ],
             'en' => [
-                'Adjustment map and exposure estimate',
-                'Written responses to clarification letters and audit findings',
-                'Supporting document index and working papers',
-                'Objection letter and appeal brief',
-                'Tax Court representation',
+                'Building layout and material flow study',
+                'Soil investigation report and foundation design',
+                'PEB steel building complete with roof and cladding',
+                'Industrial concrete floor with floor hardener',
+                'Loading docks, dock levellers and truck yard',
+                'Material test reports and as-built drawings',
             ],
         ],
         'process' => [
             'id' => [
-                ['title' => 'Diagnosis', 'text' => 'Kami membaca surat, memetakan koreksi, dan menghitung eksposur awal dalam lima hari kerja.'],
-                ['title' => 'Desain', 'text' => 'Strategi argumen, daftar dokumen, dan batas posisi tawar disepakati dengan direksi.'],
-                ['title' => 'Eksekusi', 'text' => 'Tanggapan tertulis disusun dan partner hadir di setiap pertemuan dengan pemeriksa.'],
-                ['title' => 'Kawal', 'text' => 'Bila perlu, perkara dilanjutkan ke keberatan atau banding hingga putusan dan pengembalian dana.'],
+                ['title' => 'Tata Letak', 'text' => 'Alur produksi, kebutuhan rak, dan pergerakan truk diterjemahkan menjadi denah, bentang kolom, dan tinggi bersih bangunan.'],
+                ['title' => 'Fondasi', 'text' => 'Hasil penyelidikan tanah menentukan jenis fondasi. Tiang pancang diuji sebelum pekerjaan berikutnya dimulai.'],
+                ['title' => 'Rangka & Atap', 'text' => 'Baja PEB dipabrikasi paralel dengan pekerjaan fondasi, lalu didirikan dan ditutup atap secepatnya agar lantai dicor di bawah naungan.'],
+                ['title' => 'Lantai & Serah Terima', 'text' => 'Lantai dicor per segmen dan diukur kerataannya, lalu dock, utilitas, dan proteksi kebakaran diuji sebelum diserahkan.'],
             ],
             'en' => [
-                ['title' => 'Diagnose', 'text' => 'We read the letter, map the adjustments and estimate the initial exposure within five working days.'],
-                ['title' => 'Design', 'text' => 'We agree the line of argument, the document list and your negotiating limits with the board.'],
-                ['title' => 'Deliver', 'text' => 'We draft the written responses, and a partner attends every meeting with the auditors.'],
-                ['title' => 'Safeguard', 'text' => 'Where needed, we take the case to objection or appeal, through to the decision and any refund.'],
+                ['title' => 'Layout', 'text' => 'Production flow, racking needs and truck movements are turned into a floor plan, column grid and clear height.'],
+                ['title' => 'Foundations', 'text' => 'The soil investigation sets the foundation type. Piles are tested before the next stage begins.'],
+                ['title' => 'Frame & Roof', 'text' => 'PEB steel is fabricated while foundations go in, then erected and roofed quickly so the floor is poured under cover.'],
+                ['title' => 'Floor & Handover', 'text' => 'The floor is poured bay by bay and checked for flatness, then docks, utilities and fire protection are tested before handover.'],
             ],
         ],
         // GANTI: statistik contoh (fiktif)
         'highlights' => [
-            ['value' => 260, 'prefix' => '', 'suffix' => '+', 'decimals' => 0, 'label' => ['id' => 'perkara pemeriksaan dan sengketa sejak 2012', 'en' => 'audits and disputes handled since 2012']],
-            ['value' => 71, 'prefix' => '', 'suffix' => '%', 'decimals' => 0, 'label' => ['id' => 'keberatan dikabulkan sebagian atau seluruhnya', 'en' => 'of objections upheld in part or in full']],
-            ['value' => 5, 'prefix' => '', 'suffix' => ['id' => ' hari', 'en' => ' days'], 'decimals' => 0, 'label' => ['id' => 'hingga peta koreksi dan eksposur awal', 'en' => 'to a first adjustment and exposure map']],
+            ['value' => 1.4, 'prefix' => '', 'suffix' => ['id' => ' juta m²', 'en' => ' million m²'], 'decimals' => 1, 'label' => ['id' => 'luas pabrik dan gudang terbangun', 'en' => 'of factory and warehouse floor built']],
+            ['value' => 85, 'prefix' => '', 'suffix' => '+', 'decimals' => 0, 'label' => ['id' => 'pabrik, gudang, dan cold storage diserahkan', 'en' => 'factories, warehouses and cold stores handed over']],
+            ['value' => 28, 'prefix' => '', 'suffix' => ['id' => ' minggu', 'en' => ' weeks'], 'decimals' => 0, 'label' => ['id' => 'rata-rata waktu bangun gudang PEB 10.000 m²', 'en' => 'typical build time for a 10,000 m² PEB warehouse']],
         ],
         'faqs' => [
             [
                 'question' => [
-                    'id' => 'Apa beda SP2DK dengan pemeriksaan?',
-                    'en' => 'How is an SP2DK different from a tax audit?',
+                    'id' => 'Berapa lama membangun gudang atau pabrik?',
+                    'en' => 'How long does it take to build a warehouse or factory?',
                 ],
                 'answer' => [
-                    'id' => 'SP2DK adalah permintaan penjelasan atas data atau keterangan yang dimiliki DJP. Ini bagian dari pengawasan, bukan pemeriksaan. Tanggapan yang lengkap dan konsisten sering menutup persoalan di tahap ini. Jika penjelasan dinilai tidak memadai, KPP dapat mengusulkan pemeriksaan.',
-                    'en' => 'An SP2DK is a request to explain data the tax office holds about you. It is part of routine supervision, not an audit. A complete, consistent response often closes the matter at this stage. If the explanation is judged inadequate, the tax office may propose an audit.',
+                    'id' => 'Untuk gudang rangka baja sekitar 10.000 m² dengan fondasi tiang pancang, konstruksi umumnya memakan waktu enam sampai delapan bulan. Faktor yang paling menentukan adalah kondisi tanah, kecepatan persetujuan gambar, dan waktu pengiriman baja. Jadwal rinci dalam bentuk kurva-S kami berikan bersama penawaran.',
+                    'en' => 'For a steel-framed warehouse of around 10,000 m² on driven piles, construction usually takes six to eight months. The biggest drivers are ground conditions, how quickly drawings are approved, and steel delivery lead times. A detailed S-curve schedule comes with our quotation.',
                 ],
             ],
             [
                 'question' => [
-                    'id' => 'Apakah kami harus membayar ketetapan sebelum mengajukan keberatan?',
-                    'en' => 'Do we have to pay the assessment before filing an objection?',
+                    'id' => 'Mengapa lantai gudang sering retak, dan bagaimana Anda mencegahnya?',
+                    'en' => 'Why do warehouse floors crack, and how do you prevent it?',
                 ],
                 'answer' => [
-                    'id' => 'Jumlah yang telah Anda setujui dalam pembahasan akhir hasil pemeriksaan wajib dilunasi sebelum keberatan diajukan. Pembayaran atas bagian yang disengketakan dapat ditunda sampai keputusan keberatan terbit, tetapi ada sanksi denda bila keberatan ditolak atau hanya dikabulkan sebagian. Kami menghitung skenario ini sebelum Anda memutuskan.',
-                    'en' => 'Any amount you agreed at the closing conference must be paid before the objection is filed. Payment of the disputed portion can be deferred until the objection decision, but a penalty applies if the objection is rejected or only partly granted. We model these scenarios before you decide.',
+                    'id' => 'Penyebab paling umum adalah tanah dasar yang kurang padat, susut beton yang tidak dikendalikan, dan siar yang ditempatkan asal-asalan. Kami menguji pemadatan tanah dasar, menghitung tebal pelat dan tulangan dari beban rak yang sebenarnya, merencanakan pola siar, dan merawat beton dengan benar setelah dicor. Spesifikasi kerataan disesuaikan dengan jenis forklift yang akan Anda pakai.',
+                    'en' => 'The usual causes are a poorly compacted subgrade, uncontrolled concrete shrinkage and joints placed without a plan. We test subgrade compaction, size the slab and reinforcement from your actual racking loads, plan the joint layout and cure the concrete properly after pouring. The flatness specification is matched to the forklifts you will run.',
                 ],
             ],
             [
                 'question' => [
-                    'id' => 'Berapa lama proses keberatan dan banding?',
-                    'en' => 'How long do objections and appeals take?',
+                    'id' => 'Bisakah ekspansi dibangun sementara pabrik lama tetap beroperasi?',
+                    'en' => 'Can you build an extension while our existing plant keeps running?',
                 ],
                 'answer' => [
-                    'id' => 'Keberatan diajukan paling lama tiga bulan sejak tanggal ketetapan, dan DJP wajib memutusnya paling lama 12 bulan sejak surat keberatan diterima. Banding di Pengadilan Pajak umumnya berlangsung lebih lama, bergantung pada jadwal persidangan. Kami menyusun linimasa realistis beserta dampaknya ke arus kas sejak awal.',
-                    'en' => 'An objection must be filed within three months of the assessment date, and the tax authority must decide it within 12 months of receipt. Appeals at the Tax Court generally take longer, depending on the hearing schedule. We set out a realistic timeline and its cash-flow impact from the start.',
+                    'id' => 'Bisa, dan ini cukup sering kami kerjakan. Area kerja dipisahkan dengan pagar dan jalur logistik sendiri, debu dan getaran dikendalikan, dan pekerjaan yang menyentuh bangunan lama, seperti penyambungan atap atau utilitas, dijadwalkan pada jam atau hari yang Anda tentukan. Rencana ini disepakati dengan tim produksi dan K3 Anda sebelum mulai.',
+                    'en' => 'Yes, and we do it often. The work area is fenced off with its own logistics route, dust and vibration are controlled, and anything that touches the existing building, such as tying in the roof or utilities, is scheduled for hours or days you choose. The plan is agreed with your production and safety teams before we start.',
                 ],
             ],
             [
                 'question' => [
-                    'id' => 'Siapa yang mewakili kami di Pengadilan Pajak?',
-                    'en' => 'Who represents us at the Tax Court?',
+                    'id' => 'Apa yang berbeda saat membangun cold storage?',
+                    'en' => 'What is different about building a cold store?',
                 ],
                 'answer' => [
-                    'id' => 'Kuasa hukum di Pengadilan Pajak harus memiliki izin kuasa hukum yang berlaku. Partner Tax Dispute kami memegang izin tersebut dan menangani persidangan sendiri, didukung tim yang menyusun berkas. Anda tetap dapat diminta hadir untuk memberikan keterangan faktual bila majelis memerlukannya.',
-                    'en' => 'Representatives at the Tax Court must hold a valid tax attorney licence. Our Tax Dispute partner holds one and argues the hearings personally, supported by the team that prepares the file. You may still be asked to attend to give factual testimony if the panel requires it.',
+                    'id' => 'Bangunan dingin menuntut selubung yang benar-benar rapat: panel insulasi tersambung tanpa celah, penghalang uap yang utuh, serta pintu dan dock seal yang menahan udara dingin. Lantainya perlu pemanas atau ventilasi bawah lantai agar tanah tidak membeku. Kami bekerja bersama spesialis refrigerasi pilihan Anda atau rekanan kami, dan seluruh antarmuka diatur dalam satu jadwal.',
+                    'en' => 'A cold store needs a truly airtight envelope: insulated panels joined without gaps, a continuous vapour barrier, and doors and dock seals that keep the cold in. The floor needs underfloor heating or ventilation so the ground does not freeze. We work alongside your refrigeration specialist or one of ours, with every interface managed in a single programme.',
                 ],
             ],
         ],
         'seo' => [
             'title' => [
-                'id' => 'Pendampingan Pemeriksaan & Sengketa Pajak',
-                'en' => 'Tax Audit & Dispute Resolution in Indonesia',
+                'id' => 'Kontraktor Pabrik, Gudang, dan Cold Storage',
+                'en' => 'Factory, Warehouse and Cold Storage Contractor',
             ],
             'description' => [
-                'id' => 'Pendampingan SP2DK, pemeriksaan, keberatan, hingga banding di Pengadilan Pajak, dipimpin partner yang pernah di sisi pemeriksa. Eksposur jelas sejak awal.',
-                'en' => 'Support from SP2DK and tax audits through objection and Tax Court appeal, led by a partner who has been on the auditor\'s side. Clear exposure from day one.',
+                'id' => 'Pabrik dan gudang rangka baja PEB dengan lantai industri yang dihitung dari beban rak, fondasi berdasar penyelidikan tanah, dan serah terima tepat jadwal.',
+                'en' => 'PEB steel factories and warehouses with industrial floors designed for racking loads, foundations based on soil investigation, and on-schedule handover.',
             ],
         ],
     ],
 
     [
-        'key' => 'transfer-pricing',
-        'icon' => 'Network',
-        'featured' => true,
-        'title' => [
-            'id' => 'Transfer Pricing',
-            'en' => 'Transfer Pricing',
-        ],
-        'slug' => [
-            'id' => 'transfer-pricing',
-            'en' => 'transfer-pricing',
-        ],
-        'excerpt' => [
-            'id' => 'Master File, Local File, dan kebijakan harga antarperusahaan yang konsisten, siap sebelum pemeriksa menanyakannya.',
-            'en' => 'Master File, Local File and a consistent intercompany pricing policy, ready before the auditor asks for them.',
-        ],
-        'problem' => [
-            'id' => '<p>Grup Anda tumbuh: ada pabrik, entitas distribusi, mungkin induk di luar negeri. Penjualan barang, jasa manajemen, royalti, dan pinjaman antarperusahaan terjadi setiap bulan, tetapi harganya ditetapkan berdasarkan kebiasaan, bukan analisis.</p><p>Transfer pricing adalah salah satu sumber koreksi terbesar dalam pemeriksaan. Tanpa dokumentasi yang siap saat diminta, perusahaan kehilangan posisi tawar sejak hari pertama.</p>',
-            'en' => '<p>Your group is growing: a factory, a distribution company, perhaps a parent overseas. Goods, management services, royalties and loans flow between entities every month, but the prices were set by habit rather than analysis.</p><p>Transfer pricing is one of the largest sources of audit adjustments. Without documentation ready on request, you lose your negotiating position on day one.</p>',
-        ],
-        'approach' => [
-            'id' => '<p>Kami memulai dari model bisnis, bukan dari template. Fungsi, aset, dan risiko setiap entitas dipetakan melalui wawancara dengan pengelola operasional, lalu diuji dengan data pembanding yang dapat dipertanggungjawabkan.</p><ul><li>Uji kewajiban dokumentasi per entitas setiap tahun</li><li>Analisis fungsi, aset, dan risiko (FAR) serta karakterisasi entitas</li><li>Analisis kesebandingan dengan basis data pembanding komersial</li><li>Kebijakan transfer pricing grup dan penyesuaian harga sebelum tutup buku</li></ul>',
-            'en' => '<p>We start from the business model, not a template. We map each entity\'s functions, assets and risks through interviews with the people who run operations, then test the results against defensible comparable data.</p><ul><li>An annual test of documentation obligations for every entity</li><li>Functional analysis (functions, assets, risks) and entity characterisation</li><li>Comparability analysis using commercial benchmarking databases</li><li>A group transfer pricing policy, with price adjustments made before year-end close</li></ul>',
-        ],
-        // GANTI: hasil perikatan contoh (fiktif)
-        'outcome' => [
-            'id' => '<p>Anda memiliki Master File dan Local File yang siap diserahkan saat diminta, kebijakan harga yang dipahami tim keuangan, serta angka yang konsisten antara dokumen, SPT, dan laporan keuangan.</p><p>Untuk grup PT Kirana Medika Farma, dokumentasi empat entitas selesai dalam 11 minggu.</p>',
-            'en' => '<p>You hold a Master File and Local File ready to hand over on request, a pricing policy your finance team understands, and figures that match across the documentation, the tax return and the financial statements.</p><p>For the PT Kirana Medika Farma group, documentation for four entities was completed in 11 weeks.</p>',
-        ],
-        'industries' => [
-            'id' => ['Manufaktur', 'Farmasi & Kesehatan', 'Distribusi & Perdagangan', 'Perkebunan & Agribisnis', 'Teknologi'],
-            'en' => ['Manufacturing', 'Pharmaceuticals & Healthcare', 'Distribution & Trading', 'Plantations & Agribusiness', 'Technology'],
-        ],
-        'deliverables' => [
-            'id' => [
-                'Uji kewajiban dokumentasi per entitas',
-                'Master File dan Local File',
-                'Pemenuhan kewajiban CbCR bila grup memenuhi kriteria',
-                'Analisis FAR dan benchmarking',
-                'Kebijakan transfer pricing grup',
-                'Draf perjanjian transaksi afiliasi',
-            ],
-            'en' => [
-                'Documentation obligation test for each entity',
-                'Master File and Local File',
-                'CbCR compliance where the group meets the criteria',
-                'Functional analysis and benchmarking',
-                'Group transfer pricing policy',
-                'Draft intercompany agreements',
-            ],
-        ],
-        'process' => [
-            'id' => [
-                ['title' => 'Diagnosis', 'text' => 'Kami memetakan seluruh transaksi afiliasi dan menguji kewajiban dokumentasi setiap entitas.'],
-                ['title' => 'Desain', 'text' => 'Analisis FAR, pemilihan metode, dan pencarian pembanding disepakati sebelum dokumen ditulis.'],
-                ['title' => 'Eksekusi', 'text' => 'Master File dan Local File disusun, direview partner, dan diselaraskan dengan SPT Tahunan.'],
-                ['title' => 'Kawal', 'text' => 'Margin dipantau setiap kuartal agar penyesuaian harga dilakukan sebelum tutup buku, bukan sesudahnya.'],
-            ],
-            'en' => [
-                ['title' => 'Diagnose', 'text' => 'We map every related-party transaction and test each entity\'s documentation obligations.'],
-                ['title' => 'Design', 'text' => 'We agree the functional analysis, method and comparable search before a single page is written.'],
-                ['title' => 'Deliver', 'text' => 'We draft the Master File and Local File, have them partner-reviewed and align them with the annual return.'],
-                ['title' => 'Safeguard', 'text' => 'We monitor margins quarterly, so price adjustments happen before year-end close, not after.'],
-            ],
-        ],
-        // GANTI: statistik contoh (fiktif)
-        'highlights' => [
-            ['value' => 45, 'prefix' => '', 'suffix' => '+', 'decimals' => 0, 'label' => ['id' => 'Local File disusun setiap tahun', 'en' => 'Local Files prepared each year']],
-            ['value' => 18, 'prefix' => '', 'suffix' => '', 'decimals' => 0, 'label' => ['id' => 'grup usaha didampingi secara berkelanjutan', 'en' => 'business groups on ongoing engagements']],
-            ['value' => 11, 'prefix' => '', 'suffix' => ['id' => ' minggu', 'en' => ' weeks'], 'decimals' => 0, 'label' => ['id' => 'dokumentasi empat entitas selesai', 'en' => 'to document four entities']],
-        ],
-        'faqs' => [
-            [
-                'question' => [
-                    'id' => 'Kapan perusahaan wajib menyusun dokumentasi transfer pricing?',
-                    'en' => 'When is a company required to prepare transfer pricing documentation?',
-                ],
-                'answer' => [
-                    'id' => 'Kewajiban ditentukan oleh nilai peredaran bruto dan nilai transaksi afiliasi pada tahun sebelumnya, serta lokasi pihak afiliasi, misalnya di yurisdiksi bertarif pajak lebih rendah. Ambang batasnya dapat berubah, jadi kami mengujinya ulang setiap tahun untuk setiap entitas. Perusahaan yang tidak wajib dokumentasi tetap harus menerapkan prinsip kewajaran dan kelaziman usaha.',
-                    'en' => 'The obligation depends on the prior year\'s gross turnover and related-party transaction values, and on where the counterparties are, for example in lower-tax jurisdictions. Thresholds can change, so we retest every entity every year. Companies below the thresholds must still price their transactions at arm\'s length.',
-                ],
-            ],
-            [
-                'question' => [
-                    'id' => 'Kapan dokumen harus sudah tersedia?',
-                    'en' => 'When must the documentation be ready?',
-                ],
-                'answer' => [
-                    'id' => 'Master File dan Local File harus tersedia paling lambat empat bulan setelah akhir tahun pajak dan diserahkan ketika diminta DJP. Ikhtisarnya juga dilampirkan pada SPT Tahunan PPh Badan. Karena itu kami menyarankan penyusunan dimulai segera setelah tutup buku, bukan menjelang tenggat SPT.',
-                    'en' => 'The Master File and Local File must be available no later than four months after the end of the tax year, and handed over when the tax office requests them. A summary is also attached to the annual corporate income tax return. That is why we recommend starting right after year-end close, not just before the filing deadline.',
-                ],
-            ],
-            [
-                'question' => [
-                    'id' => 'Apakah transaksi dengan afiliasi dalam negeri juga perlu didokumentasikan?',
-                    'en' => 'Do domestic related-party transactions need documenting too?',
-                ],
-                'answer' => [
-                    'id' => 'Ya. Kewajiban dokumentasi tidak terbatas pada transaksi lintas negara. Transaksi antarentitas di dalam negeri tetap harus wajar, dan menjadi perhatian pemeriksa terutama bila ada perbedaan perlakuan pajak, misalnya salah satu pihak menikmati fasilitas atau memiliki rugi fiskal.',
-                    'en' => 'Yes. Documentation is not limited to cross-border dealings. Transactions between Indonesian entities must still be at arm\'s length, and auditors look closely at them where the parties are taxed differently, for instance when one enjoys an incentive or carries tax losses.',
-                ],
-            ],
-            [
-                'question' => [
-                    'id' => 'Apa itu CbCR dan apakah grup kami terkena?',
-                    'en' => 'What is CbCR and does it apply to our group?',
-                ],
-                'answer' => [
-                    'id' => 'Laporan per negara (Country-by-Country Report) diwajibkan bagi grup usaha multinasional dengan peredaran bruto konsolidasi di atas ambang tertentu, terutama jika induknya berkedudukan di Indonesia. Sebagian besar grup menengah domestik tidak terkena, tetapi status kewajiban dan pemberitahuannya tetap perlu dicek setiap tahun. Kami memeriksanya sebagai bagian dari uji kewajiban dokumentasi.',
-                    'en' => 'The Country-by-Country Report is required of multinational groups whose consolidated revenue exceeds a set threshold, particularly where the ultimate parent is Indonesian. Most domestic mid-sized groups fall outside it, but the obligation and any notification requirement should still be checked every year. We cover this in our annual documentation test.',
-                ],
-            ],
-        ],
-        'seo' => [
-            'title' => [
-                'id' => 'Dokumentasi Transfer Pricing: Master File & Local File',
-                'en' => 'Transfer Pricing Documentation in Indonesia',
-            ],
-            'description' => [
-                'id' => 'Master File, Local File, dan kebijakan transfer pricing grup yang disusun dari model bisnis Anda. Dokumen siap diserahkan saat diminta pemeriksa pajak.',
-                'en' => 'Master File, Local File and a group transfer pricing policy built from your business model, ready to hand over the moment a tax auditor asks for them.',
-            ],
-        ],
-    ],
-
-    [
-        'key' => 'vat-refund',
-        'icon' => 'ReceiptText',
-        'featured' => true,
-        'title' => [
-            'id' => 'Restitusi PPN',
-            'en' => 'VAT Refund',
-        ],
-        'slug' => [
-            'id' => 'restitusi-ppn',
-            'en' => 'vat-refund',
-        ],
-        'excerpt' => [
-            'id' => 'Lebih bayar PPN adalah kas Anda yang tertahan. Kami menyiapkan berkas restitusi yang lolos pemeriksaan dan mempercepat pencairannya.',
-            'en' => 'Overpaid VAT is your own cash, locked up. We build refund files that survive the audit and get the money back sooner.',
-        ],
-        'problem' => [
-            'id' => '<p>Eksportir dan perusahaan dengan investasi besar sering berada dalam posisi lebih bayar PPN setiap bulan. Miliaran rupiah tertahan, sementara modal kerja dibiayai pinjaman bank.</p><p>Banyak perusahaan memilih mengkompensasikan lebih bayar ke masa berikutnya karena khawatir restitusi memicu pemeriksaan. Kekhawatiran itu wajar bila faktur masukan dan dokumen ekspor belum rapi.</p>',
-            'en' => '<p>Exporters and companies with heavy capital spending often sit in a VAT overpayment position month after month. Billions of rupiah are locked up while working capital is funded by bank loans.</p><p>Many companies simply carry the overpayment forward, worried that a refund claim will trigger an audit. That worry is justified when input invoices and export documents are not in order.</p>',
-        ],
-        'approach' => [
-            'id' => '<p>Kami menguji kelayakan sebelum mengajukan. Setiap Faktur Pajak Masukan dicocokkan dengan data lawan transaksi, dan setiap ekspor dicocokkan dengan dokumen pabean serta bukti penerimaan, sehingga pemeriksa menemukan berkas yang sudah lengkap.</p><ul><li>Uji kelayakan jalur pengembalian pendahuluan atau restitusi melalui pemeriksaan</li><li>Validasi Faktur Pajak Masukan terhadap status pelaporan penjual</li><li>Rekonsiliasi ekspor dengan PEB, invoice, dan bukti penerimaan devisa</li><li>Pendampingan penelitian atau pemeriksaan hingga SKPLB terbit dan dana cair</li></ul>',
-            'en' => '<p>We test eligibility before we file. Every input VAT invoice is matched to the supplier\'s data, and every export is matched to customs documents and proof of payment, so the auditor finds a file that is already complete.</p><ul><li>An assessment of eligibility for the expedited (preliminary) refund route or a refund via audit</li><li>Validation of input VAT invoices against each supplier\'s filing status</li><li>Reconciliation of exports to export declarations, invoices and receipts</li><li>Support through the review or audit until the overpayment assessment is issued and the cash is paid</li></ul>',
-        ],
-        // GANTI: hasil perikatan contoh (fiktif)
-        'outcome' => [
-            'id' => '<p>Kas kembali ke perusahaan dengan koreksi seminimal mungkin. Anda juga mendapat prosedur internal agar permohonan berikutnya bisa diajukan lebih cepat dan dengan risiko lebih rendah.</p><p>PT Arunika Komponen Otomotif menerima restitusi PPN Rp12,4 miliar dalam 9 bulan, tanpa koreksi.</p>',
-            'en' => '<p>Cash comes back to the business with as few adjustments as possible. You also get an internal procedure, so the next claim goes in faster and with less risk.</p><p>PT Arunika Komponen Otomotif received an IDR 12.4 bn VAT refund within nine months, with no adjustments.</p>',
-        ],
-        'industries' => [
-            'id' => ['Manufaktur Berorientasi Ekspor', 'Komponen Otomotif', 'Perkebunan & Pengolahan Sawit', 'Perikanan & Pangan Olahan'],
-            'en' => ['Export Manufacturing', 'Automotive Components', 'Palm Oil Plantations & Processing', 'Fisheries & Processed Food'],
-        ],
-        'deliverables' => [
-            'id' => [
-                'Analisis kelayakan dan pilihan jalur restitusi',
-                'Daftar validasi Faktur Pajak Masukan',
-                'Rekonsiliasi ekspor dan dokumen pabean',
-                'Berkas permohonan restitusi',
-                'Tanggapan pemeriksaan dan pembahasan akhir',
-                'Prosedur internal untuk restitusi berulang',
-            ],
-            'en' => [
-                'Eligibility analysis and choice of refund route',
-                'Input VAT invoice validation schedule',
-                'Export and customs document reconciliation',
-                'Refund application file',
-                'Audit responses and closing-conference support',
-                'Internal procedure for recurring refunds',
-            ],
-        ],
-        'process' => [
-            'id' => [
-                ['title' => 'Diagnosis', 'text' => 'Kami menghitung nilai lebih bayar yang layak diajukan dan menandai faktur atau transaksi yang berisiko.'],
-                ['title' => 'Desain', 'text' => 'Jalur restitusi dipilih dan berkas disusun per masa, lengkap dengan indeks dokumen.'],
-                ['title' => 'Eksekusi', 'text' => 'Permohonan diajukan, dan setiap permintaan pemeriksa dijawab dalam hitungan hari, bukan minggu.'],
-                ['title' => 'Kawal', 'text' => 'Kami memantau hingga SKPLB terbit dan dana cair, lalu menyusun prosedur untuk permohonan berikutnya.'],
-            ],
-            'en' => [
-                ['title' => 'Diagnose', 'text' => 'We calculate the refundable overpayment and flag the invoices and transactions that carry risk.'],
-                ['title' => 'Design', 'text' => 'We choose the refund route and build the file period by period, with a full document index.'],
-                ['title' => 'Deliver', 'text' => 'We file the claim and answer every auditor request in days, not weeks.'],
-                ['title' => 'Safeguard', 'text' => 'We follow through until the assessment is issued and the cash lands, then write the procedure for the next claim.'],
-            ],
-        ],
-        // GANTI: statistik contoh (fiktif)
-        'highlights' => [
-            ['value' => 186, 'prefix' => 'Rp', 'suffix' => ['id' => ' M', 'en' => ' bn'], 'decimals' => 0, 'label' => ['id' => 'restitusi diamankan untuk klien sejak 2012', 'en' => 'in refunds secured for clients since 2012']],
-            ['value' => 96, 'prefix' => '', 'suffix' => '%', 'decimals' => 0, 'label' => ['id' => 'rata-rata nilai permohonan yang dikabulkan', 'en' => 'average share of claimed amounts granted']],
-            ['value' => 9, 'prefix' => '', 'suffix' => ['id' => ' bulan', 'en' => ' months'], 'decimals' => 0, 'label' => ['id' => 'restitusi Rp12,4 M cair tanpa koreksi', 'en' => 'to release an IDR 12.4 bn refund, no adjustments']],
-        ],
-        'faqs' => [
-            [
-                'question' => [
-                    'id' => 'Kapan lebih bayar PPN dapat dimintakan restitusi?',
-                    'en' => 'When can a VAT overpayment be refunded?',
-                ],
-                'answer' => [
-                    'id' => 'Pada prinsipnya lebih bayar PPN dikompensasikan ke masa berikutnya dan baru dapat dimintakan kembali pada akhir tahun buku. Pengusaha Kena Pajak tertentu, misalnya eksportir barang atau jasa kena pajak, dapat mengajukannya setiap masa. Kami memastikan dulu kategori mana yang berlaku bagi Anda.',
-                    'en' => 'As a rule, excess input VAT is carried forward and can only be reclaimed at the end of the financial year. Certain VAT-registered businesses, such as exporters of goods or taxable services, may claim it every period. We first confirm which category applies to you.',
-                ],
-            ],
-            [
-                'question' => [
-                    'id' => 'Apakah permohonan restitusi pasti memicu pemeriksaan?',
-                    'en' => 'Does a refund claim always trigger an audit?',
-                ],
-                'answer' => [
-                    'id' => 'Permohonan restitusi umumnya ditindaklanjuti dengan pemeriksaan. Namun wajib pajak yang memenuhi kriteria tertentu, misalnya ditetapkan berisiko rendah, dapat memperoleh pengembalian pendahuluan melalui penelitian yang lebih ringkas. Bila jalurnya pemeriksaan, kami memastikan seluruh data pendukung periode itu siap diuji, bukan hanya faktur masukan.',
-                    'en' => 'A refund claim is usually followed by an audit. Taxpayers that meet certain criteria, such as low-risk status, can obtain an expedited preliminary refund after a lighter review. Where an audit is likely, we make sure all supporting data for the period is ready for testing, not just the input invoices.',
-                ],
-            ],
-            [
-                'question' => [
-                    'id' => 'Berapa lama hingga dana cair?',
-                    'en' => 'How long until the cash is paid?',
-                ],
-                'answer' => [
-                    'id' => 'Untuk restitusi melalui pemeriksaan, DJP wajib menerbitkan ketetapan paling lama 12 bulan sejak permohonan lengkap diterima. Jalur pengembalian pendahuluan jauh lebih cepat. Dalam pengalaman kami, berkas yang lengkap sejak hari pertama adalah faktor terbesar yang memangkas waktu tunggu.',
-                    'en' => 'For refunds via audit, the tax authority must issue its assessment within 12 months of receiving a complete application. The expedited route is much quicker. In our experience, a complete file on day one is the single biggest factor in shortening the wait.',
-                ],
-            ],
-            [
-                'question' => [
-                    'id' => 'Bagaimana jika ada Faktur Pajak Masukan dari vendor yang tidak melaporkannya?',
-                    'en' => 'What if a supplier has not reported the VAT invoice it issued to us?',
-                ],
-                'answer' => [
-                    'id' => 'Pajak masukan dari faktur yang tidak dilaporkan penjual berisiko tidak dapat dikreditkan. Kami memvalidasi setiap faktur sebelum permohonan diajukan dan memisahkan faktur bermasalah agar tidak menahan seluruh nilai restitusi. Bila perlu, kami membantu Anda meminta vendor melakukan pembetulan.',
-                    'en' => 'Input VAT on invoices the supplier has not reported is at risk of being disallowed. We validate every invoice before filing and ring-fence the problem ones, so they do not hold up the whole refund. Where needed, we help you ask the supplier to correct its return.',
-                ],
-            ],
-        ],
-        'seo' => [
-            'title' => [
-                'id' => 'Restitusi PPN: Cairkan Lebih Bayar Tanpa Koreksi',
-                'en' => 'VAT Refund Support for Indonesian Companies',
-            ],
-            'description' => [
-                'id' => 'Pendampingan restitusi PPN dari uji kelayakan, validasi Faktur Pajak Masukan, hingga SKPLB dan pencairan. Kas yang tertahan kembali ke perusahaan Anda.',
-                'en' => 'VAT refund support from eligibility testing and input invoice validation through to the overpayment assessment and payout. Get your locked-up cash back.',
-            ],
-        ],
-    ],
-
-    [
-        'key' => 'planning',
-        'icon' => 'Compass',
+        'key' => 'commercial',
+        'icon' => 'Building2',
         'featured' => false,
         'title' => [
-            'id' => 'Perencanaan & Restrukturisasi Pajak',
-            'en' => 'Tax Planning & Restructuring',
+            'id' => 'Gedung Komersial & Perkantoran',
+            'en' => 'Commercial & Office Buildings',
         ],
         'slug' => [
-            'id' => 'perencanaan-restrukturisasi-pajak',
-            'en' => 'tax-planning-restructuring',
+            'id' => 'gedung-komersial-dan-perkantoran',
+            'en' => 'commercial-and-office-buildings',
         ],
         'excerpt' => [
-            'id' => 'Ekspansi, akuisisi, masuknya investor, atau suksesi. Kami menguji dampak pajaknya sebelum Anda menandatangani, termasuk tax due diligence.',
-            'en' => 'Expansion, acquisition, a new investor or succession. We test the tax impact before you sign, including full tax due diligence.',
+            'id' => 'Gedung kantor dan komersial bertingkat, dari galian basement hingga fasad, dikerjakan dengan siklus lantai yang terukur dan koordinasi MEP sebelum plafon ditutup.',
+            'en' => 'Multi-storey office and commercial buildings, from basement excavation to facade, delivered on a measured floor cycle with MEP coordinated before the ceilings close.',
         ],
         'problem' => [
-            'id' => '<p>Keputusan besar sering diambil cepat: membentuk anak usaha baru, mengakuisisi pesaing, atau membuka pintu bagi investor. Konsekuensi pajaknya baru terlihat bertahun-tahun kemudian, sering kali dalam bentuk koreksi.</p><p>Investor dan bank kini melakukan due diligence pajak sebelum menyuntikkan dana. Eksposur yang tidak terungkap menurunkan valuasi atau membuat transaksi tertahan di menit terakhir.</p>',
-            'en' => '<p>Big decisions are often made fast: setting up a new subsidiary, buying a competitor, letting an investor in. The tax consequences surface years later, usually as an audit adjustment.</p><p>Investors and lenders now run tax due diligence before committing capital. Exposures nobody spotted drag down the valuation or stall the deal at the last minute.</p>',
+            'id' => '<p>Gedung bertingkat di tengah kota punya banyak titik rawan: galian basement di samping bangunan tetangga, air tanah yang harus dikendalikan, logistik material di lahan sempit, dan ratusan jalur pipa, kabel, serta ducting yang berebut ruang di atas plafon.</p><p>Bagi pemilik gedung, setiap bulan keterlambatan berarti pendapatan sewa yang hilang dan penyewa yang menunggu. Masalah koordinasi yang ditemukan terlambat sering berakhir dengan plafon yang diturunkan atau dinding yang dibongkar ulang.</p>',
+            'en' => '<p>A high-rise in the middle of a city has many pressure points: a basement dug right next to neighbouring buildings, groundwater to control, material logistics on a tight plot, and hundreds of pipes, cables and ducts competing for space above the ceiling.</p><p>For the owner, every month of delay is lost rental income and tenants left waiting. Coordination problems found too late usually end with lowered ceilings or walls being opened up again.</p>',
         ],
         'approach' => [
-            'id' => '<p>Kami bekerja dengan bahasa keputusan: skenario, angka, dan risiko. Setiap rekomendasi diuji terhadap substansi bisnisnya, karena struktur yang hanya mengejar penghematan pajak tidak bertahan dalam pemeriksaan. Kami menolak skema agresif.</p><ul><li>Pemodelan skenario struktur grup beserta dampaknya ke arus kas</li><li>Tax due diligence di sisi pembeli, maupun vendor due diligence untuk menyiapkan penjualan</li><li>Analisis pajak atas merger, akuisisi, pemekaran usaha, dan pengalihan aset</li><li>Perencanaan suksesi kepemilikan dan kebijakan dividen bisnis keluarga</li></ul>',
-            'en' => '<p>We speak the language of decisions: scenarios, numbers and risk. Every recommendation is tested against its commercial substance, because a structure built only to save tax will not survive an audit. We turn down aggressive schemes.</p><ul><li>Scenario modelling of group structures and their cash-flow impact</li><li>Buy-side tax due diligence, and vendor due diligence to prepare a sale</li><li>Tax analysis of mergers, acquisitions, demergers and asset transfers</li><li>Ownership succession and dividend planning for family businesses</li></ul>',
+            'id' => '<p>Kami merencanakan metode kerja sebelum menawar harga. Urutan galian, penahan tanah, jalur keluar-masuk material, dan posisi tower crane ditetapkan lebih dulu, karena di situlah biaya dan risiko proyek gedung paling banyak ditentukan.</p><ul><li>Survei kondisi bangunan tetangga yang terdokumentasi sebelum galian, lalu pemantauan penurunan selama pekerjaan basement</li><li>Dinding penahan tanah dan dewatering (pengendalian air tanah) yang dirancang dari data penyelidikan tanah</li><li>Siklus struktur per lantai yang direncanakan, dengan bekisting sistem dan jadwal pengecoran yang konsisten</li><li>Koordinasi struktur, MEP, dan plafon di model BIM sebelum shop drawing diterbitkan</li><li>Mock-up fasad untuk menguji tampilan dan kekedapan air sebelum produksi massal</li></ul>',
+            'en' => '<p>We plan the construction method before we price the job. The excavation sequence, earth retention, material access and tower crane position come first, because that is where most of the cost and risk in a building project is decided.</p><ul><li>A documented condition survey of neighbouring buildings before excavation, then settlement monitoring throughout the basement works</li><li>Retaining walls and dewatering (groundwater control) designed from soil investigation data</li><li>A planned structural cycle per floor, with system formwork and a steady pour schedule</li><li>Structure, MEP and ceiling coordination in a BIM model before shop drawings are issued</li><li>A facade mock-up to test appearance and watertightness before full production</li></ul>',
         ],
-        // GANTI: hasil perikatan contoh (fiktif)
         'outcome' => [
-            'id' => '<p>Direksi menerima memo keputusan, bukan tumpukan pasal: pilihan struktur, dampak pajak per skenario, dan langkah implementasinya. Dalam transaksi, Anda tahu eksposurnya sebelum harga disepakati.</p><p>Dalam due diligence untuk PT Samudra Agro Nusantara, kami mengidentifikasi eksposur Rp41 miliar yang diselesaikan sebelum investor masuk.</p>',
-            'en' => '<p>The board receives a decision memo, not a pile of statutes: the structural options, the tax impact of each scenario and the steps to implement it. In a transaction, you know the exposure before the price is agreed.</p><p>In due diligence for PT Samudra Agro Nusantara, we identified IDR 41 bn of exposure, which was resolved before the investor came in.</p>',
+            'id' => '<p>Struktur naik dengan ritme yang bisa Anda pantau setiap minggu, dan tinggi plafon yang dijanjikan kepada penyewa benar-benar tercapai karena ruang di atasnya sudah dikoordinasikan.</p><p>Gedung diserahkan dengan as-built drawing, hasil testing dan commissioning, serta dokumen pendukung SLF, sehingga Anda bisa mulai menyerahkan ruang kepada penyewa tanpa menunggu kelengkapan administrasi.</p>',
+            'en' => '<p>The structure rises at a rhythm you can track week by week, and the ceiling heights promised to tenants are actually delivered because the space above them was coordinated in advance.</p><p>The building is handed over with as-built drawings, testing and commissioning results and the documents needed for the SLF, so you can start handing space to tenants without waiting on paperwork.</p>',
         ],
         'industries' => [
-            'id' => ['Bisnis Keluarga', 'Perkebunan & Agribisnis', 'Properti', 'Manufaktur', 'Teknologi'],
-            'en' => ['Family Businesses', 'Plantations & Agribusiness', 'Property', 'Manufacturing', 'Technology'],
+            'id' => ['Properti Komersial', 'Kantor Pusat Korporat', 'Perhotelan', 'Pendidikan', 'Fasilitas Kesehatan'],
+            'en' => ['Commercial Property', 'Corporate Headquarters', 'Hospitality', 'Education', 'Healthcare Facilities'],
         ],
         'deliverables' => [
             'id' => [
-                'Memo skenario struktur untuk direksi',
-                'Laporan tax due diligence',
-                'Kuantifikasi eksposur dan rekomendasi mitigasi',
-                'Masukan pajak untuk perjanjian jual beli',
-                'Peta jalan implementasi restrukturisasi',
+                'Metode kerja dan rencana logistik lokasi',
+                'Survei kondisi bangunan tetangga dan laporan pemantauan',
+                'Pekerjaan basement, penahan tanah, dan dewatering',
+                'Struktur beton bertulang hingga atap',
+                'Fasad, mock-up, dan uji kekedapan air',
+                'As-built drawing, dokumen pendukung SLF, dan manual O&M',
             ],
             'en' => [
-                'Structuring scenario memo for the board',
-                'Tax due diligence report',
-                'Quantified exposures and mitigation plan',
-                'Tax input for the sale and purchase agreement',
-                'Restructuring implementation roadmap',
+                'Construction method statement and site logistics plan',
+                'Neighbour condition survey and monitoring reports',
+                'Basement, earth retention and dewatering works',
+                'Reinforced concrete structure up to the roof',
+                'Facade, mock-up and water-tightness testing',
+                'As-built drawings, SLF supporting documents and O&M manuals',
             ],
         ],
         'process' => [
             'id' => [
-                ['title' => 'Diagnosis', 'text' => 'Kami memahami tujuan bisnis, struktur saat ini, dan tenggat transaksi sebelum menyentuh angka.'],
-                ['title' => 'Desain', 'text' => 'Dua hingga tiga skenario dimodelkan, lengkap dengan dampak pajak, arus kas, dan risikonya.'],
-                ['title' => 'Eksekusi', 'text' => 'Due diligence atau implementasi dijalankan bersama notaris, advokat, dan auditor Anda.'],
-                ['title' => 'Kawal', 'text' => 'Setelah transaksi, kami memastikan kewajiban pajak lanjutan dan integrasi entitas berjalan tertib.'],
+                ['title' => 'Metode', 'text' => 'Urutan galian, penahan tanah, posisi tower crane, dan jalur material direncanakan sebelum harga ditetapkan.'],
+                ['title' => 'Bawah Tanah', 'text' => 'Basement dikerjakan dengan pemantauan air tanah dan bangunan tetangga. Data pemantauan dibagikan kepada Anda setiap minggu.'],
+                ['title' => 'Struktur & Fasad', 'text' => 'Lantai naik dengan siklus tetap, diikuti fasad dan pekerjaan MEP yang sudah dikoordinasikan di model BIM.'],
+                ['title' => 'Uji & Serahkan', 'text' => 'Testing dan commissioning seluruh sistem, perbaikan daftar cacat, lalu serah terima bersama dokumen SLF.'],
             ],
             'en' => [
-                ['title' => 'Diagnose', 'text' => 'We understand the business objective, the current structure and the deal timetable before touching the numbers.'],
-                ['title' => 'Design', 'text' => 'We model two or three scenarios, each with its tax, cash-flow and risk profile.'],
-                ['title' => 'Deliver', 'text' => 'We run the due diligence or the implementation alongside your notary, lawyers and auditors.'],
-                ['title' => 'Safeguard', 'text' => 'After closing, we make sure follow-on tax obligations and entity integration are handled properly.'],
+                ['title' => 'Method', 'text' => 'The excavation sequence, earth retention, crane position and material routes are planned before the price is set.'],
+                ['title' => 'Below Ground', 'text' => 'The basement is built with groundwater and neighbour monitoring. The data is shared with you every week.'],
+                ['title' => 'Frame & Facade', 'text' => 'Floors go up on a steady cycle, followed by the facade and MEP works already coordinated in the BIM model.'],
+                ['title' => 'Test & Hand Over', 'text' => 'Testing and commissioning of every system, the snag list closed out, then handover with the SLF documents.'],
             ],
         ],
         // GANTI: statistik contoh (fiktif)
         'highlights' => [
-            ['value' => 41, 'prefix' => 'Rp', 'suffix' => ['id' => ' M', 'en' => ' bn'], 'decimals' => 0, 'label' => ['id' => 'eksposur terungkap sebelum investor masuk', 'en' => 'of exposure uncovered before an investor came in']],
-            ['value' => 30, 'prefix' => '', 'suffix' => '+', 'decimals' => 0, 'label' => ['id' => 'transaksi dan restrukturisasi didampingi', 'en' => 'transactions and restructurings supported']],
-            ['value' => 3, 'prefix' => '', 'suffix' => ['id' => ' minggu', 'en' => ' weeks'], 'decimals' => 0, 'label' => ['id' => 'rata-rata waktu tax due diligence', 'en' => 'typical tax due diligence turnaround']],
+            ['value' => 22, 'prefix' => '', 'suffix' => '', 'decimals' => 0, 'label' => ['id' => 'gedung bertingkat diserahkan sejak 2009', 'en' => 'multi-storey buildings handed over since 2009']],
+            ['value' => 310, 'prefix' => '', 'suffix' => ['id' => ' ribu m²', 'en' => 'k m²'], 'decimals' => 0, 'label' => ['id' => 'luas lantai gedung komersial terbangun', 'en' => 'of commercial floor area built']],
+            ['value' => 8, 'prefix' => '', 'suffix' => ['id' => ' hari', 'en' => ' days'], 'decimals' => 0, 'label' => ['id' => 'siklus struktur per lantai tipikal', 'en' => 'structural cycle per typical floor']],
         ],
         'faqs' => [
             [
                 'question' => [
-                    'id' => 'Apa saja cakupan tax due diligence?',
-                    'en' => 'What does tax due diligence cover?',
+                    'id' => 'Bagaimana Anda melindungi bangunan tetangga saat menggali basement?',
+                    'en' => 'How do you protect neighbouring buildings during basement excavation?',
                 ],
                 'answer' => [
-                    'id' => 'Umumnya tahun-tahun pajak yang masih dapat diperiksa, mencakup PPh Badan, PPh potong pungut, PPN, dan transfer pricing. Kami menilai kepatuhan formal, posisi pajak yang berisiko, serta sengketa yang sedang berjalan. Hasilnya berupa eksposur terkuantifikasi yang dapat dipakai dalam negosiasi harga dan klausul ganti rugi.',
-                    'en' => 'Typically all tax years still open to audit, covering corporate income tax, withholding taxes, VAT and transfer pricing. We assess formal compliance, risky tax positions and any disputes in progress. The output is a quantified exposure you can use in price negotiations and indemnity clauses.',
+                    'id' => 'Sebelum galian, kami mendokumentasikan kondisi bangunan di sekitar lokasi dengan foto dan catatan retak yang sudah ada, idealnya disaksikan pemiliknya. Selama pekerjaan basement, penurunan tanah dan muka air tanah dipantau secara berkala dengan batas waspada yang disepakati. Bila angka mendekati batas, metode kerja disesuaikan sebelum galian dilanjutkan.',
+                    'en' => 'Before we dig, we record the condition of surrounding buildings with photos and notes on existing cracks, ideally witnessed by their owners. During basement works, ground settlement and groundwater levels are monitored at set intervals against agreed alert limits. If readings approach a limit, the method is adjusted before excavation continues.',
                 ],
             ],
             [
                 'question' => [
-                    'id' => 'Apakah merger atau pemekaran usaha bisa dilakukan tanpa beban pajak?',
-                    'en' => 'Can a merger or demerger be done tax-neutrally?',
+                    'id' => 'Bisakah sebagian gedung dipakai sebelum seluruh pekerjaan selesai?',
+                    'en' => 'Can part of the building be occupied before everything is finished?',
                 ],
                 'answer' => [
-                    'id' => 'Pengalihan harta dalam rangka penggabungan, peleburan, atau pemekaran usaha dapat menggunakan nilai buku bila memenuhi persyaratan, termasuk uji tujuan bisnis, dan prosedur yang ditetapkan DJP. Tanpa itu, pengalihan dinilai pada nilai pasar dan dapat menimbulkan pajak. Kami menyiapkan analisis dan argumentasi tujuan bisnisnya sejak tahap desain.',
-                    'en' => 'Assets transferred in a merger, consolidation or demerger can move at book value if the requirements, including a business purpose test, and the prescribed procedures are met. Otherwise the transfer is valued at market price and may be taxable. We build the analysis and the business purpose case from the design stage.',
+                    'id' => 'Serah terima bertahap bisa direncanakan, misalnya lantai bawah lebih dulu untuk tenant ritel. Karena pemanfaatan bangunan berkaitan dengan SLF dan keselamatan pengguna, skemanya perlu dibahas sejak tahap perencanaan: jalur evakuasi, proteksi kebakaran, dan pemisahan area kerja harus sudah berfungsi di bagian yang akan dipakai.',
+                    'en' => 'A phased handover can be planned, for example the lower floors first for retail tenants. Because occupying a building is tied to the SLF and to the safety of its users, the arrangement needs to be settled at planning stage: escape routes, fire protection and separation from the work area must already be working in the part being used.',
                 ],
             ],
             [
                 'question' => [
-                    'id' => 'Kapan sebaiknya konsultan pajak dilibatkan dalam transaksi?',
-                    'en' => 'When should a tax adviser join a transaction?',
+                    'id' => 'Apakah Rangka juga mengerjakan interior dan fit-out?',
+                    'en' => 'Do you also handle interiors and fit-out?',
                 ],
                 'answer' => [
-                    'id' => 'Sebelum term sheet ditandatangani. Struktur transaksi, misalnya membeli saham atau membeli aset, menentukan siapa yang menanggung eksposur masa lalu dan pajak atas pengalihan. Mengubah struktur setelah harga disepakati jauh lebih sulit dan mahal.',
-                    'en' => 'Before the term sheet is signed. Whether you buy shares or assets determines who carries historic exposures and the tax on the transfer. Changing the structure once the price is agreed is far harder and more expensive.',
+                    'id' => 'Ya. Kami mengerjakan core & shell (struktur, fasad, area bersama, dan sistem utama gedung) sekaligus fit-out ruang kantor bila dibutuhkan. Untuk gedung sewa, kami juga bisa menyiapkan panduan teknis bagi penyewa agar fit-out mereka tidak mengganggu sistem gedung.',
+                    'en' => 'Yes. We deliver core and shell (structure, facade, common areas and the main building systems) and office fit-out where needed. For leased buildings, we can also prepare a technical guide for tenants so their own fit-out does not compromise the building systems.',
                 ],
             ],
             [
                 'question' => [
-                    'id' => 'Apakah Saka menawarkan skema penghematan pajak?',
-                    'en' => 'Does Saka offer tax-saving schemes?',
+                    'id' => 'Bisakah Anda mendukung target sertifikasi bangunan hijau?',
+                    'en' => 'Can you support a green building certification target?',
                 ],
                 'answer' => [
-                    'id' => 'Kami menawarkan perencanaan yang berdiri di atas substansi bisnis: memanfaatkan fasilitas yang memang tersedia, memilih struktur yang efisien, dan menghindari pajak berganda. Kami tidak merancang skema yang tujuan utamanya menghindari pajak. Struktur seperti itu berisiko tinggi dalam pemeriksaan dan merusak kepercayaan investor.',
-                    'en' => 'We offer planning grounded in commercial substance: using incentives that genuinely apply, choosing efficient structures and avoiding double taxation. We do not design schemes whose main purpose is to avoid tax. Those structures are high-risk in an audit and erode investor confidence.',
+                    'id' => 'Bisa. Kami bekerja bersama konsultan bangunan hijau Anda untuk memastikan material, pengelolaan limbah konstruksi, dan sistem hemat energi dan air terpasang sesuai yang direncanakan, lengkap dengan dokumentasi yang dibutuhkan saat penilaian. Keputusan sertifikasi tetap berada pada lembaga penilainya.',
+                    'en' => 'Yes. We work with your green building consultant to make sure materials, construction waste management and energy- and water-saving systems are installed as designed, with the documentation needed for assessment. The certification decision itself rests with the assessing body.',
                 ],
             ],
         ],
         'seo' => [
             'title' => [
-                'id' => 'Perencanaan Pajak & Tax Due Diligence | Saka',
-                'en' => 'Tax Planning, Restructuring & Due Diligence',
+                'id' => 'Kontraktor Gedung Kantor dan Komersial Bertingkat',
+                'en' => 'Office and Commercial High-Rise Contractor',
             ],
             'description' => [
-                'id' => 'Uji dampak pajak sebelum ekspansi, akuisisi, atau masuknya investor. Tax due diligence dan restrukturisasi grup yang bertumpu pada substansi bisnis.',
-                'en' => 'Test the tax impact before you expand, acquire or bring in an investor. Tax due diligence and group restructuring grounded in commercial substance.',
+                'id' => 'Gedung kantor dan komersial dari basement hingga fasad: metode kerja terencana, pemantauan bangunan tetangga, koordinasi BIM, dan dokumen SLF saat serah terima.',
+                'en' => 'Office and commercial buildings from basement to facade: a planned method, neighbour monitoring, BIM coordination and SLF documents at handover.',
             ],
         ],
     ],
 
     [
-        'key' => 'coretax',
-        'icon' => 'Cpu',
+        'key' => 'mep',
+        'icon' => 'Zap',
         'featured' => false,
         'title' => [
-            'id' => 'Kesiapan Coretax & Teknologi Pajak',
-            'en' => 'Coretax Readiness & Tax Technology',
+            'id' => 'Instalasi MEP',
+            'en' => 'MEP Installation',
         ],
         'slug' => [
-            'id' => 'kesiapan-coretax-teknologi-pajak',
-            'en' => 'coretax-readiness-tax-technology',
+            'id' => 'instalasi-mep',
+            'en' => 'mep-installation',
         ],
         'excerpt' => [
-            'id' => 'Coretax mengubah cara faktur dibuat, bukti potong diterbitkan, dan SPT dilaporkan. Kami menyiapkan data, sistem, dan tim Anda.',
-            'en' => 'Coretax changes how invoices are issued, withholding slips are produced and returns are filed. We get your data, systems and people ready.',
+            'id' => 'Listrik, HVAC, plumbing, dan proteksi kebakaran yang dikoordinasikan sejak gambar, diuji sebelum diserahkan, dan terdokumentasi untuk tim fasilitas Anda.',
+            'en' => 'Electrical, HVAC, plumbing and fire protection, coordinated from the drawings, tested before handover and documented for your facilities team.',
         ],
         'problem' => [
-            'id' => '<p>Coretax DJP menyatukan banyak aplikasi lama: pembuatan faktur, bukti potong, dan pelaporan SPT kini berada dalam satu sistem. Data master yang tidak rapi, seperti NPWP lawan transaksi atau kode barang, langsung berujung pada faktur yang gagal dibuat.</p><p>Tim pajak harus mempelajari alur kerja baru sambil tetap mengejar tenggat. Sementara itu, ERP perusahaan belum tentu menghasilkan format data yang diterima Coretax.</p>',
-            'en' => '<p>The tax authority\'s Coretax system replaces a stack of older applications: e-invoicing, withholding slips and return filing now live in one platform. Messy master data, such as customer tax IDs or item codes, turns straight into invoices that fail to upload.</p><p>Your tax team has to learn new workflows while still hitting every deadline. Meanwhile, your ERP may not produce data in a format Coretax will accept.</p>',
+            'id' => '<p>Pekerjaan MEP (mekanikal, elektrikal, dan plumbing) bisa menyerap porsi besar biaya bangunan, tetapi sering menjadi korban pertama koordinasi yang buruk. Ducting bertabrakan dengan balok, pipa dibelokkan di lapangan, dan tinggi plafon turun dari rencana.</p><p>Di akhir proyek, testing dan commissioning sering dikerjakan terburu-buru. Sistem diserahkan tanpa catatan uji yang lengkap, dan tim fasilitas Anda harus menebak setelan pompa, panel, dan unit AC yang mereka warisi.</p>',
+            'en' => '<p>MEP (mechanical, electrical and plumbing) work can take a large share of a building\'s cost, yet it is often the first casualty of poor coordination. Ducts clash with beams, pipes get rerouted on site, and ceiling heights drop below what was planned.</p><p>At the end of the project, testing and commissioning tends to be rushed. Systems are handed over without complete test records, leaving your facilities team to guess at the settings of the pumps, panels and air-conditioning units they inherit.</p>',
         ],
         'approach' => [
-            'id' => '<p>Kami menyatukan tiga disiplin: pajak, akuntansi, dan sistem. Transisi dipetakan per proses, diuji dengan data nyata, dan dijalankan bersama tim TI Anda.</p><ul><li>Pembersihan data master: NPWP 16 digit, NITKU cabang, serta kode barang dan jasa</li><li>Matriks peran, hak akses, dan sertifikat elektronik di Coretax</li><li>Template impor faktur dan bukti potong dari ERP, termasuk uji coba massal</li><li>Pelatihan tim berbasis skenario dan panduan kerja tertulis</li></ul>',
-            'en' => '<p>We bring three disciplines together: tax, accounting and systems. The transition is mapped process by process, tested with live data and run alongside your IT team.</p><ul><li>Master data clean-up: 16-digit tax IDs, branch identifiers (NITKU) and goods and services codes</li><li>A matrix of roles, access rights and electronic certificates in Coretax</li><li>ERP import templates for invoices and withholding slips, with bulk testing</li><li>Scenario-based team training and written work instructions</li></ul>',
+            'id' => '<p>Insinyur MEP kami terlibat sejak desain, bukan dipanggil setelah struktur berdiri. Kapasitas dihitung dari kebutuhan nyata, jalur instalasi dikoordinasikan di model, dan setiap sistem diuji dengan prosedur tertulis.</p><ul><li>Perhitungan beban listrik dan pendinginan berdasarkan profil operasi Anda, termasuk cadangan untuk ekspansi</li><li>Shop drawing (gambar kerja pelaksanaan) MEP yang dikoordinasikan dengan struktur di model BIM untuk menghilangkan benturan</li><li>Listrik tegangan menengah dan rendah: trafo, panel, genset, pembumian, dan penangkal petir</li><li>HVAC (tata udara dan ventilasi), air bersih, air limbah, dan instalasi pengolahan air limbah</li><li>Proteksi kebakaran: hydrant, sprinkler, alarm kebakaran, dan pompa kebakaran sesuai standar yang berlaku</li></ul>',
+            'en' => '<p>Our MEP engineers are involved from design, not called in after the structure is up. Capacities are calculated from real demand, routes are coordinated in the model, and every system is tested to a written procedure.</p><ul><li>Electrical and cooling load calculations based on your operating profile, with headroom for expansion</li><li>MEP shop drawings (construction-ready working drawings) coordinated with the structure in a BIM model to remove clashes</li><li>Medium- and low-voltage power: transformers, switchboards, generators, earthing and lightning protection</li><li>HVAC (air conditioning and ventilation), clean water, wastewater and wastewater treatment</li><li>Fire protection: hydrants, sprinklers, fire alarms and fire pumps to the applicable standards</li></ul>',
         ],
-        // GANTI: hasil perikatan contoh (fiktif)
         'outcome' => [
-            'id' => '<p>Faktur dan bukti potong terbit tanpa input ulang, tim memahami alur kerja baru, dan tutup buku bulanan tidak lagi tersandera administrasi pajak.</p><p>Di PT Prima Logam Sentosa, tiga entitas dengan sekitar 12.000 e-Faktur per bulan beralih ke Coretax, dan tutup buku bulanan turun dari 9 menjadi 4 hari kerja.</p>',
-            'en' => '<p>Invoices and withholding slips are issued without rekeying, your team is fluent in the new workflows, and the monthly close is no longer held hostage by tax admin.</p><p>At PT Prima Logam Sentosa, three entities issuing around 12,000 e-invoices a month moved to Coretax, and the monthly close fell from nine working days to four.</p>',
+            'id' => '<p>Anda menerima sistem yang berjalan sesuai desain sejak hari pertama, dengan hasil testing dan commissioning yang tercatat untuk setiap panel, pompa, dan unit tata udara.</p><p>Tim fasilitas Anda dilatih langsung oleh teknisi yang memasang sistemnya, dan menerima manual operasi, jadwal perawatan, serta as-built drawing yang sesuai dengan kondisi terpasang.</p>',
+            'en' => '<p>You get systems that run as designed from day one, with testing and commissioning results recorded for every panel, pump and air-handling unit.</p><p>Your facilities team is trained by the technicians who installed the systems, and receives operating manuals, maintenance schedules and as-built drawings that match what is actually in the building.</p>',
         ],
         'industries' => [
-            'id' => ['Manufaktur', 'Distribusi & Ritel', 'Logistik', 'Farmasi & Kesehatan'],
-            'en' => ['Manufacturing', 'Distribution & Retail', 'Logistics', 'Pharmaceuticals & Healthcare'],
+            'id' => ['Manufaktur', 'Makanan & Minuman', 'Gedung Perkantoran', 'Logistik & Cold Chain', 'Elektronik'],
+            'en' => ['Manufacturing', 'Food & Beverage', 'Office Buildings', 'Logistics & Cold Chain', 'Electronics'],
         ],
         'deliverables' => [
             'id' => [
-                'Asesmen kesiapan Coretax per entitas',
-                'Data master yang telah dibersihkan',
-                'Spesifikasi dan template impor dari ERP',
-                'Matriks peran dan hak akses',
-                'Panduan kerja dan pelatihan tim',
-                'Dasbor pemantauan kepatuhan bulanan',
+                'Perhitungan beban listrik dan pendinginan',
+                'Shop drawing MEP terkoordinasi di model BIM',
+                'Instalasi listrik TM/TR, genset, dan penangkal petir',
+                'Sistem HVAC, plumbing, dan pengolahan air limbah',
+                'Sistem proteksi kebakaran dan laporan testing & commissioning',
+                'Manual O&M, jadwal perawatan, dan pelatihan operator',
             ],
             'en' => [
-                'Coretax readiness assessment for each entity',
-                'Cleansed master data',
-                'ERP import specification and templates',
-                'Roles and access matrix',
-                'Work instructions and team training',
-                'Monthly compliance monitoring dashboard',
+                'Electrical and cooling load calculations',
+                'MEP shop drawings coordinated in a BIM model',
+                'MV/LV power, generators and lightning protection',
+                'HVAC, plumbing and wastewater treatment systems',
+                'Fire protection systems and testing & commissioning reports',
+                'O&M manuals, maintenance schedules and operator training',
             ],
         ],
         'process' => [
             'id' => [
-                ['title' => 'Diagnosis', 'text' => 'Kami mengukur kesiapan data, sistem, dan tim di setiap entitas, lalu menandai hambatan terbesar.'],
-                ['title' => 'Desain', 'text' => 'Alur kerja baru, matriks akses, dan spesifikasi impor dari ERP disusun bersama tim TI Anda.'],
-                ['title' => 'Eksekusi', 'text' => 'Data dibersihkan, template diuji dengan transaksi nyata, dan tim dilatih sebelum masa pelaporan.'],
-                ['title' => 'Kawal', 'text' => 'Tiga bulan pendampingan intensif setelah go-live, lalu pemantauan kepatuhan bulanan.'],
+                ['title' => 'Hitung', 'text' => 'Beban listrik, pendinginan, air, dan kebutuhan proteksi kebakaran dihitung dari cara bangunan akan dipakai.'],
+                ['title' => 'Koordinasi', 'text' => 'Jalur instalasi dimodelkan bersama struktur. Benturan diselesaikan di model sebelum shop drawing disetujui.'],
+                ['title' => 'Pasang', 'text' => 'Instalasi mengikuti shop drawing, dengan inspeksi dan uji tekanan atau uji isolasi di setiap tahap.'],
+                ['title' => 'Uji & Latih', 'text' => 'Testing dan commissioning per sistem, lalu pelatihan operator dan penyerahan manual serta as-built drawing.'],
             ],
             'en' => [
-                ['title' => 'Diagnose', 'text' => 'We measure data, system and team readiness in each entity and flag the biggest blockers.'],
-                ['title' => 'Design', 'text' => 'We design the new workflows, access matrix and ERP import specification with your IT team.'],
-                ['title' => 'Deliver', 'text' => 'We clean the data, test the templates on real transactions and train the team before the filing period.'],
-                ['title' => 'Safeguard', 'text' => 'Three months of hands-on hypercare after go-live, then monthly compliance monitoring.'],
+                ['title' => 'Calculate', 'text' => 'Power, cooling, water and fire protection demands are calculated from how the building will actually be used.'],
+                ['title' => 'Coordinate', 'text' => 'Service routes are modelled with the structure. Clashes are resolved in the model before shop drawings are approved.'],
+                ['title' => 'Install', 'text' => 'Installation follows the shop drawings, with inspections and pressure or insulation tests at every stage.'],
+                ['title' => 'Test & Train', 'text' => 'System-by-system testing and commissioning, then operator training and handover of manuals and as-built drawings.'],
             ],
         ],
         // GANTI: statistik contoh (fiktif)
         'highlights' => [
-            ['value' => 35, 'prefix' => '', 'suffix' => '', 'decimals' => 0, 'label' => ['id' => 'entitas didampingi beralih ke Coretax', 'en' => 'entities guided onto Coretax']],
-            ['value' => 12000, 'prefix' => '', 'suffix' => '', 'decimals' => 0, 'label' => ['id' => 'e-Faktur per bulan diterbitkan lewat impor ERP', 'en' => 'e-invoices a month issued via ERP import']],
-            ['value' => 4, 'prefix' => '', 'suffix' => ['id' => ' hari', 'en' => ' days'], 'decimals' => 0, 'label' => ['id' => 'tutup buku bulanan, sebelumnya 9 hari', 'en' => 'monthly close, down from nine']],
+            ['value' => 70, 'prefix' => '', 'suffix' => '+', 'decimals' => 0, 'label' => ['id' => 'paket pekerjaan MEP diserahkan', 'en' => 'MEP packages handed over']],
+            ['value' => 38, 'prefix' => '', 'suffix' => ' MVA', 'decimals' => 0, 'label' => ['id' => 'kapasitas listrik terpasang di proyek kami', 'en' => 'of electrical capacity installed on our projects']],
+            ['value' => 1900, 'prefix' => '', 'suffix' => '', 'decimals' => 0, 'label' => ['id' => 'benturan diselesaikan di model BIM pada satu gedung kantor', 'en' => 'clashes resolved in the BIM model on one office building']],
         ],
         'faqs' => [
             [
                 'question' => [
-                    'id' => 'Apa yang paling sering menghambat transisi ke Coretax?',
-                    'en' => 'What most often holds up the move to Coretax?',
+                    'id' => 'Bisakah Rangka mengerjakan MEP saja, sementara struktur dikerjakan kontraktor lain?',
+                    'en' => 'Can Rangka take on MEP only, with another contractor doing the structure?',
                 ],
                 'answer' => [
-                    'id' => 'Data master. NPWP lawan transaksi yang belum valid, NITKU cabang yang belum terdaftar, dan kode barang yang tidak seragam membuat faktur gagal dibuat atau diunggah. Kendala teknis sistem memang ada, tetapi sebagian besar hambatan dapat dicegah dengan membersihkan data sebelum migrasi.',
-                    'en' => 'Master data. Invalid customer tax IDs, unregistered branch identifiers (NITKU) and inconsistent item codes cause invoices to fail on creation or upload. System glitches do happen, but most blockers can be prevented by cleaning the data before migration.',
+                    'id' => 'Bisa, baik sebagai kontraktor langsung Anda maupun sebagai subkontraktor kontraktor utama. Yang terpenting adalah batas pekerjaan yang jelas: siapa membuat bukaan di dinding dan pelat, siapa menyediakan fondasi peralatan, dan bagaimana jadwal kedua pihak disatukan. Semua itu kami tuliskan dalam matriks antarmuka sebelum pekerjaan dimulai.',
+                    'en' => 'Yes, either directly for you or as a subcontractor to the main contractor. What matters is a clear boundary of work: who forms the openings in walls and slabs, who provides equipment plinths, and how the two schedules fit together. We set all of that out in an interface matrix before work begins.',
                 ],
             ],
             [
                 'question' => [
-                    'id' => 'Apakah ERP kami perlu diganti?',
-                    'en' => 'Do we need to replace our ERP?',
+                    'id' => 'Apa itu testing dan commissioning, dan mengapa penting?',
+                    'en' => 'What is testing and commissioning, and why does it matter?',
                 ],
                 'answer' => [
-                    'id' => 'Hampir tidak pernah. Yang biasanya dibutuhkan adalah laporan atau modul ekspor yang menghasilkan format impor yang diterima Coretax, ditambah beberapa kolom data. Kami menyusun spesifikasinya, lalu tim TI atau vendor ERP Anda yang membangunnya.',
-                    'en' => 'Almost never. What is usually needed is a report or export module that produces a Coretax-compatible import file, plus a few extra data fields. We write the specification; your IT team or ERP vendor builds it.',
+                    'id' => 'Testing memastikan setiap komponen terpasang dengan benar, misalnya uji tekanan pipa atau uji tahanan isolasi kabel. Commissioning memastikan sistem bekerja bersama sesuai desain dalam kondisi operasi nyata, misalnya pompa kebakaran menyala otomatis saat tekanan turun. Tanpa keduanya, masalah baru muncul setelah gedung dipakai, saat perbaikannya paling mengganggu.',
+                    'en' => 'Testing confirms each component is installed correctly, for example pressure-testing pipework or insulation-testing cables. Commissioning confirms the systems work together as designed under real operating conditions, for example the fire pump starting automatically when pressure drops. Skip either and problems surface after occupation, when fixing them is most disruptive.',
                 ],
             ],
             [
                 'question' => [
-                    'id' => 'Bagaimana mengatur hak akses dan keamanan akun di Coretax?',
-                    'en' => 'How should access rights and account security be managed in Coretax?',
+                    'id' => 'Apakah sistem proteksi kebakaran Anda siap untuk pemeriksaan instansi terkait?',
+                    'en' => 'Will your fire protection systems be ready for inspection by the authorities?',
                 ],
                 'answer' => [
-                    'id' => 'Coretax mengatur siapa yang dapat bertindak atas nama perusahaan, termasuk penanggung jawab dan pihak yang diberi kuasa. Kami membantu menyusun matriks akses agar tidak ada satu orang yang memegang semua wewenang, berikut prosedur ketika karyawan kunci keluar. Kredensial tidak pernah kami simpan di luar sistem yang Anda setujui.',
-                    'en' => 'Coretax controls who can act on the company\'s behalf, including the responsible officer and any authorised representatives. We help you design an access matrix so no single person holds every right, plus a procedure for when key staff leave. We never store credentials outside systems you have approved.',
+                    'id' => 'Kami merancang dan memasang hydrant, sprinkler, dan alarm kebakaran mengacu pada SNI dan ketentuan daerah setempat, lalu menyiapkan gambar, hasil uji, dan dokumen yang biasanya diminta saat pemeriksaan. Tim kami juga mendampingi saat inspeksi berlangsung. Keputusan akhir tetap berada pada instansi pemeriksa, sehingga catatan apa pun dari mereka kami tindak lanjuti sampai selesai.',
+                    'en' => 'We design and install hydrants, sprinklers and fire alarms with reference to Indonesian national standards (SNI) and local requirements, then prepare the drawings, test results and documents typically requested at inspection. Our team also attends the inspection itself. The final decision rests with the authority, so we follow up any findings they raise until they are closed.',
                 ],
             ],
             [
                 'question' => [
-                    'id' => 'Apakah pelatihan bisa diberikan untuk tim di beberapa kota?',
-                    'en' => 'Can you train teams in several cities?',
+                    'id' => 'Apakah ada layanan perawatan setelah masa pemeliharaan berakhir?',
+                    'en' => 'Do you offer maintenance after the defects period ends?',
                 ],
                 'answer' => [
-                    'id' => 'Bisa. Kami mengadakan sesi daring untuk seluruh cabang dan sesi praktik di kantor Anda untuk tim inti. Materi disusun dari transaksi nyata perusahaan Anda, bukan slide umum, dan dilengkapi rekaman untuk karyawan baru.',
-                    'en' => 'Yes. We run online sessions for every branch and hands-on sessions at your office for the core team. The material is built from your own transactions, not generic slides, and recorded for new joiners.',
+                    'id' => 'Ada. Kami menawarkan kontrak perawatan preventif untuk sistem listrik, HVAC, pompa, dan proteksi kebakaran, dengan jadwal kunjungan rutin dan layanan panggilan darurat. Banyak klien memakai tim yang sama yang memasang sistemnya, sehingga riwayat instalasi tidak hilang.',
+                    'en' => 'Yes. We offer preventive maintenance contracts for electrical, HVAC, pumping and fire protection systems, with scheduled visits and an emergency call-out service. Many clients keep the same team that installed the systems, so the installation history is never lost.',
                 ],
             ],
         ],
         'seo' => [
             'title' => [
-                'id' => 'Kesiapan Coretax DJP untuk Perusahaan Menengah',
-                'en' => 'Coretax Readiness & Tax Technology | Saka',
+                'id' => 'Kontraktor MEP: Listrik, HVAC, Plumbing, dan Proteksi Kebakaran',
+                'en' => 'MEP Contractor: Electrical, HVAC, Plumbing and Fire Protection',
             ],
             'description' => [
-                'id' => 'Siapkan data master, integrasi ERP, hak akses, dan tim Anda untuk Coretax DJP. Faktur dan bukti potong terbit tanpa input ulang, tutup buku lebih cepat.',
-                'en' => 'Get your master data, ERP integration, access rights and team ready for Coretax. Issue invoices and withholding slips without rekeying, and close faster.',
+                'id' => 'Instalasi MEP yang dikoordinasikan di model BIM, diuji lewat testing dan commissioning, dan diserahkan lengkap dengan as-built drawing serta pelatihan operator.',
+                'en' => 'MEP installation coordinated in BIM, proven through testing and commissioning, and handed over with as-built drawings and operator training.',
+            ],
+        ],
+    ],
+
+    [
+        'key' => 'civil',
+        'icon' => 'Route',
+        'featured' => false,
+        'title' => [
+            'id' => 'Infrastruktur Kawasan',
+            'en' => 'Site & Estate Infrastructure',
+        ],
+        'slug' => [
+            'id' => 'infrastruktur-kawasan',
+            'en' => 'site-and-estate-infrastructure',
+        ],
+        'excerpt' => [
+            'id' => 'Pematangan lahan, jalan kawasan, drainase, dan jaringan utilitas untuk kawasan industri dan pergudangan, dikerjakan berdasarkan data survei dan uji pemadatan, bukan perkiraan.',
+            'en' => 'Land preparation, estate roads, drainage and utility networks for industrial and logistics estates, built on survey data and compaction tests rather than guesswork.',
+        ],
+        'problem' => [
+            'id' => '<p>Lahan kawasan yang luas jarang rata dan seragam. Kontur naik turun, sebagian tanah lunak, dan sebagian lagi tergenang saat hujan. Bila volume galian dan timbunan (cut and fill) hanya diperkirakan, biaya bisa melonjak jauh di atas anggaran.</p><p>Jalan yang tanah dasarnya tidak dipadatkan dengan benar mulai retak setelah beberapa bulan dilalui truk bermuatan penuh. Saluran yang terlalu kecil membuat kavling banjir, dan utilitas yang dipasang belakangan memaksa jalan yang masih baru dibongkar lagi.</p>',
+            'en' => '<p>Large estate sites are rarely flat or uniform. Levels rise and fall, some ground is soft, and some floods when it rains. If cut and fill volumes are only estimated, costs can run far past the budget.</p><p>Roads built on a poorly compacted subgrade start cracking after a few months of fully loaded trucks. Undersized drains flood the plots, and utilities laid as an afterthought mean brand-new roads get dug up again.</p>',
+        ],
+        'approach' => [
+            'id' => '<p>Kami mengukur dulu, baru menghitung. Survei drone dan topografi menghasilkan model digital permukaan tanah, sehingga volume cut and fill, kebutuhan material, dan urutan kerja alat berat dihitung dari data, bukan dari asumsi.</p><ul><li>Survei topografi dan drone, ditambah penyelidikan tanah di titik-titik kritis</li><li>Optimasi cut and fill agar tanah galian sebanyak mungkin dipakai ulang sebagai timbunan di lokasi yang sama</li><li>Pemadatan berlapis dengan uji kepadatan dan CBR (daya dukung tanah dasar) sebelum perkerasan</li><li>Jalan beton (rigid pavement) untuk lalu lintas truk berat, dengan tebal yang dihitung dari beban sumbu kendaraan</li><li>Drainase berdasarkan analisis curah hujan, termasuk saluran, gorong-gorong, dan kolam retensi, serta ducting utilitas yang dipasang sebelum jalan dicor</li></ul>',
+            'en' => '<p>We measure first, then calculate. Drone and topographic surveys produce a digital terrain model, so cut and fill volumes, material needs and the sequence of heavy equipment are worked out from data, not assumptions.</p><ul><li>Topographic and drone surveys, plus soil investigation at critical points</li><li>Cut and fill optimisation, so as much excavated soil as possible is reused as fill on the same site</li><li>Layered compaction with density and CBR (subgrade bearing capacity) tests before paving</li><li>Concrete roads (rigid pavement) for heavy truck traffic, with thickness designed from axle loads</li><li>Drainage designed from rainfall analysis, including channels, culverts and retention ponds, with utility ducts laid before the roads are poured</li></ul>',
+        ],
+        'outcome' => [
+            'id' => '<p>Anda mendapatkan kawasan yang kavlingnya siap dibangun, jalannya siap dilalui truk berat, dan drainasenya sudah diuji pada musim hujan pertama.</p><p>Pekerjaan bisa diserahkan bertahap per blok, sehingga kavling pertama dapat dipasarkan atau dibangun sementara tahap berikutnya masih dikerjakan. As-built survey memberi Anda data posisi dan elevasi setiap saluran dan utilitas.</p>',
+            'en' => '<p>You get an estate with plots ready to build on, roads ready for heavy trucks, and drainage that has already been through its first rainy season.</p><p>Work can be handed over block by block, so the first plots can be marketed or built on while later phases continue. An as-built survey gives you the position and level of every drain and utility line.</p>',
+        ],
+        'industries' => [
+            'id' => ['Kawasan Industri', 'Logistik & Pergudangan', 'Pengembang Properti', 'Manufaktur Skala Besar', 'Energi & Utilitas'],
+            'en' => ['Industrial Estates', 'Logistics & Warehousing', 'Property Developers', 'Large-Scale Manufacturing', 'Energy & Utilities'],
+        ],
+        'deliverables' => [
+            'id' => [
+                'Survei topografi dan model digital permukaan tanah',
+                'Rencana cut and fill dan pematangan lahan',
+                'Jalan beton kawasan dan perkerasan area truk',
+                'Saluran drainase, gorong-gorong, dan kolam retensi',
+                'Ducting utilitas dan jaringan air bersih',
+                'Laporan uji pemadatan dan as-built survey',
+            ],
+            'en' => [
+                'Topographic survey and digital terrain model',
+                'Cut and fill and land preparation plan',
+                'Concrete estate roads and truck yard paving',
+                'Drainage channels, culverts and retention ponds',
+                'Utility ducts and clean water network',
+                'Compaction test reports and as-built survey',
+            ],
+        ],
+        'process' => [
+            'id' => [
+                ['title' => 'Ukur', 'text' => 'Survei drone, topografi, dan penyelidikan tanah menghasilkan data elevasi dan daya dukung tanah seluruh lahan.'],
+                ['title' => 'Rencanakan', 'text' => 'Elevasi rencana, keseimbangan cut and fill, jalur jalan, dan sistem drainase dihitung lalu ditetapkan bersama Anda.'],
+                ['title' => 'Matangkan', 'text' => 'Lahan digali, ditimbun, dan dipadatkan berlapis. Setiap lapisan diuji sebelum lapisan berikutnya dikerjakan.'],
+                ['title' => 'Bangun & Serahkan', 'text' => 'Utilitas, drainase, dan jalan dikerjakan per blok, lalu diserahkan bertahap bersama as-built survey.'],
+            ],
+            'en' => [
+                ['title' => 'Measure', 'text' => 'Drone, topographic and soil surveys give us levels and bearing capacity across the whole site.'],
+                ['title' => 'Plan', 'text' => 'Design levels, the cut and fill balance, road alignments and drainage are calculated, then agreed with you.'],
+                ['title' => 'Prepare', 'text' => 'The land is cut, filled and compacted in layers. Each layer is tested before the next one goes on.'],
+                ['title' => 'Build & Hand Over', 'text' => 'Utilities, drainage and roads are built block by block, then handed over in phases with an as-built survey.'],
+            ],
+        ],
+        // GANTI: statistik contoh (fiktif)
+        'highlights' => [
+            ['value' => 380, 'prefix' => '', 'suffix' => ' ha', 'decimals' => 0, 'label' => ['id' => 'lahan kawasan dimatangkan', 'en' => 'of estate land prepared']],
+            ['value' => 46, 'prefix' => '', 'suffix' => ' km', 'decimals' => 0, 'label' => ['id' => 'jalan kawasan dibangun', 'en' => 'of estate roads built']],
+            ['value' => 12, 'prefix' => '', 'suffix' => ['id' => ' minggu', 'en' => ' weeks'], 'decimals' => 0, 'label' => ['id' => 'hingga blok pertama siap diserahkan, rata-rata', 'en' => 'on average until the first block is ready to hand over']],
+        ],
+        'faqs' => [
+            [
+                'question' => [
+                    'id' => 'Kami sudah punya peta lahan. Mengapa perlu survei ulang?',
+                    'en' => 'We already have a site map. Why survey again?',
+                ],
+                'answer' => [
+                    'id' => 'Peta lama sering dibuat untuk keperluan lain dan kerapatan titiknya tidak cukup untuk menghitung volume tanah. Selisih elevasi beberapa puluh sentimeter di lahan puluhan hektare bisa berarti ratusan ribu meter kubik tanah. Survei drone dan topografi relatif cepat dan murah dibanding risiko salah hitung volume.',
+                    'en' => 'Older maps are often made for other purposes and do not have enough points to calculate earth volumes. A level difference of a few dozen centimetres across tens of hectares can mean hundreds of thousands of cubic metres of soil. A drone and topographic survey is quick and inexpensive compared with the risk of getting volumes wrong.',
+                ],
+            ],
+            [
+                'question' => [
+                    'id' => 'Jalan kawasan sebaiknya beton atau aspal?',
+                    'en' => 'Should estate roads be concrete or asphalt?',
+                ],
+                'answer' => [
+                    'id' => 'Untuk kawasan industri dengan lalu lintas truk berat dan area manuver, jalan beton umumnya lebih tahan lama dan lebih murah dirawat, meski biaya awalnya lebih tinggi. Aspal bisa tepat untuk jalan lingkungan dengan beban ringan atau bila Anda membutuhkan pembukaan lebih cepat. Kami membandingkan keduanya dari sisi biaya seumur pakai, bukan hanya harga awal.',
+                    'en' => 'For industrial estates with heavy trucks and turning areas, concrete roads usually last longer and cost less to maintain, even though they cost more up front. Asphalt can suit lightly loaded internal roads or cases where you need to open sooner. We compare the two on whole-life cost, not just the initial price.',
+                ],
+            ],
+            [
+                'question' => [
+                    'id' => 'Siapa yang mengurus dokumen lingkungan dan perizinan kawasan?',
+                    'en' => 'Who handles environmental documents and estate permits?',
+                ],
+                'answer' => [
+                    'id' => 'Dokumen lingkungan seperti AMDAL atau UKL-UPL umumnya diurus pemilik kawasan bersama konsultan lingkungan. Kami menyediakan data teknis yang dibutuhkan, lalu menjalankan pengelolaan lingkungan selama konstruksi sesuai dokumen tersebut, misalnya pengendalian debu, sedimen, dan lalu lintas alat berat.',
+                    'en' => 'Environmental documents such as an AMDAL or UKL-UPL are usually obtained by the estate owner with an environmental consultant. We supply the technical data they need, then carry out environmental management during construction in line with those documents, such as controlling dust, sediment and heavy equipment traffic.',
+                ],
+            ],
+            [
+                'question' => [
+                    'id' => 'Bisakah kawasan diserahkan bertahap?',
+                    'en' => 'Can the estate be handed over in phases?',
+                ],
+                'answer' => [
+                    'id' => 'Bisa, dan untuk kawasan yang luas kami menyarankannya. Kami membagi pekerjaan per blok yang masing-masing sudah memiliki akses jalan, drainase, dan utilitas yang berfungsi. Dengan begitu, blok pertama bisa dipasarkan atau mulai dibangun pembeli kavling sementara blok berikutnya masih dikerjakan.',
+                    'en' => 'Yes, and on large sites we recommend it. We split the work into blocks, each with working road access, drainage and utilities. That way the first block can be marketed, or plot buyers can start building, while the next blocks are still in progress.',
+                ],
+            ],
+        ],
+        'seo' => [
+            'title' => [
+                'id' => 'Kontraktor Infrastruktur Kawasan Industri: Pematangan Lahan, Jalan, Drainase',
+                'en' => 'Industrial Estate Infrastructure Contractor: Earthworks, Roads, Drainage',
+            ],
+            'description' => [
+                'id' => 'Pematangan lahan, jalan beton kawasan, drainase, dan utilitas berdasarkan survei drone dan uji pemadatan, dengan serah terima bertahap per blok.',
+                'en' => 'Land preparation, concrete estate roads, drainage and utilities based on drone surveys and compaction tests, handed over block by block.',
+            ],
+        ],
+    ],
+
+    [
+        'key' => 'retrofit',
+        'icon' => 'Hammer',
+        'featured' => false,
+        'title' => [
+            'id' => 'Perkuatan Struktur & Renovasi',
+            'en' => 'Structural Retrofit & Renovation',
+        ],
+        'slug' => [
+            'id' => 'perkuatan-struktur-dan-renovasi',
+            'en' => 'structural-retrofit-and-renovation',
+        ],
+        'excerpt' => [
+            'id' => 'Bangunan lama dinilai dengan data uji, diperkuat untuk beban atau fungsi baru, dan direnovasi sementara operasi Anda tetap berjalan.',
+            'en' => 'Existing buildings assessed with test data, strengthened for new loads or uses, and renovated while your operation keeps running.',
+        ],
+        'problem' => [
+            'id' => '<p>Banyak pabrik dan gedung dirancang untuk beban dan aturan pada zamannya. Kini Anda ingin memasang mesin yang lebih berat, menambah lantai mezanin, memasang panel surya di atap, atau mengubah fungsi bangunan, sementara gambar aslinya sudah tidak lengkap.</p><p>Membongkar dan membangun ulang mahal dan menghentikan operasi berbulan-bulan. Namun menambah beban hanya berdasarkan perkiraan juga berbahaya. Retak, karat tulangan, dan lendutan yang dibiarkan cenderung makin parah dan makin mahal untuk diperbaiki.</p>',
+            'en' => '<p>Many factories and buildings were designed for the loads and rules of their day. Now you want heavier machines, a mezzanine floor, solar panels on the roof or a change of use, and the original drawings are incomplete or long gone.</p><p>Demolishing and rebuilding is expensive and stops operations for months. But adding load on the strength of a guess is dangerous. Cracks, corroding rebar and sagging members left alone tend to get worse and more expensive to repair.</p>',
+        ],
+        'approach' => [
+            'id' => '<p>Kami menilai bangunan dengan data, bukan dengan dugaan. Kondisi nyata struktur diuji, dianalisis terhadap beban baru dan standar yang berlaku, lalu dipilih metode perkuatan yang paling sedikit mengganggu operasi Anda.</p><ul><li>Survei visual, hammer test, core drill (pengambilan sampel beton), dan pemindaian tulangan untuk mengetahui mutu dan kondisi struktur</li><li>Analisis struktur terhadap beban baru, termasuk evaluasi ketahanan gempa</li><li>Pilihan metode perkuatan: CFRP (lembaran serat karbon yang dilekatkan pada beton), selubung baja, pembesaran penampang beton, atau fondasi tambahan</li><li>Metode kerja bertahap dengan penopang sementara (shoring), pengendalian debu dan bising, serta jadwal di luar jam produksi bila perlu</li><li>Uji beban setelah perkuatan bila dibutuhkan, untuk membuktikan kapasitas baru</li></ul>',
+            'en' => '<p>We assess buildings with data, not hunches. The actual condition of the structure is tested, analysed against the new loads and current standards, and then we choose the strengthening method that disturbs your operation the least.</p><ul><li>Visual survey, rebound hammer tests, concrete core sampling and rebar scanning to establish material strength and condition</li><li>Structural analysis against the new loads, including a seismic check</li><li>A choice of strengthening methods: CFRP (carbon-fibre sheets bonded to concrete), steel jacketing, concrete section enlargement or additional foundations</li><li>A phased method with temporary shoring, dust and noise control, and work outside production hours where needed</li><li>A load test after strengthening where required, to prove the new capacity</li></ul>',
+        ],
+        'outcome' => [
+            'id' => '<p>Anda mendapatkan bangunan yang kapasitasnya diketahui dan terdokumentasi, sehingga mesin baru atau fungsi baru bisa masuk dengan dasar perhitungan yang jelas.</p><p>Biaya perkuatan umumnya jauh lebih rendah daripada membangun ulang, dan operasi Anda hanya berhenti pada jendela waktu singkat yang sudah disepakati sejak awal.</p>',
+            'en' => '<p>You end up with a building whose capacity is known and documented, so new machinery or a new use can move in on the basis of clear calculations.</p><p>Strengthening usually costs far less than rebuilding, and your operation only pauses during short windows agreed at the outset.</p>',
+        ],
+        'industries' => [
+            'id' => ['Tekstil & Garmen', 'Manufaktur', 'Gedung Perkantoran Lama', 'Pergudangan', 'Pendidikan & Fasilitas Publik'],
+            'en' => ['Textiles & Garments', 'Manufacturing', 'Older Office Buildings', 'Warehousing', 'Education & Public Facilities'],
+        ],
+        'deliverables' => [
+            'id' => [
+                'Laporan penilaian kondisi struktur',
+                'Hasil uji material: hammer test, core drill, dan pemindaian tulangan',
+                'Analisis struktur dan desain perkuatan',
+                'Metode kerja bertahap dan rencana shoring',
+                'Pekerjaan perkuatan dan renovasi',
+                'Laporan uji beban dan as-built drawing',
+            ],
+            'en' => [
+                'Structural condition assessment report',
+                'Material test results: rebound hammer, cores and rebar scans',
+                'Structural analysis and strengthening design',
+                'Phased method statement and shoring plan',
+                'Strengthening and renovation works',
+                'Load test report and as-built drawings',
+            ],
+        ],
+        'process' => [
+            'id' => [
+                ['title' => 'Nilai', 'text' => 'Survei lapangan dan uji material memetakan mutu beton, posisi tulangan, dan kerusakan yang ada.'],
+                ['title' => 'Analisis', 'text' => 'Struktur dihitung ulang terhadap beban baru. Hasilnya bagian mana yang aman, mana yang perlu diperkuat, dan pilihan metodenya.'],
+                ['title' => 'Perkuat', 'text' => 'Pekerjaan berjalan bertahap dengan shoring dan zona kerja yang dipisahkan dari area produksi.'],
+                ['title' => 'Buktikan', 'text' => 'Uji beban bila diperlukan, as-built drawing, dan laporan kapasitas akhir untuk arsip dan perizinan Anda.'],
+            ],
+            'en' => [
+                ['title' => 'Assess', 'text' => 'Site surveys and material tests map concrete strength, rebar positions and existing damage.'],
+                ['title' => 'Analyse', 'text' => 'The structure is recalculated for the new loads, showing what is safe, what needs strengthening and the options for doing it.'],
+                ['title' => 'Strengthen', 'text' => 'Work proceeds in phases, with shoring and work zones kept separate from production areas.'],
+                ['title' => 'Prove', 'text' => 'A load test where needed, as-built drawings and a final capacity report for your records and permits.'],
+            ],
+        ],
+        // GANTI: statistik contoh (fiktif)
+        'highlights' => [
+            ['value' => 45, 'prefix' => '', 'suffix' => '+', 'decimals' => 0, 'label' => ['id' => 'bangunan diperkuat atau direnovasi', 'en' => 'buildings strengthened or renovated']],
+            ['value' => 4, 'prefix' => '', 'suffix' => ['id' => ' minggu', 'en' => ' weeks'], 'decimals' => 0, 'label' => ['id' => 'dari survei hingga laporan penilaian struktur', 'en' => 'from site survey to structural assessment report']],
+            ['value' => 55, 'prefix' => '', 'suffix' => '%', 'decimals' => 0, 'label' => ['id' => 'rata-rata biaya perkuatan dibanding estimasi bangun ulang', 'en' => 'average retrofit cost relative to a rebuild estimate']],
+        ],
+        'faqs' => [
+            [
+                'question' => [
+                    'id' => 'Bagaimana kami tahu bangunan kami perlu diperkuat?',
+                    'en' => 'How do we know whether our building needs strengthening?',
+                ],
+                'answer' => [
+                    'id' => 'Tanda yang perlu diperiksa antara lain retak pada balok atau kolom, beton yang terkelupas hingga tulangan terlihat, lantai yang melendut, dan karat pada rangka baja. Selain itu, setiap rencana menambah beban, seperti mesin baru, mezanin, atau panel surya, sebaiknya didahului penilaian struktur meskipun bangunan tampak baik-baik saja.',
+                    'en' => 'Warning signs include cracks in beams or columns, spalling concrete with exposed rebar, sagging floors and rust on steel frames. Beyond that, any plan to add load, such as new machinery, a mezzanine or rooftop solar, should start with a structural assessment, even if the building looks fine.',
+                ],
+            ],
+            [
+                'question' => [
+                    'id' => 'Bisakah perkuatan dikerjakan tanpa menghentikan produksi?',
+                    'en' => 'Can strengthening be done without stopping production?',
+                ],
+                'answer' => [
+                    'id' => 'Sebagian besar pekerjaan bisa. Kami membagi area menjadi zona kerja yang dipisahkan dari jalur produksi, memasang shoring, dan mengendalikan debu serta getaran. Pekerjaan yang benar-benar memerlukan area kosong dijadwalkan pada hari libur atau masa perawatan mesin yang sudah Anda rencanakan, sehingga waktu henti bisa ditekan seminimal mungkin.',
+                    'en' => 'Most of it can. We divide the building into work zones separated from production lines, install shoring and control dust and vibration. Anything that truly needs an empty area is scheduled for holidays or planned machine shutdowns, keeping downtime as short as possible.',
+                ],
+            ],
+            [
+                'question' => [
+                    'id' => 'Apakah perkuatan atau perubahan fungsi memerlukan izin?',
+                    'en' => 'Do strengthening works or a change of use need a permit?',
+                ],
+                'answer' => [
+                    'id' => 'Perubahan struktur atau fungsi bangunan umumnya memerlukan penyesuaian PBG dan pembaruan SLF. Di awal proyek, kami memeriksa dokumen bangunan Anda yang ada, lalu menyiapkan gambar dan perhitungan struktur yang dibutuhkan untuk pengajuan. Persyaratan rinci bisa berbeda antardaerah, sehingga kami memastikannya dengan dinas setempat.',
+                    'en' => 'Changes to a building\'s structure or use generally require an amended PBG and an updated SLF. At the start we review your existing building documents, then prepare the drawings and structural calculations needed for the application. Detailed requirements can vary between regions, so we confirm them with the local office.',
+                ],
+            ],
+            [
+                'question' => [
+                    'id' => 'Apa itu CFRP, dan kapan dipakai?',
+                    'en' => 'What is CFRP, and when is it used?',
+                ],
+                'answer' => [
+                    'id' => 'CFRP (carbon fibre reinforced polymer) adalah lembaran atau pelat serat karbon yang dilekatkan pada permukaan beton dengan perekat epoksi untuk menambah kekuatan lentur atau geser. Bahannya tipis dan ringan sehingga hampir tidak menambah beban atau mengurangi ruang, dan pemasangannya cepat. CFRP cocok untuk balok, pelat, dan kolom yang mutu betonnya masih memadai; untuk kerusakan berat, metode lain sering lebih tepat.',
+                    'en' => 'CFRP (carbon fibre reinforced polymer) is a carbon-fibre sheet or strip bonded to the concrete surface with epoxy to add bending or shear strength. It is thin and light, so it adds almost no load and takes up almost no space, and it goes on quickly. CFRP suits beams, slabs and columns whose concrete is still sound; for heavy damage, other methods are often a better fit.',
+                ],
+            ],
+        ],
+        'seo' => [
+            'title' => [
+                'id' => 'Perkuatan Struktur dan Renovasi Bangunan Pabrik dan Gedung',
+                'en' => 'Structural Strengthening and Renovation for Factories and Buildings',
+            ],
+            'description' => [
+                'id' => 'Penilaian struktur berbasis uji material, desain perkuatan (CFRP, selubung baja, fondasi tambahan), dan renovasi bertahap tanpa menghentikan operasi.',
+                'en' => 'Test-based structural assessment, strengthening design (CFRP, steel jacketing, extra foundations) and phased renovation without shutting down operations.',
             ],
         ],
     ],
