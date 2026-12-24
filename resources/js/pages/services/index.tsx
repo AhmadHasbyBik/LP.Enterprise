@@ -24,7 +24,7 @@ export default function ServicesIndex({ page, services }: { page: PageData<{ int
                                 <Link href={s.url} className="group relative flex h-full flex-col overflow-hidden rounded-[var(--radius-lg)] bg-paper-50 p-8 ring-1 ring-ink-950/6 transition-[background-color,color,box-shadow] duration-500 hover:bg-ink-950 hover:text-paper-100 hover:shadow-e4 md:p-10">
                                     <div className="flex items-start justify-between">
                                         <span className="num text-sm text-[var(--site-muted)] group-hover:text-paper-100/60">{String(i + 1).padStart(2, '0')}</span>
-                                        <span className="grid h-14 w-14 place-items-center rounded-full bg-saka-50 text-saka-700 transition-colors duration-500 group-hover:bg-vermilion-500 group-hover:text-ink-950">
+                                        <span className="grid h-14 w-14 place-items-center rounded-full bg-saka-50 text-saka-700 transition-colors duration-500 group-hover:bg-lime-500 group-hover:text-ink-950">
                                             <DynamicIcon name={s.icon} className="h-6 w-6" />
                                         </span>
                                     </div>
@@ -34,7 +34,7 @@ export default function ServicesIndex({ page, services }: { page: PageData<{ int
                                         <ul className="mt-6 space-y-1.5 border-t border-current/10 pt-5 text-sm">
                                             {s.deliverables.slice(0, 3).map((d) => (
                                                 <li key={d} className="flex gap-2">
-                                                    <span aria-hidden="true" className="mt-2 h-px w-3 shrink-0 bg-vermilion-500" />
+                                                    <span aria-hidden="true" className="mt-2 h-px w-3 shrink-0 bg-lime-500" />
                                                     {d}
                                                 </li>
                                             ))}

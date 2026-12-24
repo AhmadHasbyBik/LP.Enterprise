@@ -239,7 +239,7 @@ export default function Contact({ page, services, needs, sizes, budgets, timelin
                                                         ))}
                                                     </div>
                                                     {errors.needs && (
-                                                        <p role="alert" className="mt-3 text-sm text-vermilion-700">
+                                                        <p role="alert" className="mt-3 text-sm text-red-700">
                                                             {errors.needs}
                                                         </p>
                                                     )}
@@ -296,7 +296,7 @@ export default function Contact({ page, services, needs, sizes, budgets, timelin
                                                             <a href={nav.routes.privacy} target="_blank" rel="noopener" className="underline underline-offset-2">
                                                                 {t('contact.consent_policy')}
                                                             </a>
-                                                            {errors.consent && <span className="mt-1 block text-vermilion-700">{errors.consent}</span>}
+                                                            {errors.consent && <span className="mt-1 block text-red-700">{errors.consent}</span>}
                                                         </span>
                                                     </label>
                                                 </fieldset>
@@ -306,7 +306,7 @@ export default function Contact({ page, services, needs, sizes, budgets, timelin
                                 </div>
 
                                 {(serverErrors.form || serverErrors.website) && (
-                                    <p role="alert" className="mt-6 rounded-[var(--radius-sm)] bg-vermilion-50 p-3 text-sm text-vermilion-800">
+                                    <p role="alert" className="mt-6 rounded-[var(--radius-sm)] bg-red-50 p-3 text-sm text-red-800">
                                         {serverErrors.form || serverErrors.website}
                                     </p>
                                 )}
@@ -331,10 +331,10 @@ export default function Contact({ page, services, needs, sizes, budgets, timelin
                     <aside className="col-span-4 space-y-10 md:col-span-4 md:col-start-9">
                         {site.whatsapp && (
                             <Reveal className="rounded-[var(--radius-lg)] bg-saka-800 p-8 text-paper-100" >
-                                <WhatsAppIcon className="h-8 w-8 text-vermilion-300" />
+                                <WhatsAppIcon className="h-8 w-8 text-lime-300" />
                                 <p className="display mt-6 text-heading-lg">{t('contact.whatsapp')}</p>
                                 <p className="mt-2 text-sm text-saka-100">{t('contact.whatsapp_text')}</p>
-                                <a href={site.whatsapp.url} target="_blank" rel="noopener noreferrer" data-cta-location="contact_aside" className="mt-6 inline-flex h-12 items-center rounded-full bg-paper-100 px-6 font-medium text-ink-950 transition-colors hover:bg-vermilion-400">
+                                <a href={site.whatsapp.url} target="_blank" rel="noopener noreferrer" data-cta-location="contact_aside" className="mt-6 inline-flex h-12 items-center rounded-full bg-paper-100 px-6 font-medium text-ink-950 transition-colors hover:bg-lime-400">
                                     WhatsApp ↗
                                 </a>
                             </Reveal>

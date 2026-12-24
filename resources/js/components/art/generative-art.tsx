@@ -13,10 +13,10 @@ function rng(seed: number) {
 }
 
 const palettes = [
-    { bg: '#164536', a: '#0b1310', b: '#2f6e55', c: '#e5532d', line: '#f3efe6' },
-    { bg: '#0b1310', a: '#1a2823', b: '#164536', c: '#f6703f', line: '#afcfbd' },
-    { bg: '#ebe5d8', a: '#ddd4c2', b: '#1f5744', c: '#c8411d', line: '#0b1310' },
-    { bg: '#11362b', a: '#0d2921', b: '#4f8c70', c: '#ff9773', line: '#f3efe6' },
+    { bg: '#076e45', a: '#060f0b', b: '#10ad69', c: '#8fc514', line: '#f4f7f5' },
+    { bg: '#060f0b', a: '#12211a', b: '#076e45', c: '#ade02f', line: '#a6f2cb' },
+    { bg: '#e7ece9', a: '#d2dad6', b: '#078a54', c: '#4b7f07', line: '#060f0b' },
+    { bg: '#08573a', a: '#074630', b: '#2fcb82', c: '#c6f05e', line: '#f4f7f5' },
 ];
 
 type Variant = 'pillars' | 'arcs' | 'ledger' | 'grid';

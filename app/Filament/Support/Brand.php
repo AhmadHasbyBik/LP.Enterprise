@@ -15,25 +15,22 @@ final class Brand
         return [
             // Hijau Saka
             'primary' => [
-                50 => '#eef5f1', 100 => '#d6e7dd', 200 => '#afcfbd', 300 => '#80b198', 400 => '#4f8c70',
-                500 => '#2f6e55', 600 => '#1f5744', 700 => '#164536', 800 => '#11362b', 900 => '#0d2921', 950 => '#071812',
+                50 => '#ecfdf4', 100 => '#d1fae4', 200 => '#a6f2cb', 300 => '#6be3a8', 400 => '#2fcb82',
+                500 => '#10ad69', 600 => '#078a54', 700 => '#076e45', 800 => '#08573a', 900 => '#074630', 950 => '#02281b',
             ],
             // Netral hangat (stone) dengan ujung gelap bernuansa tinta hijau-hitam.
             'gray' => [
-                50 => '#f7f7f4', 100 => '#ecece7', 200 => '#d9dad3', 300 => '#bdbfb6', 400 => '#999c92',
-                500 => '#787c72', 600 => '#5e6259', 700 => '#3a4740', 800 => '#1a2823', 900 => '#111c18', 950 => '#0b1310',
+                50 => '#f7f8f7', 100 => '#eef0ef', 200 => '#dde1df', 300 => '#c3c9c6', 400 => '#9aa29e',
+                500 => '#79817d', 600 => '#5d6561', 700 => '#3a4740', 800 => '#12211a', 900 => '#0b1712', 950 => '#060f0b',
             ],
-            // Vermilion
-            'danger' => [
-                50 => '#fff2ed', 100 => '#ffe1d6', 200 => '#ffc0aa', 300 => '#ff9773', 400 => '#f6703f',
-                500 => '#e5532d', 600 => '#b0361a', 700 => '#a33318', 800 => '#842b18', 900 => '#6c2717', 950 => '#3d130a',
-            ],
+            // Lime
+            'danger' => Color::Red,
             // Oker / kunyit
-            'warning' => Color::hex('#c98a1b'),
+            'warning' => Color::Amber,
             // Hijau daun (lebih segar dari primer)
-            'success' => Color::hex('#3a9a62'),
+            'success' => Color::Green,
             // Biru petrol (bukan ungu-biru)
-            'info' => Color::hex('#3b7d8f'),
+            'info' => Color::Sky,
         ];
     }
 }

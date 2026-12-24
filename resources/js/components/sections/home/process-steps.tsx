@@ -33,11 +33,11 @@ function StepCard({ step, index, total, active, onActive }: { step: Step; index:
             aria-current={active ? 'step' : undefined}
             className={cn(
                 'relative rounded-[var(--radius-2xl)] p-7 ring-1 transition-[background-color,opacity,box-shadow] duration-700 ease-[var(--ease-saka-out)] md:p-9',
-                active ? 'bg-paper-100/[0.07] opacity-100 shadow-[0_30px_80px_-40px_rgb(47_110_85/0.55)] ring-paper-100/15' : 'bg-paper-100/[0.025] opacity-85 ring-paper-100/[0.07] lg:opacity-40',
+                active ? 'beam bg-paper-100/[0.07] opacity-100 shadow-[0_30px_80px_-40px_rgb(16_173_105/0.55)] ring-paper-100/15' : 'bg-paper-100/[0.025] opacity-85 ring-paper-100/[0.07] lg:opacity-40',
             )}
         >
             <div className="flex items-center justify-between gap-4">
-                <span className={cn('grid h-12 w-12 place-items-center rounded-[var(--radius-lg)] transition-colors duration-700', active ? 'bg-vermilion-400 text-ink-950' : 'bg-paper-100/[0.08] text-paper-100/70')}>
+                <span className={cn('grid h-12 w-12 place-items-center rounded-[var(--radius-lg)] transition-colors duration-700', active ? 'bg-lime-400 text-ink-950' : 'bg-paper-100/[0.08] text-paper-100/70')}>
                     <Icon className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <span className="num text-xs text-paper-100/50">
@@ -65,7 +65,7 @@ export function ProcessSteps({ eyebrow, title, steps }: { eyebrow: string; title
     return (
         <section data-tone="dark" data-section="process" className="grain relative overflow-clip bg-ink-950 text-paper-100">
             <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-                <div className="absolute top-1/4 -left-[20%] h-[60vh] w-[50vw] rounded-full bg-saka-700/30 blur-[120px]" />
+                <div className="aurora absolute top-1/4 -left-[20%] h-[60vh] w-[50vw] rounded-full bg-saka-700/30 blur-[120px]" />
             </div>
             <div className="container-site section relative z-[2]">
                 <div className="grid gap-x-16 gap-y-12 lg:grid-cols-12">
@@ -74,7 +74,7 @@ export function ProcessSteps({ eyebrow, title, steps }: { eyebrow: string; title
                             <p className="eyebrow eyebrow-dot mb-6">{eyebrow}</p>
                             <SplitReveal text={title} className="display text-display-lg" />
                             <div className="mt-12 hidden items-end gap-5 lg:flex">
-                                <span className="num relative block h-[clamp(5rem,10vw,9rem)] overflow-hidden text-[clamp(5rem,10vw,9rem)] leading-none text-vermilion-400">
+                                <span className="num relative block h-[clamp(5rem,10vw,9rem)] overflow-hidden text-[clamp(5rem,10vw,9rem)] leading-none text-lime-400">
                                     <AnimatePresence mode="popLayout" initial={false}>
                                         <m.span
                                             key={active}
@@ -91,7 +91,7 @@ export function ProcessSteps({ eyebrow, title, steps }: { eyebrow: string; title
                                 <span className="num pb-3 text-sm text-paper-100/50">/ {String(steps.length).padStart(2, '0')}</span>
                             </div>
                             <div className="mt-8 hidden h-1 w-full max-w-sm overflow-hidden rounded-full bg-paper-100/10 lg:block">
-                                <m.div className="h-full origin-left rounded-full bg-gradient-to-r from-saka-400 to-vermilion-400" style={{ scaleX: reduced ? 1 : progress }} />
+                                <m.div className="h-full origin-left rounded-full bg-gradient-to-r from-saka-400 to-lime-400" style={{ scaleX: reduced ? 1 : progress }} />
                             </div>
                             <ol className="mt-6 hidden gap-2 lg:flex" aria-hidden="true">
                                 {steps.map((s, i) => (

@@ -36,11 +36,11 @@ export function PageHero({ eyebrow, title, lead, tone = 'light', children, aside
             <div aria-hidden="true" className="pointer-events-none absolute inset-0">
                 {tone === 'light' ? (
                     <>
-                        <div className="absolute -top-1/3 right-[-10%] h-[70vh] w-[60vw] rounded-full bg-saka-300/30 blur-[110px]" />
-                        <div className="absolute top-1/4 left-[-15%] h-[40vh] w-[40vw] rounded-full bg-vermilion-200/30 blur-[110px]" />
+                        <div className="aurora absolute -top-1/3 right-[-10%] h-[70vh] w-[60vw] rounded-full bg-saka-300/30 blur-[110px]" />
+                        <div className="aurora-slow absolute top-1/4 left-[-15%] h-[40vh] w-[40vw] rounded-full bg-lime-200/30 blur-[110px]" />
                     </>
                 ) : (
-                    <div className="absolute -top-1/3 right-[-10%] h-[70vh] w-[60vw] rounded-full bg-saka-500/30 blur-[110px]" />
+                    <div className="aurora absolute -top-1/3 right-[-10%] h-[70vh] w-[60vw] rounded-full bg-saka-500/30 blur-[110px]" />
                 )}
                 <div className="absolute inset-0 [background-image:radial-gradient(circle_at_1px_1px,var(--site-line)_1px,transparent_1.4px)] [background-size:1.75rem_1.75rem] [mask-image:linear-gradient(to_bottom,#000,transparent_85%)]" />
             </div>

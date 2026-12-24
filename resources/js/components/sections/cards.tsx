@@ -46,7 +46,7 @@ export function ServiceRow({ item, index }: { item: ServiceCardType; index: numb
             <div className="md:col-span-6">
                 <h3 className="display text-display-md transition-transform duration-700 ease-[var(--ease-saka-out)] group-hover:translate-x-3">{item.title}</h3>
             </div>
-            <span className="row-span-2 grid h-12 w-12 place-items-center rounded-full border hairline transition-colors duration-500 group-hover:border-transparent group-hover:bg-vermilion-500 group-hover:text-ink-950 md:order-last md:col-span-1 md:row-span-1 md:justify-self-end">
+            <span className="row-span-2 grid h-12 w-12 place-items-center rounded-full border hairline transition-colors duration-500 group-hover:border-transparent group-hover:bg-lime-500 group-hover:text-ink-950 md:order-last md:col-span-1 md:row-span-1 md:justify-self-end">
                 <ArrowUpRight className="h-5 w-5 transition-transform duration-500 group-hover:rotate-45" aria-hidden="true" />
             </span>
             <div className="col-start-2 md:col-span-4 md:col-start-auto">

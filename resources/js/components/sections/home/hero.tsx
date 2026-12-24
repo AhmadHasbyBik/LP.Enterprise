@@ -1,5 +1,6 @@
 import { usePage } from '@inertiajs/react';
-import { m } from 'framer-motion';
+import { m, useScroll, useTransform } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
 import { Counter } from '@/components/motion/counter';
 import { useMotion } from '@/components/motion/motion-context';
 import { SplitReveal } from '@/components/motion/split-reveal';
@@ -33,22 +34,36 @@ function ComplianceDesk({ metric }: { metric?: Metric }) {
     const items = useTRaw<DeskItem[]>('home.desk.items') ?? [];
     const months = useTRaw<string[]>('home.desk.months') ?? [];
     const still = reduced || lowEnd;
+    // "Langsung": progres yang belum selesai bergerak pelan agar panel terasa hidup.
+    const [tick, setTick] = useState(0);
+
+    useEffect(() => {
+        if (still || !introReady) {
+            return;
+        }
+
+        const id = window.setInterval(() => setTick((v) => (v + 1) % 8), 2600);
+
+        return () => window.clearInterval(id);
+    }, [still, introReady]);
+
+    const live = (p: number) => (p >= 100 ? 100 : Math.min(96, p + tick * 2));
 
     const statusCls: Record<DeskItem['status'], string> = {
         filed: 'bg-saka-300/15 text-saka-200 ring-1 ring-saka-300/30',
-        scheduled: 'bg-vermilion-400 text-ink-950',
+        scheduled: 'bg-lime-400 text-ink-950',
         review: 'bg-paper-100/10 text-paper-100/80 ring-1 ring-paper-100/15',
     };
 
     return (
         <div className="relative" aria-hidden="true">
-            <div className="absolute -inset-10 -z-10 rounded-full bg-saka-500/25 blur-3xl" />
+            <div className="aurora absolute -inset-10 -z-10 rounded-full bg-saka-500/25 blur-3xl" />
 
             <m.div
                 initial={still ? false : { opacity: 0, y: 28 }}
                 animate={introReady ? { opacity: 1, y: 0 } : undefined}
                 transition={{ duration: 1, ease: ease.out, delay: 0.35 }}
-                className="overflow-hidden rounded-[var(--radius-2xl)] bg-ink-900/80 shadow-[0_40px_120px_-40px_rgb(47_110_85/0.65)] ring-1 ring-paper-100/10 backdrop-blur"
+                className="beam overflow-hidden rounded-[var(--radius-2xl)] bg-ink-900/80 shadow-[0_40px_120px_-40px_rgb(16_173_105/0.65)] ring-1 ring-paper-100/10 backdrop-blur"
             >
                 <div className="flex items-center justify-between border-b border-paper-100/[0.08] px-5 py-3.5">
                     <div className="flex items-center gap-2">
@@ -66,9 +81,9 @@ function ComplianceDesk({ metric }: { metric?: Metric }) {
                     </span>
                 </div>
 
-                {/* Grafik tiang: posisi kas pajak per bulan, bulan berjalan disorot vermilion */}
+                {/* Grafik tiang: posisi kas pajak per bulan, bulan berjalan disorot lime */}
                 <div className="relative px-6 pt-8 pb-5">
-                    <div className="absolute inset-x-6 top-8 bottom-12 [background-image:linear-gradient(to_bottom,rgb(243_239_230/0.07)_1px,transparent_1px)] [background-size:100%_25%]" />
+                    <div className="absolute inset-x-6 top-8 bottom-12 [background-image:linear-gradient(to_bottom,rgb(244_247_245/0.07)_1px,transparent_1px)] [background-size:100%_25%]" />
                     <div className="relative flex h-40 items-end gap-[5%]">
                         {PILLARS.map((h, i) => {
                             const last = i === PILLARS.length - 1;
@@ -76,7 +91,7 @@ function ComplianceDesk({ metric }: { metric?: Metric }) {
                             return (
                                 <m.span
                                     key={i}
-                                    className={cn('relative block flex-1 origin-bottom rounded-t-[3px]', last ? 'bg-vermilion-500' : i % 2 ? 'bg-saka-500' : 'bg-saka-600')}
+                                    className={cn('relative block flex-1 origin-bottom rounded-t-[3px]', last ? 'bg-lime-500' : i % 2 ? 'bg-saka-500' : 'bg-saka-600')}
                                     style={{ height: `${h * 100}%` }}
                                     initial={still ? false : { scaleY: 0 }}
                                     animate={introReady ? { scaleY: 1 } : undefined}
@@ -89,7 +104,7 @@ function ComplianceDesk({ metric }: { metric?: Metric }) {
                     </div>
                     <div className="mt-3 flex gap-[5%]">
                         {months.slice(0, PILLARS.length).map((mo, i) => (
-                            <span key={mo} className={cn('flex-1 text-center font-mono text-[0.6rem] tracking-[0.08em] uppercase', i === PILLARS.length - 1 ? 'text-vermilion-300' : 'text-paper-100/40')}>
+                            <span key={mo} className={cn('flex-1 text-center font-mono text-[0.6rem] tracking-[0.08em] uppercase', i === PILLARS.length - 1 ? 'text-lime-300' : 'text-paper-100/40')}>
                                 {mo}
                             </span>
                         ))}
@@ -113,10 +128,10 @@ function ComplianceDesk({ metric }: { metric?: Metric }) {
                             <span className={cn('rounded-full px-2.5 py-1 font-mono text-[0.6rem] tracking-[0.1em] whitespace-nowrap uppercase', statusCls[it.status])}>{t(`home.desk.status.${it.status}`)}</span>
                             <div className="col-span-2 h-1 overflow-hidden rounded-full bg-paper-100/[0.08]">
                                 <m.div
-                                    className={cn('h-full rounded-full', it.progress === 100 ? 'bg-saka-300' : 'bg-gradient-to-r from-saka-400 to-vermilion-400')}
+                                    className={cn('h-full rounded-full', it.progress === 100 ? 'bg-saka-300' : 'bg-gradient-to-r from-saka-400 to-lime-400')}
                                     initial={still ? false : { width: '6%' }}
-                                    animate={introReady ? { width: `${it.progress}%` } : undefined}
-                                    transition={{ duration: 2, ease: ease.out, delay: 1.4 + i * 0.15 }}
+                                    animate={introReady ? { width: `${live(it.progress)}%` } : undefined}
+                                    transition={{ duration: tick ? 1.6 : 2, ease: ease.out, delay: tick ? 0 : 1.4 + i * 0.15 }}
                                     style={{ width: still ? `${it.progress}%` : undefined }}
                                 />
                             </div>
@@ -130,7 +145,7 @@ function ComplianceDesk({ metric }: { metric?: Metric }) {
                     initial={still ? false : { opacity: 0, y: 20, rotate: -2 }}
                     animate={introReady ? { opacity: 1, y: 0, rotate: -3 } : undefined}
                     transition={{ duration: 0.9, ease: ease.out, delay: 1.1 }}
-                    className="absolute -top-8 -left-2 rounded-[var(--radius-lg)] bg-paper-50 px-4 py-3 text-ink-950 shadow-e4 sm:-top-6 sm:-left-4 sm:px-5 sm:py-4 md:-left-10"
+                    className="float-y absolute -top-8 -left-2 rounded-[var(--radius-lg)] bg-paper-50 px-4 py-3 text-ink-950 shadow-e4 sm:-top-6 sm:-left-4 sm:px-5 sm:py-4 md:-left-10"
                 >
                     <Counter value={metric.value} decimals={metric.decimals} prefix={metric.prefix} suffix={metric.suffix} className="text-3xl font-medium" />
                     <p className="mt-1 max-w-[16ch] text-xs leading-snug text-stone-600">{metric.label}</p>
@@ -145,20 +160,24 @@ export function Hero({ content, stats }: { content: HeroContent; stats: Metric[]
     const { reduced, lowEnd, introReady } = useMotion();
     const video = site.appearance?.hero_video;
     const poster = site.appearance?.hero_poster;
+    const section = useRef<HTMLElement>(null);
+    const { scrollYProgress } = useScroll({ target: section, offset: ['start start', 'end start'] });
+    const panelY = useTransform(scrollYProgress, [0, 1], [0, reduced || lowEnd ? 0 : -90]);
+    const copyY = useTransform(scrollYProgress, [0, 1], [0, reduced || lowEnd ? 0 : 50]);
     const lastWord = content.headline[content.headline.length - 1]?.replace(/[.,]/g, '').split(' ').pop() ?? '';
 
     return (
-        <section data-tone="dark" data-section="hero" className="grain relative overflow-hidden bg-ink-950 text-paper-100">
+        <section ref={section} data-tone="dark" data-section="hero" className="grain relative overflow-hidden bg-ink-950 text-paper-100">
             {/* Latar: cahaya samudra, grid titik, dan garis lintang yang memudar ke bawah */}
             <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-                <div className="absolute -top-1/3 right-[-10%] h-[85vh] w-[70vw] rounded-full bg-saka-600/40 blur-[120px]" />
-                <div className="absolute bottom-[-30%] left-[-15%] h-[60vh] w-[50vw] rounded-full bg-vermilion-700/15 blur-[120px]" />
-                <div className="absolute inset-0 opacity-50 [background-image:radial-gradient(circle_at_1px_1px,rgb(243_239_230/0.08)_1px,transparent_1.4px)] [background-size:2rem_2rem] [mask-image:linear-gradient(to_bottom,#000_30%,transparent_95%)]" />
+                <div className="absolute -top-1/3 right-[-10%] h-[85vh] w-[70vw] rounded-full bg-saka-600/40 blur-[120px] aurora" />
+                <div className="absolute bottom-[-30%] left-[-15%] h-[60vh] w-[50vw] rounded-full bg-lime-400/10 aurora-slow blur-[120px]" />
+                <div className="absolute inset-0 opacity-50 [background-image:radial-gradient(circle_at_1px_1px,rgb(244_247_245/0.08)_1px,transparent_1.4px)] [background-size:2rem_2rem] [mask-image:linear-gradient(to_bottom,#000_30%,transparent_95%)]" />
             </div>
 
             <div className="container-site relative z-[2] pt-[calc(var(--header-h)+clamp(2.5rem,6vw,5rem))]">
                 <div className="grid items-center gap-x-10 gap-y-16 lg:grid-cols-12">
-                    <div className="lg:col-span-7">
+                    <m.div style={{ y: copyY }} className="lg:col-span-7">
                         {/* Eyebrow & lead tidak diberi opacity 0: tampil sejak render pertama agar LCP tidak menunggu animasi. */}
                         <m.p
                             className="mb-8 inline-flex items-center gap-2.5 rounded-full bg-paper-100/[0.06] py-2 pr-4 pl-3 font-mono text-[0.7rem] tracking-[0.12em] text-paper-100/80 uppercase ring-1 ring-paper-100/10"
@@ -167,12 +186,12 @@ export function Hero({ content, stats }: { content: HeroContent; stats: Metric[]
                             transition={{ duration: 0.8, ease: ease.out }}
                         >
                             <span className="relative ml-1 flex h-2 w-2">
-                                {!reduced && <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-vermilion-400 opacity-70" />}
-                                <span className="relative inline-flex h-2 w-2 rounded-full bg-vermilion-400" />
+                                {!reduced && <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-lime-400 opacity-70" />}
+                                <span className="relative inline-flex h-2 w-2 rounded-full bg-lime-400" />
                             </span>
                             {content.eyebrow}
                         </m.p>
-                        <SplitReveal lines={content.headline} as="h1" trigger="intro" delay={0.1} className="display text-[clamp(3rem,1.2rem+5.2vw,7rem)] leading-[0.95]" emphasis={[lastWord]} />
+                        <SplitReveal lines={content.headline} as="h1" trigger="intro" delay={0.1} className="display text-[clamp(2.75rem,1.1rem+4.7vw,6.25rem)] leading-[0.95]" emphasis={[lastWord]} />
                         <m.div initial={reduced ? false : { y: 16 }} animate={introReady ? { y: 0 } : undefined} transition={{ duration: 0.9, ease: ease.out, delay: 0.5 }} className="mt-10">
                             <p className="max-w-[46ch] text-body-lg text-paper-100/70">{content.lead}</p>
                             <div className="mt-10 flex flex-wrap gap-3">
@@ -184,8 +203,8 @@ export function Hero({ content, stats }: { content: HeroContent; stats: Metric[]
                                 </ButtonLink>
                             </div>
                         </m.div>
-                    </div>
-                    <div className="lg:col-span-5">
+                    </m.div>
+                    <m.div style={{ y: panelY }} className="lg:col-span-5">
                         {video && !reduced && !lowEnd ? (
                             <video className="aspect-[4/5] w-full rounded-[var(--radius-2xl)] object-cover ring-1 ring-paper-100/10" src={video} poster={poster ?? undefined} autoPlay muted loop playsInline preload="none" aria-hidden="true" />
                         ) : poster ? (
@@ -193,7 +212,7 @@ export function Hero({ content, stats }: { content: HeroContent; stats: Metric[]
                         ) : (
                             <ComplianceDesk metric={stats[1]} />
                         )}
-                    </div>
+                    </m.div>
                 </div>
 
                 {/* Angka pencapaian menempel di kaki hero */}
@@ -209,6 +228,7 @@ export function Hero({ content, stats }: { content: HeroContent; stats: Metric[]
                             >
                                 <dt className="sr-only">{s.label}</dt>
                                 <dd>
+                                    <span aria-hidden="true" className="grow-x mb-5 block h-[2px] w-10 rounded-full bg-gradient-to-r from-lime-300 to-saka-400" style={{ animationDelay: `${0.9 + i * 0.12}s` }} />
                                     <Counter value={s.value} decimals={s.decimals} prefix={s.prefix} suffix={s.suffix} className="text-[clamp(1.75rem,3.4vw,3rem)] leading-none text-paper-50" />
                                     <p aria-hidden="true" className="mt-3 max-w-[22ch] text-sm text-paper-100/55">
                                         {s.label}

@@ -83,7 +83,7 @@ export default function InsightShow({ post, related, preview }: { post: PostDeta
     return (
         <>
             <PreviewBanner show={preview} />
-            <m.div aria-hidden="true" className="fixed inset-x-0 top-0 z-[60] h-[3px] origin-left bg-vermilion-500" style={{ scaleX: progress }} />
+            <m.div aria-hidden="true" className="fixed inset-x-0 top-0 z-[60] h-[3px] origin-left bg-lime-500" style={{ scaleX: progress }} />
 
             <article>
                 <header className="pt-[calc(var(--header-h)+clamp(2rem,5vw,5rem))]">
@@ -126,7 +126,7 @@ export default function InsightShow({ post, related, preview }: { post: PostDeta
                                                         scrollToTarget(`#${h.id}`);
                                                         history.replaceState(null, '', `#${h.id}`);
                                                     }}
-                                                    className={cn('-ml-px block border-l py-1.5 pl-4 transition-colors', activeId === h.id ? 'border-vermilion-500 text-[var(--site-fg)]' : 'border-transparent text-[var(--site-muted)] hover:text-[var(--site-fg)]')}
+                                                    className={cn('-ml-px block border-l py-1.5 pl-4 transition-colors', activeId === h.id ? 'border-lime-500 text-[var(--site-fg)]' : 'border-transparent text-[var(--site-muted)] hover:text-[var(--site-fg)]')}
                                                     aria-current={activeId === h.id ? 'location' : undefined}
                                                 >
                                                     {h.text}

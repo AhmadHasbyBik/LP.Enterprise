@@ -17,7 +17,7 @@ export function Logo({ className, withWordmark = true }: { className?: string; w
         <span className={cn('inline-flex items-center gap-2.5', className)}>
             <LogoMark className="h-7 w-7 shrink-0" />
             {withWordmark && (
-                <span className="display text-[1.6rem] leading-none tracking-[-0.04em]" style={{ fontVariationSettings: "'opsz' 72", fontWeight: 420 }}>
+                <span className="display text-[1.55rem] leading-none tracking-[-0.06em]" style={{ fontWeight: 650 }}>
                     saka
                 </span>
             )}

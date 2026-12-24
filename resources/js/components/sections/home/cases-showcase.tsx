@@ -15,7 +15,7 @@ function FeaturedCase({ item }: { item: CaseCardType }) {
     const t = useT();
 
     return (
-        <Link href={item.url} data-cursor={t('common.view')} className="group grid overflow-hidden rounded-[var(--radius-2xl)] bg-paper-50 shadow-e2 ring-1 ring-ink-950/[0.06] transition-shadow duration-500 hover:shadow-e4 lg:grid-cols-12">
+        <Link href={item.url} data-cursor={t('common.view')} className="spotlight group grid overflow-hidden rounded-[var(--radius-2xl)] bg-paper-50 shadow-e2 ring-1 ring-ink-950/[0.06] transition-shadow duration-500 hover:shadow-e4 lg:grid-cols-12">
             <div className="relative lg:col-span-7">
                 <Picture image={item.image} seed={item.id + 3} sizes="(min-width:1024px) 55vw, 92vw" className="aspect-[16/10] h-full lg:aspect-auto lg:min-h-[30rem]" imgClassName="transition-transform duration-[1.4s] ease-[var(--ease-saka-out)] group-hover:scale-[1.04]" alt={item.title} />
                 <span className="absolute top-5 left-5 rounded-full bg-paper-50/95 px-3 py-1.5 font-mono text-[0.68rem] tracking-[0.12em] text-ink-950 uppercase shadow-e2 backdrop-blur">{t('home.featured_case')}</span>
@@ -35,7 +35,7 @@ function FeaturedCase({ item }: { item: CaseCardType }) {
                 )}
                 <div className="mt-auto flex items-center justify-between gap-4 pt-8">
                     <span className="text-sm font-medium">{item.client}</span>
-                    <span className="grid h-12 w-12 place-items-center rounded-full bg-ink-950 text-paper-100 transition-colors duration-500 group-hover:bg-vermilion-400 group-hover:text-ink-950">
+                    <span className="grid h-12 w-12 place-items-center rounded-full bg-ink-950 text-paper-100 transition-colors duration-500 group-hover:bg-lime-400 group-hover:text-ink-950">
                         <ArrowUpRight className="h-5 w-5 transition-transform duration-500 group-hover:rotate-45" aria-hidden="true" />
                     </span>
                 </div>

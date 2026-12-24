@@ -37,7 +37,7 @@ export function SplitReveal({ lines, text, as: Tag = 'h2', className, lineClassN
         return (
             <span key={`${li}-${wi}`} className="inline-block overflow-hidden pb-[0.12em] -mb-[0.12em] align-top">
                 <m.span
-                    className={cn('inline-block will-change-transform', isEm && 'italic font-light text-[var(--site-accent)]')}
+                    className={cn('inline-block will-change-transform', isEm && 'em-accent')}
                     variants={{
                         hidden: { y: '115%', rotate: 4 },
                         show: { y: '0%', rotate: 0, transition: { duration: 1.1, ease: ease.out, delay: delay + li * 0.12 + i * 0.045 } },

@@ -161,7 +161,7 @@ export function Header() {
                         {/* Indikator posisi baca: garis tipis di tepi bawah pil (transform saja, tanpa re-render). */}
                         {!reduced && (
                             <span aria-hidden="true" className="pointer-events-none absolute inset-x-6 -bottom-px h-[2px] overflow-hidden rounded-full">
-                                <m.span className="block h-full w-full origin-left bg-gradient-to-r from-saka-500 to-vermilion-400" style={{ scaleX: progress, opacity: scrolled ? 1 : 0 }} />
+                                <m.span className="block h-full w-full origin-left bg-gradient-to-r from-saka-500 to-lime-400" style={{ scaleX: progress, opacity: scrolled ? 1 : 0 }} />
                             </span>
                         )}
                     </div>

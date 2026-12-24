@@ -78,7 +78,7 @@ export function PageTransition() {
             animate={controls}
         >
             <span className="display text-[clamp(3rem,8vw,6rem)] text-paper-100/90">saka</span>
-            <span className="absolute inset-x-0 bottom-0 h-1 bg-vermilion-500" />
+            <span className="absolute inset-x-0 bottom-0 h-1 bg-lime-500" />
         </m.div>
     );
 }

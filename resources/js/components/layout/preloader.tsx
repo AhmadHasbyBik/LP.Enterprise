@@ -89,7 +89,7 @@ export function Preloader({ enabled = true }: { enabled?: boolean }) {
                         {[0.55, 0.9, 0.7].map((h, i) => (
                             <m.span
                                 key={i}
-                                className={i === 1 ? 'block h-[var(--h)] w-3 origin-bottom bg-vermilion-500' : 'block h-[var(--h)] w-3 origin-bottom bg-paper-100'}
+                                className={i === 1 ? 'block h-[var(--h)] w-3 origin-bottom bg-lime-500' : 'block h-[var(--h)] w-3 origin-bottom bg-paper-100'}
                                 style={{ ['--h' as string]: `${h * 4.5}rem` }}
                                 initial={handoff ? false : { scaleY: 0 }}
                                 animate={{ scaleY: 1 }}

@@ -4,73 +4,75 @@
  */
 @theme {
     /* ---------- Warna merek ---------- */
-    --color-ink-950: #0b1310;
-    --color-ink-900: #111c18;
-    --color-ink-800: #1a2823;
-    --color-ink-700: #26362f;
-    --color-ink-600: #34463e;
+    --color-ink-950: #060f0b;
+    --color-ink-900: #0b1712;
+    --color-ink-800: #12211a;
+    --color-ink-700: #1b2d25;
+    --color-ink-600: #283c33;
 
-    --color-paper-50: #fbfaf6;
-    --color-paper-100: #f3efe6;
-    --color-paper-200: #ebe5d8;
-    --color-paper-300: #ddd4c2;
+    --color-paper-50: #ffffff;
+    --color-paper-100: #f4f7f5;
+    --color-paper-200: #e7ece9;
+    --color-paper-300: #d2dad6;
 
-    --color-saka-50: #eef5f1;
-    --color-saka-100: #d6e7dd;
-    --color-saka-200: #afcfbd;
-    --color-saka-300: #80b198;
-    --color-saka-400: #4f8c70;
-    --color-saka-500: #2f6e55;
-    --color-saka-600: #1f5744;
-    --color-saka-700: #164536;
-    --color-saka-800: #11362b;
-    --color-saka-900: #0d2921;
-    --color-saka-950: #071812;
+    --color-saka-50: #ecfdf4;
+    --color-saka-100: #d1fae4;
+    --color-saka-200: #a6f2cb;
+    --color-saka-300: #6be3a8;
+    --color-saka-400: #2fcb82;
+    --color-saka-500: #10ad69;
+    --color-saka-600: #078a54;
+    --color-saka-700: #076e45;
+    --color-saka-800: #08573a;
+    --color-saka-900: #074630;
+    --color-saka-950: #02281b;
 
-    --color-vermilion-50: #fff2ed;
-    --color-vermilion-100: #ffe1d6;
-    --color-vermilion-200: #ffc0aa;
-    --color-vermilion-300: #ff9773;
-    --color-vermilion-400: #f6703f;
-    --color-vermilion-500: #e5532d;
-    --color-vermilion-600: #b0361a; /* teks aksen: ≥ 4,9:1 di atas paper (WCAG AA) */
-    --color-vermilion-700: #a33318;
-    --color-vermilion-800: #842b18;
-    --color-vermilion-900: #6c2717;
+    --color-lime-50: #f8fee8;
+    --color-lime-100: #effccc;
+    --color-lime-200: #ddf89b;
+    --color-lime-300: #c6f05e;
+    --color-lime-400: #ade02f;
+    --color-lime-500: #8fc514;
+    --color-lime-600: #4b7f07; /* teks aksen: ≥ 4,9:1 di atas paper (WCAG AA) */
+    --color-lime-700: #3f6a09;
+    --color-lime-800: #33540c;
+    --color-lime-900: #2a450e;
 
     /* Netral hangat (abu kehijauan) */
-    --color-stone-50: #f7f7f4;
-    --color-stone-100: #ecece7;
-    --color-stone-200: #d9dad3;
-    --color-stone-300: #bdbfb6;
-    --color-stone-400: #999c92;
-    --color-stone-500: #787c72;
-    --color-stone-600: #5e6259;
-    --color-stone-700: #4a4e46;
-    --color-stone-800: #33372f;
-    --color-stone-900: #1f221d;
+    --color-stone-50: #f7f8f7;
+    --color-stone-100: #eef0ef;
+    --color-stone-200: #dde1df;
+    --color-stone-300: #c3c9c6;
+    --color-stone-400: #9aa29e;
+    --color-stone-500: #79817d;
+    --color-stone-600: #5d6561;
+    --color-stone-700: #48504c;
+    --color-stone-800: #313835;
+    --color-stone-900: #1d2220;
 
     /* ---------- Tipografi ---------- */
-    --font-display: 'Fraunces Variable', 'Fraunces', ui-serif, Georgia, 'Times New Roman', serif;
+    --font-display: 'Geist Variable', 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    /* Serif hanya untuk kata penekanan (italic) dan kutipan */
+    --font-serif: 'Fraunces Variable', 'Fraunces', ui-serif, Georgia, 'Times New Roman', serif;
     --font-sans: 'Geist Variable', 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
     --font-mono: 'Geist Mono Variable', 'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
 
     /* Skala fluida (clamp) — 360px → 1600px */
     --text-display-2xl: clamp(3.25rem, 1.6rem + 7.4vw, 10.5rem);
     --text-display-2xl--line-height: 0.92;
-    --text-display-2xl--letter-spacing: -0.035em;
+    --text-display-2xl--letter-spacing: -0.05em;
     --text-display-xl: clamp(2.75rem, 1.6rem + 5vw, 7rem);
     --text-display-xl--line-height: 0.95;
-    --text-display-xl--letter-spacing: -0.03em;
+    --text-display-xl--letter-spacing: -0.045em;
     --text-display-lg: clamp(2.25rem, 1.5rem + 3.4vw, 5rem);
     --text-display-lg--line-height: 1;
-    --text-display-lg--letter-spacing: -0.025em;
+    --text-display-lg--letter-spacing: -0.04em;
     --text-display-md: clamp(1.875rem, 1.35rem + 2.3vw, 3.5rem);
     --text-display-md--line-height: 1.05;
-    --text-display-md--letter-spacing: -0.02em;
+    --text-display-md--letter-spacing: -0.035em;
     --text-heading-lg: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
     --text-heading-lg--line-height: 1.15;
-    --text-heading-lg--letter-spacing: -0.015em;
+    --text-heading-lg--letter-spacing: -0.025em;
     --text-heading-md: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
     --text-heading-md--line-height: 1.25;
     --text-heading-md--letter-spacing: -0.01em;
@@ -96,11 +98,11 @@
     --radius-2xl: 40px;
 
     /* ---------- Elevasi ---------- */
-    --shadow-e1: 0 1px 2px rgb(11 19 16 / 0.06), 0 1px 1px rgb(11 19 16 / 0.04);
-    --shadow-e2: 0 4px 12px -2px rgb(11 19 16 / 0.08), 0 2px 4px -2px rgb(11 19 16 / 0.06);
-    --shadow-e3: 0 18px 40px -12px rgb(11 19 16 / 0.18), 0 6px 12px -6px rgb(11 19 16 / 0.08);
-    --shadow-e4: 0 40px 80px -24px rgb(11 19 16 / 0.32);
-    --shadow-ring: 0 0 0 1px rgb(11 19 16 / 0.08);
+    --shadow-e1: 0 1px 2px rgb(6 15 11 / 0.06), 0 1px 1px rgb(6 15 11 / 0.04);
+    --shadow-e2: 0 4px 12px -2px rgb(6 15 11 / 0.08), 0 2px 4px -2px rgb(6 15 11 / 0.06);
+    --shadow-e3: 0 18px 40px -12px rgb(6 15 11 / 0.18), 0 6px 12px -6px rgb(6 15 11 / 0.08);
+    --shadow-e4: 0 40px 80px -24px rgb(6 15 11 / 0.32);
+    --shadow-ring: 0 0 0 1px rgb(6 15 11 / 0.08);
 
     /* ---------- Motion ---------- */
     --ease-saka-out: cubic-bezier(0.16, 1, 0.3, 1);

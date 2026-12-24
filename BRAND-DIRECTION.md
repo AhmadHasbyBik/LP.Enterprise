@@ -81,8 +81,8 @@ Brief tidak menyebut pesaing. Analisis memakai tiga **kategori** pesaing di pasa
 
 ### Arah A — "Buku Besar Editorial" (*Editorial Ledger*)
 - **Mood:** majalah bisnis premium bertemu kertas kerja akuntan. Tenang, presisi, percaya diri.
-- **Palet:** Kertas `#F3EFE6`, Tinta hijau-hitam `#0C1412`, Hijau Saka `#134235`, aksen Vermilion `#E5532D`.
-- **Font:** *Fraunces* (serif display, sumbu optik) + *Geist* (sans UI) + *Geist Mono* (angka & label).
+- **Palet:** Kertas `#f4f7f5`, Tinta hijau-hitam `#060f0b`, Hijau Saka emerald `#078a54`, aksen Lime `#8fc514`.
+- **Font:** *Geist* (judul rapat & UI) + *Fraunces* italic (aksen penekanan) + *Geist Mono* (angka & label).
 - **Treatment hero:** headline serif raksasa "Kepastian fiskal, dirancang." muncul per baris di atas garis-garis *ledger* tipis yang tergambar dari kiri ke kanan. Di sisi kanan, komposisi tiang (saka) berlapis dengan parallax dan angka yang menghitung naik. Grain halus.
 - **Kekuatan:** kredibel untuk direktur, sangat berbeda dari firma biru-korporat, memberi ruang bagi angka besar.
 - **Risiko:** bisa terasa "tenang" jika ritme kurang. Diatasi dengan section gelap dramatis & motion.

@@ -8,7 +8,7 @@ export function FieldError({ id, message }: { id: string; message?: string }) {
     return (
         <AnimatePresence>
             {message && (
-                <m.p id={id} role="alert" initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="mt-2 flex items-center gap-1.5 text-sm text-vermilion-700 on-dark:text-vermilion-300">
+                <m.p id={id} role="alert" initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="mt-2 flex items-center gap-1.5 text-sm text-red-700 on-dark:text-red-300">
                     <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                     {message}
                 </m.p>
@@ -35,7 +35,7 @@ export function Field({ label, error, hint, required, className, children }: Fie
         <div className={cn('group relative', className)}>
             <label htmlFor={id} className="mb-1 block text-sm font-medium text-[var(--site-muted)] transition-colors group-focus-within:text-[var(--site-fg)]">
                 {label}
-                {required && <span aria-hidden="true" className="ml-0.5 text-vermilion-600">*</span>}
+                {required && <span aria-hidden="true" className="ml-0.5 text-red-600">*</span>}
             </label>
             {children({ id, 'aria-invalid': !!error, 'aria-describedby': describedBy, required })}
             {hint && !error && (
@@ -72,9 +72,9 @@ export function Select({ options, placeholder, ...props }: SelectHTMLAttributes<
 /** Pilihan chip (checkbox/radio) besar yang ramah sentuh. */
 export function ChoiceChip({ checked, onChange, label, type = 'checkbox', name }: { checked: boolean; onChange: () => void; label: string; type?: 'checkbox' | 'radio'; name: string }) {
     return (
-        <label className={cn('relative flex min-h-12 cursor-pointer items-center gap-3 rounded-full border px-5 py-3 text-sm transition-all duration-300 select-none has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-vermilion-500', checked ? 'border-ink-950 bg-ink-950 text-paper-100' : 'hairline hover:border-ink-950')}>
+        <label className={cn('relative flex min-h-12 cursor-pointer items-center gap-3 rounded-full border px-5 py-3 text-sm transition-all duration-300 select-none has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-lime-500', checked ? 'border-ink-950 bg-ink-950 text-paper-100' : 'hairline hover:border-ink-950')}>
             <input type={type} name={name} checked={checked} onChange={onChange} className="sr-only" />
-            <span className={cn('grid h-5 w-5 shrink-0 place-items-center rounded-full border transition-colors', checked ? 'border-vermilion-400 bg-vermilion-400 text-ink-950' : 'border-current/30')}>
+            <span className={cn('grid h-5 w-5 shrink-0 place-items-center rounded-full border transition-colors', checked ? 'border-lime-400 bg-lime-400 text-ink-950' : 'border-current/30')}>
                 {checked && <Check className="h-3 w-3" strokeWidth={3} aria-hidden="true" />}
             </span>
             {label}

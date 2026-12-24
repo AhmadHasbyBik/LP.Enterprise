@@ -66,8 +66,8 @@ export function Testimonials({ eyebrow, title, items }: { eyebrow: string; title
                         onBlur={() => setPaused(false)}
                     >
                         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-                            <div className="absolute -top-1/2 -right-1/4 h-[120%] w-[70%] rounded-full bg-saka-500/40 blur-[100px]" />
-                            <span className="display absolute -top-[0.18em] right-[4%] text-[clamp(12rem,24vw,22rem)] leading-none text-vermilion-400/80">”</span>
+                            <div className="aurora absolute -top-1/2 -right-1/4 h-[120%] w-[70%] rounded-full bg-saka-500/40 blur-[100px]" />
+                            <span className="display absolute -top-[0.18em] right-[4%] text-[clamp(12rem,24vw,22rem)] leading-none text-lime-400/80">”</span>
                         </div>
                         <div className="relative z-[2] grid gap-12 p-7 md:p-12 lg:grid-cols-12 lg:p-16">
                             <div className="flex flex-col lg:col-span-4">
@@ -92,11 +92,11 @@ export function Testimonials({ eyebrow, title, items }: { eyebrow: string; title
                                             animate={{ opacity: on ? 1 : 0, y: on ? 0 : 14 }}
                                             transition={{ duration: reduced ? 0 : 0.7, ease: ease.out }}
                                         >
-                                            <blockquote className="display text-[clamp(1.6rem,1.1rem+1.9vw,2.9rem)] leading-[1.12] text-balance" style={{ fontWeight: 340 }}>
+                                            <blockquote className="display text-[clamp(1.6rem,1.1rem+1.9vw,2.9rem)] leading-[1.12] text-balance" style={{ fontWeight: 500 }}>
                                                 {item.quote}
                                             </blockquote>
                                             <figcaption className="mt-10 flex items-center gap-4">
-                                                <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-vermilion-400 font-mono text-sm font-medium text-ink-950">
+                                                <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-lime-400 font-mono text-sm font-medium text-ink-950">
                                                     {item.name
                                                         .split(' ')
                                                         .slice(0, 2)

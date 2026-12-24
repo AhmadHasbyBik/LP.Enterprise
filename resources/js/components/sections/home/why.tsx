@@ -71,7 +71,7 @@ function SignatureVisual() {
                     />
                 </svg>
             </div>
-            <span className="absolute top-1 right-[8%] grid h-12 w-12 rotate-[-8deg] place-items-center rounded-full border-2 border-vermilion-600 font-mono text-[0.7rem] font-medium text-vermilion-600">
+            <span className="absolute top-1 right-[8%] grid h-12 w-12 rotate-[-8deg] place-items-center rounded-full border-2 border-lime-600 font-mono text-[0.7rem] font-medium text-lime-600">
                 AP
             </span>
         </div>
@@ -91,7 +91,7 @@ function FeeVisual() {
                     <li key={r} className="flex items-baseline gap-2">
                         <span className={last ? 'font-medium text-paper-50' : 'text-paper-100/70'}>{r}</span>
                         <span className="mb-1 flex-1 border-b border-dashed border-paper-100/25" />
-                        <span className={cn('num text-xs', last ? 'rounded-full bg-vermilion-400 px-2 py-0.5 text-ink-950' : 'text-paper-100/80')}>{last ? 'Rp0' : '✓'}</span>
+                        <span className={cn('num text-xs', last ? 'rounded-full bg-lime-400 px-2 py-0.5 text-ink-950' : 'text-paper-100/80')}>{last ? 'Rp0' : '✓'}</span>
                     </li>
                 );
             })}
@@ -107,7 +107,7 @@ function ReplyVisual() {
         <div className="flex h-32 flex-col justify-center gap-2.5 text-[0.78rem]">
             {lines[0] && <span className="max-w-[80%] self-start rounded-[var(--radius-md)] rounded-bl-[3px] bg-paper-50 px-3 py-2 text-stone-700 shadow-e1 ring-1 ring-ink-950/[0.06]">{lines[0]}</span>}
             {lines[1] && <span className="max-w-[80%] self-end rounded-[var(--radius-md)] rounded-br-[3px] bg-saka-700 px-3 py-2 text-paper-50 shadow-e1">{lines[1]}</span>}
-            <span className="num self-center rounded-full bg-ink-950 px-3 py-1 text-[0.68rem] text-vermilion-300">≤ 24 h</span>
+            <span className="num self-center rounded-full bg-ink-950 px-3 py-1 text-[0.68rem] text-lime-300">≤ 24 h</span>
         </div>
     );
 }
@@ -141,14 +141,14 @@ export function Why({ eyebrow, title, text, props }: WhyProps) {
                                 variants={staggerItem}
                                 data-tone={green ? 'green' : undefined}
                                 className={cn(
-                                    'group relative flex flex-col overflow-hidden rounded-[var(--radius-2xl)] p-7 transition-[transform,box-shadow] duration-500 ease-[var(--ease-saka-out)] hover:-translate-y-1 md:p-8',
-                                    green ? 'bg-saka-700 text-paper-50 shadow-[0_30px_60px_-30px_rgb(22_69_54/0.6)]' : 'bg-paper-50 shadow-e1 ring-1 ring-ink-950/[0.06] hover:shadow-e3',
+                                    'spotlight group relative flex flex-col overflow-hidden rounded-[var(--radius-2xl)] p-7 transition-[transform,box-shadow] duration-500 ease-[var(--ease-saka-out)] hover:-translate-y-1 md:p-8',
+                                    green ? 'bg-saka-700 text-paper-50 shadow-[0_30px_60px_-30px_rgb(7_110_69/0.6)]' : 'bg-paper-50 shadow-e1 ring-1 ring-ink-950/[0.06] hover:shadow-e3',
                                 )}
                             >
                                 <div className={cn('rounded-[var(--radius-xl)] p-5', green ? 'bg-saka-800/60 ring-1 ring-paper-100/10' : 'bg-paper-100 text-ink-950')}>
                                     <Visual />
                                 </div>
-                                <span className={cn('num mt-8 text-xs', green ? 'text-vermilion-300' : 'text-saka-600')}>
+                                <span className={cn('num mt-8 text-xs', green ? 'text-lime-300' : 'text-saka-600')}>
                                     {String(i + 1).padStart(2, '0')} / {String(props.length).padStart(2, '0')}
                                 </span>
                                 <h3 className="display mt-3 text-heading-lg">

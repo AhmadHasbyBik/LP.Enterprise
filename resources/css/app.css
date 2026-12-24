@@ -19,8 +19,10 @@
         --site-bg: var(--color-paper-100);
         --site-fg: var(--color-ink-950);
         --site-muted: var(--color-stone-600);
-        --site-line: rgb(11 19 16 / 0.12);
-        --site-accent: var(--color-vermilion-600);
+        --site-line: rgb(6 15 11 / 0.12);
+        --site-accent: var(--color-saka-600);
+        --em-from: var(--color-saka-600);
+        --em-to: var(--color-saka-400);
         --header-h: 4.75rem;
         color-scheme: light;
     }
@@ -29,8 +31,10 @@
         --site-bg: var(--color-ink-950);
         --site-fg: var(--color-paper-100);
         --site-muted: var(--color-stone-300);
-        --site-line: rgb(243 239 230 / 0.14);
-        --site-accent: var(--color-vermilion-400);
+        --site-line: rgb(244 247 245 / 0.14);
+        --site-accent: var(--color-lime-400);
+        --em-from: var(--color-lime-300);
+        --em-to: var(--color-saka-300);
         color-scheme: dark;
     }
 
@@ -38,8 +42,10 @@
         --site-bg: var(--color-saka-800);
         --site-fg: var(--color-paper-100);
         --site-muted: var(--color-saka-200);
-        --site-line: rgb(243 239 230 / 0.16);
-        --site-accent: var(--color-vermilion-300);
+        --site-line: rgb(244 247 245 / 0.16);
+        --site-accent: var(--color-lime-300);
+        --em-from: var(--color-lime-300);
+        --em-to: var(--color-saka-200);
         color-scheme: dark;
     }
 
@@ -57,7 +63,7 @@
     }
 
     ::selection {
-        background: var(--color-vermilion-500);
+        background: var(--color-lime-500);
         color: var(--color-ink-950);
     }
 
@@ -70,7 +76,7 @@
     }
 
     :focus-visible {
-        outline: 2px solid var(--color-vermilion-500);
+        outline: 2px solid var(--color-saka-600);
         outline-offset: 3px;
         border-radius: 2px;
     }
@@ -132,15 +138,31 @@
         vertical-align: 0.05em;
     }
 
+    /* Judul: Geist tegas & rapat; kata penekanan memakai Fraunces italic bergradasi (.em-accent) */
     .display {
         font-family: var(--font-display);
-        font-variation-settings: 'opsz' 144;
-        font-weight: 360;
+        font-weight: 600;
     }
 
-    .display em, .display i {
+    .display em, .display i, .em-accent {
+        font-family: var(--font-serif);
+        font-variation-settings: 'opsz' 144;
         font-style: italic;
-        font-weight: 300;
+        font-weight: 420;
+        letter-spacing: -0.015em;
+    }
+
+    .em-accent {
+        padding-right: 0.06em;
+        background-image: linear-gradient(100deg, var(--em-from) 0%, var(--em-to) 45%, var(--em-from) 90%);
+        background-size: 220% 100%;
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .em-accent { animation: em-shine 7s linear infinite; }
     }
 
     .num {
@@ -175,12 +197,12 @@
         inset: -50%;
         z-index: 1;
         pointer-events: none;
-        opacity: 0.06;
+        opacity: 0.03;
         background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
     [data-tone='dark'] .grain::after, .grain[data-tone='dark']::after, .grain[data-tone='green']::after {
-        opacity: 0.09;
+        opacity: 0.05;
         mix-blend-mode: screen;
     }
 
@@ -224,8 +246,7 @@
 
     .prose-saka h2 {
         font-family: var(--font-display);
-        font-variation-settings: 'opsz' 72;
-        font-weight: 400;
+        font-weight: 600;
         font-size: var(--text-heading-lg);
         line-height: 1.15;
         letter-spacing: -0.015em;
@@ -242,13 +263,13 @@
     }
 
     .prose-saka a {
-        color: var(--color-vermilion-700);
+        color: var(--color-saka-700);
         text-decoration: underline;
         text-underline-offset: 0.2em;
         text-decoration-thickness: 1px;
     }
 
-    [data-tone='dark'] .prose-saka a { color: var(--color-vermilion-300); }
+    [data-tone='dark'] .prose-saka a { color: var(--color-lime-300); }
 
     .prose-saka ul, .prose-saka ol { padding-left: 1.25em; }
     .prose-saka ul { list-style: none; }
@@ -267,7 +288,7 @@
     .prose-saka li + li { margin-top: 0.5em; }
 
     .prose-saka blockquote {
-        font-family: var(--font-display);
+        font-family: var(--font-serif);
         font-variation-settings: 'opsz' 96;
         font-size: var(--text-heading-lg);
         line-height: 1.25;
@@ -293,7 +314,7 @@
 
     .field:hover { border-color: color-mix(in srgb, var(--site-fg) 40%, transparent); }
     .field:focus { border-color: var(--site-fg); box-shadow: 0 1px 0 0 var(--site-fg); }
-    .field[aria-invalid='true'] { border-color: var(--color-vermilion-600); box-shadow: 0 1px 0 0 var(--color-vermilion-600); }
+    .field[aria-invalid='true'] { border-color: var(--color-red-600); box-shadow: 0 1px 0 0 var(--color-red-600); }
 
     .scrollbar-none { scrollbar-width: none; }
     .scrollbar-none::-webkit-scrollbar { display: none; }
@@ -358,6 +379,135 @@
 
 /* Progres auto-advance testimoni (durasi diatur inline) */
 @keyframes testimonial-progress {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+}
+
+@keyframes em-shine {
+    from { background-position: 100% 0; }
+    to { background-position: -120% 0; }
+}
+
+/* ───────── Animasi tambahan (aurora, border beam, spotlight, float, kilau tombol) ─────────
+ * Semuanya hanya transform/opacity atau properti terdaftar (@property), dimatikan otomatis oleh
+ * aturan prefers-reduced-motion di atas. Warna diatur per tema lewat --beam-color & --spot-color. */
+@property --beam-angle {
+    syntax: '<angle>';
+    initial-value: 0deg;
+    inherits: false;
+}
+
+:root {
+    --beam-color: rgb(173 224 47 / 0.9);
+    --spot-color: rgb(16 173 105 / 0.14);
+}
+
+/* Cahaya aurora yang bergeser perlahan di latar gelap */
+.aurora {
+    will-change: transform;
+    animation: aurora-drift 18s ease-in-out infinite alternate;
+}
+
+.aurora-slow {
+    will-change: transform;
+    animation: aurora-drift-2 24s ease-in-out infinite alternate;
+}
+
+@keyframes aurora-drift {
+    0% { transform: translate3d(0, 0, 0) scale(1); }
+    50% { transform: translate3d(-6%, 4%, 0) scale(1.12); }
+    100% { transform: translate3d(5%, -3%, 0) scale(0.95); }
+}
+
+@keyframes aurora-drift-2 {
+    0% { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
+    100% { transform: translate3d(8%, -6%, 0) scale(1.15) rotate(12deg); }
+}
+
+/* Garis cahaya yang berputar mengelilingi tepi kartu */
+.beam {
+    position: relative;
+    isolation: isolate;
+}
+
+.beam::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    border-radius: inherit;
+    padding: 1px;
+    pointer-events: none;
+    background: conic-gradient(from var(--beam-angle), transparent 0deg 250deg, var(--beam-color) 320deg, transparent 360deg);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: beam-spin 6s linear infinite;
+}
+
+@keyframes beam-spin {
+    to { --beam-angle: 360deg; }
+}
+
+/* Sorotan lembut yang mengikuti kursor (posisi diisi oleh lib/spotlight.ts) */
+.spotlight {
+    position: relative;
+    isolation: isolate;
+}
+
+.spotlight::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), var(--spot-color), transparent 45%);
+    transition: opacity 0.4s ease;
+}
+
+.spotlight:hover::after {
+    opacity: 1;
+}
+
+/* Melayang naik-turun pelan */
+.float-y {
+    animation: float-y 6s ease-in-out infinite;
+}
+
+@keyframes float-y {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -8px; }
+}
+
+/* Kilau yang menyapu tombol saat hover */
+.btn-shine {
+    overflow: hidden;
+}
+
+.btn-shine::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.35) 50%, transparent 70%);
+    transform: translateX(-120%);
+}
+
+.btn-shine:hover::after {
+    transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+    transform: translateX(120%);
+}
+
+/* Garis bawah angka statistik yang tumbuh saat terlihat */
+.grow-x {
+    transform-origin: left;
+    animation: grow-x 1.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes grow-x {
     from { transform: scaleX(0); }
     to { transform: scaleX(1); }
 }

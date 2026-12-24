@@ -45,8 +45,8 @@ class LeadsByService extends ChartWidget
             'datasets' => [[
                 'label' => 'Prospek',
                 'data' => $data,
-                'backgroundColor' => '#1f5744',
-                'hoverBackgroundColor' => '#e5532d',
+                'backgroundColor' => '#078a54',
+                'hoverBackgroundColor' => '#8fc514',
                 'borderRadius' => 4,
                 'barThickness' => 14,
             ]],
@@ -65,7 +65,7 @@ class LeadsByService extends ChartWidget
             'indexAxis' => 'y',
             'plugins' => ['legend' => ['display' => false]],
             'scales' => [
-                'x' => ['beginAtZero' => true, 'ticks' => ['precision' => 0], 'grid' => ['color' => 'rgba(120,124,114,0.15)']],
+                'x' => ['beginAtZero' => true, 'ticks' => ['precision' => 0], 'grid' => ['color' => 'rgba(121,129,125,0.15)']],
                 'y' => ['grid' => ['display' => false]],
             ],
         ];

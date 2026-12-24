@@ -14,7 +14,7 @@ export function ServiceTile({ item, index }: { item: ServiceCard; index: number 
     return (
         <Link
             href={item.url}
-            className="group relative flex h-full flex-col overflow-hidden rounded-[var(--radius-2xl)] bg-paper-50 shadow-e1 ring-1 ring-ink-950/[0.06] transition-[transform,box-shadow] duration-500 ease-[var(--ease-saka-out)] hover:-translate-y-1.5 hover:shadow-e4"
+            className="spotlight group relative flex h-full flex-col overflow-hidden rounded-[var(--radius-2xl)] bg-paper-50 shadow-e1 ring-1 ring-ink-950/[0.06] transition-[transform,box-shadow] duration-500 ease-[var(--ease-saka-out)] hover:-translate-y-1.5 hover:shadow-e4"
         >
             <div className="relative overflow-hidden">
                 <Picture image={item.image} seed={item.id + 5} sizes="(min-width:1024px) 30vw, (min-width:768px) 46vw, 92vw" className="aspect-[16/10]" imgClassName="transition-transform duration-[1.2s] ease-[var(--ease-saka-out)] group-hover:scale-[1.06]" alt={item.title} />
@@ -29,7 +29,7 @@ export function ServiceTile({ item, index }: { item: ServiceCard; index: number 
                     <h3 className="display text-heading-lg">
                         {item.title}
                     </h3>
-                    <span className="mt-1 grid h-10 w-10 shrink-0 place-items-center rounded-full bg-paper-100 transition-colors duration-500 group-hover:bg-vermilion-400">
+                    <span className="mt-1 grid h-10 w-10 shrink-0 place-items-center rounded-full bg-paper-100 transition-colors duration-500 group-hover:bg-lime-400">
                         <ArrowUpRight className="h-4 w-4 transition-transform duration-500 group-hover:rotate-45" aria-hidden="true" />
                     </span>
                 </div>

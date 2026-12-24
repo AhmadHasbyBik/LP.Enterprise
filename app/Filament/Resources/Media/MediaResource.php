@@ -102,7 +102,7 @@ class MediaResource extends Resource
 
     public static function fileIconDataUri(): string
     {
-        $svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240"><rect width="320" height="240" fill="#ecece7"/><g fill="none" stroke="#787c72" stroke-width="6" stroke-linejoin="round"><path d="M132 62h40l24 24v92h-64z"/><path d="M172 62v24h24"/></g><g fill="#787c72"><rect x="146" y="112" width="34" height="6" rx="3"/><rect x="146" y="128" width="34" height="6" rx="3"/><rect x="146" y="144" width="22" height="6" rx="3"/></g></svg>';
+        $svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240"><rect width="320" height="240" fill="#eef0ef"/><g fill="none" stroke="#79817d" stroke-width="6" stroke-linejoin="round"><path d="M132 62h40l24 24v92h-64z"/><path d="M172 62v24h24"/></g><g fill="#79817d"><rect x="146" y="112" width="34" height="6" rx="3"/><rect x="146" y="128" width="34" height="6" rx="3"/><rect x="146" y="144" width="22" height="6" rx="3"/></g></svg>';
 
         return 'data:image/svg+xml;base64,'.base64_encode($svg);
     }

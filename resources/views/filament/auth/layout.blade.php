@@ -20,8 +20,8 @@
             <svg class="saka-auth-pillars" viewBox="0 0 480 520" preserveAspectRatio="xMidYMax meet">
                 <defs>
                     <linearGradient id="saka-pillar" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0" stop-color="#4f8c70" stop-opacity=".95"/>
-                        <stop offset="1" stop-color="#164536" stop-opacity=".2"/>
+                        <stop offset="0" stop-color="#2fcb82" stop-opacity=".95"/>
+                        <stop offset="1" stop-color="#076e45" stop-opacity=".2"/>
                     </linearGradient>
                 </defs>
                 <g class="saka-auth-pillar-group">
@@ -29,7 +29,7 @@
                     <rect class="saka-pillar p2" x="168" y="90" width="46" height="430" rx="3" fill="url(#saka-pillar)"/>
                     <rect class="saka-pillar p3" x="266" y="190" width="46" height="330" rx="3" fill="url(#saka-pillar)"/>
                     <rect class="saka-pillar p4" x="364" y="60" width="46" height="460" rx="3" fill="url(#saka-pillar)"/>
-                    <rect class="saka-lintel" x="150" y="70" width="282" height="12" rx="3" fill="#e5532d"/>
+                    <rect class="saka-lintel" x="150" y="70" width="282" height="12" rx="3" fill="#8fc514"/>
                 </g>
             </svg>
 

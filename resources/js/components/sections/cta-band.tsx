@@ -17,7 +17,7 @@ interface CtaBandProps {
     whatsappLabel?: string;
 }
 
-/** Kartu CTA konsultasi di akhir halaman: panel hijau saka membulat dengan tiga tiang (tiang tengah vermilion). */
+/** Kartu CTA konsultasi di akhir halaman: panel hijau saka membulat dengan tiga tiang (tiang tengah lime). */
 export function CtaBand({ eyebrow, title, text, button, href, location, whatsappLabel }: CtaBandProps) {
     const { nav, site } = usePage<SharedProps>().props;
     const t = useT();
@@ -27,13 +27,13 @@ export function CtaBand({ eyebrow, title, text, button, href, location, whatsapp
             <div className="container-site">
                 <div data-tone="green" className="grain relative overflow-hidden rounded-[var(--radius-2xl)] bg-saka-700 text-paper-50 md:rounded-[2.5rem]">
                     <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-                        <div className="absolute -right-1/4 -bottom-1/2 h-[140%] w-[80%] rounded-full bg-saka-500/35 blur-[110px]" />
-                        <div className="absolute inset-0 [background-image:linear-gradient(to_bottom,rgb(243_239_230/0.06)_1px,transparent_1px)] [background-size:100%_3.5rem]" />
+                        <div className="aurora absolute -right-1/4 -bottom-1/2 h-[140%] w-[80%] rounded-full bg-saka-500/35 blur-[110px]" />
+                        <div className="absolute inset-0 [background-image:linear-gradient(to_bottom,rgb(244_247_245/0.06)_1px,transparent_1px)] [background-size:100%_3.5rem]" />
                     </div>
-                    {/* Tiga tiang (tanda Saka), tiang tengah vermilion */}
+                    {/* Tiga tiang (tanda Saka), tiang tengah lime */}
                     <div aria-hidden="true" className="absolute inset-y-0 right-[7%] hidden w-[22%] items-end gap-[12%] md:flex">
                         {[0.58, 0.84, 0.46].map((h, i) => (
-                            <span key={i} className={cn('relative block flex-1 rounded-t-[3px]', i === 1 ? 'bg-vermilion-500/90' : 'bg-saka-600')} style={{ height: `${h * 100}%` }}>
+                            <span key={i} className={cn('relative block flex-1 rounded-t-[3px]', i === 1 ? 'bg-lime-500/90' : 'bg-saka-600')} style={{ height: `${h * 100}%` }}>
                                 <span className="absolute -top-2.5 -left-[14%] h-2.5 w-[128%] rounded-[2px] bg-inherit brightness-125" />
                             </span>
                         ))}

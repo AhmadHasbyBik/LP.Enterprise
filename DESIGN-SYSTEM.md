@@ -14,19 +14,19 @@ Sistem desain untuk situs publik dan panel admin. Arah visual ada di [BRAND-DIRE
 
 | Token | Hex | Peran |
 |---|---|---|
-| `ink-950` | `#0B1310` | Teks utama, latar section gelap, tombol primer |
-| `paper-100` | `#F3EFE6` | Latar utama ("kertas") |
-| `paper-50` | `#FBFAF6` | Kartu, permukaan terangkat |
-| `paper-200` | `#EBE5D8` | Blok sekunder, placeholder gambar |
-| `saka-600` | `#1F5744` | Hijau merek (logo, section hijau, grafik) |
-| `saka-800` | `#11362B` | Latar section hijau (statistik) |
-| `vermilion-500` | `#E5532D` | Aksen: titik eyebrow, kursor, fokus, elemen grafis besar |
-| `vermilion-600` | `#B0361A` | **Aksen untuk teks kecil** di atas kertas (≥ 4,9:1) dan tombol aksen |
-| `vermilion-400/300` | `#F6703F` / `#FF9773` | Aksen di section gelap dan hijau |
+| `ink-950` | `#060f0b` | Teks utama, latar section gelap, tombol primer |
+| `paper-100` | `#f4f7f5` | Latar utama ("kertas") |
+| `paper-50` | `#ffffff` | Kartu, permukaan terangkat |
+| `paper-200` | `#e7ece9` | Blok sekunder, placeholder gambar |
+| `saka-600` | `#078a54` | Hijau merek (logo, section hijau, grafik) |
+| `saka-800` | `#08573a` | Latar section hijau (statistik) |
+| `lime-500` | `#8fc514` | Aksen: titik eyebrow, kursor, fokus, elemen grafis besar |
+| `lime-600` | `#4b7f07` | **Aksen untuk teks kecil** di atas kertas (≥ 4,9:1) dan tombol aksen |
+| `lime-400/300` | `#ade02f` / `#c6f05e` | Aksen di section gelap dan hijau |
 
 ### Netral
 
-Skala `stone-50…900` adalah abu hangat yang sedikit kehijauan. `stone-600` (`#5E6259`) dipakai untuk teks sekunder di atas kertas (≥ 5,6:1). `stone-300` dipakai untuk teks sekunder di section gelap.
+Skala `stone-50…900` adalah abu hangat yang sedikit kehijauan. `stone-600` (`#5d6561`) dipakai untuk teks sekunder di atas kertas (≥ 5,6:1). `stone-300` dipakai untuk teks sekunder di section gelap.
 
 ### Nada section (`data-tone`)
 
@@ -37,15 +37,15 @@ Setiap section dapat diberi `data-tone="dark"` atau `data-tone="green"`. Variabe
 | `--site-bg` | paper-100 | ink-950 | saka-800 |
 | `--site-fg` | ink-950 | paper-100 | paper-100 |
 | `--site-muted` | stone-600 | stone-300 | saka-200 |
-| `--site-accent` | vermilion-600 | vermilion-400 | vermilion-300 |
+| `--site-accent` | saka-600 | lime-400 | lime-300 |
 | `--site-line` | ink 12 % | paper 14 % | paper 16 % |
 
 Komponen memakai variabel semantik (`text-[var(--site-muted)]`), bukan warna mentah, agar tetap benar di nada apa pun. Varian Tailwind `on-dark:` tersedia untuk pengecualian.
 
 ### Aturan kontras (WCAG 2.2 AA)
 - Teks isi: tinta di atas kertas (≥ 16:1).
-- Teks kecil berwarna aksen **wajib** memakai `vermilion-600` (terang) atau `vermilion-400` (gelap). `vermilion-500` hanya untuk elemen grafis atau teks ≥ 24 px.
-- Jangan menaruh teks putih di atas `vermilion-500`. Tombol aksen memakai `vermilion-600`.
+- Teks kecil berwarna aksen **wajib** memakai `lime-600` (terang) atau `lime-400` (gelap). `lime-500` hanya untuk elemen grafis atau teks ≥ 24 px.
+- Jangan menaruh teks putih di atas `lime-500`. Tombol aksen memakai `lime-600`.
 - Lighthouse Accessibility: 100 di beranda, detail layanan, dan artikel.
 
 ---
@@ -54,7 +54,8 @@ Komponen memakai variabel semantik (`text-[var(--site-muted)]`), bukan warna men
 
 | Peran | Font | Catatan |
 |---|---|---|
-| Display / judul | **Fraunces Variable** (sumbu `opsz`) | `.display` → `opsz 144`, berat 360; kata penekanan *italic* 300 dalam warna aksen |
+| Display / judul | **Geist Variable** | `.display` berat 600, tracking rapat (−0.035 s.d. −0.05em) |
+| Aksen penekanan | **Fraunces Variable** italic (sumbu `opsz`) | `.em-accent`: kata penekanan miring, teks bergradasi lime → hijau saka dengan kilau pelan |
 | Teks & UI | **Geist Variable** | Isi, navigasi, formulir |
 | Angka & label | **Geist Mono Variable** | `.num` (tabular, rapat), `.eyebrow` (huruf besar, spasi lebar) |
 
@@ -116,7 +117,7 @@ Elevasi dibuat hemat karena gaya editorial lebih mengandalkan garis daripada bay
 | Formulir | `components/ui/form.tsx` | Label selalu terlihat, galat di bawah field (`aria-describedby`), target sentuh ≥ 44 px |
 | Rich text | `components/ui/rich-text.tsx` | Tipografi artikel, sudah disanitasi di server |
 
-Status interaktif: *hover* (perubahan warna atau garis, 300 ms), *focus-visible* (outline vermilion 2 px, offset 3 px, tidak pernah dihilangkan), *disabled* (opasitas 50 %, tanpa pointer).
+Status interaktif: *hover* (perubahan warna atau garis, 300 ms), *focus-visible* (outline lime 2 px, offset 3 px, tidak pernah dihilangkan), *disabled* (opasitas 50 %, tanpa pointer).
 
 ---
 
@@ -173,13 +174,22 @@ Hanya kunjungan pertama per sesi. Versi statisnya ada di `app.blade.php` dan tam
 ## 8. Panel admin (Filament)
 
 Tema admin mengikuti sistem yang sama dengan nada yang lebih tenang:
-- Sidebar tinta gelap berupa panel membulat yang melayang di desktop, grup navigasi selalu terbuka (tanpa tombol chevron), scrollbar tipis tanpa tombol panah, item aktif bergradasi hijau saka dengan indikator vermilion; latar kertas; judul halaman Fraunces; label dan angka Geist Mono.
+- Sidebar tinta gelap berupa panel membulat yang melayang di desktop, grup navigasi selalu terbuka (tanpa tombol chevron), scrollbar tipis tanpa tombol panah, item aktif bergradasi hijau saka dengan indikator lime; latar kertas; judul halaman Geist rapat; label dan angka Geist Mono.
 - Permukaan memakai garis rambut (bukan bayangan tebal); kartu statistik dengan sparkline hijau merek.
 - Login dua kolom: panel visual tiang dan ledger di kiri, formulir di kanan.
 - Empty state memakai ilustrasi garis dan kalimat ajakan, bukan "No records found".
-- Palet Filament: `primary` = hijau saka, `danger` = vermilion, `gray` = stone hangat, `warning` = oker `#C98A1B`, `success` = `#3A9A62`, `info` = petrol `#3B7D8F`.
-- Warna status prospek: Baru (info/petrol), Dihubungi (warning/oker), Negosiasi (primary/hijau saka), Deal (success/hijau), Batal (danger/vermilion).
+- Palet Filament: `primary` = hijau saka, `danger` = lime, `gray` = stone hangat, `warning` = oker `#C98A1B`, `success` = `#3A9A62`, `info` = petrol `#3B7D8F`.
+- Warna status prospek: Baru (info/sky), Dihubungi (warning/amber), Negosiasi (primary/hijau saka), Deal (success/hijau), Batal (danger/merah).
 
 ## 9. Suara & penulisan
 
 Lihat bagian 6 di [BRAND-DIRECTION.md](BRAND-DIRECTION.md). Ringkasnya: "Anda", kalimat pendek, angka lebih dulu, dan CTA spesifik ("Jadwalkan konsultasi 30 menit").
+
+## Animasi (pembaruan visual)
+
+- `.aurora` / `.aurora-slow`: cahaya latar yang bergeser perlahan (hero, CTA, page hero, testimoni, proses).
+- `.beam`: garis cahaya berputar di tepi panel (panel meja kepatuhan di hero, kartu tahap aktif).
+- `.spotlight`: sorotan mengikuti kursor di kartu (alasan, layanan, studi kasus); dipasang lewat `lib/spotlight.ts`, satu listener untuk seluruh halaman.
+- `.btn-shine`: kilau menyapu tombol saat hover. `.float-y`: chip metrik melayang. `.grow-x`: garis aksen angka hero.
+- Hero: paralaks halus (teks dan panel bergerak berbeda saat digulir) dan progres panel yang terus bergerak.
+- Semua animasi mati otomatis untuk `prefers-reduced-motion` dan perangkat lemah.

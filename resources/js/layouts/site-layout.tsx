@@ -14,6 +14,7 @@ import { useMotion } from '@/components/motion/motion-context';
 import { configureAnalytics, installClickTracking } from '@/lib/analytics';
 import { useT } from '@/lib/i18n';
 import { startSmoothScroll } from '@/lib/smooth-scroll';
+import { installSpotlight } from '@/lib/spotlight';
 import type { SharedProps } from '@/types';
 
 /** Layout persisten seluruh situs publik. */
@@ -32,6 +33,8 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
 
         return installClickTracking();
     }, [site.analytics]);
+
+    useEffect(() => installSpotlight(), []);
 
     useEffect(() => {
         if (appearance.smooth_scroll !== false && !reduced) {
