@@ -1,5 +1,6 @@
 import { usePage } from '@inertiajs/react';
-import { m } from 'framer-motion';
+import { m, useScroll, useTransform } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
 import { Counter } from '@/components/motion/counter';
 import { useMotion } from '@/components/motion/motion-context';
 import { SplitReveal } from '@/components/motion/split-reveal';
@@ -60,6 +61,20 @@ function ControlTower({ metric }: { metric?: Metric }) {
     const { reduced, lowEnd, introReady } = useMotion();
     const t = useT();
     const still = reduced || lowEnd;
+    // "Langsung": kiriman yang belum tiba bergerak pelan agar panel terasa hidup.
+    const [tick, setTick] = useState(0);
+
+    useEffect(() => {
+        if (still || !introReady) {
+            return;
+        }
+
+        const id = window.setInterval(() => setTick((v) => (v + 1) % 8), 2600);
+
+        return () => window.clearInterval(id);
+    }, [still, introReady]);
+
+    const live = (p: number) => (p >= 100 ? 100 : Math.min(96, p + tick * 2));
 
     const statusCls: Record<string, string> = {
         in_transit: 'bg-cargo-400 text-ink-950',
@@ -70,13 +85,13 @@ function ControlTower({ metric }: { metric?: Metric }) {
     return (
         <div className="relative" aria-hidden="true">
             {/* Cahaya di belakang panel */}
-            <div className="absolute -inset-10 -z-10 rounded-full bg-ocean-500/25 blur-3xl" />
+            <div className="aurora absolute -inset-10 -z-10 rounded-full bg-ocean-500/25 blur-3xl" />
 
             <m.div
                 initial={still ? false : { opacity: 0, y: 28 }}
                 animate={introReady ? { opacity: 1, y: 0 } : undefined}
                 transition={{ duration: 1, ease: ease.out, delay: 0.35 }}
-                className="overflow-hidden rounded-[var(--radius-2xl)] bg-ink-900/80 shadow-[0_40px_120px_-40px_rgb(47_59_204/0.65)] ring-1 ring-paper-100/10 backdrop-blur"
+                className="beam overflow-hidden rounded-[var(--radius-2xl)] bg-ink-900/80 shadow-[0_40px_120px_-40px_rgb(47_59_204/0.65)] ring-1 ring-paper-100/10 backdrop-blur"
             >
                 <div className="flex items-center justify-between border-b border-paper-100/[0.08] px-5 py-3.5">
                     <div className="flex items-center gap-2">
@@ -159,8 +174,8 @@ function ControlTower({ metric }: { metric?: Metric }) {
                                 <m.div
                                     className={cn('h-full rounded-full', s.progress === 100 ? 'bg-emerald-400' : 'bg-gradient-to-r from-ocean-400 to-cargo-400')}
                                     initial={still ? false : { width: '6%' }}
-                                    animate={introReady ? { width: `${s.progress}%` } : undefined}
-                                    transition={{ duration: 2, ease: ease.out, delay: 1.4 + i * 0.15 }}
+                                    animate={introReady ? { width: `${live(s.progress)}%` } : undefined}
+                                    transition={{ duration: tick ? 1.6 : 2, ease: ease.out, delay: tick ? 0 : 1.4 + i * 0.15 }}
                                     style={{ width: still ? `${s.progress}%` : undefined }}
                                 />
                             </div>
@@ -174,7 +189,7 @@ function ControlTower({ metric }: { metric?: Metric }) {
                     initial={still ? false : { opacity: 0, y: 20, rotate: -2 }}
                     animate={introReady ? { opacity: 1, y: 0, rotate: -3 } : undefined}
                     transition={{ duration: 0.9, ease: ease.out, delay: 1.1 }}
-                    className="absolute -top-8 -left-2 rounded-[var(--radius-lg)] bg-cargo-400 px-4 py-3 text-ink-950 shadow-e4 sm:-top-6 sm:-left-4 sm:px-5 sm:py-4 md:-left-10"
+                    className="float-y absolute -top-8 -left-2 rounded-[var(--radius-lg)] bg-cargo-400 px-4 py-3 text-ink-950 shadow-e4 sm:-top-6 sm:-left-4 sm:px-5 sm:py-4 md:-left-10"
                 >
                     <Counter value={metric.value} decimals={metric.decimals} prefix={metric.prefix} suffix={metric.suffix} className="text-3xl font-medium" />
                     <p className="mt-1 max-w-[16ch] text-xs leading-snug text-ink-800">{metric.label}</p>
@@ -189,20 +204,24 @@ export function Hero({ content, stats }: { content: HeroContent; stats: Metric[]
     const { reduced, lowEnd, introReady } = useMotion();
     const video = site.appearance?.hero_video;
     const poster = site.appearance?.hero_poster;
+    const section = useRef<HTMLElement>(null);
+    const { scrollYProgress } = useScroll({ target: section, offset: ['start start', 'end start'] });
+    const panelY = useTransform(scrollYProgress, [0, 1], [0, reduced || lowEnd ? 0 : -90]);
+    const copyY = useTransform(scrollYProgress, [0, 1], [0, reduced || lowEnd ? 0 : 50]);
     const lastWord = content.headline[content.headline.length - 1]?.replace(/[.,]/g, '').split(' ').pop() ?? '';
 
     return (
-        <section data-tone="dark" data-section="hero" className="grain relative overflow-hidden bg-ink-950 text-paper-100">
+        <section ref={section} data-tone="dark" data-section="hero" className="grain relative overflow-hidden bg-ink-950 text-paper-100">
             {/* Latar: cahaya samudra, grid titik, dan garis lintang yang memudar ke bawah */}
             <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-                <div className="absolute -top-1/3 right-[-10%] h-[85vh] w-[70vw] rounded-full bg-ocean-600/35 blur-[120px]" />
-                <div className="absolute bottom-[-30%] left-[-15%] h-[60vh] w-[50vw] rounded-full bg-ocean-800/40 blur-[120px]" />
+                <div className="absolute -top-1/3 right-[-10%] h-[85vh] w-[70vw] rounded-full bg-ocean-600/35 blur-[120px] aurora" />
+                <div className="absolute bottom-[-30%] left-[-15%] h-[60vh] w-[50vw] rounded-full bg-ocean-800/40 aurora-slow blur-[120px]" />
                 <div className="absolute inset-0 opacity-50 [background-image:radial-gradient(circle_at_1px_1px,rgb(239_241_246/0.09)_1px,transparent_1.4px)] [background-size:2rem_2rem] [mask-image:linear-gradient(to_bottom,#000_30%,transparent_95%)]" />
             </div>
 
             <div className="container-site relative z-[2] pt-[calc(var(--header-h)+clamp(2.5rem,6vw,5rem))]">
                 <div className="grid items-center gap-x-10 gap-y-16 lg:grid-cols-12">
-                    <div className="lg:col-span-7">
+                    <m.div style={{ y: copyY }} className="lg:col-span-7">
                         {/* Eyebrow & lead tidak diberi opacity 0: tampil sejak render pertama agar LCP tidak menunggu animasi. */}
                         <m.p
                             className="mb-8 inline-flex items-center gap-2.5 rounded-full bg-paper-100/[0.06] py-2 pr-4 pl-3 font-mono text-[0.7rem] tracking-[0.12em] text-paper-100/80 uppercase ring-1 ring-paper-100/10"
@@ -228,8 +247,8 @@ export function Hero({ content, stats }: { content: HeroContent; stats: Metric[]
                                 </ButtonLink>
                             </div>
                         </m.div>
-                    </div>
-                    <div className="lg:col-span-5">
+                    </m.div>
+                    <m.div style={{ y: panelY }} className="lg:col-span-5">
                         {video && !reduced && !lowEnd ? (
                             <video className="aspect-[4/5] w-full rounded-[var(--radius-2xl)] object-cover ring-1 ring-paper-100/10" src={video} poster={poster ?? undefined} autoPlay muted loop playsInline preload="none" aria-hidden="true" />
                         ) : poster ? (
@@ -237,7 +256,7 @@ export function Hero({ content, stats }: { content: HeroContent; stats: Metric[]
                         ) : (
                             <ControlTower metric={stats[1]} />
                         )}
-                    </div>
+                    </m.div>
                 </div>
 
                 {/* Angka pencapaian menempel di kaki hero */}
@@ -253,6 +272,7 @@ export function Hero({ content, stats }: { content: HeroContent; stats: Metric[]
                             >
                                 <dt className="sr-only">{s.label}</dt>
                                 <dd>
+                                    <span aria-hidden="true" className="grow-x mb-5 block h-[2px] w-10 rounded-full bg-gradient-to-r from-cargo-400 to-ocean-400" style={{ animationDelay: `${0.9 + i * 0.12}s` }} />
                                     <Counter value={s.value} decimals={s.decimals} prefix={s.prefix} suffix={s.suffix} className="text-[clamp(1.75rem,3.4vw,3rem)] leading-none text-paper-50" />
                                     <p aria-hidden="true" className="mt-3 max-w-[22ch] text-sm text-paper-100/55">
                                         {s.label}

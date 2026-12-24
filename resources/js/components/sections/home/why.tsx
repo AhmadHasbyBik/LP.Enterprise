@@ -144,7 +144,7 @@ export function Why({ eyebrow, title, text, props }: WhyProps) {
                                 variants={staggerItem}
                                 data-tone={ocean ? 'ocean' : undefined}
                                 className={cn(
-                                    'group relative flex flex-col overflow-hidden rounded-[var(--radius-2xl)] p-7 transition-[transform,box-shadow] duration-500 ease-[var(--ease-brand-out)] hover:-translate-y-1 md:p-8',
+                                    'spotlight group relative flex flex-col overflow-hidden rounded-[var(--radius-2xl)] p-7 transition-[transform,box-shadow] duration-500 ease-[var(--ease-brand-out)] hover:-translate-y-1 md:p-8',
                                     ocean ? 'bg-ocean-700 text-paper-50 shadow-[0_30px_60px_-30px_rgb(38_48_166/0.7)]' : 'bg-paper-50 shadow-e1 ring-1 ring-ink-950/[0.06] hover:shadow-e3',
                                 )}
                             >

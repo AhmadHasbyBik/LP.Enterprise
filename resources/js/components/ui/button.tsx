@@ -41,7 +41,7 @@ function inner(children: ReactNode, icon: boolean) {
 
 function classes(variant: Variant, size: 'md' | 'lg', className?: string) {
     return cn(
-        'group relative inline-flex shrink-0 items-center justify-center gap-3 rounded-full font-medium whitespace-nowrap tracking-[-0.01em] transition-colors duration-300 ease-[var(--ease-brand-out)] focus-visible:outline-offset-4 disabled:pointer-events-none disabled:opacity-50',
+        'btn-shine group relative inline-flex shrink-0 items-center justify-center gap-3 rounded-full font-medium whitespace-nowrap tracking-[-0.01em] transition-colors duration-300 ease-[var(--ease-brand-out)] focus-visible:outline-offset-4 disabled:pointer-events-none disabled:opacity-50',
         size === 'lg' ? 'h-14 px-7 text-[1.0625rem]' : 'h-11 px-5 text-[0.9375rem]',
         variants[variant],
         className,

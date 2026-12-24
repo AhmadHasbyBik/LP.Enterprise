@@ -27,7 +27,7 @@ export function CtaBand({ eyebrow, title, text, button, href, location, whatsapp
             <div className="container-site">
                 <div data-tone="ocean" className="grain relative overflow-hidden rounded-[var(--radius-2xl)] bg-ocean-700 text-paper-50 md:rounded-[2.5rem]">
                     <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-                        <div className="absolute -right-1/4 -bottom-1/2 h-[140%] w-[80%] rounded-full bg-ocean-500/45 blur-[110px]" />
+                        <div className="aurora absolute -right-1/4 -bottom-1/2 h-[140%] w-[80%] rounded-full bg-ocean-500/45 blur-[110px]" />
                         <svg viewBox="0 0 600 400" preserveAspectRatio="none" className="absolute inset-0 h-full w-full opacity-40" fill="none">
                             <path d="M-20 330 C 140 300, 200 120, 360 150 S 560 60, 640 40" stroke="#ffca1f" strokeWidth="1.5" strokeDasharray="6 8" vectorEffect="non-scaling-stroke" />
                             <path d="M-20 380 C 180 360, 260 240, 420 250 S 600 180, 640 170" stroke="#c2c9ff" strokeWidth="1" strokeDasharray="3 7" vectorEffect="non-scaling-stroke" />

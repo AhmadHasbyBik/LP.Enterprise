@@ -396,3 +396,128 @@
     from { transform: scaleX(0); }
     to { transform: scaleX(1); }
 }
+
+
+/* ───────── Animasi tambahan (aurora, border beam, spotlight, float, kilau tombol) ─────────
+ * Semuanya hanya transform/opacity atau properti terdaftar (@property), dimatikan otomatis oleh
+ * aturan prefers-reduced-motion di atas. Warna diatur per tema lewat --beam-color & --spot-color. */
+@property --beam-angle {
+    syntax: '<angle>';
+    initial-value: 0deg;
+    inherits: false;
+}
+
+:root {
+    --beam-color: rgb(255 202 31 / 0.9);
+    --spot-color: rgb(70 82 230 / 0.14);
+}
+
+/* Cahaya aurora yang bergeser perlahan di latar gelap */
+.aurora {
+    will-change: transform;
+    animation: aurora-drift 18s ease-in-out infinite alternate;
+}
+
+.aurora-slow {
+    will-change: transform;
+    animation: aurora-drift-2 24s ease-in-out infinite alternate;
+}
+
+@keyframes aurora-drift {
+    0% { transform: translate3d(0, 0, 0) scale(1); }
+    50% { transform: translate3d(-6%, 4%, 0) scale(1.12); }
+    100% { transform: translate3d(5%, -3%, 0) scale(0.95); }
+}
+
+@keyframes aurora-drift-2 {
+    0% { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
+    100% { transform: translate3d(8%, -6%, 0) scale(1.15) rotate(12deg); }
+}
+
+/* Garis cahaya yang berputar mengelilingi tepi kartu */
+.beam {
+    position: relative;
+    isolation: isolate;
+}
+
+.beam::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    border-radius: inherit;
+    padding: 1px;
+    pointer-events: none;
+    background: conic-gradient(from var(--beam-angle), transparent 0deg 250deg, var(--beam-color) 320deg, transparent 360deg);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: beam-spin 6s linear infinite;
+}
+
+@keyframes beam-spin {
+    to { --beam-angle: 360deg; }
+}
+
+/* Sorotan lembut yang mengikuti kursor (posisi diisi oleh lib/spotlight.ts) */
+.spotlight {
+    position: relative;
+    isolation: isolate;
+}
+
+.spotlight::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), var(--spot-color), transparent 45%);
+    transition: opacity 0.4s ease;
+}
+
+.spotlight:hover::after {
+    opacity: 1;
+}
+
+/* Melayang naik-turun pelan */
+.float-y {
+    animation: float-y 6s ease-in-out infinite;
+}
+
+@keyframes float-y {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -8px; }
+}
+
+/* Kilau yang menyapu tombol saat hover */
+.btn-shine {
+    overflow: hidden;
+}
+
+.btn-shine::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.35) 50%, transparent 70%);
+    transform: translateX(-120%);
+}
+
+.btn-shine:hover::after {
+    transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+    transform: translateX(120%);
+}
+
+/* Garis bawah angka statistik yang tumbuh saat terlihat */
+.grow-x {
+    transform-origin: left;
+    animation: grow-x 1.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes grow-x {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+}

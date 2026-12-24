@@ -66,7 +66,7 @@ export function Testimonials({ eyebrow, title, items }: { eyebrow: string; title
                         onBlur={() => setPaused(false)}
                     >
                         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-                            <div className="absolute -top-1/2 -right-1/4 h-[120%] w-[70%] rounded-full bg-ocean-500/40 blur-[100px]" />
+                            <div className="aurora absolute -top-1/2 -right-1/4 h-[120%] w-[70%] rounded-full bg-ocean-500/40 blur-[100px]" />
                             <span className="display absolute -top-[0.18em] right-[4%] text-[clamp(12rem,24vw,22rem)] leading-none text-cargo-400/90">”</span>
                         </div>
                         <div className="relative z-[2] grid gap-12 p-7 md:p-12 lg:grid-cols-12 lg:p-16">

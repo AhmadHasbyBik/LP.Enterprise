@@ -33,7 +33,7 @@ function StepCard({ step, index, total, active, onActive }: { step: Step; index:
             aria-current={active ? 'step' : undefined}
             className={cn(
                 'relative rounded-[var(--radius-2xl)] p-7 ring-1 transition-[background-color,opacity,box-shadow] duration-700 ease-[var(--ease-brand-out)] md:p-9',
-                active ? 'bg-paper-100/[0.07] opacity-100 shadow-[0_30px_80px_-40px_rgb(70_82_230/0.6)] ring-paper-100/15' : 'bg-paper-100/[0.025] opacity-85 ring-paper-100/[0.07] lg:opacity-40',
+                active ? 'beam bg-paper-100/[0.07] opacity-100 shadow-[0_30px_80px_-40px_rgb(70_82_230/0.6)] ring-paper-100/15' : 'bg-paper-100/[0.025] opacity-85 ring-paper-100/[0.07] lg:opacity-40',
             )}
         >
             <div className="flex items-center justify-between gap-4">
@@ -65,7 +65,7 @@ export function ProcessSteps({ eyebrow, title, steps }: { eyebrow: string; title
     return (
         <section data-tone="dark" data-section="process" className="grain relative overflow-clip bg-ink-950 text-paper-100">
             <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-                <div className="absolute top-1/4 -left-[20%] h-[60vh] w-[50vw] rounded-full bg-ocean-700/30 blur-[120px]" />
+                <div className="aurora absolute top-1/4 -left-[20%] h-[60vh] w-[50vw] rounded-full bg-ocean-700/30 blur-[120px]" />
             </div>
             <div className="container-site section relative z-[2]">
                 <div className="grid gap-x-16 gap-y-12 lg:grid-cols-12">
