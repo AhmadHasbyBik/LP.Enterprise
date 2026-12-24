@@ -53,7 +53,7 @@ class Schema
 
         return collect(Settings::get('branches', []))->map(fn (array $b, int $i) => array_filter([
             '@context' => 'https://schema.org',
-            '@type' => ['LocalBusiness', 'AccountingService'],
+            '@type' => 'LocalBusiness',
             '@id' => url('/').'#branch-'.($i + 1),
             'name' => Settings::get('brand_name').' — '.($b['name'][$locale] ?? $b['name']['id'] ?? ''),
             'parentOrganization' => ['@id' => self::organizationId()],

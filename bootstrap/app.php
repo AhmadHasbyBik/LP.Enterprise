@@ -30,7 +30,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias(['locale' => SetLocale::class]);
 
         // Cookie consent dibaca di sisi klien.
-        $middleware->encryptCookies(except: ['saka_consent']);
+        $middleware->encryptCookies(except: ['arus_consent']);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(
