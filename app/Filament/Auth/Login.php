@@ -1,0 +1,32 @@
+<?php
+
+namespace App\Filament\Auth;
+
+use Filament\Auth\Pages\Login as BaseLogin;
+use Illuminate\Contracts\Support\Htmlable;
+
+/**
+ * Halaman masuk dua kolom: visual merek (kiri) + formulir di atas kertas (kanan).
+ */
+class Login extends BaseLogin
+{
+    protected static string $layout = 'filament.auth.layout';
+
+    public function getHeading(): string|Htmlable|null
+    {
+        if (filled($this->userUndertakingMultiFactorAuthentication)) {
+            return 'Verifikasi dua langkah';
+        }
+
+        return 'Selamat datang kembali';
+    }
+
+    public function getSubheading(): string|Htmlable|null
+    {
+        if (filled($this->userUndertakingMultiFactorAuthentication)) {
+            return 'Masukkan kode dari aplikasi autentikator Anda.';
+        }
+
+        return 'Masuk untuk mengelola konten, prospek, dan karier Saka.';
+    }
+}

@@ -1,0 +1,14 @@
+{
+    "name": "Saka Fiskal Nusantara",
+    "short_name": "Saka",
+    "description": "Konsultan pajak untuk perusahaan menengah Indonesia.",
+    "start_url": "/",
+    "display": "browser",
+    "background_color": "#f3efe6",
+    "theme_color": "#0b1310",
+    "icons": [
+        { "src": "/images/icon-192.png", "sizes": "192x192", "type": "image/png" },
+        { "src": "/images/icon-512.png", "sizes": "512x512", "type": "image/png" },
+        { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+    ]
+}

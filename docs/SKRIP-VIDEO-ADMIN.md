@@ -1,0 +1,20 @@
+# Skrip Video Tutorial Admin (± 5 menit)
+
+**Untuk:** tim klien (marketing, editor, sales) yang baru memakai admin.
+**Format:** rekaman layar 1920×1080 + suara narator. Pakai data contoh (akun demo, bukan data prospek asli).
+**Persiapan:** login sebagai Super Admin, siapkan satu tab situs publik di samping, zoom browser 110 %, sembunyikan bookmark bar.
+
+| Waktu | Layar | Narasi |
+|---|---|---|
+| **0:00–0:20** | Halaman login admin (panel tiang di kiri) | "Halo! Dalam lima menit, kita akan melihat cara mengelola situs Saka: membalas prospek, memperbarui konten, dan mengatur situs. Semuanya dari satu tempat: alamat domain Anda, garis miring *admin*." |
+| **0:20–0:45** | Isi email & sandi → masuk → klik inisial kanan atas → **Profil** → bagian 2FA | "Masuk dengan email dan sandi Anda. Langkah pertama yang wajib: aktifkan autentikasi dua faktor di menu Profil. Pindai kode QR dengan aplikasi authenticator, lalu simpan kode pemulihannya." |
+| **0:45–1:15** | **Ringkasan**: arahkan kursor ke kartu angka, grafik, tabel prospek terbaru | "Ini Ringkasan. Kartu di atas menunjukkan prospek minggu ini, yang menunggu dihubungi, nilai pipeline, dan rasio deal. Di bawahnya ada tren mingguan, sumber prospek, dan daftar prospek terbaru, lengkap dengan tombol WhatsApp." |
+| **1:15–2:15** | **CRM → Papan prospek**: seret kartu dari *Baru* ke *Dihubungi*; tunjukkan menu **Pindah**; klik nama → detail → **Tambah catatan** (jenis: Telepon) → simpan; tunjukkan **Riwayat** | "Setiap formulir dari halaman Kontak langsung masuk ke papan ini. Seret kartu untuk mengubah statusnya, atau pakai menu Pindah di kartu. Klik nama untuk melihat detail: kebutuhan, anggaran, bahkan kampanye iklan asalnya. Setiap kali Anda menelepon atau mengirim WhatsApp, tambahkan catatan agar seluruh tim tahu perkembangannya. Perubahan status tercatat otomatis di riwayat." |
+| **2:15–2:30** | **CRM → Prospek** → **Ekspor** → ikon lonceng → unduh | "Butuh laporan? Ekspor ke CSV dari daftar prospek. Tautan unduhnya muncul di ikon lonceng dalam satu menit." |
+| **2:30–3:30** | **Konten → Artikel** → **Buat** → isi judul (slug terisi sendiri) → tab **English** → unggah gambar sampul + **teks alt** → panel **Publikasi**: Terbit + tanggal besok → tunjukkan tulisan "Terjadwal…" → bagian **SEO** dengan pratinjau Google → simpan → **Pratinjau di situs** | "Sekarang konten. Kita buat artikel baru. Alamatnya dibuat otomatis dari judul. Setiap konten punya tab Indonesia dan English. Saat mengunggah gambar, teks alternatif wajib diisi; ini penting untuk aksesibilitas dan Google. Di panel Publikasi, pilih Draf, Terbit, atau isi tanggal mendatang untuk menjadwalkan. Lihat pratinjau Google di bagian SEO, lalu klik Pratinjau di situs untuk melihat hasilnya sebelum tayang." |
+| **3:30–4:00** | **Konten → Halaman** → Beranda → tab **Blok konten** → ubah satu angka statistik → simpan → tab situs: muat ulang beranda, angka berubah | "Teks halaman utama, seperti judul hero dan angka pencapaian, ada di menu Halaman, tab Blok konten. Ubah, simpan, dan perubahan langsung tampil di situs." |
+| **4:00–4:20** | **Konten → Layanan** → ikon urutkan → seret baris | "Urutan layanan, tim, klien, atau testimoni cukup diatur dengan menyeret baris." |
+| **4:20–4:45** | **Pengaturan → Pengaturan situs**: klik tab Kontak & Cabang, SEO & Analitik, Tampilan | "Nomor WhatsApp, alamat cabang, media sosial, kode Google Analytics, sampai efek animasi diatur di Pengaturan situs. Analitik hanya aktif setelah pengunjung menyetujui cookie." |
+| **4:45–5:00** | **Pengaturan → Pengguna** (sekilas), lalu kembali ke Ringkasan | "Terakhir, Super Admin dapat menambah anggota tim dengan peran Editor atau Sales. Sales hanya melihat CRM, Editor hanya konten. Panduan lengkap ada di dokumen Panduan Admin. Selamat mengelola!" |
+
+**Tips perekaman:** perlambat gerakan kursor, beri jeda 1 detik setelah setiap klik, sorot (zoom-in) area kecil seperti menu *Pindah* dan tulisan status terjadwal. Tambahkan teks judul bab di sudut kiri atas: *Login · Ringkasan · CRM · Konten · Pengaturan*.

@@ -1,0 +1,37 @@
+<?php
+
+return [
+    'accepted' => 'Kolom :attribute wajib disetujui.',
+    'array' => 'Kolom :attribute harus berupa daftar.',
+    'email' => 'Kolom :attribute harus berupa alamat email yang valid.',
+    'exists' => ':attribute yang dipilih tidak valid.',
+    'file' => 'Kolom :attribute harus berupa berkas.',
+    'image' => 'Kolom :attribute harus berupa gambar.',
+    'in' => ':attribute yang dipilih tidak valid.',
+    'integer' => 'Kolom :attribute harus berupa angka bulat.',
+    'max' => [
+        'array' => 'Kolom :attribute maksimal berisi :max item.',
+        'file' => 'Ukuran :attribute maksimal :max kilobita.',
+        'numeric' => 'Kolom :attribute maksimal :max.',
+        'string' => 'Kolom :attribute maksimal :max karakter.',
+    ],
+    'mimes' => 'Kolom :attribute harus berkas bertipe: :values.',
+    'mimetypes' => 'Kolom :attribute harus berkas bertipe: :values.',
+    'min' => [
+        'array' => 'Kolom :attribute minimal berisi :min item.',
+        'file' => 'Ukuran :attribute minimal :min kilobita.',
+        'numeric' => 'Kolom :attribute minimal :min.',
+        'string' => 'Kolom :attribute minimal :min karakter.',
+    ],
+    'numeric' => 'Kolom :attribute harus berupa angka.',
+    'regex' => 'Format :attribute tidak valid.',
+    'required' => 'Kolom :attribute wajib diisi.',
+    'string' => 'Kolom :attribute harus berupa teks.',
+    'unique' => ':attribute sudah digunakan.',
+    'uploaded' => ':attribute gagal diunggah.',
+    'url' => 'Format :attribute harus berupa URL yang valid.',
+    'confirmed' => 'Konfirmasi :attribute tidak cocok.',
+    'date' => 'Kolom :attribute bukan tanggal yang valid.',
+    'boolean' => 'Kolom :attribute harus bernilai benar atau salah.',
+    'attributes' => [],
+];
