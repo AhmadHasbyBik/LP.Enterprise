@@ -15,7 +15,7 @@ export function CaseCard({ item, index = 0, className, sizes = '(min-width: 1024
         <TiltCard className={className}>
             <Link href={item.url} data-cursor={t('common.view')} className="group block">
                 <div className="relative">
-                    <Picture image={item.image} seed={item.id + 3} sizes={sizes} className="aspect-[4/3] rounded-[var(--radius-md)]" imgClassName="transition-transform duration-[1.2s] ease-[var(--ease-saka-out)] group-hover:scale-[1.05]" alt={item.title} />
+                    <Picture image={item.image} seed={item.id + 3} sizes={sizes} className="aspect-[4/3] rounded-[var(--radius-xl)]" imgClassName="transition-transform duration-[1.2s] ease-[var(--ease-saka-out)] group-hover:scale-[1.05]" alt={item.title} />
                     {item.headline && (
                         <div className="absolute bottom-4 left-4 rounded-[var(--radius-sm)] bg-paper-50 px-4 py-3 text-ink-950 shadow-e2">
                             <Counter className="text-2xl font-medium" value={item.headline.value} decimals={item.headline.decimals} prefix={item.headline.prefix} suffix={item.headline.suffix} />
@@ -65,7 +65,7 @@ export function PostCard({ item, className, large = false }: { item: PostCardTyp
 
     return (
         <article className={cn('group relative', className)}>
-            <Picture image={item.image} seed={item.id + 11} sizes={large ? '(min-width:1024px) 60vw, 92vw' : '(min-width:1024px) 30vw, 92vw'} className={cn('rounded-[var(--radius-md)]', large ? 'aspect-[16/10]' : 'aspect-[4/3]')} imgClassName="transition-transform duration-[1.2s] ease-[var(--ease-saka-out)] group-hover:scale-[1.04]" alt={item.title} />
+            <Picture image={item.image} seed={item.id + 11} sizes={large ? '(min-width:1024px) 60vw, 92vw' : '(min-width:1024px) 30vw, 92vw'} className={cn('rounded-[var(--radius-xl)]', large ? 'aspect-[16/10]' : 'aspect-[4/3]')} imgClassName="transition-transform duration-[1.2s] ease-[var(--ease-saka-out)] group-hover:scale-[1.04]" alt={item.title} />
             <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-[var(--site-muted)]">
                 {item.category && <span className="text-[var(--site-accent)] uppercase tracking-[0.12em]">{item.category.name}</span>}
                 {item.dateLabel && <time dateTime={item.date ?? undefined}>{item.dateLabel}</time>}

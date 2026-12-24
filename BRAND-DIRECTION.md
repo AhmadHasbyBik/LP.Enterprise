@@ -71,7 +71,7 @@ Brief tidak menyebut pesaing. Analisis memakai tiga **kategori** pesaing di pasa
 **Pembeda Saka di web:**
 1. **Editorial, bukan brosur.** Tipografi besar dan angka hasil nyata sebagai pahlawan visual, tanpa foto jabat tangan.
 2. **Bukti kuantitatif di mana-mana:** setiap layanan dan studi kasus menampilkan angka (restitusi, risiko yang dihindari, hari kerja).
-3. **Proses yang terlihat:** section proses dipin dan berganti tahap saat discroll; pembeli melihat *cara kerja*, bukan sekadar janji.
+3. **Proses yang terlihat:** section proses dengan nomor tahap besar di kolom *sticky* yang berganti saat discroll; pembeli melihat *cara kerja*, bukan sekadar janji.
 4. **Partner-led:** tim manajemen tampil dengan jabatan, kredensial, dan bio.
 5. **Akses langsung:** WhatsApp, formulir 3 langkah, SLA 1×24 jam.
 

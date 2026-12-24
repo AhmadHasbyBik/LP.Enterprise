@@ -23,7 +23,7 @@ export function PageHero({ eyebrow, title, lead, tone = 'light', children, aside
     const side =
         aside ??
         (art !== undefined ? (
-            <ImageReveal immediate delay={0.5} className="hidden aspect-[3/4] max-h-[26rem] w-full rounded-[var(--radius-lg)] shadow-e2 md:block">
+            <ImageReveal immediate delay={0.5} className="hidden aspect-[3/4] max-h-[26rem] w-full rounded-[var(--radius-2xl)] shadow-e3 ring-1 ring-ink-950/[0.06] md:block">
                 <GenerativeArt seed={art} className="h-full w-full" />
             </ImageReveal>
         ) : null);
@@ -31,9 +31,19 @@ export function PageHero({ eyebrow, title, lead, tone = 'light', children, aside
     return (
         <section
             data-tone={tone === 'light' ? undefined : tone}
-            className={cn('grain relative overflow-hidden pt-[calc(var(--header-h)+clamp(2.5rem,6vw,6rem))] pb-[var(--spacing-section-sm)]', tone === 'dark' && 'bg-ink-950 text-paper-100', tone === 'green' && 'bg-saka-800 text-paper-100', className)}
+            className={cn('grain relative overflow-hidden pt-[calc(var(--header-h)+clamp(2.5rem,6vw,6rem))] pb-[var(--spacing-section-sm)]', tone === 'dark' && 'bg-ink-950 text-paper-100', tone === 'green' && 'bg-saka-700 text-paper-100', className)}
         >
-            <div aria-hidden="true" className="ledger-columns pointer-events-none absolute inset-0 opacity-60" />
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+                {tone === 'light' ? (
+                    <>
+                        <div className="absolute -top-1/3 right-[-10%] h-[70vh] w-[60vw] rounded-full bg-saka-300/30 blur-[110px]" />
+                        <div className="absolute top-1/4 left-[-15%] h-[40vh] w-[40vw] rounded-full bg-vermilion-200/30 blur-[110px]" />
+                    </>
+                ) : (
+                    <div className="absolute -top-1/3 right-[-10%] h-[70vh] w-[60vw] rounded-full bg-saka-500/30 blur-[110px]" />
+                )}
+                <div className="absolute inset-0 [background-image:radial-gradient(circle_at_1px_1px,var(--site-line)_1px,transparent_1.4px)] [background-size:1.75rem_1.75rem] [mask-image:linear-gradient(to_bottom,#000,transparent_85%)]" />
+            </div>
             <div className="container-site relative z-[2]">
                 <Breadcrumbs className="mb-10 md:mb-14" />
                 <div className="grid-12 items-end gap-y-10">

@@ -25,6 +25,22 @@ export function loadGsap(): Promise<GsapBundle> {
                 lenis.on('scroll', ScrollTrigger.update);
             });
 
+            // Bagian Deferred, gambar, dan font mengubah tinggi halaman setelah trigger dibuat:
+            // hitung ulang posisi trigger (debounce) setiap kali tinggi dokumen berubah.
+            let timer = 0;
+            let lastHeight = document.body.scrollHeight;
+            new ResizeObserver(() => {
+                const height = document.body.scrollHeight;
+
+                if (Math.abs(height - lastHeight) < 2) {
+                    return;
+                }
+
+                lastHeight = height;
+                window.clearTimeout(timer);
+                timer = window.setTimeout(() => ScrollTrigger.refresh(), 200);
+            }).observe(document.body);
+
             return { gsap, ScrollTrigger };
         });
     }

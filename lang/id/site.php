@@ -63,6 +63,24 @@ return [
         'drag' => 'Gulir untuk menjelajah',
         'step' => 'Tahap',
         'latest' => 'Wawasan terbaru',
+        'featured_case' => 'Studi kasus unggulan',
+        'desk' => [
+            'title' => 'Meja kepatuhan',
+            'live' => 'Terkini',
+            'status' => [
+                'filed' => 'Terlapor',
+                'scheduled' => 'Dijadwalkan',
+                'review' => 'Review partner',
+            ],
+            'months' => ['Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'],
+            'items' => [
+                ['name' => 'SPT Masa PPN', 'period' => 'Nov 2026', 'status' => 'filed', 'progress' => 100],
+                ['name' => 'PPh 21/26', 'period' => 'Des 2026', 'status' => 'scheduled', 'progress' => 62],
+                ['name' => 'SPT Tahunan Badan', 'period' => '2026', 'status' => 'review', 'progress' => 34],
+            ],
+        ],
+        'fee' => ['Lingkup disepakati', 'Biaya tetap tertulis', 'Biaya tambahan'],
+        'reply' => ['SP2DK diterima · Jumat 16.40', 'Tanggapan partner · Senin 09.15'],
     ],
     'services' => [
         'problem' => 'Masalah yang kami selesaikan',

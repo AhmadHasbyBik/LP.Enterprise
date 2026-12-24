@@ -62,11 +62,22 @@
     max-width: 62ch;
 }
 
-/* ───────── Sidebar: kolom tinta gelap ───────── */
+/* ───────── Sidebar: panel tinta gelap yang melayang ───────── */
 .fi-sidebar {
     background: var(--saka-ink);
-    color: #e9e6dc;
-    border-inline-end: 1px solid rgb(255 255 255 / 0.06);
+    color: #ece8de;
+}
+
+/* Desktop: panel membulat dengan jarak dari tepi & topbar, sehingga tidak "menabrak" topbar terang. */
+@media (min-width: 64rem) {
+    .fi-body-has-topbar .fi-main-sidebar {
+        top: calc(var(--topbar-height) + 0.75rem);
+        height: calc(100dvh - var(--topbar-height) - 1.5rem);
+        margin-inline-start: 0.75rem;
+        border-radius: 1.25rem;
+        box-shadow: 0 24px 48px -28px rgb(11 13 23 / 0.55), inset 0 0 0 1px rgb(255 255 255 / 0.06);
+        background-image: radial-gradient(120% 50% at 0% 0%, rgb(31 87 68 / 0.45), transparent 70%);
+    }
 }
 
 .fi-sidebar-header {
@@ -75,30 +86,98 @@
     border-bottom: 1px solid rgb(255 255 255 / 0.06);
 }
 
+/* Daftar navigasi: lebih rapat, scrollbar tipis tanpa tombol panah */
+.fi-sidebar-nav {
+    padding: 1.25rem 0.875rem 1.5rem;
+    row-gap: 1.25rem;
+    scrollbar-gutter: auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgb(255 255 255 / 0.14) transparent;
+    overscroll-behavior: contain;
+}
+
+.fi-sidebar-nav::-webkit-scrollbar {
+    width: 6px;
+}
+
+.fi-sidebar-nav::-webkit-scrollbar-track,
+.fi-sidebar-nav::-webkit-scrollbar-corner {
+    background: transparent;
+}
+
+.fi-sidebar-nav::-webkit-scrollbar-thumb {
+    background: rgb(255 255 255 / 0.12);
+    border-radius: 999px;
+}
+
+.fi-sidebar-nav:hover::-webkit-scrollbar-thumb {
+    background: rgb(255 255 255 / 0.22);
+}
+
+.fi-sidebar-nav::-webkit-scrollbar-button {
+    display: none;
+    width: 0;
+    height: 0;
+}
+
+.fi-sidebar-nav-groups {
+    margin-inline: 0;
+    row-gap: 1.25rem;
+}
+
+.fi-sidebar-group {
+    row-gap: 0.125rem;
+}
+
+/* Label grup: mono kecil + garis rambut ke kanan, tanpa chevron */
+.fi-sidebar .fi-sidebar-group-btn {
+    padding: 0.25rem 0.75rem 0.375rem;
+    cursor: default;
+}
+
+.fi-sidebar .fi-sidebar-group-collapse-btn {
+    display: none;
+}
+
 .fi-sidebar .fi-sidebar-group-label {
-    color: rgb(233 230 220 / 0.45);
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 0.75rem;
+    color: rgb(236 232 222 / 0.42);
     font-family: 'Geist Mono Variable', ui-monospace, monospace;
-    font-size: 0.68rem;
-    letter-spacing: 0.14em;
+    font-size: 0.625rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
 }
 
+.fi-sidebar .fi-sidebar-group-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgb(255 255 255 / 0.07);
+}
+
 .fi-sidebar .fi-sidebar-group-btn .fi-icon,
-.fi-sidebar .fi-sidebar-group-collapse-btn .fi-icon {
-    color: rgb(233 230 220 / 0.35);
+.fi-sidebar .fi-sidebar-group-dropdown-trigger-btn .fi-icon {
+    color: rgb(236 232 222 / 0.4);
 }
 
 .fi-sidebar-item-btn {
-    border-radius: 0.6rem;
+    border-radius: 0.625rem;
+    padding-block: 0.5rem;
     transition: background-color 0.2s var(--saka-ease), color 0.2s var(--saka-ease);
 }
 
 .fi-sidebar .fi-sidebar-item-label {
-    color: rgb(233 230 220 / 0.78);
+    color: rgb(236 232 222 / 0.76);
+    font-size: 0.875rem;
 }
 
 .fi-sidebar .fi-sidebar-item-btn > .fi-icon {
-    color: rgb(233 230 220 / 0.45);
+    color: rgb(236 232 222 / 0.42);
+    transition: color 0.2s var(--saka-ease);
 }
 
 .fi-sidebar .fi-sidebar-item-btn:hover,
@@ -106,18 +185,24 @@
     background: rgb(255 255 255 / 0.06);
 }
 
+.fi-sidebar .fi-sidebar-item-btn:hover .fi-sidebar-item-label,
+.fi-sidebar .fi-sidebar-item-btn:hover > .fi-icon {
+    color: #fff;
+}
+
 .fi-sidebar .fi-sidebar-item.fi-active > .fi-sidebar-item-btn {
-    background: rgb(255 255 255 / 0.08);
+    background: linear-gradient(90deg, rgb(47 110 85 / 0.6), rgb(47 110 85 / 0.18));
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08);
     position: relative;
 }
 
 .fi-sidebar .fi-sidebar-item.fi-active > .fi-sidebar-item-btn::before {
     content: '';
     position: absolute;
-    inset-block: 0.5rem;
-    inset-inline-start: -0.75rem;
+    inset-block: 0.55rem;
+    inset-inline-start: -0.875rem;
     width: 3px;
-    border-radius: 3px;
+    border-radius: 0 3px 3px 0;
     background: var(--saka-vermilion);
 }
 
@@ -131,14 +216,14 @@
 }
 
 .fi-sidebar .fi-badge {
-    background: rgb(229 83 45 / 0.18);
-    color: #ffc0aa;
-    --tw-ring-color: rgb(229 83 45 / 0.35);
+    background: rgb(229 83 45 / 0.2);
+    color: #ffc2ad;
+    --tw-ring-color: rgb(229 83 45 / 0.4);
 }
 
 .fi-sidebar-footer,
 .fi-sidebar .fi-sidebar-database-notifications-btn {
-    color: rgb(233 230 220 / 0.78);
+    color: rgb(236 232 222 / 0.78);
 }
 
 .fi-sidebar .fi-sidebar-database-notifications-btn:hover {
@@ -147,7 +232,7 @@
 
 .fi-sidebar .fi-sidebar-close-collapse-sidebar-btn .fi-icon,
 .fi-sidebar .fi-sidebar-open-collapse-sidebar-btn .fi-icon {
-    color: rgb(233 230 220 / 0.6);
+    color: rgb(236 232 222 / 0.6);
 }
 
 /* ───────── Topbar ───────── */

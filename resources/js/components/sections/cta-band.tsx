@@ -1,9 +1,10 @@
 import { usePage } from '@inertiajs/react';
-import { SplitReveal } from '@/components/motion/split-reveal';
 import { Reveal } from '@/components/motion/reveal';
+import { SplitReveal } from '@/components/motion/split-reveal';
 import { ButtonLink } from '@/components/ui/button';
 import { WhatsAppIcon } from '@/components/ui/whatsapp-icon';
 import { useT } from '@/lib/i18n';
+import { cn } from '@/lib/utils';
 import type { SharedProps } from '@/types';
 
 interface CtaBandProps {
@@ -16,38 +17,55 @@ interface CtaBandProps {
     whatsappLabel?: string;
 }
 
-/** Pita CTA konsultasi di akhir halaman (latar hijau saka, angka besar & garis tiang). */
+/** Kartu CTA konsultasi di akhir halaman: panel hijau saka membulat dengan tiga tiang (tiang tengah vermilion). */
 export function CtaBand({ eyebrow, title, text, button, href, location, whatsappLabel }: CtaBandProps) {
     const { nav, site } = usePage<SharedProps>().props;
     const t = useT();
 
     return (
-        <section data-tone="green" data-section={location} className="grain relative overflow-hidden bg-saka-800 text-paper-100">
-            <div aria-hidden="true" className="absolute inset-y-0 right-[8%] hidden w-[22%] gap-[12%] md:flex">
-                {[0.62, 0.86, 0.48].map((h, i) => (
-                    <span key={i} className={i === 1 ? 'mt-auto block flex-1 bg-vermilion-500/90' : 'mt-auto block flex-1 bg-saka-700'} style={{ height: `${h * 100}%` }} />
-                ))}
-            </div>
-            <div className="container-site section relative z-[2]">
-                <div className="max-w-[44rem]">
-                    {eyebrow && <p className="eyebrow eyebrow-dot mb-6">{eyebrow}</p>}
-                    <SplitReveal text={title} className="display text-display-lg" />
-                    {text && (
-                        <Reveal delay={0.2}>
-                            <p className="mt-6 max-w-[48ch] text-body-lg text-saka-100">{text}</p>
-                        </Reveal>
-                    )}
-                    <Reveal delay={0.3} className="mt-10 flex flex-wrap items-center gap-4">
-                        <ButtonLink href={href ?? nav.routes.contact} variant="light" size="lg" cta={location}>
-                            {button ?? t('nav.cta')}
-                        </ButtonLink>
-                        {site.whatsapp && (
-                            <a href={site.whatsapp.url} target="_blank" rel="noopener noreferrer" data-cta-location={location} className="group inline-flex h-14 items-center gap-3 rounded-full border border-paper-100/25 px-6 transition-colors hover:border-paper-100">
-                                <WhatsAppIcon className="h-5 w-5" />
-                                <span>{whatsappLabel ?? t('contact.whatsapp')}</span>
-                            </a>
-                        )}
-                    </Reveal>
+        <section data-section={location} className="py-[var(--spacing-section-sm)]">
+            <div className="container-site">
+                <div data-tone="green" className="grain relative overflow-hidden rounded-[var(--radius-2xl)] bg-saka-700 text-paper-50 md:rounded-[2.5rem]">
+                    <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+                        <div className="absolute -right-1/4 -bottom-1/2 h-[140%] w-[80%] rounded-full bg-saka-500/35 blur-[110px]" />
+                        <div className="absolute inset-0 [background-image:linear-gradient(to_bottom,rgb(243_239_230/0.06)_1px,transparent_1px)] [background-size:100%_3.5rem]" />
+                    </div>
+                    {/* Tiga tiang (tanda Saka), tiang tengah vermilion */}
+                    <div aria-hidden="true" className="absolute inset-y-0 right-[7%] hidden w-[22%] items-end gap-[12%] md:flex">
+                        {[0.58, 0.84, 0.46].map((h, i) => (
+                            <span key={i} className={cn('relative block flex-1 rounded-t-[3px]', i === 1 ? 'bg-vermilion-500/90' : 'bg-saka-600')} style={{ height: `${h * 100}%` }}>
+                                <span className="absolute -top-2.5 -left-[14%] h-2.5 w-[128%] rounded-[2px] bg-inherit brightness-125" />
+                            </span>
+                        ))}
+                    </div>
+                    <div className="relative z-[2] px-7 py-14 md:px-14 md:py-20 lg:px-20 lg:py-24">
+                        <div className="max-w-[40rem] md:max-w-[58%]">
+                            {eyebrow && <p className="eyebrow eyebrow-dot mb-6">{eyebrow}</p>}
+                            <SplitReveal text={title} className="display text-display-lg" />
+                            {text && (
+                                <Reveal delay={0.2}>
+                                    <p className="mt-6 max-w-[48ch] text-body-lg text-saka-100">{text}</p>
+                                </Reveal>
+                            )}
+                            <Reveal delay={0.3} className="mt-10 flex flex-wrap items-center gap-3">
+                                <ButtonLink href={href ?? nav.routes.contact} variant="accent" size="lg" cta={location}>
+                                    {button ?? t('nav.cta')}
+                                </ButtonLink>
+                                {site.whatsapp && (
+                                    <a
+                                        href={site.whatsapp.url}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        data-cta-location={location}
+                                        className="group inline-flex h-14 items-center gap-3 rounded-full bg-paper-100/10 px-6 ring-1 ring-paper-100/20 transition-colors hover:bg-paper-50 hover:text-ink-950"
+                                    >
+                                        <WhatsAppIcon className="h-5 w-5" />
+                                        <span>{whatsappLabel ?? t('contact.whatsapp')}</span>
+                                    </a>
+                                )}
+                            </Reveal>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>

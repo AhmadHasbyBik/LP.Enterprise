@@ -63,6 +63,24 @@ return [
         'drag' => 'Scroll to explore',
         'step' => 'Stage',
         'latest' => 'Latest insights',
+        'featured_case' => 'Featured case study',
+        'desk' => [
+            'title' => 'Compliance desk',
+            'live' => 'Live',
+            'status' => [
+                'filed' => 'Filed',
+                'scheduled' => 'Scheduled',
+                'review' => 'Partner review',
+            ],
+            'months' => ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+            'items' => [
+                ['name' => 'VAT return', 'period' => 'Nov 2026', 'status' => 'filed', 'progress' => 100],
+                ['name' => 'Payroll tax Art. 21/26', 'period' => 'Dec 2026', 'status' => 'scheduled', 'progress' => 62],
+                ['name' => 'Corporate annual return', 'period' => '2026', 'status' => 'review', 'progress' => 34],
+            ],
+        ],
+        'fee' => ['Scope agreed', 'Fixed fee in writing', 'Extra charges'],
+        'reply' => ['Tax office letter received · Fri 4.40 pm', 'Partner response · Mon 9.15 am'],
     ],
     'services' => [
         'problem' => 'The problem we solve',
