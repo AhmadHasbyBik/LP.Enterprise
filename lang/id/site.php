@@ -63,6 +63,16 @@ return [
         'drag' => 'Gulir untuk menjelajah',
         'step' => 'Tahap',
         'latest' => 'Wawasan terbaru',
+        'dashboard' => 'Dasbor proyek',
+        'live' => 'Langsung',
+        'featured_case' => 'Studi kasus unggulan',
+        'status' => [
+            'on_track' => 'Sesuai jadwal',
+            'review' => 'Tinjau desain',
+            'handed_over' => 'Diserahkan',
+        ],
+        'sites' => ['Pabrik · Cikarang', 'Gudang · Karawang', 'Kantor · Surabaya'],
+        'scurve' => ['Rencana', 'Realisasi'],
     ],
     'services' => [
         'problem' => 'Masalah yang kami selesaikan',

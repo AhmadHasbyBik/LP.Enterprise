@@ -132,7 +132,8 @@ Status interaktif: *hover* (perubahan warna atau garis, 300 ms), *focus-visible*
 1. **Bermakna, bukan dekoratif.** Gerak menuntun mata ke angka, judul, dan CTA, dan meniru cara gambar kerja dibuat: garis ditarik, rangka berdiri lantai demi lantai. Tidak ada animasi memantul atau berputar.
 2. **Masuk perlahan, keluar cepat.** Kurva utama `ease-brand-out` = `cubic-bezier(0.16, 1, 0.3, 1)` (expo-out).
 3. **Konten tidak pernah menunggu animasi.** Teks lead dan CTA hero tampil sejak render pertama (hanya bergeser 10–16 px). Opasitas 0 tidak dipakai pada elemen LCP.
-4. **Satu momen besar per layar.** Hero memakai split-text dan rangka yang tergambar, section proses dipin, dan studi kasus bergulir horizontal. Section lain cukup memakai reveal halus.
+4. **Satu momen besar per layar.** Hero gelap memakai split-text dan panel "dasbor proyek": rangka gedung dengan crane yang tergambar, daftar proyek berjalan beserta progresnya, dan angka pencapaian di kaki hero. Kalimat "Mengapa Rangka" menyala kata demi kata saat digulir, dan section proses memakai kolom kiri *sticky* yang berganti tahap. Section lain cukup memakai reveal halus.
+5. **Gulir tidak pernah dibajak.** Tidak ada section yang dipin atau digulir horizontal oleh scroll vertikal: halaman selalu bergerak sesuai roda/jari. Header berupa pil terang yang selalu terlihat (tidak disembunyikan saat menggulir dan tidak berganti warna per section); yang berubah hanya bayangan dan garis progres baca di tepi bawahnya.
 
 ### Token
 
@@ -155,14 +156,15 @@ Stagger: kata 0,045–0,06 dtk; baris 0,1–0,12 dtk; kartu 0,08 dtk; balok rang
 
 ### Pembagian pustaka
 - **Framer Motion** (`LazyMotion` + `m.*`, mode *strict*): reveal, split-text, `pathLength` rangka hero, clip-reveal gambar, transisi halaman, magnetik, tilt.
-- **GSAP + ScrollTrigger**: **hanya** untuk scroll yang dipin atau di-*scrub* (section proses, studi kasus horizontal, timeline Tentang). Dimuat dinamis lewat `lib/gsap.ts` dan hanya aktif mulai 768 px.
+- **GSAP + ScrollTrigger**: **hanya** untuk animasi yang di-*scrub* (timeline Tentang). Dimuat dinamis lewat `lib/gsap.ts`; posisi trigger dihitung ulang otomatis (debounce) setiap kali tinggi halaman berubah, misalnya saat bagian `Deferred` atau gambar selesai dimuat.
+- **Sticky + IntersectionObserver**: section proses beranda memakai CSS `position: sticky` dan `useInView`, bukan pin GSAP, sehingga tidak ada *pin-spacer* yang bisa salah hitung dan menimpa section lain.
 - **Lenis**: smooth scroll khusus roda mouse/trackpad (*fine pointer*). Layar sentuh memakai scroll bawaan.
 
 ### Preloader & transisi halaman
 Preloader hanya untuk kunjungan pertama per sesi: tiga batang kolom (tengah oranye) berdiri di samping wordmark, dengan hitungan 000→100 di atas arang. Versi statisnya ada di `app.blade.php` dan tampil sejak HTML tiba, lalu diambil alih komponen React di frame yang sama. Hitungan selesai ±0,8 dtk sejak navigasi, ditutup tirai 0,5 dtk. Transisi antarhalaman memakai tirai `steel-800` dengan garis oranye di tepi bawah. Preloader bisa dimatikan di **Admin → Pengaturan → Tampilan**.
 
 ### Reduced motion & perangkat lemah
-- `prefers-reduced-motion: reduce` → semua reveal tampil langsung, rangka hero tergambar utuh, split-text menjadi teks biasa, tanpa preloader, parallax, pin, Lenis, kursor, atau marquee bergerak (CSS juga memotong durasi animasi menjadi 0,01 ms).
+- `prefers-reduced-motion: reduce` → semua reveal tampil langsung, rangka hero tergambar utuh, split-text menjadi teks biasa, tanpa preloader, parallax, Lenis, kursor, atau marquee bergerak (CSS juga memotong durasi animasi menjadi 0,01 ms).
 - **Perangkat lemah** (≤ 4 core, RAM ≤ 2 GB, *Save-Data*, atau jaringan 2G): kursor kustom, magnetik, tilt, parallax berlapis, video hero, dan Lenis dimatikan, tetapi reveal ringan tetap berjalan.
 - **Layar sentuh**: tanpa kursor kustom, magnetik, tilt, maupun Lenis. Pegas framer-motion bahkan tidak dibuat.
 
@@ -177,7 +179,7 @@ Preloader hanya untuk kunjungan pertama per sesi: tiga batang kolom (tengah oran
 ## 8. Panel admin (Filament)
 
 Tema admin mengikuti sistem yang sama dengan nada yang lebih tenang (variabel `--rk-*`):
-- Sidebar arang (`--rk-ink`) dengan indikator aktif oranye (`--rk-accent`); latar beton (`--rk-paper`); judul halaman Archivo 80 %; label grup dan angka JetBrains Mono.
+- Sidebar arang (`--rk-ink`) berupa panel membulat yang melayang di desktop, grup navigasi selalu terbuka (tanpa tombol chevron), scrollbar tipis tanpa tombol panah, item aktif bergradasi biru baja dengan indikator oranye (`--rk-accent`); latar beton (`--rk-paper`); judul halaman Archivo 80 %; label grup dan angka JetBrains Mono.
 - Permukaan memakai garis rambut (bukan bayangan tebal), radius 6 px; kartu statistik dengan sparkline 8 minggu.
 - Login dua kolom: panel biru baja tua (`--rk-primary-deep`) berisi gambar tampak gudang rangka portal dengan garis ukur, formulir di kanan.
 - Empty state memakai ilustrasi garis dan kalimat ajakan, bukan "No records found".

@@ -63,6 +63,16 @@ return [
         'drag' => 'Scroll to explore',
         'step' => 'Stage',
         'latest' => 'Latest insights',
+        'dashboard' => 'Project dashboard',
+        'live' => 'Live',
+        'featured_case' => 'Featured case study',
+        'status' => [
+            'on_track' => 'On schedule',
+            'review' => 'Design review',
+            'handed_over' => 'Handed over',
+        ],
+        'sites' => ['Factory · Cikarang', 'Warehouse · Karawang', 'Office · Surabaya'],
+        'scurve' => ['Planned', 'Actual'],
     ],
     'services' => [
         'problem' => 'The problem we solve',
