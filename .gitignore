@@ -50,3 +50,6 @@ yarn-error.log
 # output Playwright
 /test-results
 /playwright-report
+
+# Dibuat ulang di server (site:sitemap / saat pertama diakses), jangan di-commit
+/public/sitemap.xml
