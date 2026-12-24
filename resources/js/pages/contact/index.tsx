@@ -4,6 +4,7 @@ import { ArrowLeft, Clock, Mail, MapPin, Phone } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { Reveal } from '@/components/motion/reveal';
+import { ConsentMap } from '@/components/sections/consent-map';
 import { FaqList } from '@/components/sections/faq-list';
 import { PageHero } from '@/components/sections/page-hero';
 import { Button } from '@/components/ui/button';
@@ -375,15 +376,7 @@ export default function Contact({ page, services, needs, sizes, budgets, timelin
                         <div className="grid gap-6 lg:grid-cols-3">
                             {site.branches.map((b, i) => (
                                 <Reveal key={b.name} delay={i * 0.08} className="flex flex-col overflow-hidden rounded-[var(--radius-lg)] bg-paper-50 ring-1 ring-ink-950/6">
-                                    {b.lat && b.lng ? (
-                                        <iframe
-                                            title={`Peta ${b.name}`}
-                                            src={`https://maps.google.com/maps?q=${b.lat},${b.lng}&z=15&output=embed`}
-                                            loading="lazy"
-                                            referrerPolicy="no-referrer-when-downgrade"
-                                            className="aspect-[16/10] w-full border-0 grayscale-[0.6]"
-                                        />
-                                    ) : null}
+                                    {b.lat && b.lng ? <ConsentMap name={b.name} lat={b.lat} lng={b.lng} /> : null}
                                     <div className="flex flex-1 flex-col p-6">
                                         {b.isHq && <span className="eyebrow mb-2 text-[var(--site-accent)]">{t('contact.hq')}</span>}
                                         <h3 className="text-heading-md font-medium">{b.name}</h3>
