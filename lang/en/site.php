@@ -64,6 +64,15 @@ return [
         'drag' => 'Scroll to explore',
         'step' => 'Stage',
         'latest' => 'Latest insights',
+        'control_tower' => 'Control tower',
+        'live' => 'Live',
+        'featured_case' => 'Featured case study',
+        'status' => [
+            'in_transit' => 'In transit',
+            'at_hub' => 'At hub',
+            'delivered' => 'Delivered',
+        ],
+        'track' => ['Picked up at warehouse', 'Arrived at Surabaya hub', 'Out for delivery', 'Received · e-POD'],
     ],
     'services' => [
         'problem' => 'The problem we solve',

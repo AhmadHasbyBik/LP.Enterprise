@@ -74,7 +74,7 @@ Brief tidak menyebut pesaing. Analisis memakai empat **kategori** pesaing di pas
 1. **Peta jaringan, bukan foto stok.** Rute, hub, dan kiriman yang bergerak menggantikan foto truk generik, globe bergaris, dan jabat tangan.
 2. **Bukti kuantitatif di mana-mana:** setiap layanan dan studi kasus menampilkan angka (OTIF, lead time, biaya per kiriman, akurasi picking, hari clearance).
 3. **Visibilitas yang terlihat:** kartu pelacakan dengan nomor resi, status "Dalam perjalanan", dan progres rute di hero meniru pengalaman dasbor klien.
-4. **Proses yang terlihat:** Petakan → Rancang → Jalankan → Tinjau, dipin dan berganti tahap saat discroll.
+4. **Proses yang terlihat:** Petakan → Rancang → Jalankan → Tinjau, dengan nomor tahap besar di kolom *sticky* yang berganti saat discroll.
 5. **Akses langsung:** formulir 3 langkah, WhatsApp, balasan 1×24 jam kerja, pusat kendali 24/7.
 
 ---

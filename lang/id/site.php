@@ -64,6 +64,15 @@ return [
         'drag' => 'Gulir untuk menjelajah',
         'step' => 'Tahap',
         'latest' => 'Wawasan terbaru',
+        'control_tower' => 'Pusat kendali',
+        'live' => 'Langsung',
+        'featured_case' => 'Studi kasus unggulan',
+        'status' => [
+            'in_transit' => 'Dalam perjalanan',
+            'at_hub' => 'Di hub',
+            'delivered' => 'Terkirim',
+        ],
+        'track' => ['Dijemput di gudang', 'Tiba di hub Surabaya', 'Dalam perjalanan', 'Diterima · e-POD'],
     ],
     'services' => [
         'problem' => 'Masalah yang kami selesaikan',

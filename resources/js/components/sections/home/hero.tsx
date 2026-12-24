@@ -1,14 +1,13 @@
 import { usePage } from '@inertiajs/react';
-import { m, useScroll, useTransform } from 'framer-motion';
-import { useRef } from 'react';
+import { m } from 'framer-motion';
+import { Counter } from '@/components/motion/counter';
 import { useMotion } from '@/components/motion/motion-context';
 import { SplitReveal } from '@/components/motion/split-reveal';
 import { ButtonLink } from '@/components/ui/button';
 import { useT } from '@/lib/i18n';
 import { ease } from '@/lib/motion';
-import { scrollToTarget } from '@/lib/smooth-scroll';
+import { cn } from '@/lib/utils';
 import type { Metric, SharedProps } from '@/types';
-import { Counter } from '@/components/motion/counter';
 
 interface HeroContent {
     eyebrow: string;
@@ -18,178 +17,251 @@ interface HeroContent {
     secondary_cta: string;
 }
 
+/* Hub jaringan (kode bandara/kota) diposisikan kira-kira seperti peta Nusantara, viewBox 480×300. */
 const HUBS: Record<string, [number, number]> = {
-    MES: [92, 196],
-    JKT: [112, 330],
-    SUB: [232, 372],
-    BPN: [292, 206],
-    UPG: [334, 302],
-    DPS: [262, 432],
+    MES: [44, 58],
+    JKT: [138, 196],
+    SUB: [222, 222],
+    DPS: [268, 256],
+    BPN: [286, 112],
+    UPG: [346, 188],
+    SOQ: [446, 120],
 };
-const ROUTES: [string, string, string][] = [
-    ['MES', 'JKT', 'Q50 260'],
-    ['JKT', 'SUB', 'Q170 300'],
-    ['SUB', 'UPG', 'Q300 360'],
-    ['JKT', 'BPN', 'Q170 220'],
-    ['BPN', 'UPG', 'Q336 240'],
-    ['SUB', 'DPS', 'Q268 400'],
+const ROUTES: [string, string][] = [
+    ['MES', 'JKT'],
+    ['JKT', 'SUB'],
+    ['SUB', 'DPS'],
+    ['JKT', 'BPN'],
+    ['BPN', 'UPG'],
+    ['SUB', 'UPG'],
+    ['UPG', 'SOQ'],
 ];
-const routePath = ([from, to, q]: [string, string, string]) => `M${HUBS[from][0]} ${HUBS[from][1]} ${q} ${HUBS[to][0]} ${HUBS[to][1]}`;
 
-/** Peta jaringan rute: jalur tergambar, kiriman bergerak antar-hub, kartu pelacakan melayang (parallax 2 lapis). */
-function RouteVisual({ metric }: { metric?: Metric }) {
+/** Kurva lembut antar-hub: titik kendali di tengah, digeser tegak lurus 18% panjang rute. */
+function routePath([from, to]: [string, string]): string {
+    const [x1, y1] = HUBS[from];
+    const [x2, y2] = HUBS[to];
+    const mx = (x1 + x2) / 2;
+    const my = (y1 + y2) / 2;
+    const cx = mx + (y1 - y2) * 0.18;
+    const cy = my - (x2 - x1) * 0.18;
+
+    return `M${x1} ${y1} Q${cx.toFixed(1)} ${cy.toFixed(1)} ${x2} ${y2}`;
+}
+
+const SHIPMENTS = [
+    { id: 'ARS-2612-0481', from: 'JKT', to: 'SUB', status: 'in_transit', progress: 68 },
+    { id: 'ARS-2612-0476', from: 'SUB', to: 'UPG', status: 'at_hub', progress: 42 },
+    { id: 'ARS-2612-0459', from: 'MES', to: 'JKT', status: 'delivered', progress: 100 },
+] as const;
+
+/** Panel "pusat kendali": peta rute bergerak + daftar kiriman langsung (dekoratif, aria-hidden). */
+function ControlTower({ metric }: { metric?: Metric }) {
     const { reduced, lowEnd, introReady } = useMotion();
     const t = useT();
-    const ref = useRef<HTMLDivElement>(null);
-    const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
     const still = reduced || lowEnd;
-    const mid = useTransform(scrollYProgress, [0, 1], [0, still ? 0 : -80]);
-    const front = useTransform(scrollYProgress, [0, 1], [0, still ? 0 : -190]);
+
+    const statusCls: Record<string, string> = {
+        in_transit: 'bg-cargo-400 text-ink-950',
+        at_hub: 'bg-ocean-500/25 text-ocean-100 ring-1 ring-ocean-400/40',
+        delivered: 'bg-emerald-400/15 text-emerald-300 ring-1 ring-emerald-400/30',
+    };
 
     return (
-        <div ref={ref} className="relative h-full min-h-[22rem] w-full overflow-hidden rounded-[var(--radius-lg)] bg-ocean-700 text-paper-50" aria-hidden="true">
-            <div className="absolute inset-0 opacity-70 [background-image:radial-gradient(circle_at_1px_1px,rgb(239_241_246/0.22)_1.2px,transparent_1.6px)] [background-size:1.4rem_1.4rem]" />
-            <m.svg style={{ y: mid }} viewBox="0 0 400 560" preserveAspectRatio="xMidYMid meet" className="absolute inset-0 h-full w-full" fill="none">
-                {ROUTES.map((r, i) => (
-                    <m.path
-                        key={`r${i}`}
-                        id={`hero-route-${i}`}
-                        d={routePath(r)}
-                        stroke="currentColor"
-                        strokeOpacity={0.4}
-                        strokeWidth={1.6}
-                        strokeDasharray="5 6"
-                        initial={still ? false : { pathLength: 0, opacity: 0 }}
-                        animate={introReady ? { pathLength: 1, opacity: 1 } : undefined}
-                        transition={{ duration: 1.2, ease: ease.out, delay: 0.3 + i * 0.12 }}
-                    />
-                ))}
-                {!still &&
-                    ROUTES.map((_, i) => (
-                        <circle key={`s${i}`} r={4.5} className="fill-cargo-400">
-                            <animateMotion dur={`${5 + i * 0.9}s`} begin={`${1.4 + i * 0.3}s`} repeatCount="indefinite" rotate="auto">
-                                <mpath href={`#hero-route-${i}`} />
-                            </animateMotion>
-                        </circle>
-                    ))}
-                {Object.entries(HUBS).map(([name, [x, y]], i) => (
-                    <m.g key={name} initial={still ? false : { opacity: 0, scale: 0.4 }} animate={introReady ? { opacity: 1, scale: 1 } : undefined} transition={{ duration: 0.5, delay: 0.9 + i * 0.07 }} style={{ transformOrigin: `${x}px ${y}px` }}>
-                        <circle cx={x} cy={y} r={14} className="fill-ocean-500" fillOpacity={0.45} />
-                        <circle cx={x} cy={y} r={6} className="fill-paper-50 stroke-ocean-900" strokeWidth={2.5} />
-                        <text x={x + 14} y={y - 12} className="fill-current font-mono text-[11px] tracking-[0.06em]" fillOpacity={0.75}>
-                            {name}
-                        </text>
-                    </m.g>
-                ))}
-            </m.svg>
+        <div className="relative" aria-hidden="true">
+            {/* Cahaya di belakang panel */}
+            <div className="absolute -inset-10 -z-10 rounded-full bg-ocean-500/25 blur-3xl" />
+
             <m.div
-                style={{ y: front }}
-                initial={still ? false : { opacity: 0, y: 24 }}
-                animate={introReady ? { opacity: 1 } : undefined}
-                transition={{ duration: 0.9, delay: 1.3 }}
-                className="absolute right-4 bottom-4 left-4 rounded-[var(--radius-md)] bg-paper-50 p-4 text-ink-950 shadow-e3"
+                initial={still ? false : { opacity: 0, y: 28 }}
+                animate={introReady ? { opacity: 1, y: 0 } : undefined}
+                transition={{ duration: 1, ease: ease.out, delay: 0.35 }}
+                className="overflow-hidden rounded-[var(--radius-2xl)] bg-ink-900/80 shadow-[0_40px_120px_-40px_rgb(47_59_204/0.65)] ring-1 ring-paper-100/10 backdrop-blur"
             >
-                <div className="flex items-center justify-between gap-3 font-mono text-[0.65rem] tracking-[0.08em] text-stone-600 uppercase">
-                    <span>ARS-2612-0481</span>
-                    <span className="rounded-full bg-cargo-400 px-2 py-0.5 text-ink-950">{t('common.in_transit')}</span>
+                <div className="flex items-center justify-between border-b border-paper-100/[0.08] px-5 py-3.5">
+                    <div className="flex items-center gap-2">
+                        <span className="h-2.5 w-2.5 rounded-full bg-paper-100/15" />
+                        <span className="h-2.5 w-2.5 rounded-full bg-paper-100/15" />
+                        <span className="h-2.5 w-2.5 rounded-full bg-paper-100/15" />
+                    </div>
+                    <span className="hidden font-mono text-[0.65rem] tracking-[0.14em] text-paper-100/55 uppercase sm:inline">{t('home.control_tower')}</span>
+                    <span className="flex items-center gap-1.5 font-mono text-[0.65rem] tracking-[0.14em] text-emerald-300 uppercase">
+                        <span className="relative flex h-2 w-2">
+                            {!still && <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />}
+                            <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+                        </span>
+                        {t('home.live')}
+                    </span>
                 </div>
-                <div className="mt-3 flex items-center gap-3 font-display text-lg font-semibold">
-                    <span>JKT</span>
-                    <span className="route-dash h-[3px] flex-1" />
-                    <span>SUB</span>
+
+                {/* Peta rute */}
+                <div className="relative aspect-[16/10] bg-[radial-gradient(ellipse_at_60%_40%,rgb(47_59_204/0.35),transparent_65%)]">
+                    <div className="absolute inset-0 opacity-60 [background-image:radial-gradient(circle_at_1px_1px,rgb(239_241_246/0.16)_1px,transparent_1.4px)] [background-size:1.25rem_1.25rem]" />
+                    <svg viewBox="0 0 480 300" className="absolute inset-0 h-full w-full" fill="none">
+                        {ROUTES.map((r, i) => (
+                            <m.path
+                                key={`r${i}`}
+                                id={`hero-route-${i}`}
+                                d={routePath(r)}
+                                stroke="rgb(194 201 255)"
+                                strokeOpacity={0.45}
+                                strokeWidth={1.4}
+                                strokeDasharray="4 6"
+                                initial={still ? false : { pathLength: 0, opacity: 0 }}
+                                animate={introReady ? { pathLength: 1, opacity: 1 } : undefined}
+                                transition={{ duration: 1.4, ease: ease.out, delay: 0.6 + i * 0.1 }}
+                            />
+                        ))}
+                        {!still &&
+                            ROUTES.map((_, i) => (
+                                <circle key={`s${i}`} r={3.5} fill="#ffca1f">
+                                    <animateMotion dur={`${4.5 + (i % 3) * 1.2}s`} begin={`${1.6 + i * 0.25}s`} repeatCount="indefinite" rotate="auto">
+                                        <mpath href={`#hero-route-${i}`} />
+                                    </animateMotion>
+                                </circle>
+                            ))}
+                        {Object.entries(HUBS).map(([name, [x, y]], i) => (
+                            <m.g
+                                key={name}
+                                initial={still ? false : { opacity: 0, scale: 0.4 }}
+                                animate={introReady ? { opacity: 1, scale: 1 } : undefined}
+                                transition={{ duration: 0.5, delay: 1 + i * 0.06 }}
+                                style={{ transformOrigin: `${x}px ${y}px` }}
+                            >
+                                <circle cx={x} cy={y} r={11} fill="#4652e6" fillOpacity={0.35} />
+                                <circle cx={x} cy={y} r={4.5} fill="#f9fafc" stroke="#1a2063" strokeWidth={2} />
+                                <text x={x + 9} y={y - 9} fill="#eff1f6" fillOpacity={0.7} className="font-mono text-[10px] tracking-[0.08em]">
+                                    {name}
+                                </text>
+                            </m.g>
+                        ))}
+                    </svg>
                 </div>
-                <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-paper-200">
-                    <m.div className="h-full rounded-full bg-ocean-600" initial={still ? false : { width: '8%' }} animate={introReady ? { width: '68%' } : undefined} transition={{ duration: 2.2, ease: ease.out, delay: 1.6 }} style={{ width: still ? '68%' : undefined }} />
-                </div>
+
+                {/* Daftar kiriman */}
+                <ul className="divide-y divide-paper-100/[0.07] border-t border-paper-100/[0.08]">
+                    {SHIPMENTS.map((s, i) => (
+                        <m.li
+                            key={s.id}
+                            initial={still ? false : { opacity: 0, x: 16 }}
+                            animate={introReady ? { opacity: 1, x: 0 } : undefined}
+                            transition={{ duration: 0.7, ease: ease.out, delay: 1.2 + i * 0.12 }}
+                            className="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-2 px-5 py-3.5"
+                        >
+                            <div className="flex min-w-0 items-center gap-3">
+                                <span className="num hidden text-[0.7rem] text-paper-100/45 sm:inline">{s.id}</span>
+                                <span className="font-display text-[0.95rem] font-semibold tracking-tight text-paper-50">
+                                    {s.from} <span className="text-paper-100/35">→</span> {s.to}
+                                </span>
+                            </div>
+                            <span className={cn('rounded-full px-2.5 py-1 font-mono text-[0.6rem] tracking-[0.1em] uppercase', statusCls[s.status])}>{t(`home.status.${s.status}`)}</span>
+                            <div className="col-span-2 h-1 overflow-hidden rounded-full bg-paper-100/[0.08]">
+                                <m.div
+                                    className={cn('h-full rounded-full', s.progress === 100 ? 'bg-emerald-400' : 'bg-gradient-to-r from-ocean-400 to-cargo-400')}
+                                    initial={still ? false : { width: '6%' }}
+                                    animate={introReady ? { width: `${s.progress}%` } : undefined}
+                                    transition={{ duration: 2, ease: ease.out, delay: 1.4 + i * 0.15 }}
+                                    style={{ width: still ? `${s.progress}%` : undefined }}
+                                />
+                            </div>
+                        </m.li>
+                    ))}
+                </ul>
             </m.div>
+
             {metric && (
                 <m.div
-                    style={{ y: front }}
-                    initial={still ? false : { opacity: 0, y: 20 }}
-                    animate={introReady ? { opacity: 1 } : undefined}
-                    transition={{ duration: 0.9, delay: 1.1 }}
-                    className="absolute top-4 left-4 rounded-[var(--radius-md)] bg-cargo-400 px-5 py-4 text-ink-950 shadow-e3"
+                    initial={still ? false : { opacity: 0, y: 20, rotate: -2 }}
+                    animate={introReady ? { opacity: 1, y: 0, rotate: -3 } : undefined}
+                    transition={{ duration: 0.9, ease: ease.out, delay: 1.1 }}
+                    className="absolute -top-8 -left-2 rounded-[var(--radius-lg)] bg-cargo-400 px-4 py-3 text-ink-950 shadow-e4 sm:-top-6 sm:-left-4 sm:px-5 sm:py-4 md:-left-10"
                 >
                     <Counter value={metric.value} decimals={metric.decimals} prefix={metric.prefix} suffix={metric.suffix} className="text-3xl font-medium" />
-                    <p className="mt-1 max-w-[18ch] text-xs text-ink-800">{metric.label}</p>
+                    <p className="mt-1 max-w-[16ch] text-xs leading-snug text-ink-800">{metric.label}</p>
                 </m.div>
             )}
         </div>
     );
 }
 
-export function Hero({ content, metric }: { content: HeroContent; metric?: Metric }) {
+export function Hero({ content, stats }: { content: HeroContent; stats: Metric[] }) {
     const { nav, site } = usePage<SharedProps>().props;
     const { reduced, lowEnd, introReady } = useMotion();
-    const t = useT();
     const video = site.appearance?.hero_video;
     const poster = site.appearance?.hero_poster;
+    const lastWord = content.headline[content.headline.length - 1]?.replace(/[.,]/g, '').split(' ').pop() ?? '';
 
     return (
-        <section data-section="hero" className="grain relative flex min-h-[100svh] flex-col overflow-hidden pt-[var(--header-h)]">
-            {/* Garis lintang-bujur peta yang tergambar dari kiri ke kanan & atas ke bawah */}
+        <section data-tone="dark" data-section="hero" className="grain relative overflow-hidden bg-ink-950 text-paper-100">
+            {/* Latar: cahaya samudra, grid titik, dan garis lintang yang memudar ke bawah */}
             <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-                {Array.from({ length: 7 }, (_, i) => (
-                    <m.span
-                        key={`v${i}`}
-                        className="absolute top-0 h-full w-px origin-top bg-ink-950/[0.06]"
-                        style={{ left: `${8 + i * 14}%` }}
-                        initial={reduced ? false : { scaleY: 0 }}
-                        animate={introReady ? { scaleY: 1 } : undefined}
-                        transition={{ duration: 1.8, ease: ease.out, delay: 0.2 + i * 0.05 }}
-                    />
-                ))}
-                {Array.from({ length: 9 }, (_, i) => (
-                    <m.span
-                        key={i}
-                        className="absolute left-0 h-px w-full origin-left bg-ink-950/10"
-                        style={{ top: `${12 + i * 10}%` }}
-                        initial={reduced ? false : { scaleX: 0 }}
-                        animate={introReady ? { scaleX: 1 } : undefined}
-                        transition={{ duration: 1.6, ease: ease.out, delay: i * 0.05 }}
-                    />
-                ))}
+                <div className="absolute -top-1/3 right-[-10%] h-[85vh] w-[70vw] rounded-full bg-ocean-600/35 blur-[120px]" />
+                <div className="absolute bottom-[-30%] left-[-15%] h-[60vh] w-[50vw] rounded-full bg-ocean-800/40 blur-[120px]" />
+                <div className="absolute inset-0 opacity-50 [background-image:radial-gradient(circle_at_1px_1px,rgb(239_241_246/0.09)_1px,transparent_1.4px)] [background-size:2rem_2rem] [mask-image:linear-gradient(to_bottom,#000_30%,transparent_95%)]" />
             </div>
 
-            <div className="container-site relative z-[2] grid flex-1 grid-cols-1 items-end gap-10 pt-10 pb-12 md:grid-cols-12 md:pb-16">
-                <div className="md:col-span-8 lg:col-span-8">
-                    {/* Eyebrow & lead tidak diberi opacity 0: tampil sejak render pertama agar LCP tidak menunggu animasi pembuka. */}
-                    <m.p className="eyebrow eyebrow-dot mb-8" initial={reduced ? false : { y: 10 }} animate={introReady ? { y: 0 } : undefined} transition={{ duration: 0.8, ease: ease.out }}>
-                        {content.eyebrow}
-                    </m.p>
-                    <SplitReveal lines={content.headline} as="h1" trigger="intro" delay={0.1} className="display text-display-2xl" emphasis={[content.headline[content.headline.length - 1]?.replace(/[.,]/g, '').split(' ').pop() ?? '']} />
-                    <m.div initial={reduced ? false : { y: 16 }} animate={introReady ? { y: 0 } : undefined} transition={{ duration: 0.9, ease: ease.out, delay: 0.5 }} className="mt-10 flex flex-col gap-8">
-                        <p className="max-w-[44ch] text-body-lg text-stone-700">{content.lead}</p>
-                        <div className="flex flex-wrap gap-3">
-                            <ButtonLink href={nav.routes.contact} size="lg" cta="hero">
-                                {content.primary_cta}
-                            </ButtonLink>
-                            <ButtonLink href={nav.routes['cases.index']} size="lg" variant="outline" icon={false} magnetic={false} cta="hero_secondary">
-                                {content.secondary_cta}
-                            </ButtonLink>
-                        </div>
-                    </m.div>
+            <div className="container-site relative z-[2] pt-[calc(var(--header-h)+clamp(2.5rem,6vw,5rem))]">
+                <div className="grid items-center gap-x-10 gap-y-16 lg:grid-cols-12">
+                    <div className="lg:col-span-7">
+                        {/* Eyebrow & lead tidak diberi opacity 0: tampil sejak render pertama agar LCP tidak menunggu animasi. */}
+                        <m.p
+                            className="mb-8 inline-flex items-center gap-2.5 rounded-full bg-paper-100/[0.06] py-2 pr-4 pl-3 font-mono text-[0.7rem] tracking-[0.12em] text-paper-100/80 uppercase ring-1 ring-paper-100/10"
+                            initial={reduced ? false : { y: 10 }}
+                            animate={introReady ? { y: 0 } : undefined}
+                            transition={{ duration: 0.8, ease: ease.out }}
+                        >
+                            <span className="relative ml-1 flex h-2 w-2">
+                                {!reduced && <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-cargo-400 opacity-70" />}
+                                <span className="relative inline-flex h-2 w-2 rounded-full bg-cargo-400" />
+                            </span>
+                            {content.eyebrow}
+                        </m.p>
+                        <SplitReveal lines={content.headline} as="h1" trigger="intro" delay={0.1} className="display text-[clamp(2.75rem,1.1rem+4.6vw,6rem)] leading-[0.95] tracking-[-0.025em]" emphasis={[lastWord]} />
+                        <m.div initial={reduced ? false : { y: 16 }} animate={introReady ? { y: 0 } : undefined} transition={{ duration: 0.9, ease: ease.out, delay: 0.5 }} className="mt-10">
+                            <p className="max-w-[46ch] text-body-lg text-paper-100/70">{content.lead}</p>
+                            <div className="mt-10 flex flex-wrap gap-3">
+                                <ButtonLink href={nav.routes.contact} size="lg" variant="accent" cta="hero">
+                                    {content.primary_cta}
+                                </ButtonLink>
+                                <ButtonLink href={nav.routes['cases.index']} size="lg" variant="outline" icon={false} magnetic={false} cta="hero_secondary" className="text-paper-100">
+                                    {content.secondary_cta}
+                                </ButtonLink>
+                            </div>
+                        </m.div>
+                    </div>
+                    <div className="lg:col-span-5">
+                        {video && !reduced && !lowEnd ? (
+                            <video className="aspect-[4/5] w-full rounded-[var(--radius-2xl)] object-cover ring-1 ring-paper-100/10" src={video} poster={poster ?? undefined} autoPlay muted loop playsInline preload="none" aria-hidden="true" />
+                        ) : poster ? (
+                            <img src={poster} alt="" className="aspect-[4/5] w-full rounded-[var(--radius-2xl)] object-cover ring-1 ring-paper-100/10" />
+                        ) : (
+                            <ControlTower metric={stats[1]} />
+                        )}
+                    </div>
                 </div>
-                <div className="relative h-[42vh] md:col-span-4 md:h-[68vh]">
-                    {video && !reduced && !lowEnd ? (
-                        <video className="h-full w-full rounded-[var(--radius-md)] object-cover" src={video} poster={poster ?? undefined} autoPlay muted loop playsInline preload="none" aria-hidden="true" />
-                    ) : poster ? (
-                        <img src={poster} alt="" className="h-full w-full rounded-[var(--radius-md)] object-cover" />
-                    ) : (
-                        <RouteVisual metric={metric} />
-                    )}
-                </div>
-            </div>
 
-            <div className="container-site relative z-[2] flex items-center justify-between border-t hairline py-5 font-mono text-xs text-stone-600">
-                <button type="button" onClick={() => scrollToTarget('#intro', -40)} className="group flex items-center gap-3 uppercase tracking-[0.14em]">
-                    <span className="relative block h-9 w-5 rounded-full border border-current/40">
-                        <span className="absolute top-1.5 left-1/2 h-2 w-px -translate-x-1/2 bg-current motion-safe:animate-[scrollcue_1.8s_var(--ease-brand-in-out)_infinite]" />
-                    </span>
-                    {t('common.scroll')}
-                </button>
-                <span className="hidden sm:block">{site.tagline}</span>
-                <span className="num">{site.company}</span>
+                {/* Angka pencapaian menempel di kaki hero */}
+                {stats.length > 0 && (
+                    <dl className="mt-[clamp(3.5rem,7vw,6rem)] grid grid-cols-2 border-t border-paper-100/10 md:grid-cols-4">
+                        {stats.map((s, i) => (
+                            <m.div
+                                key={s.label}
+                                initial={reduced ? false : { opacity: 0, y: 16 }}
+                                animate={introReady ? { opacity: 1, y: 0 } : undefined}
+                                transition={{ duration: 0.8, ease: ease.out, delay: 0.7 + i * 0.08 }}
+                                className={cn('py-8 pr-4 md:py-10', i % 2 === 1 && 'pl-5 md:pl-0', 'md:border-l md:border-paper-100/10 md:pl-8 md:first:border-l-0 md:first:pl-0', i >= 2 && 'border-t border-paper-100/10 md:border-t-0')}
+                            >
+                                <dt className="sr-only">{s.label}</dt>
+                                <dd>
+                                    <Counter value={s.value} decimals={s.decimals} prefix={s.prefix} suffix={s.suffix} className="text-[clamp(1.75rem,3.4vw,3rem)] leading-none text-paper-50" />
+                                    <p aria-hidden="true" className="mt-3 max-w-[22ch] text-sm text-paper-100/55">
+                                        {s.label}
+                                    </p>
+                                </dd>
+                            </m.div>
+                        ))}
+                    </dl>
+                )}
             </div>
         </section>
     );
