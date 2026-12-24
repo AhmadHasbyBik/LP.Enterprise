@@ -1,6 +1,6 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "saka/website",
+    "name": "digibeeek/landing-page-enterprise",
     "type": "project",
     "description": "Website perusahaan & panel admin (Laravel + Inertia React + Filament).",
     "keywords": ["laravel", "framework"],

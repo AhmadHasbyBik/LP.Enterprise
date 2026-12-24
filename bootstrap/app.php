@@ -44,12 +44,15 @@ return Application::configure(basePath: dirname(__DIR__))
             $branded = in_array($status, [403, 404, 429, 503], true)
                 || (in_array($status, [500], true) && ! config('app.debug'));
 
-            if (! $isPublic || ! $branded || $request->expectsJson() && ! $request->header('X-Inertia')) {
-                return $response;
+            $wantsJson = $request->expectsJson() && ! $request->header('X-Inertia');
+
+            // Sesi/CSRF kedaluwarsa: kembali ke halaman sebelumnya dengan pesan ramah.
+            if ($status === 419 && $isPublic && ! $wantsJson) {
+                return back()->with('success', __('site.errors.expired'));
             }
 
-            if ($status === 419) {
-                return back()->with('success', __('site.errors.expired'));
+            if (! $isPublic || ! $branded || $wantsJson) {
+                return $response;
             }
 
             $locale = in_array($request->segment(1), config('site.locales'), true) ? $request->segment(1) : config('site.default_locale');
