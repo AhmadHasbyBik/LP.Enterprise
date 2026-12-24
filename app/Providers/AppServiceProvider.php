@@ -16,7 +16,9 @@ use App\Models\Testimonial;
 use App\Observers\ContentObserver;
 use App\Support\ContentCache;
 use Carbon\CarbonImmutable;
+use Filament\Tables\Table;
 use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Http\Middleware\TrustProxies;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
@@ -41,6 +43,7 @@ class AppServiceProvider extends ServiceProvider
         $this->configureRateLimits();
         $this->configureContentCache();
         $this->configureMedia();
+        $this->configureTrustedProxies();
     }
 
     protected function configureDefaults(): void
@@ -76,6 +79,23 @@ class AppServiceProvider extends ServiceProvider
 
         foreach (['saved', 'deleted'] as $event) {
             Media::{$event}(fn () => ContentCache::flush());
+        }
+
+        // Urutan drag-and-drop disimpan lewat satu query massal (tanpa event model),
+        // jadi cache konten dibersihkan manual agar urutan baru langsung tampil.
+        Table::configureUsing(fn (Table $table) => $table->afterReordering(fn () => ContentCache::flush()));
+    }
+
+    /**
+     * Bila situs di belakang Cloudflare/proxy, isi TRUSTED_PROXIES di .env agar
+     * IP pengunjung asli yang dipakai (rate limit formulir tidak tercampur).
+     */
+    protected function configureTrustedProxies(): void
+    {
+        $proxies = config('app.trusted_proxies');
+
+        if (filled($proxies)) {
+            TrustProxies::at($proxies === '*' ? '*' : array_map('trim', explode(',', (string) $proxies)));
         }
     }
 

@@ -165,7 +165,7 @@ php artisan up
 
 - `APP_DEBUG=false` dan `APP_ENV=production` di server. `.env` berada di luar document root.
 - Header keamanan (CSP bernonce, HSTS di HTTPS, X-Frame-Options, Referrer-Policy, Permissions-Policy) diatur di `app/Http/Middleware/SecurityHeaders.php`.
-- Formulir publik: Form Request, sanitasi HTML, honeypot, pembatasan 5/menit & 30/hari per IP. Unggahan CV disimpan privat (tidak bisa diakses lewat URL) dan diperiksa tipe/ukurannya.
+- Formulir publik: Form Request, sanitasi HTML, honeypot, pembatasan 5/menit & 30/hari per IP. Bila situs di belakang Cloudflare/proxy, isi `TRUSTED_PROXIES=*` di `.env` agar yang dihitung IP pengunjung asli, bukan IP proxy. Unggahan CV disimpan privat (tidak bisa diakses lewat URL) dan diperiksa tipe/ukurannya.
 - Admin: peran Super Admin / Editor / Sales, 2FA (aplikasi authenticator), log aktivitas dengan diff perubahan, akun dapat dinonaktifkan.
 - Sandi produksi minimal 12 karakter, kombinasi huruf besar/kecil, angka, dan simbol, serta dicek terhadap daftar sandi bocor.
 

@@ -3,10 +3,15 @@
 namespace App\Filament\Widgets;
 
 use App\Enums\LeadStatus;
+use App\Filament\Resources\JobApplications\JobApplicationResource;
+use App\Filament\Resources\JobOpenings\JobOpeningResource;
 use App\Filament\Resources\Leads\LeadFormat;
 use App\Filament\Resources\Leads\LeadResource;
+use App\Filament\Resources\Posts\PostResource;
 use App\Models\JobApplication;
+use App\Models\JobOpening;
 use App\Models\Lead;
+use App\Models\Post;
 use BezhanSalleh\FilamentShield\Traits\HasWidgetShield;
 use Filament\Support\Icons\Heroicon;
 use Filament\Widgets\StatsOverviewWidget;
@@ -14,7 +19,7 @@ use Filament\Widgets\StatsOverviewWidget\Stat;
 use Illuminate\Support\Carbon;
 
 /**
- * Angka utama dengan sparkline 8 minggu.
+ * Angka utama dengan sparkline 8 minggu: prospek, pipeline, artikel, lowongan, pelamar.
  */
 class LeadStats extends StatsOverviewWidget
 {
@@ -28,7 +33,7 @@ class LeadStats extends StatsOverviewWidget
 
     protected function getColumns(): int|array|null
     {
-        return ['default' => 1, 'md' => 3, 'xl' => 5];
+        return ['default' => 1, 'md' => 2, 'xl' => 3];
     }
 
     /** @return array<int, int> jumlah per minggu (lama → baru) */
@@ -75,6 +80,14 @@ class LeadStats extends StatsOverviewWidget
         $open = Lead::query()->where('status', LeadStatus::New->value)->count();
 
         $apps = self::weekly(fn ($q) => $q, 8, 'created_at', JobApplication::class);
+        [$appsPrev, $appsCurrent] = array_slice($apps, -2);
+
+        $posts = self::weekly(fn ($q) => $q->published(), 8, 'published_at', Post::class);
+        $postCount = Post::query()->published()->count();
+        $postsMonth = array_sum(array_slice($posts, -4));
+
+        $jobs = self::weekly(fn ($q) => $q->published(), 8, 'published_at', JobOpening::class);
+        $openJobs = JobOpening::query()->open()->count();
 
         return [
             Stat::make('Prospek minggu ini', $current)
@@ -89,19 +102,28 @@ class LeadStats extends StatsOverviewWidget
                 ->color($open > 5 ? 'warning' : 'primary')
                 ->url(LeadResource::getUrl('index', ['tableFilters' => ['status' => ['values' => [LeadStatus::New->value]]]])),
             Stat::make('Nilai pipeline', LeadFormat::compact($pipeline))
-                ->description('Dihubungi + Negosiasi')
+                ->description("Dihubungi + Negosiasi · rasio deal 90 hari {$rate}% ({$wonCount}/{$closedCount})")
                 ->descriptionIcon(Heroicon::OutlinedBanknotes)
-                ->color('primary')
+                ->color($rate >= 40 ? 'success' : 'primary')
                 ->chart($won),
-            Stat::make('Rasio deal (90 hari)', $rate.'%')
-                ->description("{$wonCount} deal dari {$closedCount} prospek ditutup")
-                ->descriptionIcon(Heroicon::OutlinedTrophy)
-                ->color($rate >= 40 ? 'success' : 'warning'),
-            Stat::make('Lamaran kerja', array_sum(array_slice($apps, -4)))
-                ->description('4 minggu terakhir')
+            Stat::make('Artikel terbit', $postCount)
+                ->description($postsMonth ? "{$postsMonth} terbit dalam 4 minggu terakhir" : 'Belum ada artikel baru 4 minggu ini')
+                ->descriptionIcon(Heroicon::OutlinedNewspaper)
+                ->color('primary')
+                ->chart($posts)
+                ->url(PostResource::getUrl('index')),
+            Stat::make('Lowongan aktif', $openJobs)
+                ->description($openJobs ? 'Sedang dibuka di halaman Karier' : 'Tidak ada lowongan yang dibuka')
+                ->descriptionIcon(Heroicon::OutlinedBriefcase)
+                ->color($openJobs ? 'info' : 'gray')
+                ->chart($jobs)
+                ->url(JobOpeningResource::getUrl('index')),
+            Stat::make('Pelamar baru minggu ini', $appsCurrent)
+                ->description(self::delta($appsCurrent, $appsPrev))
                 ->descriptionIcon(Heroicon::OutlinedIdentification)
                 ->chart($apps)
-                ->color('info'),
+                ->color('info')
+                ->url(JobApplicationResource::getUrl('index')),
         ];
     }
 }
