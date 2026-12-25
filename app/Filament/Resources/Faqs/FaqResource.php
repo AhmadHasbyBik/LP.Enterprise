@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Faqs;
 
+use App\Filament\Concerns\TranslatesLabels;
 use App\Filament\Resources\Faqs\Pages\CreateFaq;
 use App\Filament\Resources\Faqs\Pages\EditFaq;
 use App\Filament\Resources\Faqs\Pages\ListFaqs;
@@ -9,6 +10,7 @@ use App\Filament\Support\Columns;
 use App\Filament\Support\Translatable;
 use App\Models\Faq;
 use App\Models\Service;
+use App\Support\Edition;
 use BackedEnum;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
@@ -31,6 +33,8 @@ use UnitEnum;
 
 class FaqResource extends Resource
 {
+    use TranslatesLabels;
+
     protected static ?string $model = Faq::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedQuestionMarkCircle;
@@ -53,7 +57,7 @@ class FaqResource extends Resource
     public static function serviceOptions(): array
     {
         return Service::query()->orderBy('sort')->get()
-            ->mapWithKeys(fn (Service $s) => [$s->id => $s->getTranslation('title', 'id', false)])
+            ->mapWithKeys(fn (Service $s) => [$s->id => $s->getTranslation('title', Edition::locale(), false)])
             ->all();
     }
 
@@ -62,20 +66,20 @@ class FaqResource extends Resource
         return $schema
             ->columns(1)
             ->components([
-                Section::make('Pertanyaan & jawaban')
+                Section::make(__('Pertanyaan & jawaban'))
                     ->icon(Heroicon::OutlinedQuestionMarkCircle)
                     ->schema([
                         Select::make('service_id')
-                            ->label('Layanan')
+                            ->label(__('Layanan'))
                             ->options(fn (): array => self::serviceOptions())
-                            ->placeholder('Umum (tanpa layanan)')
-                            ->helperText('Kosongkan untuk FAQ umum di halaman Kontak/Layanan.')
+                            ->placeholder(__('Umum (tanpa layanan)'))
+                            ->helperText(__('Kosongkan untuk FAQ umum di halaman Kontak/Layanan.'))
                             ->searchable(),
                         Translatable::tabs(fn (string $locale, bool $required) => [
-                            TextInput::make("question.{$locale}")->label('Pertanyaan')->required($required)->maxLength(255),
-                            Textarea::make("answer.{$locale}")->label('Jawaban')->rows(6)->required($required),
+                            TextInput::make("question.{$locale}")->label(__('Pertanyaan'))->required($required)->maxLength(255),
+                            Textarea::make("answer.{$locale}")->label(__('Jawaban'))->rows(6)->required($required),
                         ], 'faq'),
-                        Toggle::make('is_visible')->label('Tampilkan di situs')->default(true),
+                        Toggle::make('is_visible')->label(__('Tampilkan di situs'))->default(true),
                     ]),
             ]);
     }
@@ -87,29 +91,29 @@ class FaqResource extends Resource
             ->defaultSort('sort')
             ->modifyQueryUsing(fn (Builder $query) => $query->with('service'))
             ->columns([
-                Columns::translated('question', 'Pertanyaan'),
+                Columns::translated('question', __('Pertanyaan')),
                 TextColumn::make('service_label')
-                    ->label('Layanan')
-                    ->state(fn (Faq $record): string => $record->service?->getTranslation('title', 'id', false) ?? 'Umum')
+                    ->label(__('Layanan'))
+                    ->state(fn (Faq $record): string => $record->service?->getTranslation('title', Edition::locale(), false) ?? __('Umum'))
                     ->badge()
                     ->color(fn (Faq $record): string => $record->service_id ? 'primary' : 'gray'),
-                ToggleColumn::make('is_visible')->label('Tampil'),
+                ToggleColumn::make('is_visible')->label(__('Tampil')),
             ])
             ->filters([
                 SelectFilter::make('service')
-                    ->label('Layanan')
-                    ->options(fn (): array => ['general' => 'Umum (tanpa layanan)'] + self::serviceOptions())
+                    ->label(__('Layanan'))
+                    ->options(fn (): array => ['general' => __('Umum (tanpa layanan)')] + self::serviceOptions())
                     ->query(fn (Builder $query, array $data): Builder => match (true) {
                         blank($data['value'] ?? null) => $query,
                         $data['value'] === 'general' => $query->whereNull('service_id'),
                         default => $query->where('service_id', $data['value']),
                     }),
-                TernaryFilter::make('is_visible')->label('Tampil di situs'),
+                TernaryFilter::make('is_visible')->label(__('Tampil di situs')),
             ])
             ->recordActions([EditAction::make()])
             ->toolbarActions([BulkActionGroup::make([DeleteBulkAction::make()])])
-            ->emptyStateHeading('Belum ada FAQ')
-            ->emptyStateDescription('Jawab pertanyaan yang paling sering diajukan calon klien.');
+            ->emptyStateHeading(__('Belum ada FAQ'))
+            ->emptyStateDescription(__('Jawab pertanyaan yang paling sering diajukan calon klien.'));
     }
 
     public static function getPages(): array

@@ -10,6 +10,7 @@ use App\Filament\Resources\Leads\LeadFormat;
 use App\Filament\Support\EmptyState;
 use App\Models\Lead;
 use App\Models\Service;
+use App\Support\Edition;
 use Filament\Actions\ActionGroup;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
@@ -35,58 +36,58 @@ class LeadsTable
             ->modifyQueryUsing(fn (Builder $query) => $query->with(['service', 'assignee']))
             ->columns([
                 TextColumn::make('name')
-                    ->label('Nama')
+                    ->label(__('Nama'))
                     ->description(fn (Lead $record): string => $record->email)
                     ->weight('medium')
                     ->searchable(['name', 'email', 'phone'])
                     ->sortable(),
                 TextColumn::make('company')
-                    ->label('Perusahaan')
-                    ->description(fn (Lead $record): ?string => $record->company_size ? (Lead::COMPANY_SIZES[$record->company_size] ?? $record->company_size).' karyawan' : null)
+                    ->label(__('Perusahaan'))
+                    ->description(fn (Lead $record): ?string => $record->company_size ? __(':jumlah karyawan', ['jumlah' => Lead::options('company_sizes')[$record->company_size] ?? $record->company_size]) : null)
                     ->searchable()
                     ->sortable()
                     ->placeholder('—')
                     ->wrap(),
                 TextColumn::make('service_id')
-                    ->label('Layanan')
-                    ->formatStateUsing(fn (Lead $record): ?string => $record->service?->getTranslation('title', 'id', false))
+                    ->label(__('Layanan'))
+                    ->formatStateUsing(fn (Lead $record): ?string => $record->service?->getTranslation('title', Edition::locale(), false))
                     ->placeholder('—')
                     ->limit(28)
                     ->toggleable(),
                 TextColumn::make('status')->label('Status')->badge()->sortable(),
-                TextColumn::make('source')->label('Sumber')->badge()->toggleable(),
-                TextColumn::make('assignee.name')->label('Penanggung jawab')->placeholder('—')->toggleable(),
+                TextColumn::make('source')->label(__('Sumber'))->badge()->toggleable(),
+                TextColumn::make('assignee.name')->label(__('Penanggung jawab'))->placeholder('—')->toggleable(),
                 TextColumn::make('value_estimate')
-                    ->label('Estimasi nilai')
+                    ->label(__('Estimasi nilai'))
                     ->formatStateUsing(fn ($state): ?string => $state ? LeadFormat::compact($state) : null)
                     ->placeholder('—')
                     ->alignEnd()
                     ->sortable(),
                 TextColumn::make('created_at')
-                    ->label('Masuk')
+                    ->label(__('Masuk'))
                     ->since()
-                    ->dateTimeTooltip('d M Y, H:i')
+                    ->dateTimeTooltip(__('d M Y, H:i'))
                     ->sortable(),
             ])
             ->filters([
                 SelectFilter::make('status')->label('Status')->options(LeadStatus::class)->multiple(),
                 SelectFilter::make('service_id')
-                    ->label('Layanan')
-                    ->options(fn (): array => Service::query()->orderBy('sort')->get()->mapWithKeys(fn (Service $s) => [$s->id => $s->getTranslation('title', 'id', false)])->all()),
-                SelectFilter::make('source')->label('Sumber')->options(LeadSource::class),
+                    ->label(__('Layanan'))
+                    ->options(fn (): array => Service::query()->orderBy('sort')->get()->mapWithKeys(fn (Service $s) => [$s->id => $s->getTranslation('title', Edition::locale(), false)])->all()),
+                SelectFilter::make('source')->label(__('Sumber'))->options(LeadSource::class),
                 SelectFilter::make('assigned_to')
-                    ->label('Penanggung jawab')
-                    ->options(fn (): array => ['none' => 'Belum ditugaskan'] + LeadFormat::assignableOptions())
+                    ->label(__('Penanggung jawab'))
+                    ->options(fn (): array => ['none' => __('Belum ditugaskan')] + LeadFormat::assignableOptions())
                     ->query(fn (Builder $query, array $data): Builder => match ($data['value'] ?? null) {
                         null, '' => $query,
                         'none' => $query->whereNull('assigned_to'),
                         default => $query->where('assigned_to', $data['value']),
                     }),
                 Filter::make('created_at')
-                    ->label('Tanggal masuk')
+                    ->label(__('Tanggal masuk'))
                     ->schema([
-                        DatePicker::make('from')->label('Dari tanggal')->native(false),
-                        DatePicker::make('until')->label('Sampai tanggal')->native(false),
+                        DatePicker::make('from')->label(__('Dari tanggal'))->native(false),
+                        DatePicker::make('until')->label(__('Sampai tanggal'))->native(false),
                     ])
                     ->query(fn (Builder $query, array $data): Builder => $query
                         ->when($data['from'] ?? null, fn (Builder $q, $date) => $q->whereDate('created_at', '>=', $date))
@@ -95,11 +96,11 @@ class LeadsTable
                         $indicators = [];
 
                         if ($data['from'] ?? null) {
-                            $indicators[] = Indicator::make('Dari '.Carbon::parse($data['from'])->translatedFormat('d M Y'))->removeField('from');
+                            $indicators[] = Indicator::make(__('Dari :tanggal', ['tanggal' => Carbon::parse($data['from'])->translatedFormat(__('d M Y'))]))->removeField('from');
                         }
 
                         if ($data['until'] ?? null) {
-                            $indicators[] = Indicator::make('Sampai '.Carbon::parse($data['until'])->translatedFormat('d M Y'))->removeField('until');
+                            $indicators[] = Indicator::make(__('Sampai :tanggal', ['tanggal' => Carbon::parse($data['until'])->translatedFormat(__('d M Y'))]))->removeField('until');
                         }
 
                         return $indicators;
@@ -107,26 +108,26 @@ class LeadsTable
             ])
             ->filtersFormColumns(2)
             ->recordActions([
-                ViewAction::make()->iconButton()->tooltip('Lihat'),
+                ViewAction::make()->iconButton()->tooltip(__('Lihat')),
                 ActionGroup::make([
                     LeadActions::whatsapp(),
                     LeadActions::email(),
                     LeadActions::changeStatus(),
                     LeadActions::assign(),
                     EditAction::make(),
-                ])->tooltip('Aksi cepat'),
+                ])->tooltip(__('Aksi cepat')),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([
                     ExportBulkAction::make()
-                        ->label('Ekspor terpilih')
+                        ->label(__('Ekspor terpilih'))
                         ->exporter(LeadExporter::class)
                         ->formats([ExportFormat::Xlsx, ExportFormat::Csv]),
                     DeleteBulkAction::make(),
                 ]),
             ])
             ->emptyStateIcon(EmptyState::illustration('inbox'))
-            ->emptyStateHeading('Belum ada prospek')
-            ->emptyStateDescription('Prospek dari formulir kontak situs akan muncul di sini secara otomatis.');
+            ->emptyStateHeading(__('Belum ada prospek'))
+            ->emptyStateDescription(__('Prospek dari formulir kontak situs akan muncul di sini secara otomatis.'));
     }
 }

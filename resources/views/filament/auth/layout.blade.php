@@ -20,10 +20,10 @@
                     <path pathLength="1" d="M40 500v16M160 500v16M280 500v16M400 500v16M440 500v16"/>
                     <path pathLength="1" d="M18 480V200M10 480h16M10 200h16"/>
                 </g>
-                <text class="rk-frame-label" x="88" y="500">6.000</text>
-                <text class="rk-frame-label" x="208" y="500">6.000</text>
-                <text class="rk-frame-label" x="328" y="500">6.000</text>
-                <text class="rk-frame-label" x="24" y="344" transform="rotate(-90 24 344)">+8.400</text>
+                <text class="rk-frame-label" x="88" y="500">{{ \App\Support\Edition::pick('6.000', '20′-0″') }}</text>
+                <text class="rk-frame-label" x="208" y="500">{{ \App\Support\Edition::pick('6.000', '20′-0″') }}</text>
+                <text class="rk-frame-label" x="328" y="500">{{ \App\Support\Edition::pick('6.000', '20′-0″') }}</text>
+                <text class="rk-frame-label" x="24" y="344" transform="rotate(-90 24 344)">{{ \App\Support\Edition::pick('+8.400', '+28′-0″') }}</text>
                 <g class="rk-frame-line">
                     <path pathLength="1" d="M40 480V200M160 480V164M280 480V164M400 480V200"/>
                     <path pathLength="1" d="M28 206 220 110 412 206"/>
@@ -42,17 +42,17 @@
 
             <div class="rk-auth-copy">
                 <div class="rk-auth-logo">@include('filament.components.brand-logo')</div>
-                <p class="rk-auth-eyebrow">Panel admin</p>
+                <p class="rk-auth-eyebrow">{{ __('Panel admin') }}</p>
                 <blockquote class="rk-auth-quote">
-                    Setiap proyek,<br><em>terukur.</em>
+                    {{ __('Setiap proyek,') }}<br><em>{{ __('terukur.') }}</em>
                 </blockquote>
-                <p class="rk-auth-caption">Dari gambar kerja hingga serah terima, data di sini menjaga setiap proyek tetap presisi, selamat, dan tuntas.</p>
+                <p class="rk-auth-caption">{{ __('Dari gambar kerja hingga serah terima, data di sini menjaga setiap proyek tetap presisi, selamat, dan tuntas.') }}</p>
             </div>
 
             <div class="rk-auth-meta">
                 <span>&copy; {{ now()->year }} {{ \App\Support\Settings::get('company_name', config('app.name')) }}</span>
                 <span class="rk-auth-dot"></span>
-                <span>Akses terbatas untuk tim internal</span>
+                <span>{{ __('Akses terbatas untuk tim internal') }}</span>
             </div>
         </aside>
 
@@ -64,7 +64,7 @@
                 {{ $slot }}
             </div>
 
-            <p class="rk-auth-footnote">Butuh akses? Hubungi administrator situs.</p>
+            <p class="rk-auth-footnote">{{ __('Butuh akses? Hubungi administrator situs.') }}</p>
 
             {{ FilamentView::renderHook(PanelsRenderHook::SIMPLE_LAYOUT_END, scopes: $renderHookScopes) }}
         </main>

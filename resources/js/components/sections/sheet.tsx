@@ -2,6 +2,7 @@ import { ArrowUpRight } from 'lucide-react';
 import type { CSSProperties, ReactNode } from 'react';
 import { Reveal } from '@/components/motion/reveal';
 import { SplitReveal } from '@/components/motion/split-reveal';
+import { sheetCode } from '@/lib/drawing';
 import { cn } from '@/lib/utils';
 import { CornerTicks, SheetLabel } from './home/sheet-label';
 
@@ -11,7 +12,7 @@ export { CornerTicks, SheetLabel };
 export const pad = (n: number) => String(n).padStart(2, '0');
 
 /** Kode lembar, mis. code('LY', 3) → "LY—03". */
-export const code = (prefix: string, n: number) => `${prefix}—${pad(n)}`;
+export const code = (prefix: string, n: number) => sheetCode(`${prefix}—${pad(n)}`);
 
 export interface MetaCell {
     label: string;

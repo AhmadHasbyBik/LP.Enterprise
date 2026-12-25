@@ -60,7 +60,7 @@ function readUtm(): Record<string, string> {
 export default function Contact({ page, services, needs, sizes, budgets, timelines, faqs, preselect, formStartedAt }: Props) {
     const t = useT();
     const steps = useTRaw<string[]>('contact.steps') ?? ['1', '2', '3'];
-    const { site, nav } = usePage<SharedProps>().props;
+    const { site, nav, edition } = usePage<SharedProps>().props;
     const [step, setStep] = useState(0);
     const [dir, setDir] = useState(1);
     const [local, setLocal] = useState<Record<string, string>>({});
@@ -310,7 +310,7 @@ export default function Contact({ page, services, needs, sizes, budgets, timelin
                                                         {(p) => <TextInput {...p} type="email" autoComplete="email" value={form.data.email} onChange={(e) => form.setData('email', e.target.value)} />}
                                                     </Field>
                                                     <Field label={t('contact.fields.phone')} error={errors.phone} required>
-                                                        {(p) => <TextInput {...p} type="tel" inputMode="tel" autoComplete="tel" placeholder="0812…" value={form.data.phone} onChange={(e) => form.setData('phone', e.target.value)} />}
+                                                        {(p) => <TextInput {...p} type="tel" inputMode="tel" autoComplete="tel" placeholder={edition === 'intl' ? '+1 404 555 0126' : '0812…'} value={form.data.phone} onChange={(e) => form.setData('phone', e.target.value)} />}
                                                     </Field>
                                                     <label className="flex items-start gap-3 text-sm sm:col-span-2">
                                                         <input type="checkbox" checked={form.data.consent} onChange={(e) => form.setData('consent', e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0 accent-ink-950" aria-invalid={!!errors.consent} />
@@ -436,7 +436,7 @@ export default function Contact({ page, services, needs, sizes, budgets, timelin
                                             </span>
                                         </p>
                                         {b.phone && (
-                                            <a href={`tel:${b.phone.replace(/\s/g, '')}`} className="-mt-4 mb-6 pl-6 font-mono text-sm" data-cta-location="branch">
+                                            <a href={`tel:${b.phone.replace(/[^\d+]/g, '')}`} className="-mt-4 mb-6 pl-6 font-mono text-sm" data-cta-location="branch">
                                                 {b.phone}
                                             </a>
                                         )}

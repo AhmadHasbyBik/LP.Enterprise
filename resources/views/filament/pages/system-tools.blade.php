@@ -2,30 +2,30 @@
     <div class="rk-tools">
         <div class="rk-tools-actions">
             <x-filament::section icon="heroicon-o-map" heading="Sitemap">
-                <p class="rk-tools-text">Sitemap dibuat otomatis setiap malam dan setelah konten berubah. Buat ulang manual bila perlu.</p>
+                <p class="rk-tools-text">{{ __('Sitemap dibuat otomatis setiap malam dan setelah konten berubah. Buat ulang manual bila perlu.') }}</p>
                 <div class="rk-tools-btn">{{ $this->sitemapAction }}</div>
             </x-filament::section>
             <x-filament::section icon="heroicon-o-arrow-path" heading="Cache">
-                <p class="rk-tools-text">Bersihkan cache bila perubahan belum terlihat di situs publik.</p>
+                <p class="rk-tools-text">{{ __('Bersihkan cache bila perubahan belum terlihat di situs publik.') }}</p>
                 <div class="rk-tools-btn">{{ $this->clearCacheAction }}</div>
             </x-filament::section>
-            <x-filament::section icon="heroicon-o-circle-stack" heading="Cadangan basis data">
-                <p class="rk-tools-text">Unduh salinan lengkap basis data (.sql.gz). Cadangan otomatis berjalan setiap hari pukul 02.30.</p>
+            <x-filament::section icon="heroicon-o-circle-stack" :heading="__('Cadangan basis data')">
+                <p class="rk-tools-text">{{ __('Unduh salinan lengkap basis data (.sql.gz). Cadangan otomatis berjalan setiap hari pukul 02.30.') }}</p>
                 <div class="rk-tools-btn">{{ $this->backupAction }}</div>
             </x-filament::section>
         </div>
 
         <div class="rk-tools-grid">
-            <x-filament::section heading="Status sistem" icon="heroicon-o-signal">
+            <x-filament::section :heading="__('Status sistem')" icon="heroicon-o-signal">
                 <dl class="rk-status">
                     @foreach ($this->getStatus() as $row)
                         <div class="rk-status-row">
                             <dt>{{ $row['label'] }}</dt>
                             <dd>
                                 @if ($row['ok'] === true)
-                                    <span class="rk-status-dot is-ok" aria-label="Baik"></span>
+                                    <span class="rk-status-dot is-ok" aria-label="{{ __('Baik') }}"></span>
                                 @elseif ($row['ok'] === false)
-                                    <span class="rk-status-dot is-bad" aria-label="Perlu perhatian"></span>
+                                    <span class="rk-status-dot is-bad" aria-label="{{ __('Perlu perhatian') }}"></span>
                                 @endif
                                 {{ $row['value'] }}
                             </dd>
@@ -34,19 +34,19 @@
                 </dl>
             </x-filament::section>
 
-            <x-filament::section heading="Cadangan tersimpan" icon="heroicon-o-archive-box">
+            <x-filament::section :heading="__('Cadangan tersimpan')" icon="heroicon-o-archive-box">
                 @forelse ($this->getBackups() as $backup)
                     <div class="rk-status-row">
                         <div>
                             <p class="rk-mono">{{ $backup['name'] }}</p>
                             <p class="rk-crm-muted">{{ $backup['time'] }} · {{ $backup['size'] }}</p>
                         </div>
-                        <x-filament::icon-button icon="heroicon-o-arrow-down-tray" label="Unduh {{ $backup['name'] }}" wire:click="download('{{ $backup['name'] }}')" />
+                        <x-filament::icon-button icon="heroicon-o-arrow-down-tray" :label="__('Unduh :berkas', ['berkas' => $backup['name']])" wire:click="download('{{ $backup['name'] }}')" />
                     </div>
                 @empty
                     <div class="rk-tools-empty">
                         {{ \App\Filament\Support\EmptyState::html('ledger') }}
-                        <p>Belum ada cadangan. Buat yang pertama dengan tombol di atas.</p>
+                        <p>{{ __('Belum ada cadangan. Buat yang pertama dengan tombol di atas.') }}</p>
                     </div>
                 @endforelse
             </x-filament::section>

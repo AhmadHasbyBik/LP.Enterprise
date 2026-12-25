@@ -3,6 +3,7 @@ import { Reveal } from '@/components/motion/reveal';
 import { SplitReveal } from '@/components/motion/split-reveal';
 import { ButtonLink } from '@/components/ui/button';
 import { WhatsAppIcon } from '@/components/ui/whatsapp-icon';
+import { useDrawing } from '@/lib/drawing';
 import { useT } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
 import type { SharedProps } from '@/types';
@@ -21,6 +22,7 @@ interface CtaBandProps {
 
 /** Kartu CTA di akhir halaman: panel biru baja dengan tiga kolom bangunan (tengah oranye keselamatan) dan garis ukur. */
 export function CtaBand({ eyebrow, title, text, button, href, location, whatsappLabel, sharp = true }: CtaBandProps) {
+    const { dim } = useDrawing();
     const { nav, site } = usePage<SharedProps>().props;
     const t = useT();
 
@@ -52,7 +54,7 @@ export function CtaBand({ eyebrow, title, text, button, href, location, whatsapp
                                 <span className="absolute top-0 -left-1 h-px w-2.5 bg-paper-100/60" />
                                 <span className="absolute bottom-0 -left-1 h-px w-2.5 bg-paper-100/60" />
                             </span>
-                            <span className="absolute top-[16%] -left-14 origin-top-left -rotate-90 font-mono text-[0.6rem] tracking-[0.14em] whitespace-nowrap text-paper-100/50">+24.000</span>
+                            <span className="absolute top-[16%] -left-14 origin-top-left -rotate-90 font-mono text-[0.6rem] tracking-[0.14em] whitespace-nowrap text-paper-100/50">{dim('+24.000')}</span>
                         </div>
                     ) : (
                         <div aria-hidden="true" className="absolute inset-y-0 right-[7%] hidden w-[22%] gap-[12%] md:flex">

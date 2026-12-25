@@ -6,6 +6,7 @@ import { Breadcrumbs } from '@/components/layout/breadcrumbs';
 import { useMotion } from '@/components/motion/motion-context';
 import { Reveal } from '@/components/motion/reveal';
 import { SplitReveal } from '@/components/motion/split-reveal';
+import { sheetCode } from '@/lib/drawing';
 import { useT } from '@/lib/i18n';
 import { ease } from '@/lib/motion';
 import { cn } from '@/lib/utils';
@@ -89,7 +90,7 @@ export function PageHero({ eyebrow, title, lead, sheet = 'RB—00', art, caption
                         {t('sheet.status')}
                     </span>
                     <span aria-hidden="true" className="ml-auto flex shrink-0 items-center border-l border-paper-100/15 bg-paper-100/[0.04] px-3.5 whitespace-nowrap text-paper-100/70 sm:px-4 md:ml-0">
-                        {sheet}
+                        {sheetCode(sheet)}
                     </span>
                 </m.div>
 
@@ -124,7 +125,7 @@ export function PageHero({ eyebrow, title, lead, sheet = 'RB—00', art, caption
                     <Reveal delay={0.35} y={14} className="mt-[clamp(2.5rem,5vw,4rem)]">
                         <div className="relative">
                             <TitleBlock
-                                cells={[...meta, { label: t('sheet.sheet'), value: <span className="font-mono text-[0.85rem] tracking-[0.06em]">{sheet}</span> }]}
+                                cells={[...meta, { label: t('sheet.sheet'), value: <span className="font-mono text-[0.85rem] tracking-[0.06em]">{sheetCode(sheet)}</span> }]}
                                 className="border-paper-100/15 [&>div]:border-paper-100/15"
                                 cellClassName="[&_dd]:text-paper-50"
                             />

@@ -29,6 +29,7 @@ class HandleInertiaRequests extends Middleware
             // Lazy: bahasa baru ditetapkan oleh middleware rute SetLocale (berjalan setelah middleware ini).
             'locale' => fn () => app()->getLocale(),
             'defaultLocale' => config('site.default_locale'),
+            'edition' => config('site.edition'),
             'site' => fn () => ContentCache::remember('shared.site', fn () => $this->site()),
             'nav' => fn () => ContentCache::remember('shared.nav', fn () => $this->nav()),
             't' => fn () => trans('site'),
@@ -58,7 +59,7 @@ class HandleInertiaRequests extends Middleware
             ] : null,
             'socials' => collect(Settings::get('socials', []))->filter()->all(),
             'branches' => collect(Settings::get('branches', []))->map(fn (array $b) => [
-                'name' => $b['name'][app()->getLocale()] ?? $b['name']['id'] ?? '',
+                'name' => $b['name'][app()->getLocale()] ?? $b['name'][config('site.default_locale')] ?? '',
                 'isHq' => (bool) ($b['is_hq'] ?? false),
                 'address' => $b['address'] ?? '',
                 'city' => $b['city'] ?? '',

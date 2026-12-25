@@ -10,12 +10,15 @@ class ListServices extends ListRecords
 {
     protected static string $resource = ServiceResource::class;
 
-    protected ?string $subheading = 'Seret baris untuk mengubah urutan tampil di situs.';
+    public function getSubheading(): ?string
+    {
+        return __('Seret baris untuk mengubah urutan tampil di situs.');
+    }
 
     protected function getHeaderActions(): array
     {
         return [
-            CreateAction::make()->label('Tambah layanan'),
+            CreateAction::make()->label(__('Tambah layanan')),
         ];
     }
 }

@@ -6,6 +6,7 @@ import { SplitReveal } from '@/components/motion/split-reveal';
 import { ArrowLink } from '@/components/ui/button';
 import { DynamicIcon } from '@/components/ui/icon';
 import { Picture } from '@/components/ui/picture';
+import { sheetCode } from '@/lib/drawing';
 import { useT } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
 import type { ServiceCard, SharedProps } from '@/types';
@@ -24,7 +25,7 @@ const PATTERN: { variant: Variant; cls: string }[] = [
 ];
 
 function Code({ index, className }: { index: number; className?: string }) {
-    return <span className={cn('font-mono text-[0.66rem] tracking-[0.14em] uppercase', className)}>LY—{String(index + 1).padStart(2, '0')}</span>;
+    return <span className={cn('font-mono text-[0.66rem] tracking-[0.14em] uppercase', className)}>{sheetCode(`LY—${String(index + 1).padStart(2, '0')}`)}</span>;
 }
 
 function ArrowBox({ className }: { className?: string }) {

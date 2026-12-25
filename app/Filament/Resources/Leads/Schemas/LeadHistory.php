@@ -68,7 +68,7 @@ final class LeadHistory
 
                 $changes[] = [
                     'key' => $key,
-                    'label' => self::LABELS[$key],
+                    'label' => __(self::LABELS[$key]),
                     'old' => $isCreated ? null : self::format($key, $old[$key] ?? null, $users),
                     'new' => self::format($key, $value, $users),
                 ];
@@ -76,9 +76,9 @@ final class LeadHistory
 
             return [
                 'event' => (string) $activity->event,
-                'title' => $isCreated ? 'Prospek masuk' : ($activity->event === 'deleted' ? 'Prospek dihapus' : 'Diperbarui'),
+                'title' => $isCreated ? __('Prospek masuk') : ($activity->event === 'deleted' ? __('Prospek dihapus') : __('Diperbarui')),
                 'when' => $activity->created_at,
-                'causer' => $activity->causer?->name ?? 'Sistem',
+                'causer' => $activity->causer?->name ?? __('Sistem'),
                 'changes' => $changes,
             ];
         })->filter(fn (array $item) => $item['changes'] !== [] || $item['event'] !== 'updated')->values()->all();
@@ -92,7 +92,7 @@ final class LeadHistory
 
         return match ($key) {
             'status' => LeadFormat::statusLabel($value),
-            'assigned_to' => $users[$value] ?? 'Pengguna #'.$value,
+            'assigned_to' => $users[$value] ?? __('Pengguna #:id', ['id' => $value]),
             'value_estimate' => LeadFormat::rupiah((float) $value),
             default => is_scalar($value) ? (string) $value : json_encode($value),
         };

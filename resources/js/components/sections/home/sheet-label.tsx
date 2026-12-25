@@ -1,3 +1,4 @@
+import { sheetCode } from '@/lib/drawing';
 import { cn } from '@/lib/utils';
 
 /**
@@ -18,7 +19,7 @@ export function SheetLabel({ index, label, className, code, as: Tag = 'p' }: { i
                 <span className="absolute top-1/2 right-0 h-2 w-px -translate-y-1/2 bg-[var(--site-line)]" />
             </span>
             <span aria-hidden="true" className="hidden font-mono text-[0.68rem] tracking-[0.14em] text-[var(--site-muted)] uppercase sm:inline">
-                {code ?? `RB—${no}`}
+                {sheetCode(code ?? `RB—${no}`)}
             </span>
         </div>
     );

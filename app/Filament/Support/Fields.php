@@ -14,10 +14,10 @@ use Illuminate\Support\Str;
 final class Fields
 {
     /** Rich editor dengan toolbar yang sesuai HTML yang diizinkan Purify. */
-    public static function richText(string $path, string $label = 'Isi'): RichEditor
+    public static function richText(string $path, ?string $label = null): RichEditor
     {
         return RichEditor::make($path)
-            ->label($label)
+            ->label($label ?? __('Isi'))
             ->toolbarButtons([
                 ['bold', 'italic', 'underline', 'strike', 'link'],
                 ['h2', 'h3', 'blockquote'],
@@ -34,10 +34,10 @@ final class Fields
     /**
      * Judul translatable yang mengisi slug otomatis (selama slug belum diubah manual).
      */
-    public static function titleWithSlug(string $locale, bool $required, string $attribute = 'title', string $label = 'Judul'): TextInput
+    public static function titleWithSlug(string $locale, bool $required, string $attribute = 'title', ?string $label = null): TextInput
     {
         return TextInput::make("{$attribute}.{$locale}")
-            ->label($label)
+            ->label($label ?? __('Judul'))
             ->required($required)
             ->maxLength(180)
             ->live(onBlur: true)
@@ -53,10 +53,10 @@ final class Fields
     public static function slug(string $locale, ?string $prefix = null): TextInput
     {
         return TextInput::make("slug.{$locale}")
-            ->label('Slug URL')
+            ->label(__('Slug URL'))
             ->prefix($prefix)
             ->maxLength(120)
             ->rules(['nullable', 'alpha_dash'])
-            ->helperText('Dibuat otomatis dari judul. Hanya huruf kecil, angka, dan tanda hubung.');
+            ->helperText(__('Dibuat otomatis dari judul. Hanya huruf kecil, angka, dan tanda hubung.'));
     }
 }

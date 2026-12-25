@@ -15,18 +15,18 @@ class Login extends BaseLogin
     public function getHeading(): string|Htmlable|null
     {
         if (filled($this->userUndertakingMultiFactorAuthentication)) {
-            return 'Verifikasi dua langkah';
+            return __('Verifikasi dua langkah');
         }
 
-        return 'Selamat datang kembali';
+        return __('Selamat datang kembali');
     }
 
     public function getSubheading(): string|Htmlable|null
     {
         if (filled($this->userUndertakingMultiFactorAuthentication)) {
-            return 'Masukkan kode dari aplikasi autentikator Anda.';
+            return __('Masukkan kode dari aplikasi autentikator Anda.');
         }
 
-        return 'Masuk untuk mengelola konten, prospek, dan karier Rangka.';
+        return __('Masuk untuk mengelola konten, prospek, dan karier Rangka.');
     }
 }

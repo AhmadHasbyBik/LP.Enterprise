@@ -77,7 +77,7 @@ export function Header() {
                             <Logo className="[&_svg]:h-6 [&_svg]:w-6 [&>span:last-child]:text-[1.5rem]" />
                         </Link>
 
-                        <nav aria-label="Utama" className="hidden lg:block">
+                        <nav aria-label={page.props.locale === 'id' ? 'Utama' : 'Main'} className="hidden lg:block">
                             <ul className="flex items-center gap-0.5 text-[0.9375rem]">
                                 {nav.primary.map((item) =>
                                     item.key === 'services' ? (

@@ -2,11 +2,14 @@
 
 namespace App\Filament\Resources\PostCategories;
 
+use App\Filament\Concerns\TranslatesLabels;
 use App\Filament\Resources\PostCategories\Pages\ManagePostCategories;
 use App\Filament\Support\Columns;
 use App\Filament\Support\Fields;
 use App\Filament\Support\Translatable;
 use App\Models\PostCategory;
+use App\Support\Edition;
+use App\Support\Localized;
 use BackedEnum;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
@@ -21,6 +24,8 @@ use UnitEnum;
 
 class PostCategoryResource extends Resource
 {
+    use TranslatesLabels;
+
     protected static ?string $model = PostCategory::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedFolder;
@@ -47,9 +52,9 @@ class PostCategoryResource extends Resource
             ->columns(1)
             ->components([
                 Translatable::tabs(fn (string $locale, bool $required) => [
-                    Fields::titleWithSlug($locale, $required, 'name', 'Nama'),
-                    Fields::slug($locale, $locale === 'id' ? '/wawasan?kategori=' : '/en/insights?category='),
-                    Textarea::make("description.{$locale}")->label('Deskripsi')->rows(3)->maxLength(400),
+                    Fields::titleWithSlug($locale, $required, 'name', __('Nama')),
+                    Fields::slug($locale, Localized::prefix('insights.index', $locale).($locale === 'id' ? '?kategori=' : '?category=')),
+                    Textarea::make("description.{$locale}")->label(__('Deskripsi'))->rows(3)->maxLength(400),
                 ], 'category'),
             ]);
     }
@@ -60,20 +65,20 @@ class PostCategoryResource extends Resource
             ->reorderable('sort')
             ->defaultSort('sort')
             ->columns([
-                Columns::translated('name', 'Nama'),
+                Columns::translated('name', __('Nama')),
                 TextColumn::make('slug')
                     ->label('Slug')
-                    ->state(fn (PostCategory $record): ?string => $record->getTranslation('slug', 'id', false))
+                    ->state(fn (PostCategory $record): ?string => $record->getTranslation('slug', Edition::locale(), false))
                     ->fontFamily('mono')
                     ->color('gray'),
-                TextColumn::make('posts_count')->label('Artikel')->counts('posts')->badge()->color('gray')->alignCenter(),
+                TextColumn::make('posts_count')->label(__('Artikel'))->counts('posts')->badge()->color('gray')->alignCenter(),
             ])
             ->recordActions([
                 EditAction::make()->mutateRecordDataUsing(fn (array $data, Model $record): array => Translatable::fill($record, $data)),
                 DeleteAction::make(),
             ])
-            ->emptyStateHeading('Belum ada kategori')
-            ->emptyStateDescription('Kelompokkan artikel agar mudah ditelusuri pembaca.');
+            ->emptyStateHeading(__('Belum ada kategori'))
+            ->emptyStateDescription(__('Kelompokkan artikel agar mudah ditelusuri pembaca.'));
     }
 
     public static function getPages(): array

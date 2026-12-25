@@ -8,6 +8,7 @@ use Filament\Forms\Components\ToggleButtons;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Components\Text;
 use Filament\Schemas\Components\Utilities\Get;
+use Filament\Support\Facades\FilamentTimezone;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
@@ -25,7 +26,7 @@ final class Publishing
      */
     public static function section(array $extra = []): Section
     {
-        return Section::make('Publikasi')
+        return Section::make(__('Publikasi'))
             ->icon(Heroicon::OutlinedCalendarDays)
             ->schema([
                 ToggleButtons::make('status')
@@ -36,11 +37,11 @@ final class Publishing
                     ->required()
                     ->live(),
                 DateTimePicker::make('published_at')
-                    ->label('Tanggal terbit')
+                    ->label(__('Tanggal terbit'))
                     ->seconds(false)
                     ->native(false)
-                    ->displayFormat('d M Y, H:i')
-                    ->helperText('Kosongkan untuk terbit segera. Isi tanggal mendatang untuk menjadwalkan.')
+                    ->displayFormat(__('d M Y, H:i'))
+                    ->helperText(__('Kosongkan untuk terbit segera. Isi tanggal mendatang untuk menjadwalkan.'))
                     ->live(onBlur: true),
                 Text::make(fn (Get $get): string => self::stateLabel($get('status'), $get('published_at')))
                     ->extraAttributes(['class' => 'rk-publish-state']),
@@ -53,14 +54,14 @@ final class Publishing
         $status = $status instanceof PublishStatus ? $status : PublishStatus::tryFrom((string) $status);
 
         if ($status !== PublishStatus::Published) {
-            return 'Draf: belum tampil di situs.';
+            return __('Draf: belum tampil di situs.');
         }
 
-        if (filled($publishedAt) && ($date = Carbon::parse($publishedAt))->isFuture()) {
-            return 'Terjadwal: tampil otomatis pada '.$date->translatedFormat('d F Y, H:i').'.';
+        if (filled($publishedAt) && ($date = Carbon::parse($publishedAt, FilamentTimezone::get()))->isFuture()) {
+            return __('Terjadwal: tampil otomatis pada :tanggal.', ['tanggal' => $date->translatedFormat(__('d F Y, H:i'))]);
         }
 
-        return 'Terbit: tampil di situs.';
+        return __('Terbit: tampil di situs.');
     }
 
     public static function statusColumn(): TextColumn
@@ -68,10 +69,10 @@ final class Publishing
         return TextColumn::make('status')
             ->label('Status')
             ->badge()
-            ->formatStateUsing(fn (PublishStatus $state, Model $record): string => method_exists($record, 'isScheduled') && $record->isScheduled() ? 'Terjadwal' : $state->getLabel())
+            ->formatStateUsing(fn (PublishStatus $state, Model $record): string => method_exists($record, 'isScheduled') && $record->isScheduled() ? __('Terjadwal') : $state->getLabel())
             ->color(fn (PublishStatus $state, Model $record): string => method_exists($record, 'isScheduled') && $record->isScheduled() ? 'warning' : $state->getColor())
             ->icon(fn (PublishStatus $state, Model $record): string => method_exists($record, 'isScheduled') && $record->isScheduled() ? 'heroicon-o-clock' : $state->getIcon())
-            ->description(fn (Model $record): ?string => $record->published_at?->translatedFormat('d M Y'))
+            ->description(fn (Model $record): ?string => $record->published_at?->translatedFormat(__('d M Y')))
             ->sortable();
     }
 
@@ -80,9 +81,9 @@ final class Publishing
         return SelectFilter::make('publication')
             ->label('Status')
             ->options([
-                'live' => 'Terbit',
-                'scheduled' => 'Terjadwal',
-                'draft' => 'Draf',
+                'live' => __('Terbit'),
+                'scheduled' => __('Terjadwal'),
+                'draft' => __('Draf'),
             ])
             ->query(fn (Builder $query, array $data): Builder => match ($data['value'] ?? null) {
                 'live' => $query->published(),

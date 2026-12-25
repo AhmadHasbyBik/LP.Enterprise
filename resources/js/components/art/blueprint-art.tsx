@@ -1,6 +1,7 @@
 import { m } from 'framer-motion';
 import type { ReactNode } from 'react';
 import { useMotion } from '@/components/motion/motion-context';
+import { useDrawing } from '@/lib/drawing';
 import { ease } from '@/lib/motion';
 
 export type BlueprintVariant = 'frame' | 'plan' | 'site' | 'section' | 'crane' | 'truss';
@@ -25,24 +26,28 @@ function Bubble({ x, y, label, r = 11 }: { x: number; y: number; label: string; 
 
 /** Garis ukur horizontal dengan tanda miring di ujung dan angka di tengah. */
 function Dim({ x1, x2, y, label }: { x1: number; x2: number; y: number; label: string }) {
+    const { dim } = useDrawing();
+
     return (
         <g>
             <path d={`M${x1} ${y}H${x2}`} stroke="currentColor" strokeOpacity={0.45} strokeWidth={1} />
             <path d={`M${x1 - 4} ${y + 4}L${x1 + 4} ${y - 4}M${x2 - 4} ${y + 4}L${x2 + 4} ${y - 4}`} stroke="currentColor" strokeOpacity={0.8} strokeWidth={1.2} />
             <text x={(x1 + x2) / 2} y={y - 5} textAnchor="middle" className="fill-current font-mono text-[9px]" fillOpacity={0.6}>
-                {label}
+                {dim(label)}
             </text>
         </g>
     );
 }
 
 function Level({ x, y, label, accent = false }: { x: number; y: number; label: string; accent?: boolean }) {
+    const { dim } = useDrawing();
+
     return (
         <g>
             <path d={`M${x} ${y}H${x + 58}`} stroke="currentColor" strokeOpacity={0.35} strokeWidth={1} />
             <path d={`M${x + 6} ${y}l-5 -8h10z`} fill={accent ? ACCENT : 'currentColor'} fillOpacity={accent ? 1 : 0.6} />
             <text x={x + 58} y={y - 4} textAnchor="end" className="fill-current font-mono text-[8.5px]" fillOpacity={0.6}>
-                {label}
+                {dim(label)}
             </text>
         </g>
     );
@@ -117,6 +122,7 @@ function Plan({ draw, fade }: { draw: Draw; fade: Draw }) {
 }
 
 function Site({ draw, fade }: { draw: Draw; fade: Draw }) {
+    const { pick, word } = useDrawing();
     return (
         <>
             <m.path d="M40 60L400 40L440 300L60 320Z" stroke="currentColor" strokeOpacity={0.6} strokeWidth={1.2} strokeDasharray="12 4 2 4" {...draw(0.1, 1.4)} />
@@ -139,7 +145,7 @@ function Site({ draw, fade }: { draw: Draw; fade: Draw }) {
                     <circle r={16} stroke="currentColor" strokeOpacity={0.5} />
                     <path d="M0 -14L6 8L0 3L-6 8Z" fill="currentColor" fillOpacity={0.8} />
                     <text y={-20} textAnchor="middle" className="fill-current font-mono text-[9px]" fillOpacity={0.7}>
-                        U
+                        {word('U', 'N')}
                     </text>
                 </g>
             </m.g>
@@ -150,7 +156,7 @@ function Site({ draw, fade }: { draw: Draw; fade: Draw }) {
                 <circle cx={330} cy={125} r={5} fill={ACCENT} />
                 <rect x={354} y={98} width={92} height={18} fill={ACCENT} />
                 <text x={400} y={110.5} textAnchor="middle" className="fill-[#0a0c10] font-mono text-[9px]">
-                    06°12′S 106°51′E
+                    {pick('06°12′S 106°51′E', '29°45′N 95°22′W')}
                 </text>
             </m.g>
         </>
@@ -158,6 +164,7 @@ function Site({ draw, fade }: { draw: Draw; fade: Draw }) {
 }
 
 function Section({ draw, fade }: { draw: Draw; fade: Draw }) {
+    const { pick } = useDrawing();
     return (
         <>
             <defs>
@@ -193,12 +200,12 @@ function Section({ draw, fade }: { draw: Draw; fade: Draw }) {
                 </text>
                 <path d="M120 162V60H170" stroke="currentColor" strokeOpacity={0.6} strokeWidth={1} />
                 <text x={176} y={63} className="fill-current font-mono text-[9.5px]" fillOpacity={0.7}>
-                    D13-150
+                    {pick('D13-150', '#4 @ 6″')}
                 </text>
                 <path d="M466 150V196" stroke="currentColor" strokeOpacity={0.5} />
                 <path d="M462 154L470 146M462 200L470 192" stroke="currentColor" strokeOpacity={0.8} />
                 <text x={474} y={176} className="fill-current font-mono text-[9px]" fillOpacity={0.6} transform="rotate(90 474 176)">
-                    200
+                    {pick('200', '8″')}
                 </text>
                 <Level x={30} y={150} label="±0.000" accent />
             </m.g>
@@ -259,6 +266,7 @@ function Crane({ draw, fade }: { draw: Draw; fade: Draw }) {
 }
 
 function Truss({ draw, fade }: { draw: Draw; fade: Draw }) {
+    const { pick, word } = useDrawing();
     const zig = (x0: number, x1: number, yTop: number, yBot: number, step: number) => {
         let d = `M${x0} ${yBot}`;
 
@@ -292,7 +300,7 @@ function Truss({ draw, fade }: { draw: Draw; fade: Draw }) {
                 <Bubble x={430} y={348} label="3" r={10} />
                 <Level x={400} y={120} label="+12.400" accent />
                 <text x={240} y={104} textAnchor="middle" className="fill-current font-mono text-[9px]" fillOpacity={0.6}>
-                    RANGKA BATANG · WF 300
+                    {word('RANGKA BATANG', 'ROOF TRUSS')} · {pick('WF 300', 'W12×26')}
                 </text>
             </m.g>
         </>

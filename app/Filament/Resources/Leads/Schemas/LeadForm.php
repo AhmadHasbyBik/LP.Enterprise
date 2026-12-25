@@ -7,6 +7,7 @@ use App\Enums\LeadStatus;
 use App\Filament\Resources\Leads\LeadFormat;
 use App\Models\Lead;
 use App\Models\Service;
+use App\Support\Edition;
 use Filament\Forms\Components\CheckboxList;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
@@ -26,33 +27,33 @@ class LeadForm
             ->columns(['default' => 1, 'lg' => 3])
             ->components([
                 Group::make([
-                    Section::make('Kontak')
+                    Section::make(__('Kontak'))
                         ->icon(Heroicon::OutlinedUser)
                         ->columns(['default' => 1, 'md' => 2])
                         ->schema([
-                            TextInput::make('name')->label('Nama')->required()->maxLength(255),
+                            TextInput::make('name')->label(__('Nama'))->required()->maxLength(255),
                             TextInput::make('email')->label('Email')->email()->required()->maxLength(255),
-                            TextInput::make('phone')->label('Telepon / WhatsApp')->tel()->maxLength(32),
-                            TextInput::make('position')->label('Jabatan')->maxLength(255),
+                            TextInput::make('phone')->label(Edition::pick('Telepon / WhatsApp', 'Phone'))->tel()->maxLength(32),
+                            TextInput::make('position')->label(__('Jabatan'))->maxLength(255),
                         ]),
-                    Section::make('Perusahaan & kebutuhan')
+                    Section::make(__('Perusahaan & kebutuhan'))
                         ->icon(Heroicon::OutlinedBuildingOffice2)
                         ->columns(['default' => 1, 'md' => 2])
                         ->schema([
-                            TextInput::make('company')->label('Perusahaan')->maxLength(255),
-                            Select::make('company_size')->label('Jumlah karyawan')->options(Lead::COMPANY_SIZES),
+                            TextInput::make('company')->label(__('Perusahaan'))->maxLength(255),
+                            Select::make('company_size')->label(__('Jumlah karyawan'))->options(Lead::options('company_sizes')),
                             Select::make('service_id')
-                                ->label('Layanan diminati')
-                                ->options(fn (): array => Service::query()->orderBy('sort')->get()->mapWithKeys(fn (Service $s) => [$s->id => $s->getTranslation('title', 'id', false)])->all())
+                                ->label(__('Layanan diminati'))
+                                ->options(fn (): array => Service::query()->orderBy('sort')->get()->mapWithKeys(fn (Service $s) => [$s->id => $s->getTranslation('title', Edition::locale(), false)])->all())
                                 ->searchable(),
-                            Select::make('budget')->label('Anggaran')->options(Lead::BUDGETS),
-                            Select::make('timeline')->label('Waktu mulai')->options(Lead::TIMELINES),
+                            Select::make('budget')->label(__('Anggaran'))->options(Lead::options('budgets')),
+                            Select::make('timeline')->label(__('Waktu mulai'))->options(Lead::options('timelines')),
                             CheckboxList::make('needs')
-                                ->label('Kebutuhan')
+                                ->label(__('Kebutuhan'))
                                 ->options(LeadFormat::needsOptions())
                                 ->columns(2)
                                 ->columnSpanFull(),
-                            Textarea::make('message')->label('Pesan')->rows(4)->columnSpanFull(),
+                            Textarea::make('message')->label(__('Pesan'))->rows(4)->columnSpanFull(),
                         ]),
                 ])->columnSpan(['lg' => 2]),
                 Group::make([
@@ -66,23 +67,23 @@ class LeadForm
                                 ->required()
                                 ->columns(2),
                             Select::make('assigned_to')
-                                ->label('Penanggung jawab')
+                                ->label(__('Penanggung jawab'))
                                 ->options(fn (): array => LeadFormat::assignableOptions())
                                 ->searchable()
-                                ->placeholder('Belum ditugaskan'),
+                                ->placeholder(__('Belum ditugaskan')),
                             TextInput::make('value_estimate')
-                                ->label('Estimasi nilai')
+                                ->label(__('Estimasi nilai'))
                                 ->numeric()
                                 ->minValue(0)
-                                ->prefix('Rp')
-                                ->helperText('Perkiraan nilai kontrak (rupiah).'),
+                                ->prefix(config('site.currency_symbol'))
+                                ->helperText(__('Perkiraan nilai kontrak (rupiah).')),
                         ]),
-                    Section::make('Sumber')
+                    Section::make(__('Sumber'))
                         ->icon(Heroicon::OutlinedMegaphone)
                         ->schema([
-                            Select::make('source')->label('Sumber')->options(LeadSource::class)->default(LeadSource::Website)->required(),
+                            Select::make('source')->label(__('Sumber'))->options(LeadSource::class)->default(LeadSource::Website)->required(),
                             Grid::make(2)->schema([
-                                Select::make('locale')->label('Bahasa')->options(['id' => 'Indonesia', 'en' => 'English'])->default('id'),
+                                Select::make('locale')->label(__('Bahasa'))->options(['id' => __('Indonesia'), 'en' => 'English'])->default(Edition::locale()),
                             ]),
                         ]),
                 ])->columnSpan(['lg' => 1]),

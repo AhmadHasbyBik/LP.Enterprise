@@ -7,6 +7,7 @@ import { Reveal, Stagger, staggerItem } from '@/components/motion/reveal';
 import { SplitReveal } from '@/components/motion/split-reveal';
 import { ArrowLink } from '@/components/ui/button';
 import { Picture } from '@/components/ui/picture';
+import { sheetCode } from '@/lib/drawing';
 import { useT } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
 import type { CaseCard as CaseCardType, SharedProps } from '@/types';
@@ -42,7 +43,7 @@ export function FeaturedCase({ item, sheet = 'SK—01', heading: Heading = 'h3' 
                 </div>
                 <div className="flex flex-col border-t border-ink-950/15 p-7 md:p-10 lg:col-span-5 lg:border-t-0 lg:border-l">
                     <p className="font-mono text-[0.66rem] tracking-[0.16em] text-signal-600 uppercase">
-                        {sheet}
+                        {sheetCode(sheet)}
                         {item.year ? ` · ${item.year}` : ''}
                     </p>
                     <Heading className="display mt-4 text-[clamp(1.875rem,1.2rem+1.7vw,3rem)] leading-[1.02] tracking-[-0.02em]">{item.title}</Heading>
@@ -103,7 +104,7 @@ export function ProjectPanel({ item, index, sizes = '(min-width:1024px) 44vw, (m
                 <span aria-hidden="true" className="absolute top-0 left-0 h-[3px] w-0 bg-signal-500 transition-[width] duration-700 ease-[var(--ease-brand-out)] group-hover:w-full" />
             </div>
             <div className="flex items-center gap-3 border-y border-ink-950/15 px-5 py-2.5 font-mono text-[0.62rem] tracking-[0.14em] text-stone-600 uppercase">
-                <span className="shrink-0 text-signal-600">SK—{String(index + 1).padStart(2, '0')}</span>
+                <span className="shrink-0 text-signal-600">{sheetCode(`SK—${String(index + 1).padStart(2, '0')}`)}</span>
                 <span aria-hidden="true" className="h-3 w-px bg-ink-950/20" />
                 <span className="truncate">{item.industry}</span>
                 {item.year && <span className="ml-auto">{item.year}</span>}

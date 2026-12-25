@@ -6,6 +6,7 @@ import { Counter } from '@/components/motion/counter';
 import { useMotion } from '@/components/motion/motion-context';
 import { SplitReveal } from '@/components/motion/split-reveal';
 import { ButtonLink } from '@/components/ui/button';
+import { useDrawing } from '@/lib/drawing';
 import { useT } from '@/lib/i18n';
 import { ease } from '@/lib/motion';
 import { cn } from '@/lib/utils';
@@ -51,6 +52,7 @@ const OFFICE_FLOORS = [312, 268, 224, 180];
 const TRUSS_X = Array.from({ length: 8 }, (_, i) => 900 + i * 30);
 
 function Drawing({ still, ready }: { still: boolean; ready: boolean }) {
+    const { dim } = useDrawing();
     const draw = (delay: number, duration = 0.9) => ({
         initial: still ? false : { pathLength: 0, opacity: 0 },
         animate: ready ? { pathLength: 1, opacity: 1 } : undefined,
@@ -189,7 +191,7 @@ function Drawing({ still, ready }: { still: boolean; ready: boolean }) {
                         <path d={`M${a.x - 4} 384L${a.x + 4} 376`} stroke="currentColor" strokeOpacity={0.8} strokeWidth={1.2} />
                         {i < AXES.length - 1 && (
                             <text x={(a.x + AXES[i + 1].x) / 2} y={375} textAnchor="middle" className="fill-current font-mono text-[9px]" fillOpacity={0.55}>
-                                {(((AXES[i + 1].x - a.x) * 100) / 1000).toFixed(3)}
+                                {dim((((AXES[i + 1].x - a.x) * 100) / 1000).toFixed(3))}
                             </text>
                         )}
                         <circle cx={a.x} cy={403} r={10} stroke="currentColor" strokeOpacity={0.55} strokeWidth={1} />
@@ -203,7 +205,7 @@ function Drawing({ still, ready }: { still: boolean; ready: boolean }) {
                         <path d={`M1124 ${l.y}H1196`} stroke="currentColor" strokeOpacity={0.4} strokeWidth={1} />
                         <path d={`M1130 ${l.y}l-5 -8h10z`} fill={l.y === GROUND ? 'currentColor' : '#ff7f3a'} fillOpacity={l.y === GROUND ? 0.6 : 1} />
                         <text x={1196} y={l.y - 5} textAnchor="end" className="fill-current font-mono text-[9px]" fillOpacity={0.6}>
-                            {l.label}
+                            {dim(l.label)}
                         </text>
                     </g>
                 ))}
@@ -264,6 +266,7 @@ function useCrosshair(enabled: boolean) {
 
 export function Hero({ content, stats }: { content: HeroContent; stats: Metric[] }) {
     const { nav, site } = usePage<SharedProps>().props;
+    const { pick } = useDrawing();
     const { reduced, lowEnd, introReady, finePointer } = useMotion();
     const t = useT();
     const still = reduced || lowEnd;
@@ -299,7 +302,7 @@ export function Hero({ content, stats }: { content: HeroContent; stats: Metric[]
                         {t('home.hero.scale')}
                     </span>
                     <span aria-hidden="true" className="hidden items-center border-l border-paper-100/15 px-4 text-paper-100/50 xl:flex">
-                        06°12′S 106°51′E
+                        {pick('06°12′S 106°51′E', '29°45′N 95°22′W')}
                     </span>
                     <span aria-hidden="true" className="ml-auto flex shrink-0 items-center border-l border-paper-100/15 px-3.5 whitespace-nowrap text-paper-100/50 sm:px-4 md:ml-0">
                         RB—01
@@ -446,7 +449,7 @@ export function Hero({ content, stats }: { content: HeroContent; stats: Metric[]
                             <span className="w-1/4" />
                             <span className="w-1/2 bg-paper-100/60" />
                         </span>
-                        0 · 5 · 10 · 20 m
+                        {pick('0 · 5 · 10 · 20 m', '0 · 15 · 30 · 60 ft')}
                     </span>
                     <span className="hazard hidden h-2 w-16 sm:block" />
                 </div>

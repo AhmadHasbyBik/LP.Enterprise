@@ -6,7 +6,7 @@ import { PostCard } from '@/components/sections/cards';
 import { PageHero } from '@/components/sections/page-hero';
 import { ArrowBox, CornerTicks, SheetLabel, code, pad } from '@/components/sections/sheet';
 import { Picture } from '@/components/ui/picture';
-import { useT } from '@/lib/i18n';
+import { useLocale, useT } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
 import type { Category, PageData, PostCard as Post } from '@/types';
 
@@ -62,6 +62,7 @@ function FeaturedNote({ item }: { item: Post }) {
 
 export default function InsightsIndex({ page, posts, categories, filters, rssUrl }: Props) {
     const t = useT();
+    const locale = useLocale();
     const [q, setQ] = useState(filters.q);
     const timer = useRef<number>(0);
     const base = window.location.pathname;
@@ -139,7 +140,7 @@ export default function InsightsIndex({ page, posts, categories, filters, rssUrl
                                 <Search className="pointer-events-none absolute left-3.5 h-4 w-4 opacity-50" aria-hidden="true" />
                                 <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t('insights.search_placeholder')} className="h-full w-full bg-transparent pr-10 pl-10 text-sm outline-none" />
                                 {q && (
-                                    <button type="button" onClick={() => setQ('')} className="absolute right-2.5 grid h-6 w-6 place-items-center hover:bg-ink-950/5" aria-label="Hapus pencarian">
+                                    <button type="button" onClick={() => setQ('')} className="absolute right-2.5 grid h-6 w-6 place-items-center hover:bg-ink-950/5" aria-label={locale === 'id' ? 'Hapus pencarian' : 'Clear search'}>
                                         <X className="h-3.5 w-3.5" aria-hidden="true" />
                                     </button>
                                 )}
@@ -178,7 +179,7 @@ export default function InsightsIndex({ page, posts, categories, filters, rssUrl
                     )}
 
                     {posts.lastPage > 1 && (
-                        <nav className="mt-20 grid grid-cols-3 items-stretch border border-ink-950/15 font-mono text-[0.7rem] tracking-[0.12em] uppercase" aria-label="Paginasi">
+                        <nav className="mt-20 grid grid-cols-3 items-stretch border border-ink-950/15 font-mono text-[0.7rem] tracking-[0.12em] uppercase" aria-label={locale === 'id' ? 'Paginasi' : 'Pagination'}>
                             {posts.prev ? (
                                 <Link href={posts.prev} className="flex items-center gap-2 px-4 py-4 transition-colors hover:bg-ink-950 hover:text-paper-50">
                                     ← {t('common.prev')}

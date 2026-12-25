@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Users;
 
+use App\Filament\Concerns\TranslatesLabels;
 use App\Filament\Resources\Users\Pages\CreateUser;
 use App\Filament\Resources\Users\Pages\EditUser;
 use App\Filament\Resources\Users\Pages\ListUsers;
@@ -36,6 +37,8 @@ use UnitEnum;
 
 class UserResource extends Resource
 {
+    use TranslatesLabels;
+
     protected static ?string $model = User::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedUsers;
@@ -64,7 +67,7 @@ class UserResource extends Resource
 
     public static function roleLabel(string $name): string
     {
-        return self::ROLE_LABELS[$name] ?? str($name)->headline()->toString();
+        return isset(self::ROLE_LABELS[$name]) ? __(self::ROLE_LABELS[$name]) : str($name)->headline()->toString();
     }
 
     public static function roleColor(string $name): string
@@ -97,23 +100,23 @@ class UserResource extends Resource
             ->columns(['default' => 1, 'lg' => 3])
             ->components([
                 Group::make([
-                    Section::make('Profil')
+                    Section::make(__('Profil'))
                         ->icon(Heroicon::OutlinedIdentification)
                         ->columns(['default' => 1, 'md' => 2])
                         ->schema([
-                            TextInput::make('name')->label('Nama lengkap')->required()->maxLength(120),
+                            TextInput::make('name')->label(__('Nama lengkap'))->required()->maxLength(120),
                             TextInput::make('email')->label('Email')->email()->required()->maxLength(190)->unique(ignoreRecord: true),
-                            TextInput::make('phone')->label('Telepon / WhatsApp')->tel()->maxLength(32),
+                            TextInput::make('phone')->label(__('Telepon / WhatsApp'))->tel()->maxLength(32),
                         ]),
-                    Section::make('Kata sandi')
+                    Section::make(__('Kata sandi'))
                         ->icon(Heroicon::OutlinedKey)
                         ->description(fn (string $operation): string => $operation === 'create'
-                            ? 'Minimal 8 karakter. Minta pengguna menggantinya setelah login pertama.'
-                            : 'Kosongkan bila tidak ingin mengganti kata sandi.')
+                            ? __('Minimal 8 karakter. Minta pengguna menggantinya setelah login pertama.')
+                            : __('Kosongkan bila tidak ingin mengganti kata sandi.'))
                         ->columns(['default' => 1, 'md' => 2])
                         ->schema([
                             TextInput::make('password')
-                                ->label('Kata sandi')
+                                ->label(__('Kata sandi'))
                                 ->password()
                                 ->revealable()
                                 ->minLength(8)
@@ -122,7 +125,7 @@ class UserResource extends Resource
                                 ->dehydrated(fn (?string $state): bool => filled($state))
                                 ->live(onBlur: true),
                             TextInput::make('password_confirmation')
-                                ->label('Ulangi kata sandi')
+                                ->label(__('Ulangi kata sandi'))
                                 ->password()
                                 ->revealable()
                                 ->same('password')
@@ -131,11 +134,11 @@ class UserResource extends Resource
                         ]),
                 ])->columnSpan(['lg' => 2]),
                 Group::make([
-                    Section::make('Akses')
+                    Section::make(__('Akses'))
                         ->icon(Heroicon::OutlinedShieldCheck)
                         ->schema([
                             FileUpload::make('avatar_path')
-                                ->label('Foto profil')
+                                ->label(__('Foto profil'))
                                 ->avatar()
                                 ->image()
                                 ->imageEditor()
@@ -144,16 +147,16 @@ class UserResource extends Resource
                                 ->visibility('public')
                                 ->maxSize(2048),
                             Select::make('roles')
-                                ->label('Peran')
+                                ->label(__('Peran'))
                                 ->relationship('roles', 'name')
                                 ->getOptionLabelFromRecordUsing(fn (Role $record): string => self::roleLabel($record->name))
                                 ->multiple()
                                 ->preload()
                                 ->required()
-                                ->helperText('Super admin: semua akses. Editor: konten. Sales: hanya lead & CRM.'),
+                                ->helperText(__('Super admin: semua akses. Editor: konten. Sales: hanya lead & CRM.')),
                             Toggle::make('is_active')
-                                ->label('Akun aktif')
-                                ->helperText('Akun nonaktif tidak bisa masuk ke panel.')
+                                ->label(__('Akun aktif'))
+                                ->helperText(__('Akun nonaktif tidak bisa masuk ke panel.'))
                                 ->default(true)
                                 ->disabled(fn (?Model $record): bool => self::isSelf($record)),
                         ]),
@@ -173,18 +176,18 @@ class UserResource extends Resource
                     ->circular()
                     ->imageSize(36),
                 TextColumn::make('name')
-                    ->label('Nama')
+                    ->label(__('Nama'))
                     ->description(fn (User $record): string => $record->email)
                     ->weight('medium')
                     ->searchable(['name', 'email'])
                     ->sortable(),
                 TextColumn::make('roles.name')
-                    ->label('Peran')
+                    ->label(__('Peran'))
                     ->badge()
                     ->formatStateUsing(fn (string $state): string => self::roleLabel($state))
                     ->color(fn (string $state): string => self::roleColor($state)),
                 ToggleColumn::make('is_active')
-                    ->label('Aktif')
+                    ->label(__('Aktif'))
                     ->disabled(fn (User $record): bool => self::isSelf($record)),
                 IconColumn::make('mfa')
                     ->label('MFA')
@@ -193,27 +196,27 @@ class UserResource extends Resource
                     ->trueIcon(Heroicon::OutlinedShieldCheck)
                     ->falseIcon(Heroicon::OutlinedShieldExclamation)
                     ->falseColor('gray')
-                    ->tooltip(fn (User $record): string => filled($record->app_authentication_secret) ? 'Autentikasi dua langkah aktif' : 'Belum mengaktifkan autentikasi dua langkah')
+                    ->tooltip(fn (User $record): string => filled($record->app_authentication_secret) ? __('Autentikasi dua langkah aktif') : __('Belum mengaktifkan autentikasi dua langkah'))
                     ->alignCenter(),
                 TextColumn::make('last_login_at')
-                    ->label('Login terakhir')
+                    ->label(__('Login terakhir'))
                     ->since()
-                    ->placeholder('Belum pernah')
+                    ->placeholder(__('Belum pernah'))
                     ->sortable(),
-                TextColumn::make('created_at')->label('Dibuat')->date('d M Y')->sortable()->toggleable(isToggledHiddenByDefault: true),
+                TextColumn::make('created_at')->label(__('Dibuat'))->date(__('d M Y'))->sortable()->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([
                 SelectFilter::make('roles')
-                    ->label('Peran')
+                    ->label(__('Peran'))
                     ->relationship('roles', 'name')
                     ->getOptionLabelFromRecordUsing(fn (Role $record): string => self::roleLabel($record->name)),
-                TernaryFilter::make('is_active')->label('Status akun')->trueLabel('Aktif')->falseLabel('Nonaktif'),
+                TernaryFilter::make('is_active')->label(__('Status akun'))->trueLabel(__('Aktif'))->falseLabel(__('Nonaktif')),
             ])
             ->recordActions([
                 self::resetMfaAction(),
-                EditAction::make()->label('Ubah'),
+                EditAction::make()->label(__('Ubah')),
                 DeleteAction::make()
-                    ->label('Hapus')
+                    ->label(__('Hapus'))
                     ->hidden(fn (User $record): bool => self::isSelf($record)),
             ])
             ->toolbarActions([
@@ -221,19 +224,19 @@ class UserResource extends Resource
                     DeleteBulkAction::make(),
                 ]),
             ])
-            ->emptyStateHeading('Belum ada pengguna');
+            ->emptyStateHeading(__('Belum ada pengguna'));
     }
 
     public static function resetMfaAction(): Action
     {
         return Action::make('resetMfa')
-            ->label('Reset MFA')
+            ->label(__('Reset MFA'))
             ->icon(Heroicon::OutlinedArrowPath)
             ->color('warning')
             ->requiresConfirmation()
-            ->modalHeading('Reset autentikasi dua langkah?')
-            ->modalDescription('Pengguna dapat login hanya dengan kata sandi dan perlu mengaktifkan ulang MFA dari halaman profil.')
-            ->modalSubmitActionLabel('Ya, reset')
+            ->modalHeading(__('Reset autentikasi dua langkah?'))
+            ->modalDescription(__('Pengguna dapat login hanya dengan kata sandi dan perlu mengaktifkan ulang MFA dari halaman profil.'))
+            ->modalSubmitActionLabel(__('Ya, reset'))
             ->visible(fn (User $record): bool => filled($record->app_authentication_secret)
                 && ! self::isSelf($record)
                 && (auth()->user()?->isSuperAdmin() ?? false))
@@ -243,7 +246,7 @@ class UserResource extends Resource
                     'app_authentication_recovery_codes' => null,
                 ])->save();
 
-                Notification::make()->title('MFA direset')->body($record->name.' perlu mengaktifkan ulang MFA.')->success()->send();
+                Notification::make()->title(__('MFA direset'))->body(__(':nama perlu mengaktifkan ulang MFA.', ['nama' => $record->name]))->success()->send();
             });
     }
 

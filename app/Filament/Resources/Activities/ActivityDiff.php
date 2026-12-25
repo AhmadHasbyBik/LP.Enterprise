@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Activities;
 
+use App\Support\Edition;
 use Illuminate\Support\Str;
 use Spatie\Activitylog\Models\Activity;
 
@@ -28,7 +29,9 @@ final class ActivityDiff
 
     public static function label(string $attribute): string
     {
-        return self::ATTRIBUTE_LABELS[$attribute] ?? Str::of($attribute)->replace('_', ' ')->ucfirst()->toString();
+        return isset(self::ATTRIBUTE_LABELS[$attribute])
+            ? __(self::ATTRIBUTE_LABELS[$attribute])
+            : Str::of($attribute)->replace('_', ' ')->ucfirst()->toString();
     }
 
     /**
@@ -49,11 +52,12 @@ final class ActivityDiff
 
             if (self::isTranslation($before) || self::isTranslation($after)) {
                 $locales = array_unique([...array_keys(is_array($before) ? $before : []), ...array_keys(is_array($after) ? $after : [])]);
-                usort($locales, fn ($a, $b) => array_search($a, ['id', 'en'], true) <=> array_search($b, ['id', 'en'], true));
+                $order = config('site.locales');
+                usort($locales, fn ($a, $b) => array_search($a, $order, true) <=> array_search($b, $order, true));
 
                 foreach ($locales as $locale) {
-                    $o = is_array($before) ? ($before[$locale] ?? null) : ($locale === 'id' ? $before : null);
-                    $n = is_array($after) ? ($after[$locale] ?? null) : ($locale === 'id' ? $after : null);
+                    $o = is_array($before) ? ($before[$locale] ?? null) : ($locale === Edition::locale() ? $before : null);
+                    $n = is_array($after) ? ($after[$locale] ?? null) : ($locale === Edition::locale() ? $after : null);
                     $rows[] = self::row($attribute, (string) $locale, $o, $n, $hasOld);
                 }
 
@@ -105,7 +109,7 @@ final class ActivityDiff
     {
         return match (true) {
             $value === null, $value === '' => '—',
-            is_bool($value) => $value ? 'Ya' : 'Tidak',
+            is_bool($value) => $value ? __('Ya') : __('Tidak'),
             is_array($value) => json_encode($value, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES),
             is_string($value) && $value !== strip_tags($value) => Str::limit(trim(html_entity_decode(strip_tags(str_replace(['</p>', '<br>', '</li>'], "\n", $value)))), 800),
             default => Str::limit((string) $value, 800),

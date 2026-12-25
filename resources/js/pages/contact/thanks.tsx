@@ -13,7 +13,7 @@ import type { PageData, SharedProps } from '@/types';
 
 /** Halaman terima kasih bergaya tanda terima dokumen — event konversi lead_submit hanya dikirim bila datang dari formulir. */
 export default function Thanks({ page }: { page: PageData<{ thank_you_title: string; thank_you_text: string; thank_you_next: string[] }> }) {
-    const { flash, nav, site } = usePage<SharedProps>().props;
+    const { edition, flash, nav, site } = usePage<SharedProps>().props;
     const t = useT();
     const locale = useLocale();
     const { reduced } = useMotion();
@@ -27,8 +27,8 @@ export default function Thanks({ page }: { page: PageData<{ thank_you_title: str
     }, [flash.leadSubmitted]);
 
     useEffect(() => {
-        setToday(new Date().toLocaleDateString(locale === 'id' ? 'id-ID' : 'en-GB', { day: '2-digit', month: 'short', year: 'numeric' }));
-    }, [locale]);
+        setToday(new Date().toLocaleDateString(locale === 'id' ? 'id-ID' : edition === 'intl' ? 'en-US' : 'en-GB', { day: '2-digit', month: 'short', year: 'numeric' }));
+    }, [locale, edition]);
 
     return (
         <section data-tone="steel" className="grain relative flex min-h-[100svh] items-center overflow-hidden bg-steel-800 pt-[var(--header-h)] text-paper-100">

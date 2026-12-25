@@ -14,25 +14,28 @@ class ListMedia extends ListRecords
 {
     protected static string $resource = MediaResource::class;
 
-    protected ?string $subheading = 'Semua gambar situs di satu tempat. Lengkapi teks alt agar ramah aksesibilitas & SEO.';
+    public function getSubheading(): ?string
+    {
+        return __('Semua gambar situs di satu tempat. Lengkapi teks alt agar ramah aksesibilitas & SEO.');
+    }
 
     protected function getHeaderActions(): array
     {
         return [
             CreateAction::make('upload')
-                ->label('Unggah aset')
+                ->label(__('Unggah aset'))
                 ->icon(Heroicon::OutlinedArrowUpTray)
                 ->model(MediaAsset::class)
-                ->modalHeading('Unggah aset baru')
-                ->modalDescription('Aset umum dapat dipakai ulang di mana saja (mis. tautan di artikel).')
-                ->modalSubmitActionLabel('Unggah')
+                ->modalHeading(__('Unggah aset baru'))
+                ->modalDescription(__('Aset umum dapat dipakai ulang di mana saja (mis. tautan di artikel).'))
+                ->modalSubmitActionLabel(__('Unggah'))
                 ->createAnother(false)
                 ->visible(fn (): bool => MediaResource::canCreate())
                 ->schema([
-                    TextInput::make('title')->label('Judul aset')->required()->maxLength(255),
-                    MediaField::image('file', 'Berkas gambar', required: true),
+                    TextInput::make('title')->label(__('Judul aset'))->required()->maxLength(255),
+                    MediaField::image('file', __('Berkas gambar'), required: true),
                 ])
-                ->successNotificationTitle('Aset diunggah'),
+                ->successNotificationTitle(__('Aset diunggah')),
         ];
     }
 }

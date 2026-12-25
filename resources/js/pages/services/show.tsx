@@ -14,6 +14,7 @@ import { DynamicIcon } from '@/components/ui/icon';
 import { Picture } from '@/components/ui/picture';
 import { PreviewBanner } from '@/components/ui/preview-banner';
 import { RichText } from '@/components/ui/rich-text';
+import { sheetCode } from '@/lib/drawing';
 import { useT } from '@/lib/i18n';
 import { ease } from '@/lib/motion';
 import { scrollToTarget } from '@/lib/smooth-scroll';
@@ -216,7 +217,7 @@ export default function ServiceShow({ service, cases, others, preview }: { servi
                                     <ul className="grid sm:grid-cols-2 sm:gap-x-8">
                                         {service.deliverables.map((d, i) => (
                                             <li key={d} className="flex items-start gap-4 border-b border-ink-950/12 py-3.5">
-                                                <span className="num shrink-0 pt-0.5 text-[0.68rem] text-signal-600">DOK-{pad(i + 1)}</span>
+                                                <span className="num shrink-0 pt-0.5 text-[0.68rem] text-signal-600">{sheetCode(`DOK-${pad(i + 1)}`)}</span>
                                                 <span className="flex-1">{d}</span>
                                                 <span aria-hidden="true" className="mt-1 grid h-4 w-4 shrink-0 place-items-center border border-ink-950/30 text-[0.6rem] leading-none">
                                                     ✓

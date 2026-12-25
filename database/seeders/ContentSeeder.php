@@ -15,6 +15,7 @@ use App\Models\Service;
 use App\Models\TeamMember;
 use App\Models\Testimonial;
 use App\Support\ContentCache;
+use App\Support\Edition;
 use App\Support\Settings;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Seeder;
@@ -23,11 +24,19 @@ use Spatie\MediaLibrary\HasMedia;
 /**
  * Konten contoh berkualitas tinggi (fiktif). GANTI: seluruh isi di database/seeders/content/*.php
  * dan gambar di database/seeders/assets/ sebelum situs dipublikasikan.
+ *
+ * Edisi internasional (SITE_EDITION=intl) membaca database/seeders/content/intl/<berkas>.php bila ada.
  */
 class ContentSeeder extends Seeder
 {
     protected function content(string $file): array
     {
+        $intl = database_path("seeders/content/intl/{$file}.php");
+
+        if (Edition::isIntl() && is_file($intl)) {
+            return require $intl;
+        }
+
         return require database_path("seeders/content/{$file}.php");
     }
 
@@ -275,7 +284,7 @@ class ContentSeeder extends Seeder
                 'title' => $j['title'],
                 'slug' => $j['slug'],
                 'department' => $j['department'],
-                'location' => $j['location'] ?? 'Jakarta',
+                'location' => $j['location'] ?? Settings::get('branches.0.city', 'Jakarta'),
                 'employment_type' => $j['employment_type'] ?? 'full_time',
                 'work_mode' => $j['work_mode'] ?? 'hybrid',
                 'salary_range' => $j['salary_range'] ?? null,
@@ -296,6 +305,12 @@ class ContentSeeder extends Seeder
     protected function attach(Model&HasMedia $model, string $collection, string $file, array|string $alt, bool $single = true): void
     {
         $path = database_path("seeders/assets/{$file}");
+        $english = database_path("seeders/assets/en/{$file}");
+
+        // Edisi internasional memakai versi berbahasa Inggris bila tersedia (gambar yang memuat teks).
+        if (Edition::isIntl() && is_file($english)) {
+            $path = $english;
+        }
 
         // Lewati saat pengujian otomatis (konversi gambar memperlambat test).
         if (app()->runningUnitTests() || ! is_file($path) || ($single && $model->getFirstMedia($collection))) {

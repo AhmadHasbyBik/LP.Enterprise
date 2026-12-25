@@ -32,8 +32,8 @@ class ContactController extends SiteController
         return $this->render('contact/index', [
             ...$this->pageProps($page),
             'services' => Service::query()->published()->orderBy('sort')->get()->map(fn ($s) => ['id' => $s->id, 'title' => $s->title])->all(),
-            'needs' => collect(Lead::NEEDS)->map(fn ($l, $k) => ['value' => $k, 'label' => $l[$locale]])->values()->all(),
-            'sizes' => collect(Lead::COMPANY_SIZES)->map(fn ($l, $k) => ['value' => $k, 'label' => $l])->values()->all(),
+            'needs' => collect(Lead::options('needs', $locale))->map(fn ($l, $k) => ['value' => $k, 'label' => $l])->values()->all(),
+            'sizes' => collect(Lead::options('company_sizes', $locale))->map(fn ($l, $k) => ['value' => $k, 'label' => $l])->values()->all(),
             'budgets' => collect(__('site.contact.budgets'))->map(fn ($l, $k) => ['value' => $k, 'label' => $l])->values()->all(),
             'timelines' => collect(__('site.contact.timelines'))->map(fn ($l, $k) => ['value' => $k, 'label' => $l])->values()->all(),
             'faqs' => Faq::query()->visible()->whereNull('service_id')->orderBy('sort')->limit(4)->get()->map(fn ($f) => Present::faq($f))->all(),

@@ -2,13 +2,16 @@
 
 namespace App\Filament\Resources\Services;
 
+use App\Filament\Concerns\TranslatesLabels;
 use App\Filament\Resources\Services\Pages\CreateService;
 use App\Filament\Resources\Services\Pages\EditService;
 use App\Filament\Resources\Services\Pages\ListServices;
 use App\Filament\Resources\Services\RelationManagers\FaqsRelationManager;
 use App\Filament\Resources\Services\Schemas\ServiceForm;
 use App\Filament\Resources\Services\Tables\ServicesTable;
+use App\Filament\Support\Translatable;
 use App\Models\Service;
+use App\Support\Edition;
 use BackedEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
@@ -20,6 +23,8 @@ use UnitEnum;
 
 class ServiceResource extends Resource
 {
+    use TranslatesLabels;
+
     protected static ?string $model = Service::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedBriefcase;
@@ -73,14 +78,14 @@ class ServiceResource extends Resource
 
     public static function getGlobalSearchResultTitle(Model $record): string|Htmlable
     {
-        return $record->getTranslation('title', 'id', false);
+        return $record->getTranslation('title', Edition::locale(), false);
     }
 
     public static function getGlobalSearchResultDetails(Model $record): array
     {
         return [
-            'Status' => $record->isScheduled() ? 'Terjadwal' : $record->status?->getLabel(),
-            'English' => $record->getTranslation('title', 'en', false) ?: '—',
+            'Status' => $record->isScheduled() ? __('Terjadwal') : $record->status?->getLabel(),
+            Translatable::locales()[Translatable::secondary()] => $record->getTranslation('title', Translatable::secondary(), false) ?: '—',
         ];
     }
 }

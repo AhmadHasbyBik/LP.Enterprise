@@ -8,7 +8,7 @@ use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
- * Menetapkan bahasa dari grup rute ("id" tanpa prefix, "en" dengan prefix /en).
+ * Menetapkan bahasa dari grup rute (bahasa default tanpa prefix, bahasa lain dengan prefix, lihat config/site.php).
  */
 class SetLocale
 {

@@ -15,9 +15,12 @@ use App\Models\TeamMember;
 use App\Models\Testimonial;
 use App\Observers\ContentObserver;
 use App\Support\ContentCache;
+use App\Support\Edition;
 use Carbon\CarbonImmutable;
+use Filament\Support\Facades\FilamentTimezone;
 use Filament\Tables\Table;
 use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Contracts\Translation\Loader;
 use Illuminate\Http\Middleware\TrustProxies;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Date;
@@ -34,7 +37,10 @@ class AppServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
-        //
+        // Edisi internasional: lang/intl berisi terjemahan panel admin (en.json) dan teks situs yang disesuaikan.
+        if (Edition::isIntl()) {
+            $this->callAfterResolving('translation.loader', fn (Loader $loader) => $loader->addPath(lang_path('intl')));
+        }
     }
 
     public function boot(): void
@@ -44,6 +50,7 @@ class AppServiceProvider extends ServiceProvider
         $this->configureContentCache();
         $this->configureMedia();
         $this->configureTrustedProxies();
+        $this->configureEdition();
     }
 
     protected function configureDefaults(): void
@@ -60,6 +67,14 @@ class AppServiceProvider extends ServiceProvider
         Password::defaults(fn (): ?Password => app()->isProduction()
             ? Password::min(12)->mixedCase()->letters()->numbers()->symbols()->uncompromised()
             : null);
+    }
+
+    /** Edisi internasional menampilkan jam di panel admin sesuai zona waktu bisnis (SITE_TIMEZONE). */
+    protected function configureEdition(): void
+    {
+        if (Edition::isIntl()) {
+            FilamentTimezone::set(Edition::timezone());
+        }
     }
 
     protected function configureRateLimits(): void

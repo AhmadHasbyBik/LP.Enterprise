@@ -3,6 +3,7 @@
 namespace App\Support;
 
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Str;
 
 /**
  * Helper URL multibahasa. Rute publik bernama "{locale}.{nama}" (lihat config/site.php).
@@ -29,6 +30,20 @@ class Localized
     public static function has(string $name, ?string $locale = null): bool
     {
         return Route::has(($locale ?? app()->getLocale()).".{$name}");
+    }
+
+    /** Awal path sebuah rute (sebelum {slug}) beserta prefix bahasanya, mis. "/layanan/" atau "/en/services/". */
+    public static function prefix(string $name, string $locale): string
+    {
+        $path = Str::before(config('site.routes')[$name][$locale], '{');
+
+        return '/'.($locale === self::default() ? '' : $locale.'/').$path;
+    }
+
+    /** Nama parameter filter kategori di halaman Wawasan. Edisi Indonesia selalu memakai "kategori" pada tautannya. */
+    public static function categoryParam(): string
+    {
+        return Edition::isIntl() && app()->getLocale() !== 'id' ? 'category' : 'kategori';
     }
 
     /**

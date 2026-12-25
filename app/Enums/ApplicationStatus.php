@@ -18,12 +18,12 @@ enum ApplicationStatus: string implements HasColor, HasIcon, HasLabel
     public function getLabel(): string
     {
         return match ($this) {
-            self::New => 'Baru',
-            self::Reviewing => 'Ditinjau',
-            self::Interview => 'Wawancara',
-            self::Offered => 'Penawaran',
-            self::Hired => 'Diterima',
-            self::Rejected => 'Tidak lanjut',
+            self::New => __('Baru'),
+            self::Reviewing => __('Ditinjau'),
+            self::Interview => __('Wawancara'),
+            self::Offered => __('Penawaran'),
+            self::Hired => __('Diterima'),
+            self::Rejected => __('Tidak lanjut'),
         };
     }
 

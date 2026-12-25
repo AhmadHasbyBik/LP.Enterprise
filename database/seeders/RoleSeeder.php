@@ -30,7 +30,7 @@ class RoleSeeder extends Seeder
             try {
                 Artisan::call('shield:generate', ['--all' => true, '--panel' => 'admin', '--option' => 'permissions', '--no-interaction' => true]);
             } catch (\Throwable $e) {
-                $this->command?->warn('shield:generate dilewati: '.$e->getMessage());
+                $this->command?->warn(__('shield:generate dilewati: :alasan', ['alasan' => $e->getMessage()]));
             }
         }
 

@@ -3,12 +3,14 @@
 namespace App\Filament\Resources\Clients;
 
 use App\Enums\ClientType;
+use App\Filament\Concerns\TranslatesLabels;
 use App\Filament\Resources\Clients\Pages\CreateClient;
 use App\Filament\Resources\Clients\Pages\EditClient;
 use App\Filament\Resources\Clients\Pages\ListClients;
 use App\Filament\Support\MediaField;
 use App\Filament\Support\Translatable;
 use App\Models\Client;
+use App\Support\Edition;
 use BackedEnum;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
@@ -32,6 +34,8 @@ use UnitEnum;
 
 class ClientResource extends Resource
 {
+    use TranslatesLabels;
+
     protected static ?string $model = Client::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedBuildingOffice2;
@@ -58,28 +62,28 @@ class ClientResource extends Resource
             ->columns(['default' => 1, 'lg' => 3])
             ->components([
                 Group::make([
-                    Section::make('Detail')
+                    Section::make(__('Detail'))
                         ->icon(Heroicon::OutlinedBuildingOffice2)
                         ->schema([
                             Grid::make(['default' => 1, 'md' => 2])->schema([
-                                TextInput::make('name')->label('Nama')->required()->maxLength(160),
-                                Select::make('type')->label('Jenis')->options(ClientType::class)->default(ClientType::Client)->required()->native(false),
-                                TextInput::make('url')->label('Situs web')->url()->maxLength(255),
-                                TextInput::make('year')->label('Tahun')->numeric()->minValue(1990)->maxValue(2100),
+                                TextInput::make('name')->label(__('Nama'))->required()->maxLength(160),
+                                Select::make('type')->label(__('Jenis'))->options(ClientType::class)->default(ClientType::Client)->required()->native(false),
+                                TextInput::make('url')->label(__('Situs web'))->url()->maxLength(255),
+                                TextInput::make('year')->label(__('Tahun'))->numeric()->minValue(1990)->maxValue(2100),
                             ]),
                             Translatable::tabs(fn (string $locale) => [
-                                TextInput::make("industry.{$locale}")->label('Industri')->maxLength(120),
-                                Textarea::make("description.{$locale}")->label('Keterangan')->rows(3)->maxLength(600),
+                                TextInput::make("industry.{$locale}")->label(__('Industri'))->maxLength(120),
+                                Textarea::make("description.{$locale}")->label(__('Keterangan'))->rows(3)->maxLength(600),
                             ], 'client'),
                         ]),
                 ])->columnSpan(['lg' => 2]),
                 Group::make([
-                    Section::make('Tampilan')
+                    Section::make(__('Tampilan'))
                         ->icon(Heroicon::OutlinedEye)
-                        ->schema([Toggle::make('is_visible')->label('Tampilkan di situs')->default(true)]),
+                        ->schema([Toggle::make('is_visible')->label(__('Tampilkan di situs'))->default(true)]),
                     Section::make('Logo')
                         ->icon(Heroicon::OutlinedPhoto)
-                        ->schema([MediaField::image('logo', 'Logo', helperText: 'Gunakan PNG/WebP berlatar transparan, maks. 6 MB.')]),
+                        ->schema([MediaField::image('logo', 'Logo', helperText: __('Gunakan PNG/WebP berlatar transparan, maks. 6 MB.'))]),
                 ])->columnSpan(['lg' => 1]),
             ]);
     }
@@ -92,19 +96,19 @@ class ClientResource extends Resource
             ->columns([
                 SpatieMediaLibraryImageColumn::make('logo')->label('')->collection('logo')->conversion('thumb')->imageWidth(72)->imageHeight(40)
                     ->extraImgAttributes(['class' => 'rk-logo-thumb']),
-                TextColumn::make('name')->label('Nama')->searchable()->sortable()->weight('medium')
-                    ->description(fn (Client $record): ?string => $record->getTranslation('industry', 'id', false) ?: null),
-                TextColumn::make('type')->label('Jenis')->badge(),
-                TextColumn::make('year')->label('Tahun')->sortable()->toggleable(),
-                ToggleColumn::make('is_visible')->label('Tampil'),
+                TextColumn::make('name')->label(__('Nama'))->searchable()->sortable()->weight('medium')
+                    ->description(fn (Client $record): ?string => $record->getTranslation('industry', Edition::locale(), false) ?: null),
+                TextColumn::make('type')->label(__('Jenis'))->badge(),
+                TextColumn::make('year')->label(__('Tahun'))->sortable()->toggleable(),
+                ToggleColumn::make('is_visible')->label(__('Tampil')),
             ])
             ->filters([
-                TernaryFilter::make('is_visible')->label('Tampil di situs'),
+                TernaryFilter::make('is_visible')->label(__('Tampil di situs')),
             ])
             ->recordActions([EditAction::make()])
             ->toolbarActions([BulkActionGroup::make([DeleteBulkAction::make()])])
-            ->emptyStateHeading('Belum ada entri')
-            ->emptyStateDescription('Tambahkan klien, mitra, sertifikasi, atau penghargaan.');
+            ->emptyStateHeading(__('Belum ada entri'))
+            ->emptyStateDescription(__('Tambahkan klien, mitra, sertifikasi, atau penghargaan.'));
     }
 
     public static function getPages(): array

@@ -27,12 +27,18 @@ final class Translatable
     /** @return array<string, string> */
     public static function locales(): array
     {
-        return config('site.locale_names', ['id' => 'Bahasa Indonesia', 'en' => 'English']);
+        return array_map(fn (string $name): string => __($name), config('site.locale_names', ['id' => 'Bahasa Indonesia', 'en' => 'English']));
     }
 
     public static function default(): string
     {
         return config('site.default_locale', 'id');
+    }
+
+    /** Bahasa kedua situs (terjemahan opsional). */
+    public static function secondary(): string
+    {
+        return collect(self::locales())->keys()->first(fn (string $locale): bool => ! self::isDefault($locale));
     }
 
     public static function isDefault(string $locale): bool
@@ -53,12 +59,12 @@ final class Translatable
             $tabs[] = Tab::make($name)
                 ->key(($id ?? 'translations').'-'.$locale)
                 ->icon(Heroicon::OutlinedLanguage)
-                ->badge($required ? 'Wajib' : 'Opsional')
+                ->badge($required ? __('Wajib') : __('Opsional'))
                 ->badgeColor($required ? 'primary' : 'gray')
                 ->schema($fields($locale, $required));
         }
 
-        return Tabs::make('Bahasa')
+        return Tabs::make(__('Bahasa'))
             ->key($id ?? 'translations')
             ->extraAttributes(['class' => 'rk-locale-tabs'])
             ->tabs($tabs);

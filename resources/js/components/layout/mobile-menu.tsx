@@ -87,7 +87,7 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
                     <m.div className="container-site mt-10 space-y-6 text-sm" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6 }}>
                         <div className="grid grid-cols-2 gap-6 border-t border-paper-100/15 pt-6">
                             {site.phone && (
-                                <a href={`tel:${site.phone.replace(/\s/g, '')}`} className="block" data-cta-location="mobile_menu">
+                                <a href={`tel:${site.phone.replace(/[^\d+]/g, '')}`} className="block" data-cta-location="mobile_menu">
                                     <span className="eyebrow block">{t('contact.call')}</span>
                                     {site.phone}
                                 </a>

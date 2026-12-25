@@ -59,6 +59,27 @@ npx tsc --noEmit                # pemeriksaan tipe TypeScript
 
 ---
 
+## Memilih bahasa situs
+
+Satu kode untuk dua edisi. Tentukan di `.env` **sebelum** `php artisan migrate --seed`:
+
+| | `SITE_EDITION=id` (bawaan) | `SITE_EDITION=intl` |
+|---|---|---|
+| Bahasa di `/` | Indonesia | Inggris |
+| Bahasa kedua | Inggris di `/en` | Indonesia di `/id` |
+| Panel admin & email notifikasi | Indonesia (`/admin/prospek`) | Inggris (`/admin/leads`) |
+| Konten contoh | `database/seeders/content/` | `database/seeders/content/intl/` |
+| Mata uang, negara, zona waktu | Rp, Indonesia, WIB | $, Amerika Serikat, `America/Chicago` |
+| Kontak utama | WhatsApp & formulir | Formulir (WhatsApp opsional, tersembunyi selama nomornya kosong) |
+
+- Zona waktu, negara, dan mata uang bisa diganti lewat `SITE_TIMEZONE`, `SITE_COUNTRY`, `SITE_COUNTRY_NAME`, dan `SITE_CURRENCY_SYMBOL`.
+- Setelah mengubah `.env` di server: `php artisan cache:clear && php artisan config:cache && php artisan route:cache`. `npm run build` tidak perlu diulang.
+- Mengganti edisi pada situs yang sudah berisi konten tidak menerjemahkan isinya. Untuk situs baru, jalankan `php artisan migrate:fresh --seed` (**menghapus semua data**).
+- Terjemahan panel admin ada di `lang/intl/en.json`; teks antarmuka khusus edisi ini di `lang/intl/{en,id}/site.php`. Teks admin baru cukup dibungkus `__('…')` lalu ditambahkan ke `en.json`; `tests/Feature/Intl` memeriksa kelengkapannya.
+- Gambar contoh berbahasa Inggris diambil dari `database/seeders/assets/en/` bila ada, selain itu dari `database/seeders/assets/`.
+- Akun demo edisi internasional: editor `megan@rangkabuild.example`, sales `ryan@rangkabuild.example` dan `sofia@rangkabuild.example` (sandi sama dengan edisi Indonesia).
+- Penanda konten contoh yang harus diganti di edisi ini: `REPLACE:`. Panduan admin berbahasa Inggris: [ADMIN-GUIDE.md](ADMIN-GUIDE.md).
+
 ## 2. Deploy ke cPanel
 
 Karena server tidak menjalankan Node.js, **aset frontend dibangun di komputer Anda** lalu diunggah.
@@ -129,7 +150,7 @@ Satu cron ini menjalankan:
 
 ### 2.5 Pemeriksaan setelah deploy
 
-- [ ] `https://domain/` dan `https://domain/en` tampil; ganti bahasa membuka halaman padanan
+- [ ] `https://domain/` dan `https://domain/en` (edisi internasional: `/id`) tampil; ganti bahasa membuka halaman padanan
 - [ ] Login `https://domain/admin` → menu profil (kanan atas) → **Profil** → aktifkan **autentikasi dua faktor**
 - [ ] Kirim formulir di `/kontak` → prospek muncul di **CRM → Papan prospek** dan email notifikasi masuk (±1 menit)
 - [ ] Unggah gambar di admin → versi WebP muncul setelah ±1 menit

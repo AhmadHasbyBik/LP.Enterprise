@@ -1,0 +1,26 @@
+{
+    "name": "Rangka Design-Build, Inc.",
+    "short_name": "Rangka",
+    "description": "Design-build contractor for plants, warehouses and commercial buildings.",
+    "start_url": "/",
+    "display": "browser",
+    "background_color": "#ecebe6",
+    "theme_color": "#15304b",
+    "icons": [
+        {
+            "src": "/images/icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "/images/icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        },
+        {
+            "src": "/favicon.svg",
+            "sizes": "any",
+            "type": "image/svg+xml"
+        }
+    ]
+}

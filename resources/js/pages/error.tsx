@@ -2,6 +2,7 @@ import { usePage } from '@inertiajs/react';
 import { m } from 'framer-motion';
 import { useMotion } from '@/components/motion/motion-context';
 import { ArrowLink, ButtonLink } from '@/components/ui/button';
+import { useDrawing } from '@/lib/drawing';
 import { useT } from '@/lib/i18n';
 import { ease } from '@/lib/motion';
 import type { SharedProps } from '@/types';
@@ -12,6 +13,7 @@ import type { SharedProps } from '@/types';
  */
 export default function ErrorPage({ status }: { status: number }) {
     const t = useT();
+    const { pick } = useDrawing();
     const { nav } = usePage<SharedProps>().props;
     const { reduced } = useMotion();
     const digits = String(status).split('');
@@ -58,7 +60,7 @@ export default function ErrorPage({ status }: { status: number }) {
                     })}
                     <div className="mb-14 ml-4 hidden flex-col gap-2 font-mono text-[0.62rem] tracking-[0.14em] text-signal-300 uppercase md:flex">
                         <span className="h-px w-16 bg-signal-300" />
-                        Δ +0.240 / −0.180
+                        {pick('Δ +0.240 / −0.180', 'Δ +0′-9″ / −0′-7″')}
                     </div>
                 </div>
 

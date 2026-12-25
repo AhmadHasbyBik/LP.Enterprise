@@ -2,6 +2,7 @@
 
 namespace App\Filament\Support;
 
+use App\Support\Edition;
 use App\Support\Localized;
 use Filament\Actions\Action;
 use Filament\Actions\ActionGroup;
@@ -21,7 +22,7 @@ final class SiteLinks
     public static function previewUrl(string $type, Model $record, string $locale): string
     {
         return URL::temporarySignedRoute('preview', now()->addMinutes(30), [
-            'type' => $type,
+            'type' => Edition::slug($type),
             'id' => $record->getKey(),
             'locale' => $locale,
         ]);
@@ -42,7 +43,7 @@ final class SiteLinks
         }
 
         return ActionGroup::make($actions)
-            ->label('Pratinjau di situs')
+            ->label(__('Pratinjau di situs'))
             ->icon(Heroicon::OutlinedEye)
             ->color('gray')
             ->button()
@@ -55,15 +56,17 @@ final class SiteLinks
     public static function view(string $route): Action
     {
         return Action::make('view_on_site')
-            ->label('Lihat di situs')
+            ->label(__('Lihat di situs'))
             ->icon(Heroicon::OutlinedArrowTopRightOnSquare)
             ->color('gray')
             ->url(fn (Model $record): ?string => self::liveUrl($route, $record), shouldOpenInNewTab: true)
             ->visible(fn (?Model $record): bool => $record && method_exists($record, 'isLive') && $record->isLive() && self::liveUrl($route, $record) !== null);
     }
 
-    public static function liveUrl(string $route, Model $record, string $locale = 'id'): ?string
+    public static function liveUrl(string $route, Model $record, ?string $locale = null): ?string
     {
+        $locale ??= Translatable::default();
+
         try {
             $slug = method_exists($record, 'slugFor') ? $record->slugFor($locale) : null;
 

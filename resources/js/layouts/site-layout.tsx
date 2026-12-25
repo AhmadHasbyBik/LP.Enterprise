@@ -12,6 +12,7 @@ import { Seo } from '@/components/layout/seo';
 import { Deferred } from '@/components/motion/deferred';
 import { useMotion } from '@/components/motion/motion-context';
 import { configureAnalytics, installClickTracking } from '@/lib/analytics';
+import { setCodeEdition } from '@/lib/drawing';
 import { useT } from '@/lib/i18n';
 import { installSpotlight } from '@/lib/spotlight';
 import { startSmoothScroll } from '@/lib/smooth-scroll';
@@ -19,7 +20,8 @@ import type { SharedProps } from '@/types';
 
 /** Layout persisten seluruh situs publik. */
 export default function SiteLayout({ children }: { children: ReactNode }) {
-    const { site, locale } = usePage<SharedProps>().props;
+    const { site, locale, edition } = usePage<SharedProps>().props;
+    setCodeEdition(edition); // sebelum halaman dirender
     const { reduced } = useMotion();
     const t = useT();
     const appearance = site?.appearance ?? ({} as SharedProps['site']['appearance']);
