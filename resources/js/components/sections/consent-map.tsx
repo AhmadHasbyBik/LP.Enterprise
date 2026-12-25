@@ -43,10 +43,13 @@ export function ConsentMap({ name, lat, lng }: ConsentMapProps) {
     }
 
     return (
-        <div className="grid aspect-[16/10] w-full place-items-center bg-ink-950/[0.04] p-6 text-center">
-            <div className="max-w-[30ch]">
-                <MapPin className="mx-auto h-5 w-5 text-[var(--site-accent)]" aria-hidden="true" />
-                <p className="mt-3 text-sm text-[var(--site-muted)]">{t('contact.map_consent')}</p>
+        <div className="relative grid aspect-[16/10] w-full place-items-center overflow-hidden bg-paper-50 p-6 text-center">
+            {/* Pelat peta: kisi koordinat tipis dan penanda lokasi, tanpa memuat Google */}
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 [background-image:linear-gradient(to_right,var(--site-line)_1px,transparent_1px),linear-gradient(to_bottom,var(--site-line)_1px,transparent_1px)] [background-size:2.5rem_2.5rem] [mask-image:radial-gradient(circle_at_center,#000_30%,transparent_80%)]" />
+            <span aria-hidden="true" className="absolute top-1/2 left-1/2 h-24 w-24 -translate-x-1/2 -translate-y-1/2 rounded-full border border-lime-500/40" />
+            <div className="relative max-w-[30ch]">
+                <MapPin className="mx-auto h-5 w-5 text-lime-700" aria-hidden="true" />
+                <p className="mt-3 text-[0.85rem] text-[var(--site-muted)]">{t('contact.map_consent')}</p>
                 <button
                     type="button"
                     onClick={() => setShow(true)}

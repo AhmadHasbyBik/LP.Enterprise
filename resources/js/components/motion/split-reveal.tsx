@@ -18,6 +18,8 @@ interface SplitRevealProps {
     trigger?: 'intro' | 'view';
     /** Kata yang diberi aksen (italic). */
     emphasis?: string[];
+    /** 'last' = hanya kemunculan terakhir kata penekanan yang diberi aksen. */
+    emphasisMode?: 'all' | 'last';
     id?: string;
 }
 
@@ -25,16 +27,20 @@ interface SplitRevealProps {
  * Split-text reveal per baris & kata: setiap kata naik dari balik garis (overflow mask).
  * Teks lengkap tetap tersedia untuk pembaca layar (aria-label), potongan disembunyikan.
  */
-export function SplitReveal({ lines, text, as: Tag = 'h2', className, lineClassName, lastLineClassName, delay = 0, trigger = 'view', emphasis = [], id }: SplitRevealProps) {
+export function SplitReveal({ lines, text, as: Tag = 'h2', className, lineClassName, lastLineClassName, delay = 0, trigger = 'view', emphasis = [], emphasisMode = 'all', id }: SplitRevealProps) {
     const { reduced, introReady } = useMotion();
     const content = lines ?? (text ? [text] : []);
     const full = content.join(' ');
+    const matches = (w: string) => emphasis.some((e) => w.toLowerCase().replace(/[.,:;!?]/g, '') === e.toLowerCase().replace(/[.,:;!?]/g, ''));
+    const flat = content.flatMap((line) => line.split(/\s+/).filter(Boolean));
+    const lastMatch = flat.map(matches).lastIndexOf(true);
+    const isEmphasis = (w: string, i: number) => (emphasisMode === 'last' ? i === lastMatch : matches(w));
     const animate = trigger === 'intro' ? (introReady ? 'show' : 'hidden') : undefined;
     let wordIndex = 0;
 
     const renderWord = (word: string, li: number, wi: number): ReactNode => {
-        const isEm = emphasis.some((e) => word.toLowerCase().replace(/[.,]/g, '') === e.toLowerCase());
         const i = wordIndex++;
+        const isEm = isEmphasis(word, i);
 
         return (
             <span key={`${li}-${wi}`} className="inline-block overflow-hidden pb-[0.12em] -mb-[0.12em] align-top">
@@ -54,7 +60,7 @@ export function SplitReveal({ lines, text, as: Tag = 'h2', className, lineClassN
 
     if (reduced) {
         // Tanpa animasi, tetapi kata penekanan tetap diberi aksen.
-        const isEmWord = (w: string) => emphasis.some((e) => w.toLowerCase().replace(/[.,]/g, '') === e.toLowerCase());
+        let idx = 0;
 
         return (
             <Tag id={id} className={className}>
@@ -67,7 +73,7 @@ export function SplitReveal({ lines, text, as: Tag = 'h2', className, lineClassN
                                   .filter(Boolean)
                                   .map((w, wi) => (
                                       <span key={wi}>
-                                          {isEmWord(w) ? <span className="em-accent">{w}</span> : w}{' '}
+                                          {isEmphasis(w, idx++) ? <span className="em-accent">{w}</span> : w}{' '}
                                       </span>
                                   ))}
                     </span>

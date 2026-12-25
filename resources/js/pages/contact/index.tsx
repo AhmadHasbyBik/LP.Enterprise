@@ -1,11 +1,13 @@
 import { useForm, usePage } from '@inertiajs/react';
 import { AnimatePresence, m } from 'framer-motion';
-import { ArrowLeft, Clock, Mail, MapPin, Phone } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { Reveal } from '@/components/motion/reveal';
 import { ConsentMap } from '@/components/sections/consent-map';
+import { LedgerLine, pad, roman } from '@/components/sections/editorial';
 import { FaqList } from '@/components/sections/faq-list';
+import { Chapter } from '@/components/sections/home/chapter';
 import { PageHero } from '@/components/sections/page-hero';
 import { Button } from '@/components/ui/button';
 import { ChoiceChip, Field, Honeypot, Select, TextArea, TextInput } from '@/components/ui/form';
@@ -193,34 +195,50 @@ export default function Contact({ page, services, needs, sizes, budgets, timelin
 
     return (
         <>
-            <PageHero eyebrow={t('nav.contact')} title={page.title} lead={page.subtitle} />
+            <PageHero
+                chapter={6}
+                eyebrow={t('nav.contact')}
+                title={page.title}
+                lead={page.subtitle}
+                meta={[
+                    ...(site.branches.length > 0 ? [{ label: t('editorial.contact.offices'), value: pad(site.branches.length) }] : []),
+                    ...(page.content.response_promise ? [{ label: t('editorial.contact.reply'), value: page.content.response_promise }] : []),
+                    ...(site.hours ? [{ label: t('editorial.contact.hours'), value: site.hours }] : []),
+                ]}
+            />
 
-            <section data-section="contact_form" className="pb-[var(--spacing-section)]">
-                <div className="container-site grid-12 gap-y-14">
-                    <div className="col-span-4 md:col-span-7">
-                        <div className="rounded-[var(--radius-xl)] bg-paper-50 p-6 shadow-e2 ring-1 ring-ink-950/6 sm:p-10">
-                            {/* Progres langkah */}
-                            <div className="mb-10">
-                                <div className="mb-4 flex flex-col gap-1 font-mono text-xs text-[var(--site-muted)] sm:flex-row sm:items-center sm:justify-between">
-                                    <span aria-live="polite">{t('contact.step_of', { current: step + 1, total: 3 })}</span>
-                                    <span className="text-[var(--site-accent)] sm:text-right">{page.content.response_promise}</span>
-                                </div>
-                                <ol className="grid grid-cols-3 gap-2">
+            <section data-section="contact_form" className="section pt-[var(--spacing-section-sm)]">
+                <div className="container-site grid gap-y-14 lg:grid-cols-12 lg:gap-x-10">
+                    <div className="min-w-0 lg:col-span-7">
+                        <div className="relative rounded-[6px] bg-paper-50 shadow-e2 ring-1 ring-ink-950/[0.08]">
+                            {/* Kepala formulir ala dokumen */}
+                            <div className="flex items-center justify-between gap-4 border-b hairline px-6 py-3.5 font-mono text-[0.65rem] tracking-[0.14em] text-stone-600 uppercase sm:px-10">
+                                <span>
+                                    {site.name} · {t('editorial.contact.form_no')}
+                                </span>
+                                <span aria-live="polite">{t('contact.step_of', { current: step + 1, total: 3 })}</span>
+                            </div>
+
+                            <div className="p-6 sm:p-10">
+                                {page.content.form_title && <h2 className="serif-display text-[clamp(2rem,1.4rem+1.8vw,3rem)] leading-[1.02] tracking-[-0.035em]">{page.content.form_title}</h2>}
+                                {page.content.form_text && <p className="mt-4 max-w-[56ch] text-[0.95rem] text-[var(--site-muted)]">{page.content.form_text}</p>}
+
+                                {/* Progres langkah: angka Romawi dengan garis lime */}
+                                <ol className="mt-9 mb-10 grid grid-cols-3 border-t-[1.5px] border-ink-950">
                                     {steps.map((label, i) => (
-                                        <li key={label}>
-                                            <button type="button" disabled={i > step} onClick={() => i < step && go(i)} className="w-full text-left disabled:cursor-default" aria-current={i === step ? 'step' : undefined}>
-                                                <span className="block h-1 overflow-hidden rounded-full bg-ink-950/10">
-                                                    <m.span className="block h-full bg-ink-950" initial={false} animate={{ width: i < step ? '100%' : i === step ? '50%' : '0%' }} transition={{ duration: 0.6, ease: ease.out }} />
-                                                </span>
-                                                <span className={cn('mt-2 block text-sm', i === step ? 'font-medium' : 'text-[var(--site-muted)]')}>
-                                                    <span className="num mr-1.5">{String(i + 1).padStart(2, '0')}</span>
-                                                    {label}
+                                        <li key={label} className={cn(i > 0 && 'border-l hairline')}>
+                                            <button type="button" disabled={i > step} onClick={() => i < step && go(i)} className={cn('relative w-full py-3.5 text-left disabled:cursor-default', i > 0 && 'pl-3 sm:pl-5')} aria-current={i === step ? 'step' : undefined}>
+                                                <m.span aria-hidden="true" className="absolute top-[-1.5px] left-0 h-[3px] w-full origin-left bg-lime-500" initial={false} animate={{ scaleX: i < step ? 1 : i === step ? 0.5 : 0 }} transition={{ duration: 0.6, ease: ease.out }} />
+                                                <span className={cn('flex items-baseline gap-2 text-sm', i === step ? 'font-medium' : 'text-[var(--site-muted)]')}>
+                                                    <span aria-hidden="true" className={cn('serif-italic text-[1.35rem] leading-none', i <= step ? 'text-lime-700' : '')}>
+                                                        {roman(i + 1)}
+                                                    </span>
+                                                    <span className="truncate">{label}</span>
                                                 </span>
                                             </button>
                                         </li>
                                     ))}
                                 </ol>
-                            </div>
 
                             <form onSubmit={submit} noValidate className="relative">
                                 <Honeypot value={form.data.website} onChange={(v) => form.setData('website', v)} />
@@ -229,7 +247,7 @@ export default function Contact({ page, services, needs, sizes, budgets, timelin
                                         <m.div key={step} custom={dir} variants={variants} initial="enter" animate="center" exit="exit" transition={{ duration: 0.45, ease: ease.out }}>
                                             {step === 0 && (
                                                 <fieldset>
-                                                    <legend tabIndex={-1} className="display text-heading-lg outline-none">
+                                                    <legend tabIndex={-1} className="serif-display text-[clamp(1.6rem,1.3rem+0.9vw,2.15rem)] leading-[1.1] tracking-[-0.03em] outline-none">
                                                         {t('contact.q_needs')}
                                                     </legend>
                                                     <p className="mt-2 text-sm text-[var(--site-muted)]">{t('contact.q_needs_hint')}</p>
@@ -251,7 +269,7 @@ export default function Contact({ page, services, needs, sizes, budgets, timelin
 
                                             {step === 1 && (
                                                 <fieldset className="grid gap-8 sm:grid-cols-2">
-                                                    <legend tabIndex={-1} className="display mb-8 text-heading-lg outline-none sm:col-span-2">
+                                                    <legend tabIndex={-1} className="serif-display mb-8 text-[clamp(1.6rem,1.3rem+0.9vw,2.15rem)] leading-[1.1] tracking-[-0.03em] outline-none sm:col-span-2">
                                                         {t('contact.q_detail')}
                                                     </legend>
                                                     <Field label={t('contact.fields.company')} error={errors.company} required className="sm:col-span-2">
@@ -274,7 +292,7 @@ export default function Contact({ page, services, needs, sizes, budgets, timelin
 
                                             {step === 2 && (
                                                 <fieldset className="grid gap-8 sm:grid-cols-2">
-                                                    <legend tabIndex={-1} className="display mb-8 text-heading-lg outline-none sm:col-span-2">
+                                                    <legend tabIndex={-1} className="serif-display mb-8 text-[clamp(1.6rem,1.3rem+0.9vw,2.15rem)] leading-[1.1] tracking-[-0.03em] outline-none sm:col-span-2">
                                                         {t('contact.q_contact')}
                                                     </legend>
                                                     <Field label={t('contact.fields.name')} error={errors.name} required>
@@ -306,7 +324,7 @@ export default function Contact({ page, services, needs, sizes, budgets, timelin
                                 </div>
 
                                 {(serverErrors.form || serverErrors.website) && (
-                                    <p role="alert" className="mt-6 rounded-[var(--radius-sm)] bg-red-50 p-3 text-sm text-red-800">
+                                    <p role="alert" className="mt-6 rounded-[3px] border-l-2 border-red-700 bg-red-50 p-3 text-sm text-red-800">
                                         {serverErrors.form || serverErrors.website}
                                     </p>
                                 )}
@@ -325,91 +343,131 @@ export default function Contact({ page, services, needs, sizes, budgets, timelin
                                     </Button>
                                 </div>
                             </form>
+                            </div>
                         </div>
                     </div>
 
-                    <aside className="col-span-4 space-y-10 md:col-span-4 md:col-start-9">
-                        {site.whatsapp && (
-                            <Reveal className="rounded-[var(--radius-lg)] bg-saka-950 p-8 text-paper-100" >
-                                <WhatsAppIcon className="h-8 w-8 text-lime-300" />
-                                <p className="display mt-6 text-heading-lg">{t('contact.whatsapp')}</p>
-                                <p className="mt-2 text-sm text-saka-100">{t('contact.whatsapp_text')}</p>
-                                <a href={site.whatsapp.url} target="_blank" rel="noopener noreferrer" data-cta-location="contact_aside" className="mt-6 inline-flex h-12 items-center rounded-full bg-paper-100 px-6 font-medium text-ink-950 transition-colors hover:bg-lime-400">
-                                    WhatsApp ↗
-                                </a>
-                            </Reveal>
-                        )}
-                        <Reveal delay={0.1}>
-                            <ul className="space-y-4 text-sm">
+                    <aside className="space-y-12 lg:col-span-4 lg:col-start-9">
+                        <Reveal>
+                            <p className="eyebrow mb-3 text-ink-950">{t('editorial.contact.direct')}</p>
+                            <dl className="border-t-[1.5px] border-ink-950 text-[0.95rem]">
                                 {site.phone && (
-                                    <li className="flex items-center gap-3">
-                                        <Phone className="h-4 w-4 text-[var(--site-accent)]" aria-hidden="true" />
+                                    <LedgerLine label={t('editorial.contact.phone')}>
                                         <a href={`tel:${site.phone.replace(/\s/g, '')}`} className="link-underline" data-cta-location="contact_aside">
                                             {site.phone}
                                         </a>
-                                    </li>
+                                    </LedgerLine>
                                 )}
                                 {site.email && (
-                                    <li className="flex items-center gap-3">
-                                        <Mail className="h-4 w-4 text-[var(--site-accent)]" aria-hidden="true" />
-                                        <a href={`mailto:${site.email}`} className="link-underline" data-cta-location="contact_aside">
+                                    <LedgerLine label="Email">
+                                        <a href={`mailto:${site.email}`} className="link-underline [overflow-wrap:anywhere]" data-cta-location="contact_aside">
                                             {site.email}
                                         </a>
-                                    </li>
+                                    </LedgerLine>
                                 )}
-                                {site.hours && (
-                                    <li className="flex items-center gap-3">
-                                        <Clock className="h-4 w-4 text-[var(--site-accent)]" aria-hidden="true" />
-                                        {site.hours}
-                                    </li>
-                                )}
-                            </ul>
+                                {site.hours && <LedgerLine label={t('editorial.contact.hours')}>{site.hours}</LedgerLine>}
+                            </dl>
+                            <span aria-hidden="true" className="rule-double mt-px block text-ink-950/60" />
                         </Reveal>
+
+                        {site.whatsapp && (
+                            <Reveal delay={0.1}>
+                                <div data-tone="dark" className="grain relative overflow-hidden rounded-[6px] bg-[linear-gradient(165deg,var(--color-ink-800)_0%,var(--color-ink-950)_60%,var(--color-saka-950)_100%)] p-8 text-paper-100 shadow-e3">
+                                    <span aria-hidden="true" className="pointer-events-none absolute inset-3 rounded-[3px] border border-lime-300/25" />
+                                    <div className="relative flex items-center justify-between gap-4">
+                                        <p className="font-mono text-[0.62rem] tracking-[0.2em] text-lime-300 uppercase">{t('editorial.contact.fast_lane')}</p>
+                                        <WhatsAppIcon className="h-6 w-6 text-lime-300" />
+                                    </div>
+                                    <p className="serif-display relative mt-8 text-[clamp(1.7rem,1.3rem+1vw,2.3rem)] leading-[1.05] tracking-[-0.03em]">{t('contact.whatsapp')}</p>
+                                    <p className="relative mt-3 text-sm text-paper-100/70">{t('contact.whatsapp_text')}</p>
+                                    <a href={site.whatsapp.url} target="_blank" rel="noopener noreferrer" data-cta-location="contact_aside" className="group relative mt-7 inline-flex h-12 items-center gap-3 rounded-full bg-lime-400 pr-2 pl-6 font-medium text-ink-950 transition-colors hover:bg-lime-300">
+                                        WhatsApp
+                                        <span aria-hidden="true" className="grid h-8 w-8 place-items-center rounded-full bg-ink-950/10">
+                                            <ArrowUpRight className="h-4 w-4 transition-transform duration-500 group-hover:rotate-45" />
+                                        </span>
+                                    </a>
+                                </div>
+                            </Reveal>
+                        )}
                     </aside>
                 </div>
             </section>
 
             {site.branches.length > 0 && (
-                <section data-section="branches" className="section border-t hairline">
+                <section data-section="branches" className="section bg-paper-200/55">
                     <div className="container-site">
-                        <h2 className="display mb-12 text-display-md">{page.content.branches_title || t('contact.branches')}</h2>
-                        <div className="grid gap-6 lg:grid-cols-3">
+                        <Chapter number={1} label={t('editorial.contact.offices')} aside={t('editorial.contact.directory')} />
+                        <h2 className="serif-display mt-[clamp(2.25rem,4.5vw,4rem)] mb-[clamp(2.5rem,5vw,4rem)] text-[clamp(2.25rem,1.3rem+3.2vw,4.75rem)] leading-[1.02] tracking-[-0.04em]">{page.content.branches_title || t('contact.branches')}</h2>
+                        <ol className="border-t-[1.5px] border-ink-950">
                             {site.branches.map((b, i) => (
-                                <Reveal key={b.name} delay={i * 0.08} className="flex flex-col overflow-hidden rounded-[var(--radius-lg)] bg-paper-50 ring-1 ring-ink-950/6">
-                                    {b.lat && b.lng ? <ConsentMap name={b.name} lat={b.lat} lng={b.lng} /> : null}
-                                    <div className="flex flex-1 flex-col p-6">
-                                        {b.isHq && <span className="eyebrow mb-2 text-[var(--site-accent)]">{t('contact.hq')}</span>}
-                                        <h3 className="text-heading-md font-medium">{b.name}</h3>
-                                        <p className="mt-3 flex gap-2 text-sm text-[var(--site-muted)]">
-                                            <MapPin className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-                                            <span>
-                                                {b.address}, {b.city}, {b.province} {b.postalCode}
-                                            </span>
+                                <Reveal as="li" key={b.name} delay={0.05} className="grid gap-x-10 gap-y-6 border-b hairline py-10 md:py-12 lg:grid-cols-12">
+                                    <div className="lg:col-span-4">
+                                        <p className="flex items-baseline gap-3 font-mono text-[0.68rem] tracking-[0.12em] text-stone-600 uppercase">
+                                            <span className="num text-[var(--site-accent-text)]">{pad(i + 1)}</span>
+                                            {b.isHq ? <span className="text-ink-950">{t('contact.hq')}</span> : <span>{b.province}</span>}
                                         </p>
-                                        {b.phone && (
-                                            <a href={`tel:${b.phone.replace(/\s/g, '')}`} className="mt-2 text-sm" data-cta-location="branch">
-                                                {b.phone}
-                                            </a>
-                                        )}
-                                        {b.mapsUrl && (
-                                            <a href={b.mapsUrl} target="_blank" rel="noopener noreferrer" className="link-underline-static mt-auto self-start pt-6 text-sm font-medium">
-                                                {t('contact.open_maps')} ↗
-                                            </a>
-                                        )}
+                                        <h3 className="serif-display mt-4 text-[clamp(2rem,1.4rem+1.8vw,3.1rem)] leading-[1] tracking-[-0.035em]">{b.city}</h3>
+                                        <p className="mt-2 text-[var(--site-muted)]">{b.name}</p>
                                     </div>
+                                    <dl className="self-start text-[0.95rem] lg:col-span-4">
+                                        <div className="border-b hairline pb-4">
+                                            <dt className="font-mono text-[0.68rem] tracking-[0.1em] text-[var(--site-muted)] uppercase">{t('editorial.contact.address')}</dt>
+                                            <dd className="mt-2 leading-relaxed">
+                                                {b.address}, {b.city}, {b.province} {b.postalCode}
+                                            </dd>
+                                        </div>
+                                        {b.phone && (
+                                            <LedgerLine label={t('editorial.contact.phone')}>
+                                                <a href={`tel:${b.phone.replace(/\s/g, '')}`} className="link-underline" data-cta-location="branch">
+                                                    {b.phone}
+                                                </a>
+                                            </LedgerLine>
+                                        )}
+                                        {b.hours && <LedgerLine label={t('editorial.contact.hours')}>{b.hours}</LedgerLine>}
+                                        {b.mapsUrl && (
+                                            <div className="pt-5">
+                                                <dt className="sr-only">Maps</dt>
+                                                <dd>
+                                                    <a href={b.mapsUrl} target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-2 font-medium">
+                                                        <span className="link-underline-static">{t('contact.open_maps')}</span>
+                                                        <ArrowUpRight className="h-4 w-4 transition-transform duration-500 group-hover:rotate-45" aria-hidden="true" />
+                                                    </a>
+                                                </dd>
+                                            </div>
+                                        )}
+                                    </dl>
+                                    {b.lat && b.lng ? (
+                                        <figure className="lg:col-span-4">
+                                            <div className="overflow-hidden rounded-[4px] ring-1 ring-ink-950/[0.08]">
+                                                <ConsentMap name={b.name} lat={b.lat} lng={b.lng} />
+                                            </div>
+                                            <figcaption className="mt-3 flex justify-between gap-4 font-mono text-[0.65rem] tracking-[0.1em] text-stone-600 uppercase">
+                                                <span>
+                                                    {t('home.figure')} {pad(i + 1)} — {b.city}
+                                                </span>
+                                                <span className="num">
+                                                    {b.lat.toFixed(3)}, {b.lng.toFixed(3)}
+                                                </span>
+                                            </figcaption>
+                                        </figure>
+                                    ) : null}
                                 </Reveal>
                             ))}
-                        </div>
+                        </ol>
+                        <span aria-hidden="true" className="rule-double mt-px block text-ink-950/60" />
                     </div>
                 </section>
             )}
 
             {faqs.length > 0 && (
-                <section className="section border-t hairline">
-                    <div className="container-site grid-12 gap-y-10">
-                        <h2 className="display col-span-4 text-display-md">FAQ</h2>
-                        <div className="col-span-4 md:col-span-7 md:col-start-6">
-                            <FaqList faqs={faqs} />
+                <section data-section="contact_faq" className="section">
+                    <div className="container-site">
+                        <Chapter number={site.branches.length > 0 ? 2 : 1} label="FAQ" />
+                        <div className="mt-10 grid gap-y-10 lg:grid-cols-12 lg:gap-x-10">
+                            <h2 className="serif-display text-[clamp(2rem,1.3rem+2.2vw,3.5rem)] leading-[1.02] tracking-[-0.035em] lg:col-span-4">{t('services.faq')}</h2>
+                            <div className="lg:col-span-7 lg:col-start-6">
+                                <FaqList faqs={faqs} />
+                            </div>
                         </div>
                     </div>
                 </section>

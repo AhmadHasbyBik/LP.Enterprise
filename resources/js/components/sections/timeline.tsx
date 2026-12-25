@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { useMotion } from '@/components/motion/motion-context';
+import { useT } from '@/lib/i18n';
 import { loadGsap } from '@/lib/gsap';
 
 interface Milestone {
@@ -8,10 +9,14 @@ interface Milestone {
     text: string;
 }
 
-/** Timeline milestone: garis tergambar mengikuti scroll, titik & isi muncul bergantian (GSAP scrub). */
+/**
+ * Perjalanan sebagai buku besar: kolom tahun berangka serif, peristiwa, dan catatan, dipisah garis rambut,
+ * dibuka garis tebal dan ditutup garis ganda. Garis lime di tepi kolom tahun tergambar mengikuti scroll (GSAP scrub).
+ */
 export function Timeline({ items }: { items: Milestone[] }) {
     const { reduced } = useMotion();
-    const root = useRef<HTMLOListElement>(null);
+    const t = useT();
+    const root = useRef<HTMLDivElement>(null);
     const line = useRef<HTMLSpanElement>(null);
 
     useEffect(() => {
@@ -31,14 +36,7 @@ export function Timeline({ items }: { items: Milestone[] }) {
                 gsap.fromTo(line.current, { scaleY: 0 }, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: root.current, start: 'top 70%', end: 'bottom 60%', scrub: 0.5 } });
 
                 gsap.utils.toArray<HTMLElement>('[data-milestone]').forEach((el) => {
-                    gsap.from(el.querySelectorAll('[data-reveal]'), {
-                        y: 40,
-                        opacity: 0,
-                        stagger: 0.08,
-                        duration: 1,
-                        scrollTrigger: { trigger: el, start: 'top 78%' },
-                    });
-                    gsap.from(el.querySelector('[data-dot]'), { scale: 0, duration: 0.6, ease: 'back.out(2)', scrollTrigger: { trigger: el, start: 'top 70%' } });
+                    gsap.from(el.querySelectorAll('[data-reveal]'), { y: 28, opacity: 0, stagger: 0.07, duration: 0.9, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 82%' } });
                 });
             }, root);
         });
@@ -50,28 +48,33 @@ export function Timeline({ items }: { items: Milestone[] }) {
     }, [reduced]);
 
     return (
-        <ol ref={root} className="relative">
-            <span aria-hidden="true" className="absolute top-0 bottom-0 left-[0.4375rem] w-px bg-[var(--site-line)] md:left-1/2">
-                <span ref={line} className="block h-full w-full origin-top bg-lime-500" />
-            </span>
-            {items.map((m, i) => (
-                <li key={m.year + m.title} data-milestone className="relative grid gap-4 pb-16 pl-10 md:grid-cols-2 md:gap-16 md:pl-0">
-                    <span data-dot aria-hidden="true" className="absolute top-3 left-0 h-[0.9375rem] w-[0.9375rem] rounded-full border-2 border-lime-500 bg-[var(--site-bg)] md:left-1/2 md:-translate-x-1/2" />
-                    <div className={i % 2 === 0 ? 'md:text-right' : 'md:order-last'}>
-                        <p data-reveal className="num text-[clamp(2.5rem,6vw,5rem)] leading-none text-[var(--site-accent)]">
-                            {m.year}
-                        </p>
-                    </div>
-                    <div className={i % 2 === 0 ? '' : 'md:text-right'}>
-                        <h3 data-reveal className="text-heading-md font-medium">
-                            {m.title}
-                        </h3>
-                        <p data-reveal className={`mt-3 max-w-[44ch] text-[var(--site-muted)] ${i % 2 === 0 ? '' : 'md:ml-auto'}`}>
-                            {m.text}
-                        </p>
-                    </div>
-                </li>
-            ))}
-        </ol>
+        <div ref={root}>
+            <div aria-hidden="true" className="hidden grid-cols-[11rem_minmax(0,5fr)_minmax(0,6fr)] gap-x-10 pb-3 md:grid">
+                <span className="eyebrow">{t('common.year')}</span>
+                <span className="eyebrow">{t('editorial.about.event')}</span>
+                <span className="eyebrow">{t('editorial.about.note')}</span>
+            </div>
+            <div className="relative border-t-[1.5px] border-ink-950">
+                <span aria-hidden="true" className="absolute top-0 bottom-0 left-0 w-[2px] bg-[var(--site-line)]">
+                    <span ref={line} className="block h-full w-full origin-top bg-lime-500" />
+                </span>
+                <ol>
+                    {items.map((m) => (
+                        <li key={m.year + m.title} data-milestone className="group grid gap-x-10 gap-y-3 border-b hairline py-8 pl-6 transition-colors duration-500 hover:bg-paper-50/70 md:grid-cols-[11rem_minmax(0,5fr)_minmax(0,6fr)] md:py-10 md:pl-8">
+                            <p data-reveal className="figure text-[clamp(2.6rem,1.8rem+2.4vw,4.25rem)] leading-[0.9] text-ink-950">
+                                {m.year}
+                            </p>
+                            <h3 data-reveal className="serif-display self-end text-[clamp(1.45rem,1.2rem+0.8vw,2rem)] leading-[1.1] tracking-[-0.025em] md:self-start md:pt-1">
+                                {m.title}
+                            </h3>
+                            <p data-reveal className="max-w-[52ch] text-[var(--site-muted)] md:pt-1.5">
+                                {m.text}
+                            </p>
+                        </li>
+                    ))}
+                </ol>
+            </div>
+            <span aria-hidden="true" className="rule-double mt-px block text-ink-950/60" />
+        </div>
     );
 }

@@ -581,7 +581,8 @@
 [data-tone='green'] { --site-accent-text: var(--color-lime-300); }
 
 /* Kata penekanan di headline hero: tinta hitam dengan sapuan stabilo lime (bukan teks bergradasi) */
-.hero-headline .em-accent {
+.hero-headline .em-accent,
+.mark-lime .em-accent {
     color: var(--color-ink-950);
     background-image: linear-gradient(transparent 58%, var(--color-lime-300) 58%, var(--color-lime-300) 86%, transparent 86%);
     background-size: 100% 100%;
@@ -590,3 +591,114 @@
     animation: none;
     padding-inline: 0.04em 0.1em;
 }
+
+/* ───────── Halaman dalam editorial ───────── */
+
+/* Judul artikel & rich text: subjudul serif seperti laporan */
+.prose-saka h2 {
+    font-family: var(--font-serif);
+    font-variation-settings: 'opsz' 96;
+    font-weight: 360;
+    font-size: clamp(1.75rem, 1.35rem + 1.3vw, 2.6rem);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+}
+
+.prose-saka h3 { letter-spacing: -0.015em; }
+
+/* Pull quote: serif miring besar, garis tebal di atas & garis rambut di bawah (bukan garis kiri) */
+.prose-saka blockquote {
+    position: relative;
+    border-left: 0;
+    border-top: 1.5px solid var(--site-fg);
+    border-bottom: 1px solid var(--site-line);
+    padding: 1.4em 0 1.3em 1.6em;
+    font-weight: 320;
+    font-size: clamp(1.5rem, 1.2rem + 1vw, 2.15rem);
+    line-height: 1.22;
+    letter-spacing: -0.02em;
+}
+
+.prose-saka blockquote::before {
+    content: '\201C';
+    position: absolute;
+    left: -0.05em;
+    top: 0.42em;
+    font-size: 2.4em;
+    line-height: 1;
+    color: var(--color-lime-500);
+}
+
+.prose-saka blockquote p + p { margin-top: 0.6em; }
+
+/* Artikel: huruf awal besar di paragraf pertama + lebar baca nyaman */
+.prose-article > p:first-of-type::first-letter {
+    float: left;
+    margin: 0.06em 0.12em 0 0;
+    font-family: var(--font-serif);
+    font-variation-settings: 'opsz' 144;
+    font-weight: 300;
+    font-size: 4.3em;
+    line-height: 0.8;
+    color: var(--site-fg);
+}
+
+.prose-article > p:first-of-type::first-line { font-variant-caps: all-small-caps; letter-spacing: 0.04em; }
+
+.prose-article h2 { padding-top: 0.9em; border-top: 1px solid var(--site-line); }
+
+/* Lead rich text (paragraf pertama sebagai pengantar serif) */
+.prose-lead > p:first-child {
+    font-family: var(--font-serif);
+    font-variation-settings: 'opsz' 96;
+    font-weight: 340;
+    font-size: clamp(1.45rem, 1.2rem + 0.9vw, 2rem);
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+}
+
+/* Dokumen legal: subjudul bernomor § otomatis */
+.prose-legal { counter-reset: legal; }
+.prose-legal h2 { counter-increment: legal; padding-top: 0.9em; border-top: 1px solid var(--site-line); }
+.prose-legal h2::before {
+    content: '\00A7\00A0' counter(legal, decimal-leading-zero);
+    display: block;
+    margin-bottom: 0.7em;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    color: var(--site-accent-text);
+}
+
+/* Tab filter ala indeks (garis bawah lime, bukan pil) */
+.index-tab {
+    position: relative;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.4rem;
+    min-height: 2.75rem;
+    padding-block: 0.7rem;
+    white-space: nowrap;
+    font-size: 0.95rem;
+    color: var(--site-muted);
+    transition: color 0.3s;
+}
+.index-tab::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    bottom: -1px;
+    height: 2px;
+    background: var(--color-lime-500);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.6s var(--ease-saka-out);
+}
+.index-tab:hover { color: var(--site-fg); }
+.index-tab[aria-pressed='true'], .index-tab[aria-current='page'] { color: var(--site-fg); font-weight: 500; }
+.index-tab[aria-pressed='true']::after, .index-tab[aria-current='page']::after { transform: scaleX(1); }
+
+.prose-saka h2 { margin-top: 1.7em; }
+.prose-saka > h2:first-child, .prose-saka > h3:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.prose-article > p:first-of-type::first-letter { font-variant-caps: normal; letter-spacing: 0; }
+.prose-article { max-width: 41rem; }

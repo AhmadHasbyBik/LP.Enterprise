@@ -19,13 +19,13 @@ const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI'];
  * dan garis ganda penutup seperti baris total laporan keuangan. Kolom muncul berurutan dari
  * kiri ke kanan saat masuk layar; tanpa sticky, tanpa scroll yang dibajak.
  */
-export function ProcessSteps({ chapter, eyebrow, title, steps }: { chapter?: number; eyebrow: string; title: string; steps: Step[] }) {
+export function ProcessSteps({ chapter, eyebrow, title, steps, section = 'process', id }: { chapter?: number; eyebrow: string; title: string; steps: Step[]; section?: string; id?: string }) {
     const { reduced } = useMotion();
     const t = useT();
     const cols = steps.length >= 4 ? 'lg:grid-cols-4' : steps.length === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-2';
 
     return (
-        <section data-tone="dark" data-section="process" className="grain relative overflow-hidden bg-ink-950 text-paper-100">
+        <section id={id} data-tone="dark" data-section={section} className="grain relative scroll-mt-24 overflow-hidden bg-ink-950 text-paper-100">
             <div aria-hidden="true" className="pointer-events-none absolute inset-0">
                 <div className="absolute -top-1/3 left-1/2 h-[70vh] w-[80vw] -translate-x-1/2 rounded-full bg-saka-500/20 blur-[140px]" />
                 <div className="ledger-lines absolute inset-0 opacity-20 [mask-image:linear-gradient(to_bottom,transparent,#000_30%,#000_70%,transparent)]" />

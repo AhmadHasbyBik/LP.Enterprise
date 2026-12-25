@@ -13,14 +13,14 @@ import type { CaseCard as CaseCardType, SharedProps } from '@/types';
 const pad = (n: number) => String(n).padStart(2, '0');
 
 /** Halaman sorotan: angka hasil raksasa di kiri, pelat gambar berketerangan di kanan. */
-function FeaturedSpread({ item }: { item: CaseCardType }) {
+export function FeaturedSpread({ item, as: H = 'h3', label }: { item: CaseCardType; as?: 'h2' | 'h3'; label?: string }) {
     const t = useT();
 
     return (
         <article className="group relative grid gap-x-16 gap-y-10 lg:grid-cols-12">
             <div className="flex flex-col lg:col-span-6">
                 <p className="eyebrow flex flex-wrap items-center gap-x-3 gap-y-1">
-                    <span className="text-[var(--site-accent-text)]">{t('home.featured_case')}</span>
+                    <span className="text-[var(--site-accent-text)]">{label ?? t('home.featured_case')}</span>
                     <span aria-hidden="true">·</span>
                     <span>
                         {item.industry}
@@ -33,11 +33,11 @@ function FeaturedSpread({ item }: { item: CaseCardType }) {
                         <p className="mt-5 max-w-[34ch] text-body-lg text-[var(--site-muted)]">{item.headline.label}</p>
                     </div>
                 )}
-                <h3 className="mt-8 text-heading-lg font-semibold tracking-[-0.025em] text-balance">
+                <H className="mt-8 text-heading-lg font-semibold tracking-[-0.025em] text-balance">
                     <Link href={item.url} className="after:absolute after:inset-0 focus-visible:outline-none [&:focus-visible]:after:outline-2 [&:focus-visible]:after:outline-offset-4 [&:focus-visible]:after:outline-saka-600">
                         <span className="link-underline-static bg-[length:0%_1px] group-hover:bg-[length:100%_1px]">{item.title}</span>
                     </Link>
-                </h3>
+                </H>
                 <p className="mt-4 max-w-[56ch] text-[var(--site-muted)]">{item.summary}</p>
                 <div className="mt-auto flex items-center justify-between gap-4 pt-10">
                     <span className="font-mono text-[0.72rem] tracking-[0.1em] text-stone-600 uppercase">
@@ -72,7 +72,7 @@ function FeaturedSpread({ item }: { item: CaseCardType }) {
 }
 
 /** Register perkara: baris tabel berisi klien, perkara, dan hasil (angka rata kanan, tabular). */
-function RegisterRow({ item, index }: { item: CaseCardType; index: number }) {
+export function RegisterRow({ item, index }: { item: CaseCardType; index: number }) {
     return (
         <Link href={item.url} className="group relative grid grid-cols-[2.25rem_1fr_auto] items-baseline gap-x-4 gap-y-2 border-b hairline py-6 focus-visible:outline-offset-[-2px] md:grid-cols-[3.5rem_minmax(0,3fr)_minmax(0,5fr)_minmax(0,3fr)_2.75rem] md:gap-x-6 md:py-7">
             <span aria-hidden="true" className="absolute inset-y-0 -right-4 -left-4 -z-10 origin-left scale-x-0 rounded-[4px] bg-paper-50 transition-transform duration-700 ease-[var(--ease-saka-out)] group-hover:scale-x-100 md:-right-6 md:-left-6" />
