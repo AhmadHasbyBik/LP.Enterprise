@@ -12,6 +12,6 @@ class ListTestimonials extends ListRecords
 
     protected function getHeaderActions(): array
     {
-        return [CreateAction::make()->label('Tambah testimoni')];
+        return [CreateAction::make()->label(__('Tambah testimoni'))];
     }
 }

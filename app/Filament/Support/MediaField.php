@@ -26,7 +26,7 @@ final class MediaField
 
     public static function image(
         string $collection,
-        string $label = 'Gambar',
+        ?string $label = null,
         bool $multiple = false,
         ?string $helperText = null,
         bool $required = false,
@@ -35,7 +35,7 @@ final class MediaField
         $altPath = fn (string $locale): string => "media_alt.{$collection}.{$locale}";
 
         $upload = SpatieMediaLibraryFileUpload::make($collection)
-            ->label($label)
+            ->label($label ?? __('Gambar'))
             ->collection($collection)
             ->image()
             ->imageEditor()
@@ -43,7 +43,7 @@ final class MediaField
             ->acceptedFileTypes(self::IMAGE_TYPES)
             ->maxSize(self::MAX_KB)
             ->required($required)
-            ->helperText($helperText ?? 'JPG, PNG, WebP, atau AVIF, maks. 6 MB. Versi WebP dibuat otomatis.')
+            ->helperText($helperText ?? __('JPG, PNG, WebP, atau AVIF, maks. 6 MB. Versi WebP dibuat otomatis.'))
             ->customProperties(fn (Get $get): array => ['alt' => [
                 'id' => $get($altPath('id')),
                 'en' => $get($altPath('en')),
@@ -61,12 +61,12 @@ final class MediaField
         }
 
         $altInput = fn (string $locale): TextInput => TextInput::make($altPath($locale))
-            ->label($locale === 'id' ? 'Teks alt (Bahasa Indonesia)' : 'Teks alt (English)')
-            ->placeholder($locale === 'id' ? 'Jelaskan isi gambar secara singkat' : 'Describe the image briefly')
+            ->label(__('Teks alt').' ('.Translatable::locales()[$locale].')')
+            ->placeholder($locale === 'id' ? __('Jelaskan isi gambar secara singkat') : 'Describe the image briefly')
             ->maxLength(180)
             ->dehydrated(false)
             ->required(fn (Get $get): bool => $locale === Translatable::default() && filled($get($collection)))
-            ->validationMessages(['required' => 'Teks alt wajib diisi untuk aksesibilitas & SEO.'])
+            ->validationMessages(['required' => __('Teks alt wajib diisi untuk aksesibilitas & SEO.')])
             ->afterStateHydrated(function (TextInput $component, ?Model $record) use ($collection, $locale): void {
                 if (! $record instanceof HasMedia || ! $record->exists) {
                     return;
@@ -79,7 +79,7 @@ final class MediaField
         return Group::make([
             $upload,
             Grid::make(['default' => 1, 'md' => 2])
-                ->schema([$altInput('id'), $altInput('en')])
+                ->schema(array_map($altInput, array_keys(Translatable::locales())))
                 ->visible(fn (Get $get): bool => filled($get($collection))),
         ])
             ->extraAttributes(['class' => 'saka-media-field'])
@@ -102,7 +102,7 @@ final class MediaField
                         $current = $media->getCustomProperty('alt');
 
                         // Galeri: alt dasar hanya untuk gambar yang belum punya alt (alt per gambar di Pustaka Media).
-                        if ($multiple && is_array($current) && filled($current['id'] ?? null)) {
+                        if ($multiple && is_array($current) && filled($current[Translatable::default()] ?? null)) {
                             return;
                         }
 

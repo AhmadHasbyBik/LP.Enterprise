@@ -31,7 +31,7 @@
         <meta property="og:title" content="{{ $seo['title'] ?? '' }}" data-inertia="og:title">
         <meta property="og:description" content="{{ $seo['description'] ?? '' }}" data-inertia="og:description">
         <meta property="og:url" content="{{ $seo['canonical'] ?? url()->current() }}" data-inertia="og:url">
-        <meta property="og:locale" content="{{ $seo['locale'] ?? 'id_ID' }}" data-inertia="og:locale">
+        <meta property="og:locale" content="{{ $seo['locale'] ?? config('site.og_locales')[app()->getLocale()] }}" data-inertia="og:locale">
         @isset($seo['image'])
             <meta property="og:image" content="{{ $seo['image'] }}" data-inertia="og:image">
             <meta property="og:image:width" content="1200" data-inertia="og:image:width">
@@ -57,7 +57,7 @@
         <link rel="icon" href="/favicon.ico" sizes="32x32">
         <link rel="icon" href="/favicon.svg" type="image/svg+xml">
         <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-        <link rel="manifest" href="/site.webmanifest">
+        <link rel="manifest" href="{{ \App\Support\Edition::pick('/site.webmanifest', '/site.en.webmanifest') }}">
         <link rel="alternate" type="application/rss+xml" title="RSS" href="{{ \App\Support\Localized::route('insights.rss') }}">
 
         {{-- Penanda awal: JS aktif, kunjungan pertama (preloader), preferensi gerak. --}}

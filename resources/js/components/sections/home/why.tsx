@@ -1,3 +1,4 @@
+import { usePage } from '@inertiajs/react';
 import { m } from 'framer-motion';
 import { Reveal, Stagger, staggerItem } from '@/components/motion/reveal';
 import { SplitReveal } from '@/components/motion/split-reveal';
@@ -5,6 +6,7 @@ import { useMotion } from '@/components/motion/motion-context';
 import { Chapter } from '@/components/sections/home/chapter';
 import { useT, useTRaw } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
+import type { SharedProps } from '@/types';
 
 interface WhyProps {
     chapter?: number;
@@ -42,9 +44,10 @@ function SignatureNote() {
     );
 }
 
-/** Rincian biaya dengan titik penuntun; baris terakhir "Rp0". */
+/** Rincian biaya dengan titik penuntun; baris terakhir "Rp0" (atau "$0"). */
 function FeeNote() {
     const rows = useTRaw<string[]>('home.fee') ?? [];
+    const free = usePage<SharedProps>().props.edition === 'intl' ? '$0' : 'Rp0';
 
     return (
         <ul className="space-y-1.5 font-mono text-[0.7rem] tracking-[0.02em] text-stone-600">
@@ -55,7 +58,7 @@ function FeeNote() {
                     <li key={r} className={cn('flex items-baseline', last && 'font-medium text-ink-950')}>
                         <span>{r}</span>
                         <span className="leader" />
-                        <span className="num">{last ? 'Rp0' : '✓'}</span>
+                        <span className="num">{last ? free : '✓'}</span>
                     </li>
                 );
             })}

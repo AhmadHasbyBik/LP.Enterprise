@@ -12,6 +12,6 @@ class ListTeamMembers extends ListRecords
 
     protected function getHeaderActions(): array
     {
-        return [CreateAction::make()->label('Tambah anggota tim')];
+        return [CreateAction::make()->label(__('Tambah anggota tim'))];
     }
 }

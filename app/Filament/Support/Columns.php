@@ -13,14 +13,14 @@ use Illuminate\Support\Str;
 final class Columns
 {
     /**
-     * Kolom teks untuk atribut translatable: tampil ID, deskripsi EN, cari di semua bahasa.
+     * Kolom teks untuk atribut translatable: tampil bahasa utama, deskripsi bahasa kedua, cari di semua bahasa.
      */
-    public static function translated(string $attribute, string $label, bool $withEnglish = true, int $limit = 60): TextColumn
+    public static function translated(string $attribute, string $label, bool $withSecondary = true, int $limit = 60): TextColumn
     {
         return TextColumn::make($attribute)
             ->label($label)
             ->getStateUsing(fn (Model $record): ?string => $record->getTranslation($attribute, Translatable::default(), false) ?: null)
-            ->description(fn (Model $record): ?string => $withEnglish ? (Str::limit((string) $record->getTranslation($attribute, 'en', false), $limit) ?: null) : null)
+            ->description(fn (Model $record): ?string => $withSecondary ? (Str::limit((string) $record->getTranslation($attribute, Translatable::secondary(), false), $limit) ?: null) : null)
             ->limit($limit)
             ->wrap()
             ->weight('medium')

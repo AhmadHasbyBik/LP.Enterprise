@@ -23,8 +23,8 @@ final class LeadActions
             ->label('WhatsApp')
             ->icon(Heroicon::OutlinedChatBubbleOvalLeft)
             ->color('success')
-            ->url(fn (Lead $record): ?string => $record->whatsappUrl('Halo '.str($record->name)->before(' ').', kami dari '.config('app.name').' menindaklanjuti permintaan konsultasi Anda.'), shouldOpenInNewTab: true)
-            ->visible(fn (Lead $record): bool => filled($record->phone));
+            ->url(fn (Lead $record): ?string => $record->whatsappUrl(__('Halo :nama, kami dari :merek menindaklanjuti permintaan konsultasi Anda.', ['nama' => str($record->name)->before(' '), 'merek' => config('app.name')])), shouldOpenInNewTab: true)
+            ->visible(fn (Lead $record): bool => filled($record->phone) && LeadFormat::whatsappEnabled());
     }
 
     public static function email(): Action
@@ -33,23 +33,23 @@ final class LeadActions
             ->label('Email')
             ->icon(Heroicon::OutlinedEnvelope)
             ->color('gray')
-            ->url(fn (Lead $record): string => 'mailto:'.$record->email.'?subject='.rawurlencode('Tindak lanjut konsultasi — '.config('app.name')))
+            ->url(fn (Lead $record): string => 'mailto:'.$record->email.'?subject='.rawurlencode(__('Tindak lanjut konsultasi — :merek', ['merek' => config('app.name')])))
             ->visible(fn (Lead $record): bool => filled($record->email));
     }
 
     public static function changeStatus(): Action
     {
         return Action::make('changeStatus')
-            ->label('Ubah status')
+            ->label(__('Ubah status'))
             ->icon(Heroicon::OutlinedArrowsRightLeft)
             ->color('primary')
-            ->modalHeading('Ubah status prospek')
-            ->modalSubmitActionLabel('Simpan status')
+            ->modalHeading(__('Ubah status prospek'))
+            ->modalSubmitActionLabel(__('Simpan status'))
             ->modalWidth('lg')
             ->fillForm(fn (Lead $record): array => ['status' => $record->status])
             ->schema([
                 ToggleButtons::make('status')
-                    ->label('Status baru')
+                    ->label(__('Status baru'))
                     ->options(LeadStatus::class)
                     ->inline()
                     ->required(),
@@ -59,7 +59,7 @@ final class LeadActions
                 $record->save();
 
                 Notification::make()
-                    ->title('Status diperbarui: '.LeadFormat::statusLabel($record->status))
+                    ->title(__('Status diperbarui: :status', ['status' => LeadFormat::statusLabel($record->status)]))
                     ->success()
                     ->send();
             })
@@ -69,26 +69,26 @@ final class LeadActions
     public static function assign(): Action
     {
         return Action::make('assign')
-            ->label('Tugaskan')
+            ->label(__('Tugaskan'))
             ->icon(Heroicon::OutlinedUserPlus)
             ->color('gray')
-            ->modalHeading('Tugaskan penanggung jawab')
-            ->modalSubmitActionLabel('Tugaskan')
+            ->modalHeading(__('Tugaskan penanggung jawab'))
+            ->modalSubmitActionLabel(__('Tugaskan'))
             ->modalWidth('md')
             ->fillForm(fn (Lead $record): array => ['assigned_to' => $record->assigned_to])
             ->schema([
                 Select::make('assigned_to')
-                    ->label('Penanggung jawab')
+                    ->label(__('Penanggung jawab'))
                     ->options(fn (): array => LeadFormat::assignableOptions())
                     ->searchable()
-                    ->placeholder('Belum ditugaskan'),
+                    ->placeholder(__('Belum ditugaskan')),
             ])
             ->action(function (Lead $record, array $data): void {
                 $record->assigned_to = $data['assigned_to'] ?: null;
                 $record->save();
 
                 Notification::make()
-                    ->title($record->assigned_to ? 'Prospek ditugaskan ke '.$record->assignee?->name : 'Penugasan dihapus')
+                    ->title($record->assigned_to ? __('Prospek ditugaskan ke :nama', ['nama' => $record->assignee?->name]) : __('Penugasan dihapus'))
                     ->success()
                     ->send();
             })

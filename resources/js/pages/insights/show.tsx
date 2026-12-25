@@ -1,4 +1,4 @@
-import { Link } from '@inertiajs/react';
+import { Link, usePage } from '@inertiajs/react';
 import { m, useScroll, useSpring, useTransform } from 'framer-motion';
 import { Check, Link2, Linkedin, Mail } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
@@ -18,10 +18,11 @@ import { useT } from '@/lib/i18n';
 import { scrollToTarget } from '@/lib/smooth-scroll';
 import { ease } from '@/lib/motion';
 import { cn } from '@/lib/utils';
-import type { PostCard as Post, PostDetail } from '@/types';
+import type { PostCard as Post, PostDetail, SharedProps } from '@/types';
 
 function ShareButtons({ title }: { title: string }) {
     const t = useT();
+    const { edition, site } = usePage<SharedProps>().props;
     const [copied, setCopied] = useState(false);
     const url = typeof window !== 'undefined' ? window.location.href : '';
     const enc = encodeURIComponent;
@@ -29,7 +30,8 @@ function ShareButtons({ title }: { title: string }) {
         { name: 'LinkedIn', href: `https://www.linkedin.com/sharing/share-offsite/?url=${enc(url)}`, icon: <Linkedin className="h-4 w-4" aria-hidden="true" /> },
         { name: 'WhatsApp', href: `https://wa.me/?text=${enc(`${title} ${url}`)}`, icon: <WhatsAppIcon className="h-4 w-4" /> },
         { name: 'Email', href: `mailto:?subject=${enc(title)}&body=${enc(url)}`, icon: <Mail className="h-4 w-4" aria-hidden="true" /> },
-    ];
+        // Edisi internasional: WhatsApp hanya muncul bila nomornya diisi di Pengaturan.
+    ].filter((l) => l.name !== 'WhatsApp' || edition === 'id' || site.whatsapp);
 
     const copy = async () => {
         try {

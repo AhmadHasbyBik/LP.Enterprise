@@ -2,11 +2,13 @@
 
 namespace App\Filament\Resources\Activities;
 
+use App\Filament\Concerns\TranslatesLabels;
 use App\Filament\Resources\Activities\Pages\ListActivities;
 use App\Filament\Resources\Activities\Pages\ViewActivity;
 use App\Filament\Resources\Media\ModelLabels;
 use App\Models\User;
 use App\Policies\ActivityPolicy;
+use App\Support\Edition;
 use BackedEnum;
 use Filament\Actions\ViewAction;
 use Filament\Forms\Components\DatePicker;
@@ -31,6 +33,8 @@ use UnitEnum;
 
 class ActivityResource extends Resource
 {
+    use TranslatesLabels;
+
     protected static ?string $model = Activity::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedClipboardDocumentList;
@@ -97,12 +101,12 @@ class ActivityResource extends Resource
 
     public static function eventLabel(?string $event): string
     {
-        return self::EVENTS[$event][0] ?? ($event ?: '—');
+        return __(self::EVENTS[$event][0] ?? ($event ?: '—'));
     }
 
     public static function subjectLabel(Activity $record): string
     {
-        $title = ModelLabels::title($record->subject) ?? ('#'.$record->subject_id.' (terhapus)');
+        $title = ModelLabels::title($record->subject) ?? ('#'.$record->subject_id.' '.__('(terhapus)'));
 
         return ModelLabels::model($record->subject_type).' · '.$title;
     }
@@ -112,29 +116,29 @@ class ActivityResource extends Resource
         return $schema
             ->columns(1)
             ->components([
-                Section::make('Ringkasan')
+                Section::make(__('Ringkasan'))
                     ->icon(Heroicon::OutlinedInformationCircle)
                     ->schema([
                         Grid::make(['default' => 1, 'sm' => 2, 'lg' => 4])->schema([
-                            TextEntry::make('created_at')->label('Waktu')->dateTime('d M Y, H:i:s')->timezone('Asia/Jakarta'),
-                            TextEntry::make('causer.name')->label('Oleh')->placeholder('Sistem'),
+                            TextEntry::make('created_at')->label(__('Waktu'))->dateTime(__('d M Y, H:i:s'))->timezone(Edition::timezone()),
+                            TextEntry::make('causer.name')->label(__('Oleh'))->placeholder(__('Sistem')),
                             TextEntry::make('event')
-                                ->label('Peristiwa')
+                                ->label(__('Peristiwa'))
                                 ->badge()
                                 ->formatStateUsing(fn (?string $state): string => self::eventLabel($state))
                                 ->color(fn (?string $state): string => self::EVENTS[$state][1] ?? 'gray'),
                             TextEntry::make('log_name')
                                 ->label('Log')
                                 ->badge()
-                                ->formatStateUsing(fn (?string $state): string => self::LOGS[$state][0] ?? (string) $state)
+                                ->formatStateUsing(fn (?string $state): string => __(self::LOGS[$state][0] ?? (string) $state))
                                 ->color(fn (?string $state): string => self::LOGS[$state][1] ?? 'gray'),
                         ]),
                         TextEntry::make('subject')
-                            ->label('Objek')
+                            ->label(__('Objek'))
                             ->state(fn (Activity $record): string => self::subjectLabel($record)),
                     ]),
-                Section::make('Perubahan')
-                    ->description('Nilai sebelum dan sesudah. Atribut terjemahan ditampilkan per bahasa.')
+                Section::make(__('Perubahan'))
+                    ->description(__('Nilai sebelum dan sesudah. Atribut terjemahan ditampilkan per bahasa.'))
                     ->icon(Heroicon::OutlinedArrowsRightLeft)
                     ->schema([
                         View::make('filament.activity.diff')
@@ -149,29 +153,29 @@ class ActivityResource extends Resource
             ->defaultSort('created_at', 'desc')
             ->columns([
                 TextColumn::make('created_at')
-                    ->label('Waktu')
-                    ->dateTime('d M Y, H:i')
-                    ->timezone('Asia/Jakarta')
+                    ->label(__('Waktu'))
+                    ->dateTime(__('d M Y, H:i'))
+                    ->timezone(Edition::timezone())
                     ->description(fn (Activity $record): string => $record->created_at?->diffForHumans() ?? '')
                     ->sortable(),
                 TextColumn::make('causer.name')
-                    ->label('Oleh')
-                    ->placeholder('Sistem')
+                    ->label(__('Oleh'))
+                    ->placeholder(__('Sistem'))
                     ->icon(Heroicon::OutlinedUserCircle)
                     ->searchable(),
                 TextColumn::make('event')
-                    ->label('Peristiwa')
+                    ->label(__('Peristiwa'))
                     ->badge()
                     ->formatStateUsing(fn (?string $state): string => self::eventLabel($state))
                     ->color(fn (?string $state): string => self::EVENTS[$state][1] ?? 'gray')
                     ->icon(fn (?string $state): ?string => self::EVENTS[$state][2] ?? null),
                 TextColumn::make('subject_type')
-                    ->label('Objek')
+                    ->label(__('Objek'))
                     ->formatStateUsing(fn (Activity $record): string => self::subjectLabel($record))
                     ->wrap()
                     ->limit(70),
                 TextColumn::make('changed')
-                    ->label('Atribut')
+                    ->label(__('Atribut'))
                     ->state(fn (Activity $record): string => collect(array_keys((array) ($record->attribute_changes['attributes'] ?? [])))
                         ->map(fn (string $a): string => ActivityDiff::label($a))
                         ->take(4)
@@ -183,25 +187,25 @@ class ActivityResource extends Resource
                 TextColumn::make('log_name')
                     ->label('Log')
                     ->badge()
-                    ->formatStateUsing(fn (?string $state): string => self::LOGS[$state][0] ?? (string) $state)
+                    ->formatStateUsing(fn (?string $state): string => __(self::LOGS[$state][0] ?? (string) $state))
                     ->color(fn (?string $state): string => self::LOGS[$state][1] ?? 'gray')
                     ->toggleable(),
             ])
             ->filters([
                 SelectFilter::make('event')
-                    ->label('Peristiwa')
-                    ->options(collect(self::EVENTS)->map(fn (array $e): string => $e[0])->all()),
+                    ->label(__('Peristiwa'))
+                    ->options(collect(self::EVENTS)->map(fn (array $e): string => __($e[0]))->all()),
                 SelectFilter::make('log_name')
                     ->label('Log')
-                    ->options(collect(self::LOGS)->map(fn (array $e): string => $e[0])->all()),
+                    ->options(collect(self::LOGS)->map(fn (array $e): string => __($e[0]))->all()),
                 SelectFilter::make('causer_id')
-                    ->label('Oleh')
+                    ->label(__('Oleh'))
                     ->options(fn (): array => User::query()->orderBy('name')->pluck('name', 'id')->all())
                     ->query(fn (Builder $query, array $data): Builder => filled($data['value'] ?? null)
                         ? $query->where('causer_type', (new User)->getMorphClass())->where('causer_id', $data['value'])
                         : $query),
                 SelectFilter::make('subject_type')
-                    ->label('Jenis objek')
+                    ->label(__('Jenis objek'))
                     ->options(fn (): array => Activity::query()
                         ->whereNotNull('subject_type')
                         ->distinct()
@@ -210,10 +214,10 @@ class ActivityResource extends Resource
                         ->sort()
                         ->all()),
                 Filter::make('created_at')
-                    ->label('Rentang tanggal')
+                    ->label(__('Rentang tanggal'))
                     ->schema([
-                        DatePicker::make('from')->label('Dari tanggal')->native(false),
-                        DatePicker::make('until')->label('Sampai tanggal')->native(false),
+                        DatePicker::make('from')->label(__('Dari tanggal'))->native(false),
+                        DatePicker::make('until')->label(__('Sampai tanggal'))->native(false),
                     ])
                     ->columns(2)
                     ->query(fn (Builder $query, array $data): Builder => $query
@@ -223,22 +227,22 @@ class ActivityResource extends Resource
                         $indicators = [];
 
                         if ($data['from'] ?? null) {
-                            $indicators[] = 'Dari '.Carbon::parse($data['from'])->translatedFormat('d M Y');
+                            $indicators[] = __('Dari :tanggal', ['tanggal' => Carbon::parse($data['from'])->translatedFormat(__('d M Y'))]);
                         }
 
                         if ($data['until'] ?? null) {
-                            $indicators[] = 'Sampai '.Carbon::parse($data['until'])->translatedFormat('d M Y');
+                            $indicators[] = __('Sampai :tanggal', ['tanggal' => Carbon::parse($data['until'])->translatedFormat(__('d M Y'))]);
                         }
 
                         return $indicators;
                     }),
             ])
             ->recordActions([
-                ViewAction::make()->label('Lihat perubahan'),
+                ViewAction::make()->label(__('Lihat perubahan')),
             ])
             ->recordUrl(fn (Activity $record): string => static::getUrl('view', ['record' => $record]))
-            ->emptyStateHeading('Belum ada aktivitas tercatat')
-            ->emptyStateDescription('Setiap perubahan konten, lead, dan pengguna akan tercatat di sini.');
+            ->emptyStateHeading(__('Belum ada aktivitas tercatat'))
+            ->emptyStateDescription(__('Setiap perubahan konten, lead, dan pengguna akan tercatat di sini.'));
     }
 
     public static function getPages(): array

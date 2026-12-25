@@ -16,15 +16,21 @@ class LeadSources extends ChartWidget
 
     protected static ?int $sort = 3;
 
-    protected ?string $heading = 'Sumber prospek';
-
-    protected ?string $description = '90 hari terakhir';
-
     protected int|string|array $columnSpan = ['default' => 'full', 'xl' => 1];
 
     protected ?string $maxHeight = '280px';
 
     private const COLORS = ['#56700f', '#8fc514', '#c98a1b', '#3b7d8f', '#9e9e96', '#b8cd62', '#c6f05e'];
+
+    public function getHeading(): string
+    {
+        return __('Sumber prospek');
+    }
+
+    public function getDescription(): string
+    {
+        return __('90 hari terakhir');
+    }
 
     protected function getData(): array
     {
@@ -33,7 +39,7 @@ class LeadSources extends ChartWidget
         $counts = $rows->countBy(function (Lead $lead): string {
             $utm = $lead->utm['utm_source'] ?? null;
 
-            return $utm ? ucfirst(strtolower((string) $utm)) : ($lead->source instanceof LeadSource ? $lead->source->getLabel() : 'Lainnya');
+            return $utm ? ucfirst(strtolower((string) $utm)) : ($lead->source instanceof LeadSource ? $lead->source->getLabel() : __('Lainnya'));
         })->sortDesc()->take(6);
 
         return [

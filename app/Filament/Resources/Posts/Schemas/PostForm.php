@@ -10,6 +10,8 @@ use App\Filament\Support\Translatable;
 use App\Models\Post;
 use App\Models\PostCategory;
 use App\Models\TeamMember;
+use App\Support\Edition;
+use App\Support\Localized;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\Toggle;
@@ -27,43 +29,43 @@ class PostForm
             ->columns(['default' => 1, 'lg' => 3])
             ->components([
                 Group::make([
-                    Section::make('Artikel')
+                    Section::make(__('Artikel'))
                         ->icon(Heroicon::OutlinedPencilSquare)
                         ->schema([
                             Translatable::tabs(fn (string $locale, bool $required) => [
                                 Fields::titleWithSlug($locale, $required),
-                                Fields::slug($locale, $locale === 'id' ? '/wawasan/' : '/en/insights/'),
-                                Textarea::make("excerpt.{$locale}")->label('Ringkasan')->rows(3)->maxLength(400)->required($required),
-                                Fields::richText("body.{$locale}", 'Isi artikel')->required($required),
+                                Fields::slug($locale, Localized::prefix('insights.show', $locale)),
+                                Textarea::make("excerpt.{$locale}")->label(__('Ringkasan'))->rows(3)->maxLength(400)->required($required),
+                                Fields::richText("body.{$locale}", __('Isi artikel'))->required($required),
                             ], 'post-content'),
                         ]),
                     SeoSection::make(descriptionField: 'excerpt', route: 'insights.show'),
                 ])->columnSpan(['lg' => 2]),
                 Group::make([
                     Publishing::section([
-                        Toggle::make('is_featured')->label('Artikel pilihan'),
+                        Toggle::make('is_featured')->label(__('Artikel pilihan')),
                     ]),
-                    Section::make('Klasifikasi')
+                    Section::make(__('Klasifikasi'))
                         ->icon(Heroicon::OutlinedTag)
                         ->schema([
                             Select::make('post_category_id')
-                                ->label('Kategori')
-                                ->options(fn (): array => PostCategory::query()->orderBy('sort')->get()->mapWithKeys(fn (PostCategory $c) => [$c->id => $c->getTranslation('name', 'id', false)])->all())
+                                ->label(__('Kategori'))
+                                ->options(fn (): array => PostCategory::query()->orderBy('sort')->get()->mapWithKeys(fn (PostCategory $c) => [$c->id => $c->getTranslation('name', Edition::locale(), false)])->all())
                                 ->searchable()
-                                ->placeholder('Pilih kategori'),
+                                ->placeholder(__('Pilih kategori')),
                             Select::make('author_id')
-                                ->label('Penulis')
+                                ->label(__('Penulis'))
                                 ->options(fn (): array => TeamMember::query()->orderBy('sort')->pluck('name', 'id')->all())
                                 ->searchable()
-                                ->placeholder('Pilih anggota tim'),
+                                ->placeholder(__('Pilih anggota tim')),
                             Text::make(fn (?Post $record): string => $record
-                                ? 'Waktu baca ±'.$record->reading_time.' menit · Dilihat '.number_format((int) $record->views, 0, ',', '.').' kali'
-                                : 'Waktu baca dihitung otomatis dari isi Bahasa Indonesia.')
+                                ? __('Waktu baca ±:menit menit · Dilihat :kali kali', ['menit' => $record->reading_time, 'kali' => Edition::number((int) $record->views)])
+                                : __('Waktu baca dihitung otomatis dari isi Bahasa Indonesia.'))
                                 ->extraAttributes(['class' => 'saka-muted-note']),
                         ]),
-                    Section::make('Gambar sampul')
+                    Section::make(__('Gambar sampul'))
                         ->icon(Heroicon::OutlinedPhoto)
-                        ->schema([MediaField::image('cover', 'Sampul', aspectRatio: null)]),
+                        ->schema([MediaField::image('cover', __('Sampul'), aspectRatio: null)]),
                 ])->columnSpan(['lg' => 1]),
             ]);
     }

@@ -3,10 +3,12 @@
 namespace App\Filament\Pages;
 
 use App\Enums\LeadStatus;
+use App\Filament\Concerns\TranslatesPageLabels;
 use App\Filament\Resources\Leads\LeadFormat;
 use App\Filament\Resources\Leads\LeadResource;
 use App\Models\Lead;
 use App\Models\Service;
+use App\Support\Edition;
 use BackedEnum;
 use BezhanSalleh\FilamentShield\Traits\HasPageShield;
 use Filament\Actions\Action;
@@ -17,7 +19,6 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
-use Livewire\Attributes\Url;
 use UnitEnum;
 
 /**
@@ -25,7 +26,7 @@ use UnitEnum;
  */
 class LeadBoard extends Page
 {
-    use HasPageShield;
+    use HasPageShield, TranslatesPageLabels;
 
     /** Jumlah kartu maksimum per kolom (sisanya lewat daftar prospek). */
     public const PER_COLUMN = 60;
@@ -46,15 +47,22 @@ class LeadBoard extends Page
 
     protected static ?string $slug = 'papan-prospek';
 
-    #[Url(as: 'saya')]
     public bool $onlyMine = false;
 
-    #[Url(as: 'layanan')]
     public ?int $serviceId = null;
+
+    /** Nama parameter URL mengikuti bahasa panel. */
+    protected function queryString(): array
+    {
+        return [
+            'onlyMine' => ['as' => Edition::pick('saya', 'mine'), 'history' => false],
+            'serviceId' => ['as' => Edition::pick('layanan', 'service'), 'history' => false],
+        ];
+    }
 
     public function getSubheading(): ?string
     {
-        return 'Seret kartu ke kolom lain untuk mengubah status. Urutan di dalam kolom ikut tersimpan.';
+        return __('Seret kartu ke kolom lain untuk mengubah status. Urutan di dalam kolom ikut tersimpan.');
     }
 
     /** @return array<string, LeadStatus> */
@@ -111,7 +119,7 @@ class LeadBoard extends Page
     public function getServiceOptions(): array
     {
         return Service::query()->orderBy('sort')->get()
-            ->mapWithKeys(fn (Service $s) => [$s->id => $s->getTranslation('title', 'id', false)])
+            ->mapWithKeys(fn (Service $s) => [$s->id => $s->getTranslation('title', Edition::locale(), false)])
             ->all();
     }
 
@@ -125,7 +133,7 @@ class LeadBoard extends Page
         $target = LeadStatus::tryFrom($status);
 
         if (! $target) {
-            throw ValidationException::withMessages(['status' => 'Status tidak dikenal.']);
+            throw ValidationException::withMessages(['status' => __('Status tidak dikenal.')]);
         }
 
         $lead = Lead::query()->findOrFail($leadId);
@@ -184,12 +192,12 @@ class LeadBoard extends Page
     {
         return [
             Action::make('list')
-                ->label('Tampilan daftar')
+                ->label(__('Tampilan daftar'))
                 ->icon(Heroicon::OutlinedListBullet)
                 ->color('gray')
                 ->url(fn (): string => LeadResource::getUrl('index')),
             Action::make('create')
-                ->label('Tambah prospek')
+                ->label(__('Tambah prospek'))
                 ->icon(Heroicon::OutlinedPlus)
                 ->url(fn (): string => LeadResource::getUrl('create'))
                 ->visible(fn (): bool => LeadResource::canCreate()),

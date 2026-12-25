@@ -12,6 +12,6 @@ class ManagePostCategories extends ManageRecords
 
     protected function getHeaderActions(): array
     {
-        return [CreateAction::make()->label('Tambah kategori')];
+        return [CreateAction::make()->label(__('Tambah kategori'))];
     }
 }

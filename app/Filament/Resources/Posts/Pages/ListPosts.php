@@ -12,6 +12,6 @@ class ListPosts extends ListRecords
 
     protected function getHeaderActions(): array
     {
-        return [CreateAction::make()->label('Tulis artikel')];
+        return [CreateAction::make()->label(__('Tulis artikel'))];
     }
 }

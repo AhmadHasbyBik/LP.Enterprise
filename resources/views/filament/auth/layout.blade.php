@@ -35,17 +35,17 @@
 
             <div class="saka-auth-copy">
                 <div class="saka-auth-logo">@include('filament.components.brand-logo')</div>
-                <p class="saka-auth-eyebrow">Panel admin</p>
+                <p class="saka-auth-eyebrow">{{ __('Panel admin') }}</p>
                 <blockquote class="saka-auth-quote">
-                    Kepastian fiskal,<br><em>dirancang.</em>
+                    {{ __('Kepastian fiskal,') }}<br><em>{{ __('dirancang.') }}</em>
                 </blockquote>
-                <p class="saka-auth-caption">Seperti saka guru menopang atap joglo, setiap data di sini menopang keputusan klien kami.</p>
+                <p class="saka-auth-caption">{{ __('Seperti saka guru menopang atap joglo, setiap data di sini menopang keputusan klien kami.') }}</p>
             </div>
 
             <div class="saka-auth-meta">
                 <span>&copy; {{ now()->year }} {{ \App\Support\Settings::get('company_name', config('app.name')) }}</span>
                 <span class="saka-auth-dot"></span>
-                <span>Akses terbatas untuk tim internal</span>
+                <span>{{ __('Akses terbatas untuk tim internal') }}</span>
             </div>
         </aside>
 
@@ -57,7 +57,7 @@
                 {{ $slot }}
             </div>
 
-            <p class="saka-auth-footnote">Butuh akses? Hubungi administrator situs.</p>
+            <p class="saka-auth-footnote">{{ __('Butuh akses? Hubungi administrator situs.') }}</p>
 
             {{ FilamentView::renderHook(PanelsRenderHook::SIMPLE_LAYOUT_END, scopes: $renderHookScopes) }}
         </main>

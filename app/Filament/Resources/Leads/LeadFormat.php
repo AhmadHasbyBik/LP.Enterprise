@@ -5,11 +5,13 @@ namespace App\Filament\Resources\Leads;
 use App\Enums\LeadStatus;
 use App\Models\Lead;
 use App\Models\User;
+use App\Support\Edition;
+use App\Support\Settings;
 use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Builder;
 
 /**
- * Format & helper kecil untuk CRM (rupiah, umur prospek, daftar penanggung jawab).
+ * Format & helper kecil untuk CRM (mata uang, umur prospek, daftar penanggung jawab).
  */
 final class LeadFormat
 {
@@ -19,13 +21,22 @@ final class LeadFormat
             return null;
         }
 
-        return 'Rp'.number_format((float) $value, 0, ',', '.');
+        return config('site.currency_symbol').Edition::number((float) $value);
     }
 
-    /** Rp1,2 M · Rp350 jt · Rp12 rb */
+    /** Rp1,2 M · Rp350 jt · Rp12 rb (edisi internasional: $1.2M · $350K). */
     public static function compact(int|float|null $value): string
     {
         $value = (float) ($value ?? 0);
+
+        if (Edition::isIntl()) {
+            return config('site.currency_symbol').match (true) {
+                $value >= 1_000_000_000 => self::trim($value / 1_000_000_000).'B',
+                $value >= 1_000_000 => self::trim($value / 1_000_000).'M',
+                $value >= 1_000 => self::trim($value / 1_000).'K',
+                default => Edition::number($value),
+            };
+        }
 
         return match (true) {
             $value >= 1_000_000_000_000 => 'Rp'.self::trim($value / 1_000_000_000_000).' T',
@@ -38,7 +49,7 @@ final class LeadFormat
 
     private static function trim(float $value): string
     {
-        return rtrim(rtrim(number_format($value, 1, ',', '.'), '0'), ',');
+        return preg_replace('/[.,]0$/', '', Edition::number($value, 1));
     }
 
     /** "Hari ini", "3 hari", "2 mgg", "4 bln". */
@@ -51,10 +62,10 @@ final class LeadFormat
         $days = (int) $date->copy()->startOfDay()->diffInDays(now()->startOfDay());
 
         return match (true) {
-            $days <= 0 => 'Hari ini',
-            $days < 14 => $days.' hari',
-            $days < 60 => intdiv($days, 7).' mgg',
-            default => intdiv($days, 30).' bln',
+            $days <= 0 => __('Hari ini'),
+            $days < 14 => __(':jumlah hari', ['jumlah' => $days]),
+            $days < 60 => __(':jumlah mgg', ['jumlah' => intdiv($days, 7)]),
+            default => __(':jumlah bln', ['jumlah' => intdiv($days, 30)]),
         };
     }
 
@@ -83,7 +94,13 @@ final class LeadFormat
     /** @return array<string, string> */
     public static function needsOptions(): array
     {
-        return collect(Lead::NEEDS)->map(fn (array $labels) => $labels['id'])->all();
+        return Lead::options('needs');
+    }
+
+    /** Tombol WhatsApp selalu ada di edisi Indonesia; di edisi internasional hanya bila nomor WhatsApp situs diisi. */
+    public static function whatsappEnabled(): bool
+    {
+        return ! Edition::isIntl() || filled(Settings::get('whatsapp'));
     }
 
     public static function statusLabel(mixed $value): string

@@ -14,8 +14,8 @@ enum PublishStatus: string implements HasColor, HasIcon, HasLabel
     public function getLabel(): string
     {
         return match ($this) {
-            self::Draft => 'Draf',
-            self::Published => 'Terbit',
+            self::Draft => __('Draf'),
+            self::Published => __('Terbit'),
         };
     }
 

@@ -2,7 +2,9 @@
 
 namespace App\Filament\Resources\Media;
 
+use App\Filament\Concerns\TranslatesLabels;
 use App\Filament\Resources\Media\Pages\ListMedia;
+use App\Filament\Support\Translatable;
 use App\Policies\MediaPolicy;
 use BackedEnum;
 use Filament\Actions\Action;
@@ -35,6 +37,8 @@ use UnitEnum;
  */
 class MediaResource extends Resource
 {
+    use TranslatesLabels;
+
     protected static ?string $model = Media::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedPhoto;
@@ -120,38 +124,37 @@ class MediaResource extends Resource
                             e(self::thumbUrl($record) ?? self::fileIconDataUri()),
                         ))
                         ->html(),
-                    Section::make('Detail berkas')
+                    Section::make(__('Detail berkas'))
                         ->compact()
                         ->schema([
-                            TextEntry::make('file_name')->label('Nama berkas'),
-                            TextEntry::make('mime_type')->label('Tipe'),
-                            TextEntry::make('size')->label('Ukuran')->state(fn (Media $record): string => ModelLabels::bytes($record->size)),
-                            TextEntry::make('dimensions')->label('Dimensi')->state(fn (Media $record): string => self::dimensions($record) ?? '—'),
+                            TextEntry::make('file_name')->label(__('Nama berkas')),
+                            TextEntry::make('mime_type')->label(__('Tipe')),
+                            TextEntry::make('size')->label(__('Ukuran'))->state(fn (Media $record): string => ModelLabels::bytes($record->size)),
+                            TextEntry::make('dimensions')->label(__('Dimensi'))->state(fn (Media $record): string => self::dimensions($record) ?? '—'),
                             TextEntry::make('conversions')
-                                ->label('Konversi tersedia')
-                                ->state(fn (Media $record): array => array_keys(array_filter($record->generated_conversions ?? [])) ?: ['Belum ada'])
+                                ->label(__('Konversi tersedia'))
+                                ->state(fn (Media $record): array => array_keys(array_filter($record->generated_conversions ?? [])) ?: [__('Belum ada')])
                                 ->badge()
                                 ->color('gray'),
                             TextEntry::make('used_by')
-                                ->label('Dipakai di')
+                                ->label(__('Dipakai di'))
                                 ->state(fn (Media $record): string => ModelLabels::model($record->model_type).' · '.(ModelLabels::title($record->model) ?? '—').' · '.ModelLabels::collection($record->collection_name)),
                         ]),
                 ]),
                 TextEntry::make('url')
-                    ->label('URL publik')
+                    ->label(__('URL publik'))
                     ->state(fn (Media $record): string => $record->getFullUrl())
                     ->copyable()
-                    ->copyMessage('URL disalin')
+                    ->copyMessage(__('URL disalin'))
                     ->icon(Heroicon::OutlinedClipboardDocument)
                     ->extraAttributes(['class' => 'saka-media-url']),
-                TextInput::make('name')->label('Nama media')->required()->maxLength(255),
+                TextInput::make('name')->label(__('Nama media'))->required()->maxLength(255),
                 Grid::make(['default' => 1, 'md' => 2])->schema([
-                    TextInput::make('alt_id')
-                        ->label('Teks alt (Bahasa Indonesia)')
-                        ->required(fn (Media $record): bool => self::isImage($record))
-                        ->validationMessages(['required' => 'Teks alt wajib diisi untuk aksesibilitas & SEO.'])
-                        ->maxLength(180),
-                    TextInput::make('alt_en')->label('Teks alt (English)')->maxLength(180),
+                    ...collect(Translatable::locales())->map(fn (string $name, string $locale): TextInput => TextInput::make("alt_{$locale}")
+                        ->label(__('Teks alt')." ({$name})")
+                        ->required(fn (Media $record): bool => Translatable::isDefault($locale) && self::isImage($record))
+                        ->validationMessages(['required' => __('Teks alt wajib diisi untuk aksesibilitas & SEO.')])
+                        ->maxLength(180))->values()->all(),
                 ]),
             ]);
     }
@@ -163,8 +166,8 @@ class MediaResource extends Resource
     public static function fillAlt(Media $record, array $data): array
     {
         $alt = $record->getCustomProperty('alt');
-        $data['alt_id'] = is_array($alt) ? ($alt['id'] ?? null) : $alt;
-        $data['alt_en'] = is_array($alt) ? ($alt['en'] ?? null) : null;
+        $data['alt_id'] = is_array($alt) ? ($alt['id'] ?? null) : (Translatable::isDefault('id') ? $alt : null);
+        $data['alt_en'] = is_array($alt) ? ($alt['en'] ?? null) : (Translatable::isDefault('en') ? $alt : null);
 
         return $data;
     }
@@ -199,7 +202,7 @@ class MediaResource extends Resource
                         ->extraAttributes(['class' => 'saka-media-thumb-wrap']),
                     Stack::make([
                         TextColumn::make('name')
-                            ->label('Nama')
+                            ->label(__('Nama'))
                             ->weight('semibold')
                             ->limit(40)
                             ->searchable(query: fn (Builder $query, string $search): Builder => $query->where(function (Builder $q) use ($search): void {
@@ -209,33 +212,33 @@ class MediaResource extends Resource
                                     ->orWhereRaw('LOWER(custom_properties) LIKE ?', [$needle]);
                             })),
                         TextColumn::make('file_name')
-                            ->label('Berkas')
+                            ->label(__('Berkas'))
                             ->size('xs')
                             ->color('gray')
                             ->limit(42)
                             ->fontFamily('mono'),
                         Split::make([
                             TextColumn::make('collection_name')
-                                ->label('Koleksi')
+                                ->label(__('Koleksi'))
                                 ->badge()
                                 ->color('primary')
                                 ->formatStateUsing(fn (string $state): string => ModelLabels::collection($state))
                                 ->grow(false),
                             TextColumn::make('model_type')
-                                ->label('Tipe')
+                                ->label(__('Tipe'))
                                 ->badge()
                                 ->color('gray')
                                 ->formatStateUsing(fn (?string $state): string => ModelLabels::model($state))
                                 ->grow(false),
                         ])->extraAttributes(['class' => 'saka-media-badges']),
                         TextColumn::make('size')
-                            ->label('Ukuran')
+                            ->label(__('Ukuran'))
                             ->size('xs')
                             ->color('gray')
                             ->formatStateUsing(fn (Media $record): string => collect([ModelLabels::bytes($record->size), self::dimensions($record)])->filter()->implode(' · '))
                             ->sortable(),
                         TextColumn::make('alt_status')
-                            ->state(fn (Media $record): ?string => self::isImage($record) && blank(data_get($record->custom_properties, 'alt.id')) ? 'Alt belum diisi' : null)
+                            ->state(fn (Media $record): ?string => self::isImage($record) && blank(data_get($record->custom_properties, 'alt.'.Translatable::default())) ? __('Alt belum diisi') : null)
                             ->badge()
                             ->color('danger')
                             ->icon(Heroicon::OutlinedExclamationTriangle),
@@ -244,7 +247,7 @@ class MediaResource extends Resource
             ])
             ->filters([
                 SelectFilter::make('collection_name')
-                    ->label('Koleksi')
+                    ->label(__('Koleksi'))
                     ->options(fn (): array => Media::query()
                         ->whereNotIn('collection_name', self::PRIVATE_COLLECTIONS)
                         ->distinct()
@@ -253,7 +256,7 @@ class MediaResource extends Resource
                         ->mapWithKeys(fn (string $c): array => [$c => ModelLabels::collection($c)])
                         ->all()),
                 SelectFilter::make('model_type')
-                    ->label('Tipe konten')
+                    ->label(__('Tipe konten'))
                     ->options(fn (): array => Media::query()
                         ->whereNotIn('collection_name', self::PRIVATE_COLLECTIONS)
                         ->distinct()
@@ -264,32 +267,32 @@ class MediaResource extends Resource
             ])
             ->recordActions([
                 Action::make('open')
-                    ->label('Buka')
+                    ->label(__('Buka'))
                     ->icon(Heroicon::OutlinedArrowTopRightOnSquare)
                     ->color('gray')
                     ->iconButton()
-                    ->tooltip('Buka berkas')
+                    ->tooltip(__('Buka berkas'))
                     ->url(fn (Media $record): string => $record->getFullUrl(), shouldOpenInNewTab: true),
                 EditAction::make()
-                    ->label('Ubah')
-                    ->modalHeading('Detail media')
+                    ->label(__('Ubah'))
+                    ->modalHeading(__('Detail media'))
                     ->modalWidth('3xl')
                     ->mutateRecordDataUsing(fn (array $data, Media $record): array => self::fillAlt($record, $data))
                     ->using(fn (Media $record, array $data): Media => self::saveAlt($record, $data))
-                    ->successNotificationTitle('Media diperbarui'),
+                    ->successNotificationTitle(__('Media diperbarui')),
                 DeleteAction::make()
-                    ->label('Hapus')
-                    ->modalHeading('Hapus media?')
-                    ->modalDescription('Berkas dan seluruh konversinya akan dihapus permanen. Konten yang memakai gambar ini akan kehilangan gambarnya.'),
+                    ->label(__('Hapus'))
+                    ->modalHeading(__('Hapus media?'))
+                    ->modalDescription(__('Berkas dan seluruh konversinya akan dihapus permanen. Konten yang memakai gambar ini akan kehilangan gambarnya.')),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([
                     DeleteBulkAction::make()
-                        ->modalDescription('Berkas terpilih akan dihapus permanen. Konten yang memakainya akan kehilangan gambar.'),
+                        ->modalDescription(__('Berkas terpilih akan dihapus permanen. Konten yang memakainya akan kehilangan gambar.')),
                 ]),
             ])
-            ->emptyStateHeading('Pustaka media masih kosong')
-            ->emptyStateDescription('Unggah aset atau tambahkan gambar dari formulir konten. Semua gambar akan terkumpul di sini.');
+            ->emptyStateHeading(__('Pustaka media masih kosong'))
+            ->emptyStateDescription(__('Unggah aset atau tambahkan gambar dari formulir konten. Semua gambar akan terkumpul di sini.'));
     }
 
     public static function getPages(): array
@@ -304,7 +307,7 @@ class MediaResource extends Resource
         $missing = static::getEloquentQuery()
             ->where('mime_type', 'like', 'image/%')
             ->get(['id', 'custom_properties', 'mime_type'])
-            ->filter(fn (Media $m): bool => blank(data_get($m->custom_properties, 'alt.id')))
+            ->filter(fn (Media $m): bool => blank(data_get($m->custom_properties, 'alt.'.Translatable::default())))
             ->count();
 
         return $missing > 0 ? (string) $missing : null;
@@ -317,6 +320,6 @@ class MediaResource extends Resource
 
     public static function getNavigationBadgeTooltip(): ?string
     {
-        return 'Gambar tanpa teks alt';
+        return __('Gambar tanpa teks alt');
     }
 }

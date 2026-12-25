@@ -2,6 +2,7 @@
 
 namespace App\Enums;
 
+use App\Support\Edition;
 use Filament\Support\Contracts\HasColor;
 use Filament\Support\Contracts\HasIcon;
 use Filament\Support\Contracts\HasLabel;
@@ -17,11 +18,11 @@ enum NoteType: string implements HasColor, HasIcon, HasLabel
     public function getLabel(): string
     {
         return match ($this) {
-            self::Note => 'Catatan',
-            self::Call => 'Telepon',
+            self::Note => __('Catatan'),
+            self::Call => Edition::pick('Telepon', 'Call'),
             self::Email => 'Email',
             self::Whatsapp => 'WhatsApp',
-            self::Meeting => 'Rapat',
+            self::Meeting => __('Rapat'),
         };
     }
 

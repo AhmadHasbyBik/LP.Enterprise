@@ -5,10 +5,10 @@
 <x-filament-panels::page>
     <div class="saka-kanban-toolbar">
         <label class="saka-kanban-filter">
-            <span class="sr-only">Filter layanan</span>
+            <span class="sr-only">{{ __('Filter layanan') }}</span>
             <x-filament::input.wrapper prefix-icon="heroicon-o-funnel">
                 <x-filament::input.select wire:model.live="serviceId">
-                    <option value="">Semua layanan</option>
+                    <option value="">{{ __('Semua layanan') }}</option>
                     @foreach ($services as $id => $title)
                         <option value="{{ $id }}">{{ $title }}</option>
                     @endforeach
@@ -16,11 +16,11 @@
             </x-filament::input.wrapper>
         </label>
         <x-filament::button :color="$onlyMine ? 'primary' : 'gray'" :outlined="! $onlyMine" icon="heroicon-o-user" wire:click="toggleOnlyMine" size="sm">
-            Hanya milik saya
+            {{ __('Hanya milik saya') }}
         </x-filament::button>
         <span class="saka-kanban-hint">
             <x-filament::icon icon="heroicon-o-arrows-pointing-out" class="h-4 w-4" />
-            Seret kartu, atau gunakan menu “Pindah” pada kartu.
+            {{ __('Seret kartu, atau gunakan menu “Pindah” pada kartu.') }}
         </span>
     </div>
 
@@ -69,32 +69,32 @@
                     <h2 id="col-{{ $status->value }}-title">{{ $status->getLabel() }}</h2>
                     <span class="saka-kanban-count">{{ $column['count'] }}</span>
                     @if ($column['total'] > 0)
-                        <span class="saka-kanban-total" title="Total estimasi nilai">{{ $this->formatMoney($column['total']) }}</span>
+                        <span class="saka-kanban-total" title="{{ __('Total estimasi nilai') }}">{{ $this->formatMoney($column['total']) }}</span>
                     @endif
                 </header>
 
-                <ol class="saka-kanban-list" data-kanban-list data-status="{{ $status->value }}" aria-label="Prospek {{ $status->getLabel() }}">
+                <ol class="saka-kanban-list" data-kanban-list data-status="{{ $status->value }}" aria-label="{{ __('Prospek :status', ['status' => $status->getLabel()]) }}">
                     @forelse ($column['leads'] as $lead)
                         <li class="saka-kanban-card" data-kanban-card data-id="{{ $lead->id }}" wire:key="lead-{{ $lead->id }}">
                             <div class="saka-kanban-card-top">
                                 <a href="{{ \App\Filament\Resources\Leads\LeadResource::getUrl('view', ['record' => $lead]) }}" wire:navigate class="saka-kanban-name">{{ $lead->name }}</a>
-                                <span class="saka-kanban-age" title="{{ $lead->created_at?->timezone('Asia/Jakarta')->translatedFormat('d F Y, H:i') }} WIB">{{ \App\Filament\Resources\Leads\LeadFormat::age($lead->created_at) }}</span>
+                                <span class="saka-kanban-age" title="{{ \App\Support\Edition::stamp($lead->created_at) }}">{{ \App\Filament\Resources\Leads\LeadFormat::age($lead->created_at) }}</span>
                             </div>
                             @if ($lead->company)
                                 <p class="saka-kanban-company">{{ $lead->company }}</p>
                             @endif
                             @if ($lead->service)
-                                <p class="saka-kanban-service">{{ $lead->service->getTranslation('title', 'id', false) }}</p>
+                                <p class="saka-kanban-service">{{ $lead->service->getTranslation('title', \App\Support\Edition::locale(), false) }}</p>
                             @endif
                             <div class="saka-kanban-meta">
                                 @if ($lead->value_estimate)
                                     <span class="saka-kanban-value">{{ $this->formatMoney($lead->value_estimate) }}</span>
                                 @endif
                                 @if ($lead->assignee)
-                                    <span class="saka-kanban-assignee" title="Penanggung jawab: {{ $lead->assignee->name }}">{{ str($lead->assignee->name)->explode(' ')->take(2)->map(fn ($p) => mb_substr($p, 0, 1))->implode('') }}</span>
+                                    <span class="saka-kanban-assignee" title="{{ __('Penanggung jawab') }}: {{ $lead->assignee->name }}">{{ str($lead->assignee->name)->explode(' ')->take(2)->map(fn ($p) => mb_substr($p, 0, 1))->implode('') }}</span>
                                 @endif
                                 <span class="saka-kanban-actions">
-                                    @if ($lead->phone)
+                                    @if ($lead->phone && \App\Filament\Resources\Leads\LeadFormat::whatsappEnabled())
                                         <a href="{{ $lead->whatsappUrl() }}" target="_blank" rel="noopener" class="saka-kanban-icon" title="WhatsApp {{ $lead->name }}">
                                             <x-filament::icon icon="heroicon-o-chat-bubble-oval-left" class="h-4 w-4" />
                                             <span class="sr-only">WhatsApp {{ $lead->name }}</span>
@@ -105,9 +105,9 @@
                                         <span class="sr-only">Email {{ $lead->name }}</span>
                                     </a>
                                     <label class="saka-kanban-move">
-                                        <span class="sr-only">Pindahkan {{ $lead->name }} ke status</span>
+                                        <span class="sr-only">{{ __('Pindahkan :nama ke status', ['nama' => $lead->name]) }}</span>
                                         <select x-on:change="$wire.moveLead({{ $lead->id }}, $event.target.value)">
-                                            <option value="" selected disabled>Pindah</option>
+                                            <option value="" selected disabled>{{ __('Pindah') }}</option>
                                             @foreach (\App\Filament\Pages\LeadBoard::statuses() as $value => $option)
                                                 @continue($option === $status)
                                                 <option value="{{ $value }}">{{ $option->getLabel() }}</option>
@@ -118,11 +118,11 @@
                             </div>
                         </li>
                     @empty
-                        <li class="saka-kanban-empty" aria-hidden="true">Seret kartu ke sini</li>
+                        <li class="saka-kanban-empty" aria-hidden="true">{{ __('Seret kartu ke sini') }}</li>
                     @endforelse
                 </ol>
                 @if ($column['count'] > \App\Filament\Pages\LeadBoard::PER_COLUMN)
-                    <a class="saka-kanban-more" href="{{ \App\Filament\Resources\Leads\LeadResource::getUrl('index') }}" wire:navigate>+{{ $column['count'] - \App\Filament\Pages\LeadBoard::PER_COLUMN }} lainnya di tampilan daftar</a>
+                    <a class="saka-kanban-more" href="{{ \App\Filament\Resources\Leads\LeadResource::getUrl('index') }}" wire:navigate>{{ __('+:jumlah lainnya di tampilan daftar', ['jumlah' => $column['count'] - \App\Filament\Pages\LeadBoard::PER_COLUMN]) }}</a>
                 @endif
             </section>
         @endforeach

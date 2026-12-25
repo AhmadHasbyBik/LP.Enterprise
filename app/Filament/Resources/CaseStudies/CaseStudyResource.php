@@ -2,12 +2,14 @@
 
 namespace App\Filament\Resources\CaseStudies;
 
+use App\Filament\Concerns\TranslatesLabels;
 use App\Filament\Resources\CaseStudies\Pages\CreateCaseStudy;
 use App\Filament\Resources\CaseStudies\Pages\EditCaseStudy;
 use App\Filament\Resources\CaseStudies\Pages\ListCaseStudies;
 use App\Filament\Resources\CaseStudies\Schemas\CaseStudyForm;
 use App\Filament\Resources\CaseStudies\Tables\CaseStudiesTable;
 use App\Models\CaseStudy;
+use App\Support\Edition;
 use BackedEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
@@ -19,6 +21,8 @@ use UnitEnum;
 
 class CaseStudyResource extends Resource
 {
+    use TranslatesLabels;
+
     protected static ?string $model = CaseStudy::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedPresentationChartLine;
@@ -65,14 +69,14 @@ class CaseStudyResource extends Resource
 
     public static function getGlobalSearchResultTitle(Model $record): string|Htmlable
     {
-        return (string) $record->getTranslation('title', 'id', false);
+        return (string) $record->getTranslation('title', Edition::locale(), false);
     }
 
     public static function getGlobalSearchResultDetails(Model $record): array
     {
         return [
-            'Klien' => $record->client_name,
-            'Status' => $record->isScheduled() ? 'Terjadwal' : $record->status?->getLabel(),
+            __('Klien') => $record->client_name,
+            'Status' => $record->isScheduled() ? __('Terjadwal') : $record->status?->getLabel(),
         ];
     }
 }

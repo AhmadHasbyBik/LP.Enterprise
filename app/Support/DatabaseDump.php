@@ -32,12 +32,12 @@ class DatabaseDump
         $gz = gzopen($file, 'wb6');
 
         if ($gz === false) {
-            throw new RuntimeException('Tidak dapat menulis berkas cadangan.');
+            throw new RuntimeException(__('Tidak dapat menulis berkas cadangan.'));
         }
 
         $write = fn (string $line) => gzwrite($gz, $line."\n");
 
-        $write('-- Cadangan basis data '.config('app.name').' — '.now()->toDateTimeString());
+        $write('-- '.__('Cadangan basis data').' '.config('app.name').' — '.now()->toDateTimeString());
         $write('-- Driver: '.$driver);
 
         if (in_array($driver, ['mysql', 'mariadb'], true)) {

@@ -3,6 +3,7 @@
 namespace App\Filament\Widgets;
 
 use App\Enums\LeadStatus;
+use App\Support\Edition;
 use BezhanSalleh\FilamentShield\Traits\HasWidgetShield;
 use Filament\Widgets\ChartWidget;
 
@@ -15,23 +16,29 @@ class LeadChart extends ChartWidget
 
     protected static ?int $sort = 2;
 
-    protected ?string $heading = 'Prospek per minggu';
-
-    protected ?string $description = 'Masuk vs deal, 12 minggu terakhir';
-
     protected int|string|array $columnSpan = ['default' => 'full', 'xl' => 3];
 
     protected ?string $maxHeight = '280px';
 
+    public function getHeading(): string
+    {
+        return __('Prospek per minggu');
+    }
+
+    public function getDescription(): string
+    {
+        return __('Masuk vs deal, 12 minggu terakhir');
+    }
+
     protected function getData(): array
     {
         $weeks = 12;
-        $labels = collect(range($weeks - 1, 0))->map(fn ($i) => now()->startOfWeek()->subWeeks($i)->locale('id')->translatedFormat('d M'))->all();
+        $labels = collect(range($weeks - 1, 0))->map(fn ($i) => now()->startOfWeek()->subWeeks($i)->locale(Edition::locale())->translatedFormat(__('d M')))->all();
 
         return [
             'datasets' => [
                 [
-                    'label' => 'Masuk',
+                    'label' => __('Masuk'),
                     'data' => LeadStats::weekly(fn ($q) => $q, $weeks),
                     'borderColor' => '#56700f',
                     'backgroundColor' => 'rgba(86, 112, 15, 0.10)',
@@ -42,7 +49,7 @@ class LeadChart extends ChartWidget
                     'borderWidth' => 2,
                 ],
                 [
-                    'label' => 'Deal',
+                    'label' => __('Deal'),
                     'data' => LeadStats::weekly(fn ($q) => $q->where('status', LeadStatus::Won->value), $weeks, 'closed_at'),
                     'borderColor' => '#8fc514',
                     'backgroundColor' => 'transparent',

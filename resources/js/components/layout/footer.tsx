@@ -74,7 +74,7 @@ export function Footer() {
                         <ul className="space-y-2.5">
                             {site.phone && (
                                 <li>
-                                    <a href={`tel:${site.phone.replace(/\s/g, '')}`} className="link-underline text-paper-100/85" data-cta-location="footer">
+                                    <a href={`tel:${site.phone.replace(/[^\d+]/g, '')}`} className="link-underline text-paper-100/85" data-cta-location="footer">
                                         {site.phone}
                                     </a>
                                 </li>
@@ -109,7 +109,7 @@ export function Footer() {
 
                 <div className="flex flex-col gap-4 border-t border-paper-100/12 py-8 text-xs text-paper-100/60 md:flex-row md:items-center md:justify-between">
                     <p>
-                        © {site.year} {site.company}. {t('footer.rights')}
+                        © {site.year} {site.company.replace(/\.$/, '')}. {t('footer.rights')}
                     </p>
                     <div className="flex items-center gap-6">
                         <Link href={nav.routes.privacy} className="link-underline">

@@ -6,6 +6,7 @@ use App\Filament\Support\Columns;
 use App\Filament\Support\Publishing;
 use App\Models\Post;
 use App\Models\PostCategory;
+use App\Support\Edition;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
@@ -31,29 +32,29 @@ class PostsTable
                     ->imageWidth(72)
                     ->imageHeight(52)
                     ->extraImgAttributes(['class' => 'saka-thumb']),
-                Columns::translated('title', 'Judul'),
+                Columns::translated('title', __('Judul')),
                 TextColumn::make('category_name')
-                    ->label('Kategori')
-                    ->state(fn (Post $record): ?string => $record->category?->getTranslation('name', 'id', false))
+                    ->label(__('Kategori'))
+                    ->state(fn (Post $record): ?string => $record->category?->getTranslation('name', Edition::locale(), false))
                     ->badge()
                     ->color('gray'),
-                TextColumn::make('author.name')->label('Penulis')->toggleable(),
+                TextColumn::make('author.name')->label(__('Penulis'))->toggleable(),
                 Publishing::statusColumn(),
-                IconColumn::make('is_featured')->label('Pilihan')->boolean()->alignCenter()->toggleable(),
-                TextColumn::make('views')->label('Dilihat')->numeric(thousandsSeparator: '.')->sortable()->alignEnd()->toggleable(),
-                TextColumn::make('reading_time')->label('Baca')->suffix(' mnt')->alignEnd()->toggleable(isToggledHiddenByDefault: true),
+                IconColumn::make('is_featured')->label(__('Pilihan'))->boolean()->alignCenter()->toggleable(),
+                TextColumn::make('views')->label(__('Dilihat'))->numeric(thousandsSeparator: '.')->sortable()->alignEnd()->toggleable(),
+                TextColumn::make('reading_time')->label(__('Baca'))->suffix(Edition::pick(' mnt', ' min'))->alignEnd()->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([
                 Publishing::statusFilter(),
                 SelectFilter::make('post_category_id')
-                    ->label('Kategori')
-                    ->options(fn (): array => PostCategory::query()->orderBy('sort')->get()->mapWithKeys(fn (PostCategory $c) => [$c->id => $c->getTranslation('name', 'id', false)])->all()),
-                SelectFilter::make('author_id')->label('Penulis')->relationship('author', 'name'),
-                TernaryFilter::make('is_featured')->label('Pilihan'),
+                    ->label(__('Kategori'))
+                    ->options(fn (): array => PostCategory::query()->orderBy('sort')->get()->mapWithKeys(fn (PostCategory $c) => [$c->id => $c->getTranslation('name', Edition::locale(), false)])->all()),
+                SelectFilter::make('author_id')->label(__('Penulis'))->relationship('author', 'name'),
+                TernaryFilter::make('is_featured')->label(__('Pilihan')),
             ])
             ->recordActions([EditAction::make()])
             ->toolbarActions([BulkActionGroup::make([DeleteBulkAction::make()])])
-            ->emptyStateHeading('Belum ada artikel')
-            ->emptyStateDescription('Tulis wawasan pertama untuk halaman Wawasan.');
+            ->emptyStateHeading(__('Belum ada artikel'))
+            ->emptyStateDescription(__('Tulis wawasan pertama untuk halaman Wawasan.'));
     }
 }

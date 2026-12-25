@@ -21,11 +21,24 @@ class FaqsRelationManager extends RelationManager
 {
     protected static string $relationship = 'faqs';
 
-    protected static ?string $title = 'Pertanyaan umum (FAQ)';
-
     protected static ?string $modelLabel = 'FAQ';
 
     protected static ?string $pluralModelLabel = 'FAQ';
+
+    public static function getTitle(Model $ownerRecord, string $pageClass): string
+    {
+        return __('Pertanyaan umum (FAQ)');
+    }
+
+    protected static function getModelLabel(): ?string
+    {
+        return trans_choice(static::$modelLabel, 1);
+    }
+
+    protected static function getPluralModelLabel(): ?string
+    {
+        return trans_choice(static::$pluralModelLabel, 2);
+    }
 
     public function form(Schema $schema): Schema
     {
@@ -33,10 +46,10 @@ class FaqsRelationManager extends RelationManager
             ->columns(1)
             ->components([
                 Translatable::tabs(fn (string $locale, bool $required) => [
-                    TextInput::make("question.{$locale}")->label('Pertanyaan')->required($required)->maxLength(255),
-                    Textarea::make("answer.{$locale}")->label('Jawaban')->rows(5)->required($required),
+                    TextInput::make("question.{$locale}")->label(__('Pertanyaan'))->required($required)->maxLength(255),
+                    Textarea::make("answer.{$locale}")->label(__('Jawaban'))->rows(5)->required($required),
                 ], 'faq'),
-                Toggle::make('is_visible')->label('Tampilkan di situs')->default(true),
+                Toggle::make('is_visible')->label(__('Tampilkan di situs'))->default(true),
             ]);
     }
 
@@ -46,11 +59,11 @@ class FaqsRelationManager extends RelationManager
             ->reorderable('sort')
             ->defaultSort('sort')
             ->columns([
-                Columns::translated('question', 'Pertanyaan'),
-                ToggleColumn::make('is_visible')->label('Tampil'),
+                Columns::translated('question', __('Pertanyaan')),
+                ToggleColumn::make('is_visible')->label(__('Tampil')),
             ])
             ->headerActions([
-                CreateAction::make()->label('Tambah FAQ'),
+                CreateAction::make()->label(__('Tambah FAQ')),
             ])
             ->recordActions([
                 EditAction::make()->mutateRecordDataUsing(fn (array $data, Model $record): array => Translatable::fill($record, $data)),
@@ -59,6 +72,6 @@ class FaqsRelationManager extends RelationManager
             ->toolbarActions([
                 DeleteBulkAction::make(),
             ])
-            ->emptyStateHeading('Belum ada FAQ untuk layanan ini');
+            ->emptyStateHeading(__('Belum ada FAQ untuk layanan ini'));
     }
 }

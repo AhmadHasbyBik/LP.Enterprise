@@ -9,5 +9,8 @@ class ListActivities extends ListRecords
 {
     protected static string $resource = ActivityResource::class;
 
-    protected ?string $subheading = 'Jejak audit: siapa mengubah apa, dan kapan.';
+    public function getSubheading(): ?string
+    {
+        return __('Jejak audit: siapa mengubah apa, dan kapan.');
+    }
 }

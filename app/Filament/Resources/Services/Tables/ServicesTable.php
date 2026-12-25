@@ -28,15 +28,15 @@ class ServicesTable
                     ->imageWidth(64)
                     ->imageHeight(48)
                     ->extraImgAttributes(['class' => 'saka-thumb']),
-                Columns::translated('title', 'Layanan'),
+                Columns::translated('title', __('Layanan')),
                 Publishing::statusColumn(),
-                IconColumn::make('is_featured')->label('Unggulan')->boolean()->alignCenter(),
+                IconColumn::make('is_featured')->label(__('Unggulan'))->boolean()->alignCenter(),
                 TextColumn::make('faqs_count')->label('FAQ')->counts('faqs')->badge()->color('gray')->alignCenter(),
-                TextColumn::make('updated_at')->label('Diperbarui')->since()->sortable()->toggleable(isToggledHiddenByDefault: true),
+                TextColumn::make('updated_at')->label(__('Diperbarui'))->since()->sortable()->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([
                 Publishing::statusFilter(),
-                TernaryFilter::make('is_featured')->label('Unggulan'),
+                TernaryFilter::make('is_featured')->label(__('Unggulan')),
             ])
             ->recordActions([
                 EditAction::make(),
@@ -46,7 +46,7 @@ class ServicesTable
                     DeleteBulkAction::make(),
                 ]),
             ])
-            ->emptyStateHeading('Belum ada layanan')
-            ->emptyStateDescription('Tambahkan layanan pertama agar tampil di halaman Layanan.');
+            ->emptyStateHeading(__('Belum ada layanan'))
+            ->emptyStateDescription(__('Tambahkan layanan pertama agar tampil di halaman Layanan.'));
     }
 }

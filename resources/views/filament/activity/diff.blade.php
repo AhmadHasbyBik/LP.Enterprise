@@ -2,17 +2,17 @@
 @php($hasOld = collect($rows)->contains(fn ($r) => $r['hasOld']))
 <div class="saka-diff">
     @if (empty($rows))
-        <p class="saka-diff-empty">Tidak ada atribut yang dicatat untuk aktivitas ini.</p>
+        <p class="saka-diff-empty">{{ __('Tidak ada atribut yang dicatat untuk aktivitas ini.') }}</p>
     @else
         <div class="saka-diff-scroll">
             <table class="saka-diff-table">
                 <thead>
                     <tr>
-                        <th scope="col">Atribut</th>
+                        <th scope="col">{{ __('Atribut') }}</th>
                         @if ($hasOld)
-                            <th scope="col">Sebelum</th>
+                            <th scope="col">{{ __('Sebelum') }}</th>
                         @endif
-                        <th scope="col">{{ $hasOld ? 'Sesudah' : 'Nilai' }}</th>
+                        <th scope="col">{{ $hasOld ? __('Sesudah') : __('Nilai') }}</th>
                     </tr>
                 </thead>
                 <tbody>

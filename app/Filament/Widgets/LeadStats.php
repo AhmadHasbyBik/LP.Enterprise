@@ -56,12 +56,12 @@ class LeadStats extends StatsOverviewWidget
     private static function delta(int $now, int $before): string
     {
         if ($before === 0) {
-            return $now > 0 ? 'Naik dari minggu lalu (0)' : 'Sama dengan minggu lalu';
+            return $now > 0 ? __('Naik dari minggu lalu (0)') : __('Sama dengan minggu lalu');
         }
 
         $pct = (int) round(($now - $before) / $before * 100);
 
-        return ($pct >= 0 ? '+' : '').$pct.'% dari minggu lalu';
+        return __(':persen% dari minggu lalu', ['persen' => ($pct >= 0 ? '+' : '').$pct]);
     }
 
     protected function getStats(): array
@@ -90,35 +90,35 @@ class LeadStats extends StatsOverviewWidget
         $openJobs = JobOpening::query()->open()->count();
 
         return [
-            Stat::make('Prospek minggu ini', $current)
+            Stat::make(__('Prospek minggu ini'), $current)
                 ->description(self::delta($current, $prev))
                 ->descriptionIcon($current >= $prev ? Heroicon::ArrowTrendingUp : Heroicon::ArrowTrendingDown)
                 ->color($current >= $prev ? 'success' : 'danger')
                 ->chart($weekly)
                 ->url(LeadResource::getUrl('index')),
-            Stat::make('Menunggu dihubungi', $open)
-                ->description($open ? 'Status “Baru”, segera tindak lanjuti' : 'Semua prospek sudah ditangani')
+            Stat::make(__('Menunggu dihubungi'), $open)
+                ->description($open ? __('Status “Baru”, segera tindak lanjuti') : __('Semua prospek sudah ditangani'))
                 ->descriptionIcon(Heroicon::OutlinedBellAlert)
                 ->color($open > 5 ? 'warning' : 'primary')
                 ->url(LeadResource::getUrl('index', ['tableFilters' => ['status' => ['values' => [LeadStatus::New->value]]]])),
-            Stat::make('Nilai pipeline', LeadFormat::compact($pipeline))
-                ->description("Dihubungi + Negosiasi · rasio deal 90 hari {$rate}% ({$wonCount}/{$closedCount})")
+            Stat::make(__('Nilai pipeline'), LeadFormat::compact($pipeline))
+                ->description(__('Dihubungi + Negosiasi · rasio deal 90 hari :rasio% (:menang/:selesai)', ['rasio' => $rate, 'menang' => $wonCount, 'selesai' => $closedCount]))
                 ->descriptionIcon(Heroicon::OutlinedBanknotes)
                 ->color($rate >= 40 ? 'success' : 'primary')
                 ->chart($won),
-            Stat::make('Artikel terbit', $postCount)
-                ->description($postsMonth ? "{$postsMonth} terbit dalam 4 minggu terakhir" : 'Belum ada artikel baru 4 minggu ini')
+            Stat::make(__('Artikel terbit'), $postCount)
+                ->description($postsMonth ? __(':jumlah terbit dalam 4 minggu terakhir', ['jumlah' => $postsMonth]) : __('Belum ada artikel baru 4 minggu ini'))
                 ->descriptionIcon(Heroicon::OutlinedNewspaper)
                 ->color('primary')
                 ->chart($posts)
                 ->url(PostResource::getUrl('index')),
-            Stat::make('Lowongan aktif', $openJobs)
-                ->description($openJobs ? 'Sedang dibuka di halaman Karier' : 'Tidak ada lowongan yang dibuka')
+            Stat::make(__('Lowongan aktif'), $openJobs)
+                ->description($openJobs ? __('Sedang dibuka di halaman Karier') : __('Tidak ada lowongan yang dibuka'))
                 ->descriptionIcon(Heroicon::OutlinedBriefcase)
                 ->color($openJobs ? 'info' : 'gray')
                 ->chart($jobs)
                 ->url(JobOpeningResource::getUrl('index')),
-            Stat::make('Pelamar baru minggu ini', $appsCurrent)
+            Stat::make(__('Pelamar baru minggu ini'), $appsCurrent)
                 ->description(self::delta($appsCurrent, $appsPrev))
                 ->descriptionIcon(Heroicon::OutlinedIdentification)
                 ->chart($apps)

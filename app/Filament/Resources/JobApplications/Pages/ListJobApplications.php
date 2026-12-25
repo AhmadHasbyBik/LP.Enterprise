@@ -18,12 +18,12 @@ class ListJobApplications extends ListRecords
         $counts = JobApplication::query()->selectRaw('status, count(*) as total')->groupBy('status')->pluck('total', 'status');
 
         return [
-            'all' => Tab::make('Semua')->badge((string) $counts->sum()),
-            'new' => Tab::make('Baru')->badge((string) ($counts[ApplicationStatus::New->value] ?? 0))->badgeColor('info')
+            'all' => Tab::make(__('Semua'))->badge((string) $counts->sum()),
+            'new' => Tab::make(__('Baru'))->badge((string) ($counts[ApplicationStatus::New->value] ?? 0))->badgeColor('info')
                 ->modifyQueryUsing(fn (Builder $q): Builder => $q->where('status', ApplicationStatus::New->value)),
-            'process' => Tab::make('Diproses')
+            'process' => Tab::make(__('Diproses'))
                 ->modifyQueryUsing(fn (Builder $q): Builder => $q->whereIn('status', [ApplicationStatus::Reviewing->value, ApplicationStatus::Interview->value, ApplicationStatus::Offered->value])),
-            'done' => Tab::make('Selesai')
+            'done' => Tab::make(__('Selesai'))
                 ->modifyQueryUsing(fn (Builder $q): Builder => $q->whereIn('status', [ApplicationStatus::Hired->value, ApplicationStatus::Rejected->value])),
         ];
     }

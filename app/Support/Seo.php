@@ -127,7 +127,7 @@ class Seo
             : $brand.' — '.Settings::t('tagline');
 
         $canonical = $this->canonical ?: ($this->alternates[$locale] ?? url()->current());
-        $image = $this->image ?: (Settings::get('default_og_image') ? asset('storage/'.Settings::get('default_og_image')) : asset('images/og-default.jpg'));
+        $image = $this->image ?: (Settings::get('default_og_image') ? asset('storage/'.Settings::get('default_og_image')) : asset(Edition::pick('images/og-default.jpg', 'images/og-default-en.jpg')));
 
         $alternates = collect($this->alternates)->map(fn ($href, $lang) => ['hreflang' => $lang, 'href' => $href])->values();
 

@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Leads;
 
 use App\Enums\LeadStatus;
+use App\Filament\Concerns\TranslatesLabels;
 use App\Filament\Resources\Leads\Pages\CreateLead;
 use App\Filament\Resources\Leads\Pages\EditLead;
 use App\Filament\Resources\Leads\Pages\ListLeads;
@@ -24,6 +25,8 @@ use UnitEnum;
 
 class LeadResource extends Resource
 {
+    use TranslatesLabels;
+
     protected static ?string $model = Lead::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedInboxStack;
@@ -92,7 +95,7 @@ class LeadResource extends Resource
 
     public static function getNavigationBadgeTooltip(): ?string
     {
-        return 'Prospek baru yang belum dihubungi';
+        return __('Prospek baru yang belum dihubungi');
     }
 
     public static function getGloballySearchableAttributes(): array
@@ -113,7 +116,7 @@ class LeadResource extends Resource
     public static function getGlobalSearchResultDetails(Model $record): array
     {
         return array_filter([
-            'Perusahaan' => $record->company,
+            __('Perusahaan') => $record->company,
             'Status' => $record->status?->getLabel(),
         ]);
     }

@@ -7,6 +7,8 @@ use App\Filament\Support\MediaField;
 use App\Filament\Support\Publishing;
 use App\Filament\Support\SeoSection;
 use App\Filament\Support\Translatable;
+use App\Support\Edition;
+use App\Support\Localized;
 use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\TagsInput;
 use Filament\Forms\Components\Textarea;
@@ -26,47 +28,47 @@ class ServiceForm
             ->columns(['default' => 1, 'lg' => 3])
             ->components([
                 Group::make([
-                    Section::make('Konten layanan')
+                    Section::make(__('Konten layanan'))
                         ->icon(Heroicon::OutlinedDocumentText)
                         ->schema([
                             Translatable::tabs(fn (string $locale, bool $required) => [
                                 Fields::titleWithSlug($locale, $required),
-                                Fields::slug($locale, $locale === 'id' ? '/layanan/' : '/en/services/'),
-                                Textarea::make("excerpt.{$locale}")->label('Ringkasan')->rows(3)->maxLength(400)->required($required),
-                                Fields::richText("problem.{$locale}", 'Masalah yang dihadapi klien'),
-                                Fields::richText("approach.{$locale}", 'Pendekatan kami'),
-                                Fields::richText("outcome.{$locale}", 'Hasil yang didapat'),
+                                Fields::slug($locale, Localized::prefix('services.show', $locale)),
+                                Textarea::make("excerpt.{$locale}")->label(__('Ringkasan'))->rows(3)->maxLength(400)->required($required),
+                                Fields::richText("problem.{$locale}", __('Masalah yang dihadapi klien')),
+                                Fields::richText("approach.{$locale}", __('Pendekatan kami')),
+                                Fields::richText("outcome.{$locale}", __('Hasil yang didapat')),
                             ], 'service-content'),
                         ]),
-                    Section::make('Proses, keluaran & industri')
+                    Section::make(__('Proses, keluaran & industri'))
                         ->icon(Heroicon::OutlinedQueueList)
                         ->collapsible()
                         ->schema([
                             Translatable::tabs(fn (string $locale) => [
                                 Repeater::make("process.{$locale}")
-                                    ->label('Tahapan proses')
+                                    ->label(__('Tahapan proses'))
                                     ->schema([
-                                        TextInput::make('title')->label('Tahap')->required()->maxLength(80),
-                                        Textarea::make('text')->label('Penjelasan')->rows(2)->required(),
+                                        TextInput::make('title')->label(__('Tahap'))->required()->maxLength(80),
+                                        Textarea::make('text')->label(__('Penjelasan'))->rows(2)->required(),
                                     ])
                                     ->itemLabel(fn (array $state): ?string => $state['title'] ?? null)
-                                    ->addActionLabel('Tambah tahap')
+                                    ->addActionLabel(__('Tambah tahap'))
                                     ->reorderableWithButtons()
                                     ->collapsible()
                                     ->defaultItems(0),
                                 Repeater::make("deliverables.{$locale}")
-                                    ->label('Yang Anda terima (deliverables)')
+                                    ->label(__('Yang Anda terima (deliverables)'))
                                     ->simple(TextInput::make('value')->required()->maxLength(200))
-                                    ->addActionLabel('Tambah keluaran')
+                                    ->addActionLabel(__('Tambah keluaran'))
                                     ->reorderableWithButtons()
                                     ->defaultItems(0),
                                 TagsInput::make("industries.{$locale}")
-                                    ->label('Industri yang dilayani')
-                                    ->placeholder('Ketik lalu Enter'),
+                                    ->label(__('Industri yang dilayani'))
+                                    ->placeholder(__('Ketik lalu Enter')),
                             ], 'service-lists'),
                         ]),
-                    Section::make('Angka unggulan')
-                        ->description('Ditampilkan sebagai angka besar beranimasi di halaman layanan.')
+                    Section::make(__('Angka unggulan'))
+                        ->description(__('Ditampilkan sebagai angka besar beranimasi di halaman layanan.'))
                         ->icon(Heroicon::OutlinedChartBar)
                         ->collapsible()
                         ->schema([self::statsRepeater('highlights')]),
@@ -74,25 +76,25 @@ class ServiceForm
                 ])->columnSpan(['lg' => 2]),
                 Group::make([
                     Publishing::section([
-                        Toggle::make('is_featured')->label('Tampilkan di beranda (unggulan)'),
+                        Toggle::make('is_featured')->label(__('Tampilkan di beranda (unggulan)')),
                     ]),
-                    Section::make('Identitas')
+                    Section::make(__('Identitas'))
                         ->icon(Heroicon::OutlinedTag)
                         ->schema([
                             TextInput::make('key')
-                                ->label('Kunci internal')
-                                ->helperText('Opsional, dipakai kode situs (mis. compliance).')
+                                ->label(__('Kunci internal'))
+                                ->helperText(__('Opsional, dipakai kode situs (mis. compliance).'))
                                 ->alphaDash()
                                 ->maxLength(64)
                                 ->unique(ignoreRecord: true),
                             TextInput::make('icon')
-                                ->label('Ikon')
-                                ->helperText('Nama ikon Lucide, mis. ClipboardCheck, Scale, Network.')
+                                ->label(__('Ikon'))
+                                ->helperText(__('Nama ikon Lucide, mis. ClipboardCheck, Scale, Network.'))
                                 ->maxLength(64),
                         ]),
-                    Section::make('Gambar sampul')
+                    Section::make(__('Gambar sampul'))
                         ->icon(Heroicon::OutlinedPhoto)
-                        ->schema([MediaField::image('cover', 'Sampul', aspectRatio: null)]),
+                        ->schema([MediaField::image('cover', __('Sampul'), aspectRatio: null)]),
                 ])->columnSpan(['lg' => 1]),
             ]);
     }
@@ -106,23 +108,36 @@ class ServiceForm
             ->hiddenLabel()
             ->schema([
                 Grid::make(['default' => 2, 'md' => 4])->schema([
-                    TextInput::make('value')->label('Nilai')->numeric()->required(),
-                    TextInput::make('decimals')->label('Desimal')->numeric()->minValue(0)->maxValue(3)->default(0),
-                    TextInput::make('prefix.id')->label('Awalan (ID)')->maxLength(12)->placeholder('Rp'),
-                    TextInput::make('prefix.en')->label('Awalan (EN)')->maxLength(12),
-                    TextInput::make('suffix.id')->label('Akhiran (ID)')->maxLength(16)->placeholder(' M'),
-                    TextInput::make('suffix.en')->label('Akhiran (EN)')->maxLength(16)->placeholder(' bn'),
+                    TextInput::make('value')->label(__('Nilai'))->numeric()->required(),
+                    TextInput::make('decimals')->label(__('Desimal'))->numeric()->minValue(0)->maxValue(3)->default(0),
+                    ...self::perLocale('prefix', __('Awalan'), 12),
+                    ...self::perLocale('suffix', __('Akhiran'), 16),
                 ]),
-                Grid::make(['default' => 1, 'md' => 2])->schema([
-                    TextInput::make('label.id')->label('Label (ID)')->required()->maxLength(120),
-                    TextInput::make('label.en')->label('Label (EN)')->maxLength(120),
-                ]),
+                Grid::make(['default' => 1, 'md' => 2])->schema(self::perLocale('label', __('Label'), 120, required: true)),
             ])
-            ->itemLabel(fn (array $state): ?string => trim(($state['prefix']['id'] ?? '').($state['value'] ?? '').($state['suffix']['id'] ?? '').' '.($state['label']['id'] ?? '')) ?: null)
-            ->addActionLabel('Tambah angka')
+            ->itemLabel(fn (array $state): ?string => trim(Translatable::pick($state['prefix'] ?? '').($state['value'] ?? '').Translatable::pick($state['suffix'] ?? '').' '.Translatable::pick($state['label'] ?? '')) ?: null)
+            ->addActionLabel(__('Tambah angka'))
             ->reorderableWithButtons()
             ->collapsible()
             ->defaultItems(0);
+    }
+
+    /**
+     * Satu isian per bahasa (bahasa utama lebih dulu), mis. "Awalan (ID)" dan "Awalan (EN)".
+     *
+     * @return array<int, TextInput>
+     */
+    private static function perLocale(string $key, string $label, int $max, bool $required = false): array
+    {
+        $examples = Edition::isIntl()
+            ? ['prefix.en' => '$', 'suffix.en' => '%']
+            : ['prefix.id' => 'Rp', 'suffix.id' => ' M', 'suffix.en' => ' bn'];
+
+        return array_map(fn (string $locale): TextInput => TextInput::make("{$key}.{$locale}")
+            ->label($label.' ('.strtoupper($locale).')')
+            ->required($required && Translatable::isDefault($locale))
+            ->maxLength($max)
+            ->placeholder($examples["{$key}.{$locale}"] ?? null), array_keys(Translatable::locales()));
     }
 
     /**
