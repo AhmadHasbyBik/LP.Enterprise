@@ -45,7 +45,9 @@ export function PageHero({ eyebrow, title, lead, chapter, chapterLabel, emphasis
     const length = title.length;
     const size = length > 60 ? 'text-[clamp(2.3rem,1.3rem+3vw,4.6rem)] leading-[1.02]' : length > 26 ? 'text-[clamp(2.6rem,1.3rem+4vw,6rem)] leading-[0.98]' : 'text-[clamp(3.4rem,1.5rem+6.6vw,9rem)] leading-[0.92]';
     const side = aside ?? (cover && chapter !== undefined ? <SectionCover numeral={roman(chapter)} kicker={title} label={`${t('editorial.chapter')} ${roman(chapter)}`} /> : null);
-    const long = (meta ?? []).some((item) => typeof item.value === 'string' && item.value.length > 18);
+    // Tiga kolom di ponsel sangat sempit: nilai seperti "20 Desember 2026" ditumpuk agar tidak terpotong di tengah kata.
+    const longFrom = meta?.length === 3 ? 12 : 18;
+    const long = (meta ?? []).some((item) => typeof item.value === 'string' && item.value.length > longFrom);
     const label = chapterLabel ?? (chapter !== undefined ? `§ ${roman(chapter)}` : null);
 
     return (
