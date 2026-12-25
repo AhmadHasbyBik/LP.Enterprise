@@ -43,14 +43,17 @@ export function ConsentMap({ name, lat, lng }: ConsentMapProps) {
     }
 
     return (
-        <div className="grid aspect-[16/10] w-full place-items-center bg-ink-950/[0.04] p-6 text-center">
-            <div className="max-w-[30ch]">
-                <MapPin className="mx-auto h-5 w-5 text-[var(--site-accent)]" aria-hidden="true" />
-                <p className="mt-3 text-sm text-[var(--site-muted)]">{t('contact.map_consent')}</p>
+        <div className="relative grid aspect-[16/10] w-full place-items-center overflow-hidden bg-[var(--site-fg)]/[0.04] p-6 text-center">
+            <div aria-hidden="true" className="absolute inset-0 opacity-70 [background-image:radial-gradient(circle_at_1px_1px,var(--site-line)_1px,transparent_1.4px)] [background-size:1rem_1rem] [mask-image:radial-gradient(ellipse_at_center,#000_30%,transparent_80%)]" />
+            <div className="relative max-w-[30ch]">
+                <span aria-hidden="true" className="relative mx-auto grid h-10 w-10 place-items-center rounded-full bg-cargo-400 text-ink-950 shadow-[0_0_0_8px_rgb(255_202_31/0.15)]">
+                    <MapPin className="h-4 w-4" />
+                </span>
+                <p className="mt-4 text-sm text-[var(--site-muted)]">{t('contact.map_consent')}</p>
                 <button
                     type="button"
                     onClick={() => setShow(true)}
-                    className="mt-4 rounded-full bg-ink-950 px-4 py-2 text-sm font-medium text-paper-50 transition-colors hover:bg-ink-800"
+                    className="mt-4 rounded-full bg-[var(--site-fg)] px-4 py-2 text-sm font-medium text-[var(--site-bg)] transition-colors hover:bg-cargo-400 hover:text-ink-950"
                     aria-label={`${t('contact.map_load')}: ${name}`}
                 >
                     {t('contact.map_load')}

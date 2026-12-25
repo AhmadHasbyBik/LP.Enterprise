@@ -1,8 +1,9 @@
 import { Link, useForm, usePage } from '@inertiajs/react';
 import { AnimatePresence, m } from 'framer-motion';
-import { CheckCircle2, FileText, MapPin, Upload } from 'lucide-react';
+import { ArrowDown, CalendarClock, CheckCircle2, FileText, MapPin, Upload } from 'lucide-react';
 import { useRef, useState } from 'react';
 import type { DragEvent, FormEvent } from 'react';
+import { ControlPanel, DarkPanel, StatRibbon, StatusChip } from '@/components/sections/arus';
 import { PageHero } from '@/components/sections/page-hero';
 import { Button } from '@/components/ui/button';
 import { Field, Honeypot, TextArea, TextInput } from '@/components/ui/form';
@@ -71,50 +72,98 @@ export default function CareerShow({ job, preview }: { job: JobDetail; preview?:
     return (
         <>
             <PreviewBanner show={preview} />
-            <PageHero eyebrow={job.department} title={job.title} lead={job.summary}>
-                <div className="mt-10 flex flex-wrap gap-3">
+            <PageHero
+                eyebrow={job.department}
+                title={job.title}
+                lead={job.summary}
+                size="md"
+                panel={
+                    <ControlPanel
+                        label={t('careers.job_card')}
+                        right={
+                            job.isOpen ? (
+                                <StatusChip tone="emerald">{t('careers.open')}</StatusChip>
+                            ) : (
+                                <StatusChip tone="glass">{t('careers.closed_short')}</StatusChip>
+                            )
+                        }
+                    >
+                        <StatRibbon items={facts.map((f, i) => ({ label: f.label, accent: i === 0, value: <span className="block text-[1.05rem] font-medium">{f.value}</span> }))} />
+                    </ControlPanel>
+                }
+            >
+                <div className="flex flex-wrap justify-center gap-3">
+                    {job.isOpen && (
+                        <a href="#lamar" className="btn-shine group relative inline-flex h-14 items-center gap-3 rounded-full bg-cargo-400 pr-2 pl-7 font-medium text-ink-950 transition-colors hover:bg-cargo-300" data-cta="job_apply_top">
+                            {t('careers.apply')}
+                            <span aria-hidden="true" className="grid h-10 w-10 place-items-center rounded-full bg-ink-950 text-paper-100">
+                                <ArrowDown className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5" />
+                            </span>
+                        </a>
+                    )}
                     {job.location && (
-                        <span className="inline-flex items-center gap-1.5 rounded-full border hairline px-4 py-2 text-sm">
-                            <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span className="inline-flex h-14 items-center gap-2 rounded-full px-6 text-paper-100/85 ring-1 ring-paper-100/25">
+                            <MapPin className="h-4 w-4 text-cargo-400" aria-hidden="true" />
                             {job.location}
                         </span>
-                    )}
-                    {job.isOpen && (
-                        <a href="#lamar" className="inline-flex items-center rounded-full bg-ink-950 px-5 py-2 text-sm font-medium text-paper-100" data-cta="job_apply_top">
-                            {t('careers.apply')} ↓
-                        </a>
                     )}
                 </div>
             </PageHero>
 
-            <section className="pb-[var(--spacing-section-sm)]">
-                <div className="container-site grid-12 gap-y-12">
-                    <aside className="col-span-4 md:col-span-3">
-                        <dl className="space-y-5 md:sticky md:top-[calc(var(--header-h)+1.5rem)]">
-                            {facts.map((f) => (
-                                <div key={f.label} className="border-b hairline pb-4">
-                                    <dt className="eyebrow mb-1">{f.label}</dt>
-                                    <dd className="font-medium">{f.value}</dd>
-                                </div>
-                            ))}
-                        </dl>
-                    </aside>
-                    <div className="col-span-4 md:col-span-7 md:col-start-5">
-                        <RichText html={job.body} />
+            <section className="py-[var(--spacing-section-sm)]">
+                <div className="container-site grid gap-10 lg:grid-cols-12">
+                    <div className="lg:col-span-7">
+                        <RichText html={job.body} className="text-[1.0625rem]" />
                     </div>
+                    <aside className="lg:col-span-4 lg:col-start-9">
+                        <div data-tone="dark" className="grain relative overflow-hidden rounded-[var(--radius-2xl)] bg-ink-950 p-7 text-paper-100 shadow-e3 lg:sticky lg:top-[calc(var(--header-h)+1.5rem)]">
+                            <div aria-hidden="true" className="aurora pointer-events-none absolute -top-1/2 -right-1/3 h-[120%] w-[80%] rounded-full bg-violet-600/35 blur-[90px]" />
+                            <div className="relative">
+                                <p className="eyebrow eyebrow-dot">{job.department}</p>
+                                <p className="mt-4 font-display text-heading-md font-semibold tracking-tight" style={{ fontStretch: '92%' }}>
+                                    {job.title}
+                                </p>
+                                <ul className="mt-6 space-y-2.5 text-sm">
+                                    {[job.type, job.mode, job.location].filter(Boolean).map((x) => (
+                                        <li key={x} className="flex items-center gap-2.5 text-paper-100/80">
+                                            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-violet-400" />
+                                            {x}
+                                        </li>
+                                    ))}
+                                </ul>
+                                {job.closesAt && (
+                                    <p className="mt-6 flex items-center gap-2 rounded-full bg-paper-100/[0.06] px-4 py-2.5 font-mono text-[0.68rem] text-paper-100/75 ring-1 ring-paper-100/10">
+                                        <CalendarClock className="h-3.5 w-3.5 text-cargo-400" aria-hidden="true" />
+                                        {t('careers.deadline')}: {job.closesAt}
+                                    </p>
+                                )}
+                                {job.isOpen && (
+                                    <a href="#lamar" className="mt-6 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-paper-100 font-medium text-ink-950 transition-colors hover:bg-cargo-400" data-cta="job_apply_aside">
+                                        {t('careers.apply')}
+                                        <ArrowDown className="h-4 w-4" aria-hidden="true" />
+                                    </a>
+                                )}
+                            </div>
+                        </div>
+                    </aside>
                 </div>
             </section>
 
-            <section id="lamar" data-tone="dark" data-section="job_apply" className="grain relative scroll-mt-20 overflow-hidden bg-ink-950 text-paper-100">
-                <div className="container-site section relative z-[2] grid-12 gap-y-12">
-                    <div className="col-span-4 md:col-span-4">
-                        <h2 className="display text-display-md">{t('careers.apply_title')}</h2>
-                        <p className="mt-6 text-paper-100/70">{t('careers.apply_text')}</p>
+            <DarkPanel id="lamar" section="job_apply" labelledBy="apply-title">
+                <div className="grid gap-12 lg:grid-cols-12">
+                    <div className="lg:col-span-4">
+                        <div className="lg:sticky lg:top-[calc(var(--header-h)+2rem)]">
+                            <p className="eyebrow eyebrow-dot mb-6">{job.title}</p>
+                            <h2 id="apply-title" className="display text-display-md text-balance">
+                                {t('careers.apply_title')}
+                            </h2>
+                            <p className="mt-6 text-paper-100/70">{t('careers.apply_text')}</p>
+                        </div>
                     </div>
-                    <div className="col-span-4 md:col-span-7 md:col-start-6">
+                    <div className="rounded-[var(--radius-2xl)] bg-paper-100/[0.04] p-5 ring-1 ring-paper-100/10 backdrop-blur-md sm:p-8 lg:col-span-8 lg:p-10">
                         <AnimatePresence mode="wait">
                             {flash.applied ? (
-                                <m.div key="done" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: ease.out }} className="rounded-[var(--radius-lg)] bg-violet-800 p-10" role="status">
+                                <m.div key="done" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: ease.out }} className="rounded-[var(--radius-xl)] bg-violet-800 p-8 ring-1 ring-paper-100/10 md:p-10" role="status">
                                     <CheckCircle2 className="h-10 w-10 text-cargo-400" aria-hidden="true" />
                                     <p className="display mt-6 text-heading-lg">{t('careers.applied')}</p>
                                     <p className="mt-3 text-violet-100">{t('careers.applied_text')}</p>
@@ -162,9 +211,9 @@ export default function CareerShow({ job, preview }: { job: JobDetail; preview?:
                                             }}
                                             onDragLeave={() => setDragging(false)}
                                             onDrop={onDrop}
-                                            className={cn('flex w-full items-center gap-5 rounded-[var(--radius-md)] border border-dashed p-6 text-left transition-colors', dragging ? 'border-cargo-400 bg-paper-100/5' : e.cv ? 'border-cargo-400' : 'border-paper-100/25 hover:border-paper-100/60')}
+                                            className={cn('flex w-full items-center gap-5 rounded-[var(--radius-xl)] border border-dashed p-6 text-left transition-colors', dragging ? 'border-cargo-400 bg-paper-100/5' : e.cv ? 'border-cargo-400' : 'border-paper-100/25 hover:border-paper-100/60')}
                                         >
-                                            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-paper-100/10">{form.data.cv ? <FileText className="h-5 w-5" aria-hidden="true" /> : <Upload className="h-5 w-5" aria-hidden="true" />}</span>
+                                            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-cargo-400 text-ink-950">{form.data.cv ? <FileText className="h-5 w-5" aria-hidden="true" /> : <Upload className="h-5 w-5" aria-hidden="true" />}</span>
                                             <span>
                                                 <span className="block font-medium">{form.data.cv ? form.data.cv.name : t('careers.fields.cv_drop')}</span>
                                                 <span id="cv-hint" className="block text-sm text-paper-100/60">
@@ -205,7 +254,7 @@ export default function CareerShow({ job, preview }: { job: JobDetail; preview?:
                         </AnimatePresence>
                     </div>
                 </div>
-            </section>
+            </DarkPanel>
         </>
     );
 }

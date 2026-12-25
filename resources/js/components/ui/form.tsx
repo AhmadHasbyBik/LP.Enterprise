@@ -35,7 +35,7 @@ export function Field({ label, error, hint, required, className, children }: Fie
         <div className={cn('group relative', className)}>
             <label htmlFor={id} className="mb-1 block text-sm font-medium text-[var(--site-muted)] transition-colors group-focus-within:text-[var(--site-fg)]">
                 {label}
-                {required && <span aria-hidden="true" className="ml-0.5 text-violet-600">*</span>}
+                {required && <span aria-hidden="true" className="ml-0.5 text-violet-600 on-dark:text-cargo-400">*</span>}
             </label>
             {children({ id, 'aria-invalid': !!error, 'aria-describedby': describedBy, required })}
             {hint && !error && (

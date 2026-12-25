@@ -8,6 +8,7 @@ import { SplitReveal } from '@/components/motion/split-reveal';
 import { ButtonLink } from '@/components/ui/button';
 import { useT } from '@/lib/i18n';
 import { ease } from '@/lib/motion';
+import { H, HUBS, MODE_STYLE, ROUTES, W, routePath } from '@/lib/network';
 import { cn } from '@/lib/utils';
 import type { Metric, SharedProps } from '@/types';
 
@@ -18,79 +19,6 @@ interface HeroContent {
     primary_cta: string;
     secondary_cta: string;
 }
-
-/*
- * Peta jaringan Nusantara versi lebar (viewBox 1200×440). Posisi hub kira-kira mengikuti
- * bujur–lintang kota sebenarnya, sehingga bentuk kepulauan terbaca tanpa menggambar pulau.
- */
-const W = 1200;
-const H = 440;
-const HUBS: Record<string, [number, number, 'major' | 'minor']> = {
-    MES: [130, 98, 'major'],
-    PDG: [171, 207, 'minor'],
-    PLM: [279, 256, 'minor'],
-    PNK: [388, 184, 'minor'],
-    JKT: [327, 333, 'major'],
-    SRG: [415, 352, 'minor'],
-    SUB: [471, 359, 'major'],
-    DPS: [532, 393, 'minor'],
-    BPN: [573, 215, 'major'],
-    UPG: [634, 306, 'major'],
-    KOE: [736, 412, 'minor'],
-    MDC: [766, 146, 'minor'],
-    AMQ: [848, 273, 'minor'],
-    SOQ: [924, 206, 'major'],
-    DJJ: [1120, 244, 'minor'],
-};
-
-type Mode = 'road' | 'sea' | 'air';
-const ROUTES: { from: string; to: string; mode: Mode; bend?: number }[] = [
-    { from: 'JKT', to: 'SRG', mode: 'road', bend: 0.12 },
-    { from: 'SRG', to: 'SUB', mode: 'road', bend: 0.12 },
-    { from: 'SUB', to: 'DPS', mode: 'road', bend: 0.2 },
-    { from: 'PLM', to: 'JKT', mode: 'road', bend: 0.14 },
-    { from: 'MES', to: 'PDG', mode: 'road', bend: -0.16 },
-    { from: 'PDG', to: 'PLM', mode: 'road', bend: -0.14 },
-    { from: 'JKT', to: 'PNK', mode: 'sea', bend: 0.18 },
-    { from: 'SUB', to: 'BPN', mode: 'sea', bend: -0.18 },
-    { from: 'SUB', to: 'UPG', mode: 'sea', bend: 0.16 },
-    { from: 'UPG', to: 'AMQ', mode: 'sea', bend: 0.18 },
-    { from: 'AMQ', to: 'SOQ', mode: 'sea', bend: -0.2 },
-    { from: 'UPG', to: 'KOE', mode: 'sea', bend: -0.16 },
-    { from: 'JKT', to: 'MES', mode: 'air', bend: -0.32 },
-    { from: 'JKT', to: 'UPG', mode: 'air', bend: -0.3 },
-    { from: 'BPN', to: 'MDC', mode: 'air', bend: -0.28 },
-    { from: 'UPG', to: 'DJJ', mode: 'air', bend: -0.3 },
-];
-
-function routePath(from: string, to: string, bend = 0.18): string {
-    const [x1, y1] = HUBS[from];
-    const [x2, y2] = HUBS[to];
-    const mx = (x1 + x2) / 2;
-    const my = (y1 + y2) / 2;
-    const cx = mx + (y1 - y2) * bend;
-    const cy = my - (x2 - x1) * bend;
-
-    return `M${x1} ${y1} Q${cx.toFixed(1)} ${cy.toFixed(1)} ${x2} ${y2}`;
-}
-
-const MODE_STYLE: Record<Mode, { stroke: string; dash?: string; width: number; comet: string; dur: number }> = {
-    road: { stroke: 'url(#hero-road)', width: 2, comet: '#ffca1f', dur: 4.2 },
-    sea: {
-        stroke: 'rgb(177 152 255 / 0.55)',
-        dash: '1 7',
-        width: 2.2,
-        comet: '#d0c1ff',
-        dur: 6.5,
-    },
-    air: {
-        stroke: 'rgb(255 202 31 / 0.38)',
-        dash: '6 6',
-        width: 1.2,
-        comet: '#ffe27a',
-        dur: 5.2,
-    },
-};
 
 /* Kartu status yang melayang di atas peta; posisi dalam persen dari kanvas peta. */
 const CHIPS = [
@@ -128,7 +56,7 @@ function NetworkPanorama() {
         <div className="relative h-full w-full" aria-hidden="true">
             <svg viewBox={`0 0 ${W} ${H}`} className="absolute inset-0 h-full w-full overflow-visible" fill="none">
                 <defs>
-                    <linearGradient id="hero-road" x1="0" y1="0" x2="1" y2="0">
+                    <linearGradient id="net-road" x1="0" y1="0" x2="1" y2="0">
                         <stop offset="0" stopColor="#8f6cf8" />
                         <stop offset="1" stopColor="#ffca1f" />
                     </linearGradient>

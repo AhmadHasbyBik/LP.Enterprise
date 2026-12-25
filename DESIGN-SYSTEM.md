@@ -42,7 +42,7 @@ Setiap section dapat diberi `data-tone="dark"` atau `data-tone="ocean"`. Variabe
 | `--site-accent` | **violet-600** | **cargo-400** | **cargo-300** |
 | `--site-line` | tinta 12 % | kabut 13 % | kabut 18 % |
 
-Komponen memakai variabel semantik (`text-[var(--site-muted)]`), bukan warna mentah, agar tetap benar di nada apa pun. Varian Tailwind `on-dark:` tersedia untuk pengecualian. Pola pemakaian: `dark` untuk proses beranda, visi Tentang, layanan, hasil studi kasus, karier, menu ponsel, footer, dan 404; `ocean` untuk statistik beranda, CTA band, bukti layanan, testimoni studi kasus, dan halaman terima kasih.
+Komponen memakai variabel semantik (`text-[var(--site-muted)]`), bukan warna mentah, agar tetap benar di nada apa pun. Varian Tailwind `on-dark:` tersedia untuk pengecualian. Pola pemakaian: `dark` untuk hero beranda dan semua hero halaman dalam, panel layanan beranda, panel proses/visi/tim/manfaat/lamaran/cabang di halaman dalam, ubin solusi studi kasus, halaman terima kasih (gaya pelacakan), menu ponsel, footer, dan 404; `ocean` untuk CTA band dan ubin aksen (pendekatan layanan, ubin bento ungu).
 
 ### Aturan kontras (WCAG 2.2 AA)
 - Teks isi: tinta di atas kabut (±17:1).
@@ -118,8 +118,11 @@ Sudut dibuat membulat karena bahasa visualnya label paket, kontainer, dan antarm
 |---|---|---|
 | Tombol / tautan tombol | `components/ui/button.tsx` | Varian `primary` (tinta → ungu saat hover; di section gelap kabut → kuning), `accent` (kuning kargo, teks tinta), `outline`, `ghost`, `light` (kabut → kuning); ukuran `md` (44 px) / `lg` (56 px); ikon panah bergeser saat hover; `cta="hero"` → event `cta_click` |
 | Eyebrow | `.eyebrow` / `.eyebrow-dot` | Selalu di atas judul section; titik memakai `--site-accent` |
-| Kartu layanan, kasus, artikel | `components/sections/cards.tsx` | Tilt 3D halus (desktop saja) |
-| Page hero | `components/sections/page-hero.tsx` | Judul split-reveal + panel seni generatif opsional; nada `light`/`dark`/`ocean` |
+| Kartu layanan, kasus, artikel | `components/sections/cards.tsx` | Kartu kabut membulat 2xl: kasus dengan panel hasil kaca (varian `featured` melebar), ubin layanan yang menggelap saat hover, kartu artikel dengan gambar di dalam bingkai |
+| Page hero | `components/sections/page-hero.tsx` | Pembuka halaman dalam bergaya "pusat kendali": latar tinta malam membulat (aurora, grid titik, orbit, satu jalur rute dengan kiriman mengalir), remah roti sebagai titik henti, judul di tengah. Opsional `panel` (panel kaca yang menjembatani hero gelap ke section terang, seperti panorama beranda) atau `overlap` (section berikutnya menumpang di tepi hero) |
+| Blok halaman dalam | `components/sections/arus.tsx` | `SectionHead`, `DarkPanel` (section tinta membulat), `ControlPanel` (panel kaca dengan lampu status), `StatRibbon` (pita angka/fakta), `RouteStops` (proses sebagai titik henti rute, horizontal di desktop, rel vertikal di ponsel), `StatusChip` |
+| Navigasi titik henti | `components/sections/stop-nav.tsx` | Pil tinta yang menempel di bawah header pada detail layanan; stop aktif kuning, stop terlewati ungu |
+| Peta jaringan | `components/art/network-map.tsx` + `lib/network.ts` | Peta hub Nusantara yang sama dengan hero beranda; dipakai di Tentang, Kontak (hub cabang disorot kuning lewat `cityToHub`), dan halaman error |
 | CTA band | `components/sections/cta-band.tsx` | Section `ocean`, tumpukan kontainer berkerut dengan satu kontainer kuning, tombol utama + WhatsApp |
 | Formulir | `components/ui/form.tsx` | 3 langkah; field bergaris bawah (`.field`) dengan label mengambang yang tetap terlihat, galat di bawah field (`aria-describedby`), chip pilihan kuning bertanda tinta, target sentuh ≥ 44 px |
 | Rich text | `components/ui/rich-text.tsx` | `.prose-site`: H2 Bricolage, bullet garis aksen, daftar bernomor mono (01, 02…), tautan ungu, tabel bergaris rambut; sudah disanitasi di server |

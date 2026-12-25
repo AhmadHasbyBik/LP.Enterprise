@@ -256,6 +256,7 @@
     }
 
     .prose-site > * + * { margin-top: 1.25em; }
+    .prose-site > :first-child { margin-top: 0; }
 
     .prose-site h2 {
         font-family: var(--font-display);

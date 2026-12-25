@@ -1,9 +1,11 @@
 import { useForm, usePage } from '@inertiajs/react';
 import { AnimatePresence, m } from 'framer-motion';
-import { ArrowLeft, Clock, Mail, MapPin, Phone } from 'lucide-react';
+import { ArrowLeft, Check, Clock, Mail, MapPin, Phone } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
+import { NetworkMap } from '@/components/art/network-map';
 import { Reveal } from '@/components/motion/reveal';
+import { DarkPanel, SectionHead } from '@/components/sections/arus';
 import { ConsentMap } from '@/components/sections/consent-map';
 import { FaqList } from '@/components/sections/faq-list';
 import { PageHero } from '@/components/sections/page-hero';
@@ -13,6 +15,7 @@ import { WhatsAppIcon } from '@/components/ui/whatsapp-icon';
 import { track } from '@/lib/analytics';
 import { useT, useTRaw } from '@/lib/i18n';
 import { ease } from '@/lib/motion';
+import { cityToHub } from '@/lib/network';
 import { cn } from '@/lib/utils';
 import type { Faq, PageData, SharedProps } from '@/types';
 
@@ -193,32 +196,59 @@ export default function Contact({ page, services, needs, sizes, budgets, timelin
 
     return (
         <>
-            <PageHero eyebrow={t('nav.contact')} title={page.title} lead={page.subtitle} />
+            <PageHero eyebrow={t('nav.contact')} title={page.title} lead={page.subtitle} overlap>
+                {page.content.response_promise && (
+                    <p className="inline-flex items-center gap-2.5 rounded-full bg-paper-100/[0.06] py-2 pr-4 pl-2 text-sm text-paper-100/85 ring-1 ring-paper-100/12 backdrop-blur">
+                        <span aria-hidden="true" className="grid h-7 w-7 place-items-center rounded-full bg-emerald-400/15 text-emerald-300 ring-1 ring-emerald-400/35">
+                            <Clock className="h-3.5 w-3.5" />
+                        </span>
+                        {page.content.response_promise}
+                    </p>
+                )}
+            </PageHero>
 
-            <section data-section="contact_form" className="pb-[var(--spacing-section)]">
-                <div className="container-site grid-12 gap-y-14">
-                    <div className="col-span-4 md:col-span-7">
-                        <div className="rounded-[var(--radius-xl)] bg-paper-50 p-6 shadow-e2 ring-1 ring-ink-950/6 sm:p-10">
-                            {/* Progres langkah */}
+            <section data-section="contact_form" className="relative z-[3] -mt-[clamp(4.5rem,9vw,7.5rem)] pb-[var(--spacing-section-sm)]">
+                <div className="container-site grid gap-5 lg:grid-cols-12">
+                    <div className="lg:col-span-8">
+                        <div className="rounded-[clamp(1.5rem,3vw,2.25rem)] bg-paper-50 p-5 shadow-[0_40px_100px_-40px_rgb(14_10_26/0.45)] ring-1 ring-ink-950/[0.06] sm:p-10 lg:p-12">
+                            {/* Progres langkah sebagai rute tiga titik henti */}
                             <div className="mb-10">
-                                <div className="mb-4 flex flex-col gap-1 font-mono text-xs text-[var(--site-muted)] sm:flex-row sm:items-center sm:justify-between">
-                                    <span aria-live="polite">{t('contact.step_of', { current: step + 1, total: 3 })}</span>
-                                    <span className="text-[var(--site-accent)] sm:text-right">{page.content.response_promise}</span>
+                                <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+                                    <span className="inline-flex items-center gap-2 rounded-2xl bg-ink-950 px-3 py-1.5 font-mono text-[0.62rem] tracking-[0.12em] text-paper-100 uppercase">
+                                        <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-cargo-400" />
+                                        {page.content.form_title || t('contact.quote_request')}
+                                    </span>
+                                    <span aria-live="polite" className="font-mono text-xs text-stone-600">
+                                        {t('contact.step_of', { current: step + 1, total: 3 })}
+                                    </span>
                                 </div>
-                                <ol className="grid grid-cols-3 gap-2">
-                                    {steps.map((label, i) => (
-                                        <li key={label}>
-                                            <button type="button" disabled={i > step} onClick={() => i < step && go(i)} className="w-full text-left disabled:cursor-default" aria-current={i === step ? 'step' : undefined}>
-                                                <span className="block h-1 overflow-hidden rounded-full bg-ink-950/10">
-                                                    <m.span className="block h-full bg-ink-950" initial={false} animate={{ width: i < step ? '100%' : i === step ? '50%' : '0%' }} transition={{ duration: 0.6, ease: ease.out }} />
-                                                </span>
-                                                <span className={cn('mt-2 block text-sm', i === step ? 'font-medium' : 'text-[var(--site-muted)]')}>
-                                                    <span className="num mr-1.5">{String(i + 1).padStart(2, '0')}</span>
-                                                    {label}
-                                                </span>
-                                            </button>
-                                        </li>
-                                    ))}
+                                <ol className="relative grid grid-cols-3">
+                                    <span aria-hidden="true" className="absolute top-[1.125rem] right-[16.66%] left-[16.66%] h-[3px] rounded-full bg-ink-950/10">
+                                        <m.span className="block h-full origin-left rounded-full bg-gradient-to-r from-violet-500 to-cargo-400" initial={false} animate={{ scaleX: step / 2 }} transition={{ duration: 0.7, ease: ease.out }} />
+                                    </span>
+                                    {steps.map((label, i) => {
+                                        const done = i < step;
+                                        const on = i === step;
+
+                                        return (
+                                            <li key={label} className="relative flex justify-center">
+                                                <button type="button" disabled={i > step} onClick={() => i < step && go(i)} className="flex flex-col items-center gap-2.5 rounded-xl px-1 text-center disabled:cursor-default" aria-current={on ? 'step' : undefined}>
+                                                    <span
+                                                        aria-hidden="true"
+                                                        className={cn(
+                                                            'grid h-9 w-9 place-items-center rounded-full font-mono text-[0.68rem] ring-4 ring-paper-50 transition-colors duration-500',
+                                                            done && 'bg-violet-600 text-paper-50',
+                                                            on && 'bg-cargo-400 text-ink-950 shadow-[0_0_0_7px_rgb(255_202_31/0.2)]',
+                                                            !done && !on && 'bg-paper-50 text-stone-500 ring-paper-50 outline outline-[1.5px] outline-ink-950/20',
+                                                        )}
+                                                    >
+                                                        {done ? <Check className="h-4 w-4" strokeWidth={3} /> : String(i + 1).padStart(2, '0')}
+                                                    </span>
+                                                    <span className={cn('text-sm', on ? 'font-medium text-ink-950' : 'text-stone-600')}>{label}</span>
+                                                </button>
+                                            </li>
+                                        );
+                                    })}
                                 </ol>
                             </div>
 
@@ -229,7 +259,7 @@ export default function Contact({ page, services, needs, sizes, budgets, timelin
                                         <m.div key={step} custom={dir} variants={variants} initial="enter" animate="center" exit="exit" transition={{ duration: 0.45, ease: ease.out }}>
                                             {step === 0 && (
                                                 <fieldset>
-                                                    <legend tabIndex={-1} className="display text-heading-lg outline-none">
+                                                    <legend tabIndex={-1} className="font-display text-heading-lg font-semibold tracking-tight outline-none" style={{ fontStretch: '92%' }}>
                                                         {t('contact.q_needs')}
                                                     </legend>
                                                     <p className="mt-2 text-sm text-[var(--site-muted)]">{t('contact.q_needs_hint')}</p>
@@ -251,7 +281,7 @@ export default function Contact({ page, services, needs, sizes, budgets, timelin
 
                                             {step === 1 && (
                                                 <fieldset className="grid gap-8 sm:grid-cols-2">
-                                                    <legend tabIndex={-1} className="display mb-8 text-heading-lg outline-none sm:col-span-2">
+                                                    <legend tabIndex={-1} className="mb-8 font-display text-heading-lg font-semibold tracking-tight outline-none sm:col-span-2" style={{ fontStretch: '92%' }}>
                                                         {t('contact.q_detail')}
                                                     </legend>
                                                     <Field label={t('contact.fields.company')} error={errors.company} required className="sm:col-span-2">
@@ -274,7 +304,7 @@ export default function Contact({ page, services, needs, sizes, budgets, timelin
 
                                             {step === 2 && (
                                                 <fieldset className="grid gap-8 sm:grid-cols-2">
-                                                    <legend tabIndex={-1} className="display mb-8 text-heading-lg outline-none sm:col-span-2">
+                                                    <legend tabIndex={-1} className="mb-8 font-display text-heading-lg font-semibold tracking-tight outline-none sm:col-span-2" style={{ fontStretch: '92%' }}>
                                                         {t('contact.q_contact')}
                                                     </legend>
                                                     <Field label={t('contact.fields.name')} error={errors.name} required>
@@ -290,7 +320,7 @@ export default function Contact({ page, services, needs, sizes, budgets, timelin
                                                         {(p) => <TextInput {...p} type="tel" inputMode="tel" autoComplete="tel" placeholder="0812…" value={form.data.phone} onChange={(e) => form.setData('phone', e.target.value)} />}
                                                     </Field>
                                                     <label className="flex items-start gap-3 text-sm sm:col-span-2">
-                                                        <input type="checkbox" checked={form.data.consent} onChange={(e) => form.setData('consent', e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0 accent-ink-950" aria-invalid={!!errors.consent} />
+                                                        <input type="checkbox" checked={form.data.consent} onChange={(e) => form.setData('consent', e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0 accent-violet-600" aria-invalid={!!errors.consent} />
                                                         <span className="text-[var(--site-muted)]">
                                                             {t('contact.consent', { policy: '' }).replace(/\s+$/, '')}{' '}
                                                             <a href={nav.routes.privacy} target="_blank" rel="noopener" className="underline underline-offset-2">
@@ -311,9 +341,9 @@ export default function Contact({ page, services, needs, sizes, budgets, timelin
                                     </p>
                                 )}
 
-                                <div className="mt-10 flex items-center justify-between gap-4 border-t hairline pt-6">
+                                <div className="mt-10 flex items-center justify-between gap-4 border-t border-dashed border-ink-950/15 pt-6">
                                     {step > 0 ? (
-                                        <button type="button" onClick={() => go(step - 1)} className="inline-flex items-center gap-2 text-sm font-medium">
+                                        <button type="button" onClick={() => go(step - 1)} className="inline-flex h-11 items-center gap-2 rounded-full px-4 text-sm font-medium ring-1 ring-ink-950/10 transition-colors hover:bg-ink-950/[0.05]">
                                             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
                                             {t('contact.back')}
                                         </button>
@@ -328,87 +358,128 @@ export default function Contact({ page, services, needs, sizes, budgets, timelin
                         </div>
                     </div>
 
-                    <aside className="col-span-4 space-y-10 md:col-span-4 md:col-start-9">
+                    <aside className="space-y-5 lg:col-span-4">
                         {site.whatsapp && (
-                            <Reveal className="rounded-[var(--radius-lg)] bg-violet-800 p-8 text-paper-100" >
-                                <WhatsAppIcon className="h-8 w-8 text-cargo-300" />
-                                <p className="display mt-6 text-heading-lg">{t('contact.whatsapp')}</p>
-                                <p className="mt-2 text-sm text-violet-100">{t('contact.whatsapp_text')}</p>
-                                <a href={site.whatsapp.url} target="_blank" rel="noopener noreferrer" data-cta-location="contact_aside" className="mt-6 inline-flex h-12 items-center rounded-full bg-paper-100 px-6 font-medium text-ink-950 transition-colors hover:bg-cargo-400">
-                                    WhatsApp ↗
-                                </a>
+                            <Reveal>
+                                <div data-tone="dark" className="grain relative overflow-hidden rounded-[var(--radius-2xl)] bg-violet-700 p-7 text-paper-100 shadow-[0_30px_70px_-35px_rgb(71_33_166/0.8)] md:p-8">
+                                    <div aria-hidden="true" className="aurora pointer-events-none absolute -top-1/2 -right-1/3 h-[120%] w-[80%] rounded-full bg-violet-400/40 blur-[90px]" />
+                                    <div className="relative">
+                                        <span className="grid h-12 w-12 place-items-center rounded-2xl bg-cargo-400 text-ink-950 shadow-[0_12px_30px_-10px_rgb(255_202_31/0.6)]">
+                                            <WhatsAppIcon className="h-5 w-5" />
+                                        </span>
+                                        <p className="mt-6 font-display text-heading-lg font-semibold tracking-tight" style={{ fontStretch: '92%' }}>
+                                            {t('contact.whatsapp')}
+                                        </p>
+                                        <p className="mt-2 text-sm text-violet-100">{t('contact.whatsapp_text')}</p>
+                                        <a href={site.whatsapp.url} target="_blank" rel="noopener noreferrer" data-cta-location="contact_aside" className="btn-shine relative mt-6 inline-flex h-12 items-center gap-2 rounded-full bg-paper-100 px-6 font-medium text-ink-950 transition-colors hover:bg-cargo-400">
+                                            WhatsApp ↗
+                                        </a>
+                                    </div>
+                                </div>
                             </Reveal>
                         )}
                         <Reveal delay={0.1}>
-                            <ul className="space-y-4 text-sm">
+                            <ul className="divide-y divide-dashed divide-ink-950/12 rounded-[var(--radius-2xl)] bg-paper-50 px-6 py-2 text-sm shadow-e2 ring-1 ring-ink-950/[0.06]">
                                 {site.phone && (
-                                    <li className="flex items-center gap-3">
-                                        <Phone className="h-4 w-4 text-[var(--site-accent)]" aria-hidden="true" />
-                                        <a href={`tel:${site.phone.replace(/\s/g, '')}`} className="link-underline" data-cta-location="contact_aside">
+                                    <li className="flex items-center gap-4 py-4">
+                                        <span aria-hidden="true" className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-violet-50 text-violet-700">
+                                            <Phone className="h-4 w-4" />
+                                        </span>
+                                        <a href={`tel:${site.phone.replace(/\s/g, '')}`} className="link-underline font-medium" data-cta-location="contact_aside">
                                             {site.phone}
                                         </a>
                                     </li>
                                 )}
                                 {site.email && (
-                                    <li className="flex items-center gap-3">
-                                        <Mail className="h-4 w-4 text-[var(--site-accent)]" aria-hidden="true" />
-                                        <a href={`mailto:${site.email}`} className="link-underline" data-cta-location="contact_aside">
+                                    <li className="flex items-center gap-4 py-4">
+                                        <span aria-hidden="true" className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-violet-50 text-violet-700">
+                                            <Mail className="h-4 w-4" />
+                                        </span>
+                                        <a href={`mailto:${site.email}`} className="link-underline min-w-0 font-medium break-all" data-cta-location="contact_aside">
                                             {site.email}
                                         </a>
                                     </li>
                                 )}
                                 {site.hours && (
-                                    <li className="flex items-center gap-3">
-                                        <Clock className="h-4 w-4 text-[var(--site-accent)]" aria-hidden="true" />
-                                        {site.hours}
+                                    <li className="flex items-center gap-4 py-4">
+                                        <span aria-hidden="true" className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-violet-50 text-violet-700">
+                                            <Clock className="h-4 w-4" />
+                                        </span>
+                                        <span className="text-stone-700">{site.hours}</span>
                                     </li>
                                 )}
                             </ul>
                         </Reveal>
+                        {page.content.form_text && (
+                            <Reveal delay={0.15}>
+                                <p className="px-2 text-sm text-[var(--site-muted)]">{page.content.form_text}</p>
+                            </Reveal>
+                        )}
                     </aside>
                 </div>
             </section>
 
             {site.branches.length > 0 && (
-                <section data-section="branches" className="section border-t hairline">
-                    <div className="container-site">
-                        <h2 className="display mb-12 text-display-md">{page.content.branches_title || t('contact.branches')}</h2>
-                        <div className="grid gap-6 lg:grid-cols-3">
-                            {site.branches.map((b, i) => (
-                                <Reveal key={b.name} delay={i * 0.08} className="flex flex-col overflow-hidden rounded-[var(--radius-lg)] bg-paper-50 ring-1 ring-ink-950/6">
-                                    {b.lat && b.lng ? <ConsentMap name={b.name} lat={b.lat} lng={b.lng} /> : null}
-                                    <div className="flex flex-1 flex-col p-6">
-                                        {b.isHq && <span className="eyebrow mb-2 text-[var(--site-accent)]">{t('contact.hq')}</span>}
-                                        <h3 className="text-heading-md font-medium">{b.name}</h3>
-                                        <p className="mt-3 flex gap-2 text-sm text-[var(--site-muted)]">
-                                            <MapPin className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                <DarkPanel section="branches" labelledBy="branches-title">
+                    <SectionHead id="branches-title" eyebrow={t('contact.hubs')} title={page.content.branches_title || t('contact.branches')} />
+                    <div className="relative mb-10 overflow-hidden rounded-[var(--radius-2xl)] bg-[radial-gradient(ellipse_at_50%_60%,rgb(84_41_196/0.35),transparent_70%)] px-2 py-4 ring-1 ring-paper-100/10 md:mb-12 md:py-8">
+                        <div aria-hidden="true" className="absolute inset-0 opacity-50 [background-image:radial-gradient(circle_at_1px_1px,rgb(242_240_247/0.14)_1px,transparent_1.4px)] [background-size:1.25rem_1.25rem]" />
+                        <div className="relative -mx-[35%] aspect-[1200/440] sm:mx-0">
+                            <NetworkMap
+                                labels="highlight"
+                                highlight={site.branches.map((b) => ({ code: cityToHub(b.city) ?? '', label: b.city })).filter((h) => h.code)}
+                            />
+                        </div>
+                    </div>
+                    <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+                        {site.branches.map((b, i) => {
+                            const hub = cityToHub(b.city);
+
+                            return (
+                                <Reveal key={b.name} delay={i * 0.08} className="flex flex-col overflow-hidden rounded-[var(--radius-2xl)] bg-paper-100/[0.04] ring-1 ring-paper-100/10 backdrop-blur-md">
+                                    <div className="m-2 overflow-hidden rounded-[calc(var(--radius-2xl)-0.5rem)]">{b.lat && b.lng ? <ConsentMap name={b.name} lat={b.lat} lng={b.lng} /> : null}</div>
+                                    <div className="flex flex-1 flex-col p-6 pt-4">
+                                        <div className="mb-4 flex flex-wrap items-center gap-2">
+                                            {hub && <span className="num rounded-full bg-cargo-400 px-2.5 py-1 text-[0.62rem] text-ink-950">{hub}</span>}
+                                            {b.isHq && <span className="rounded-full bg-violet-500/25 px-2.5 py-1 font-mono text-[0.6rem] tracking-[0.12em] text-violet-100 uppercase ring-1 ring-violet-300/35">{t('contact.hq')}</span>}
+                                        </div>
+                                        <h3 className="font-display text-heading-md font-semibold tracking-tight" style={{ fontStretch: '92%' }}>
+                                            {b.name}
+                                        </h3>
+                                        <p className="mt-3 flex gap-2 text-sm text-paper-100/65">
+                                            <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-violet-300" aria-hidden="true" />
                                             <span>
                                                 {b.address}, {b.city}, {b.province} {b.postalCode}
                                             </span>
                                         </p>
                                         {b.phone && (
-                                            <a href={`tel:${b.phone.replace(/\s/g, '')}`} className="mt-2 text-sm" data-cta-location="branch">
+                                            <a href={`tel:${b.phone.replace(/\s/g, '')}`} className="mt-2 ml-6 text-sm text-paper-100/85 hover:text-cargo-300" data-cta-location="branch">
                                                 {b.phone}
                                             </a>
                                         )}
                                         {b.mapsUrl && (
-                                            <a href={b.mapsUrl} target="_blank" rel="noopener noreferrer" className="link-underline-static mt-auto self-start pt-6 text-sm font-medium">
-                                                {t('contact.open_maps')} ↗
+                                            <a href={b.mapsUrl} target="_blank" rel="noopener noreferrer" className="mt-auto inline-flex items-center gap-2 self-start pt-6 text-sm font-medium text-cargo-300">
+                                                <span className="link-underline-static">{t('contact.open_maps')}</span> ↗
                                             </a>
                                         )}
                                     </div>
                                 </Reveal>
-                            ))}
-                        </div>
+                            );
+                        })}
                     </div>
-                </section>
+                </DarkPanel>
             )}
 
             {faqs.length > 0 && (
-                <section className="section border-t hairline">
-                    <div className="container-site grid-12 gap-y-10">
-                        <h2 className="display col-span-4 text-display-md">FAQ</h2>
-                        <div className="col-span-4 md:col-span-7 md:col-start-6">
+                <section data-section="contact_faq" className="py-[var(--spacing-section-sm)]">
+                    <div className="container-site grid gap-10 lg:grid-cols-12">
+                        <div className="lg:col-span-4">
+                            <div className="lg:sticky lg:top-[calc(var(--header-h)+2rem)]">
+                                <p className="eyebrow eyebrow-dot mb-6">FAQ</p>
+                                <h2 className="display text-display-md text-balance">{t('services.faq')}</h2>
+                            </div>
+                        </div>
+                        <div className="lg:col-span-8">
                             <FaqList faqs={faqs} />
                         </div>
                     </div>
