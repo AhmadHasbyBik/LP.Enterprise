@@ -48,7 +48,13 @@ export function CtaBand({ eyebrow, title, text, button, href, location, whatsapp
                                 </Reveal>
                             )}
                             <Reveal delay={0.3} className="mt-10 flex flex-wrap items-center gap-3">
-                                <ButtonLink href={href ?? nav.routes.contact} variant="accent" size="lg" cta={location}>
+                                <ButtonLink
+                                    href={href ?? nav.routes.contact}
+                                    variant="accent"
+                                    size="lg"
+                                    cta={location}
+                                    className="h-auto min-h-14 max-w-full shrink justify-between px-5 py-3 text-left text-base whitespace-normal sm:h-14 sm:justify-center sm:px-7 sm:py-0 sm:text-[1.0625rem] sm:whitespace-nowrap"
+                                >
                                     {button ?? t('nav.cta')}
                                 </ButtonLink>
                                 {site.whatsapp && (
