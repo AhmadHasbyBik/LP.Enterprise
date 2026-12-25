@@ -7,7 +7,7 @@ import { cn } from '@/lib/utils';
 type Variant = 'primary' | 'accent' | 'outline' | 'ghost' | 'light';
 
 const variants: Record<Variant, string> = {
-    primary: 'bg-ink-950 text-paper-100 hover:bg-saka-700 on-dark:bg-paper-100 on-dark:text-ink-950 on-dark:hover:bg-lime-400',
+    primary: 'bg-ink-950 text-paper-100 hover:bg-saka-900 on-dark:bg-paper-100 on-dark:text-ink-950 on-dark:hover:bg-lime-400',
     accent: 'bg-lime-400 text-ink-950 hover:bg-lime-300',
     outline: 'border border-current/25 text-current hover:border-current hover:bg-current/5',
     ghost: 'text-current hover:bg-current/5',

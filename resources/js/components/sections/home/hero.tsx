@@ -1,11 +1,11 @@
 import { usePage } from '@inertiajs/react';
 import { m, useScroll, useTransform } from 'framer-motion';
-import { useEffect, useRef, useState } from 'react';
+import { useRef } from 'react';
 import { Counter } from '@/components/motion/counter';
 import { useMotion } from '@/components/motion/motion-context';
 import { SplitReveal } from '@/components/motion/split-reveal';
 import { ButtonLink } from '@/components/ui/button';
-import { useT, useTRaw } from '@/lib/i18n';
+import { useT } from '@/lib/i18n';
 import { ease } from '@/lib/motion';
 import { cn } from '@/lib/utils';
 import type { Metric, SharedProps } from '@/types';
@@ -18,139 +18,101 @@ interface HeroContent {
     secondary_cta: string;
 }
 
-const PILLARS = [0.46, 0.62, 0.55, 0.78, 0.68, 1];
-
-interface DeskItem {
-    name: string;
-    period: string;
-    status: 'filed' | 'scheduled' | 'review';
-    progress: number;
-}
-
-/** Panel "meja kepatuhan": grafik tiang (tanda Saka) + daftar kewajiban pajak dengan status (dekoratif, aria-hidden). */
-function ComplianceDesk({ metric }: { metric?: Metric }) {
-    const { reduced, lowEnd, introReady } = useMotion();
-    const t = useT();
-    const items = useTRaw<DeskItem[]>('home.desk.items') ?? [];
-    const months = useTRaw<string[]>('home.desk.months') ?? [];
-    const still = reduced || lowEnd;
-    // "Langsung": progres yang belum selesai bergerak pelan agar panel terasa hidup.
-    const [tick, setTick] = useState(0);
-
-    useEffect(() => {
-        if (still || !introReady) {
-            return;
-        }
-
-        const id = window.setInterval(() => setTick((v) => (v + 1) % 8), 2600);
-
-        return () => window.clearInterval(id);
-    }, [still, introReady]);
-
-    const live = (p: number) => (p >= 100 ? 100 : Math.min(96, p + tick * 2));
-
-    const statusCls: Record<DeskItem['status'], string> = {
-        filed: 'bg-saka-300/15 text-saka-200 ring-1 ring-saka-300/30',
-        scheduled: 'bg-lime-400 text-ink-950',
-        review: 'bg-paper-100/10 text-paper-100/80 ring-1 ring-paper-100/15',
-    };
+/** Garis rambut yang tergambar dari kiri setelah intro selesai. */
+function Rule({ className, delay = 0, strong = false }: { className?: string; delay?: number; strong?: boolean }) {
+    const { reduced, introReady } = useMotion();
 
     return (
-        <div className="relative" aria-hidden="true">
-            <div className="aurora absolute -inset-10 -z-10 rounded-full bg-saka-500/25 blur-3xl" />
+        <m.span
+            aria-hidden="true"
+            className={cn('block origin-left bg-ink-950', strong ? 'h-[1.5px]' : 'h-px opacity-20', className)}
+            initial={reduced ? false : { scaleX: 0 }}
+            animate={introReady ? { scaleX: 1 } : undefined}
+            transition={{ duration: 1.6, ease: ease.out, delay }}
+        />
+    );
+}
 
-            <m.div
-                initial={still ? false : { opacity: 0, y: 28 }}
+/**
+ * Sampul "laporan klien": panel hitam tinta dengan bingkai foil lime, gambar garis empat saka guru
+ * (tiang joglo) yang tergambar perlahan, dan judul laporan bergaya serif. Dua lembar kertas di belakangnya
+ * memberi kesan tumpukan laporan. Jika admin mengisi video/poster hero, media itu menggantikan gambar garis.
+ */
+function ReportCover({ brand, media }: { brand: string; media?: { video?: string | null; poster?: string | null } }) {
+    const { reduced, lowEnd, introReady } = useMotion();
+    const t = useT();
+    const still = reduced || lowEnd;
+    const draw = (delay: number) => ({
+        initial: still ? false : ({ pathLength: 0, opacity: 0 } as const),
+        animate: introReady ? { pathLength: 1, opacity: 1 } : undefined,
+        transition: { duration: 1.8, ease: ease.inOut, delay },
+    });
+    const showVideo = media?.video && !still;
+
+    return (
+        <div className="relative mx-auto w-full max-w-[21rem] sm:max-w-[26rem] lg:max-w-none">
+            {/* Lembar-lembar di belakang sampul: membuka seperti tumpukan laporan setelah intro */}
+            <span
+                aria-hidden="true"
+                className={cn(
+                    'absolute inset-0 rounded-[6px] bg-paper-50 shadow-e2 ring-1 ring-ink-950/[0.08] transition-transform delay-500 duration-[1400ms] ease-[var(--ease-saka-out)]',
+                    introReady || still ? 'translate-x-3.5 translate-y-1.5 rotate-[4.5deg]' : '',
+                )}
+            />
+            <span
+                aria-hidden="true"
+                className={cn(
+                    'absolute inset-0 rounded-[6px] bg-paper-200 shadow-e1 ring-1 ring-ink-950/[0.08] transition-transform delay-[400ms] duration-[1400ms] ease-[var(--ease-saka-out)]',
+                    introReady || still ? 'translate-x-1.5 translate-y-0.5 rotate-2' : '',
+                )}
+            />
+
+            <m.figure
+                initial={still ? false : { opacity: 0, y: 36 }}
                 animate={introReady ? { opacity: 1, y: 0 } : undefined}
-                transition={{ duration: 1, ease: ease.out, delay: 0.35 }}
-                className="beam overflow-hidden rounded-[var(--radius-2xl)] bg-ink-900/80 shadow-[0_40px_120px_-40px_rgb(16_173_105/0.65)] ring-1 ring-paper-100/10 backdrop-blur"
+                transition={{ duration: 1.2, ease: ease.out, delay: 0.25 }}
+                data-tone="dark"
+                className="grain relative flex aspect-[4/5] flex-col overflow-hidden rounded-[6px] bg-[linear-gradient(165deg,var(--color-ink-800)_0%,var(--color-ink-950)_55%,var(--color-saka-950)_100%)] text-paper-100 shadow-[0_50px_90px_-40px_rgb(10_11_8/0.55)]"
             >
-                <div className="flex items-center justify-between border-b border-paper-100/[0.08] px-5 py-3.5">
-                    <div className="flex items-center gap-2">
-                        <span className="h-2.5 w-2.5 rounded-full bg-paper-100/15" />
-                        <span className="h-2.5 w-2.5 rounded-full bg-paper-100/15" />
-                        <span className="h-2.5 w-2.5 rounded-full bg-paper-100/15" />
-                    </div>
-                    <span className="hidden font-mono text-[0.65rem] tracking-[0.14em] text-paper-100/55 uppercase sm:inline">{t('home.desk.title')}</span>
-                    <span className="flex items-center gap-1.5 font-mono text-[0.65rem] tracking-[0.14em] text-saka-200 uppercase">
-                        <span className="relative flex h-2 w-2">
-                            {!still && <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-saka-300 opacity-60" />}
-                            <span className="relative inline-flex h-2 w-2 rounded-full bg-saka-300" />
-                        </span>
-                        {t('home.desk.live')}
-                    </span>
+                {/* Bingkai foil */}
+                <span aria-hidden="true" className="pointer-events-none absolute inset-3 rounded-[3px] border border-lime-300/25" />
+                <span aria-hidden="true" className="pointer-events-none absolute inset-y-3 left-7 w-px bg-lime-300/15" />
+
+                <div className="relative z-[2] flex items-start justify-between gap-4 px-10 pt-9">
+                    <span className="font-mono text-[0.62rem] tracking-[0.22em] text-lime-300 uppercase">{brand}</span>
+                    <span className="font-mono text-[0.62rem] tracking-[0.18em] text-paper-100/55 uppercase">{t('home.cover.edition')}</span>
                 </div>
 
-                {/* Grafik tiang: posisi kas pajak per bulan, bulan berjalan disorot lime */}
-                <div className="relative px-6 pt-8 pb-5">
-                    <div className="absolute inset-x-6 top-8 bottom-12 [background-image:linear-gradient(to_bottom,rgb(244_247_245/0.07)_1px,transparent_1px)] [background-size:100%_25%]" />
-                    <div className="relative flex h-40 items-end gap-[5%]">
-                        {PILLARS.map((h, i) => {
-                            const last = i === PILLARS.length - 1;
-
-                            return (
-                                <m.span
-                                    key={i}
-                                    className={cn('relative block flex-1 origin-bottom rounded-t-[3px]', last ? 'bg-lime-500' : i % 2 ? 'bg-saka-500' : 'bg-saka-600')}
-                                    style={{ height: `${h * 100}%` }}
-                                    initial={still ? false : { scaleY: 0 }}
-                                    animate={introReady ? { scaleY: 1 } : undefined}
-                                    transition={{ duration: 1.2, ease: ease.out, delay: 0.6 + i * 0.08 }}
-                                >
-                                    <span className="absolute -top-2 -left-[12%] h-2 w-[124%] rounded-[2px] bg-inherit brightness-125" />
-                                </m.span>
-                            );
-                        })}
-                    </div>
-                    <div className="mt-3 flex gap-[5%]">
-                        {months.slice(0, PILLARS.length).map((mo, i) => (
-                            <span key={mo} className={cn('flex-1 text-center font-mono text-[0.6rem] tracking-[0.08em] uppercase', i === PILLARS.length - 1 ? 'text-lime-300' : 'text-paper-100/40')}>
-                                {mo}
-                            </span>
-                        ))}
-                    </div>
+                <div className="relative z-[2] flex flex-1 items-center justify-center px-10 py-6">
+                    {showVideo ? (
+                        <video className="h-full w-full rounded-[3px] object-cover" src={media.video ?? undefined} poster={media.poster ?? undefined} autoPlay muted loop playsInline preload="none" aria-hidden="true" />
+                    ) : media?.poster ? (
+                        <img src={media.poster} alt="" className="h-full w-full rounded-[3px] object-cover" />
+                    ) : (
+                        <svg viewBox="0 0 200 170" className="h-full max-h-[15rem] w-full text-lime-300" fill="none" aria-hidden="true">
+                            {/* Atap joglo bersusun */}
+                            <m.path d="M14 74 L64 40 L136 40 L186 74" stroke="currentColor" strokeWidth="1.1" strokeLinejoin="round" {...draw(0.7)} />
+                            <m.path d="M56 40 L82 18 L118 18 L144 40" stroke="currentColor" strokeWidth="1.1" strokeLinejoin="round" {...draw(0.9)} />
+                            <m.path d="M28 74 L172 74" stroke="currentColor" strokeWidth="1.1" {...draw(1.05)} />
+                            {/* Empat saka guru */}
+                            {[62, 88, 112, 138].map((x, i) => (
+                                <m.path key={x} d={`M${x} 74 L${x} 150`} stroke="currentColor" strokeWidth={i === 1 || i === 2 ? 2.2 : 1.1} {...draw(1.2 + i * 0.12)} />
+                            ))}
+                            {/* Umpak & lantai */}
+                            <m.path d="M20 150 L180 150 M30 158 L170 158" stroke="currentColor" strokeWidth="1.1" strokeOpacity="0.55" {...draw(1.7)} />
+                            {/* Garis ledger di dalam rumah */}
+                            {[92, 108, 124].map((y, i) => (
+                                <m.path key={y} d={`M62 ${y} L138 ${y}`} stroke="currentColor" strokeWidth="0.6" strokeOpacity="0.35" strokeDasharray="2 3" {...draw(1.9 + i * 0.1)} />
+                            ))}
+                        </svg>
+                    )}
                 </div>
 
-                {/* Kewajiban pajak */}
-                <ul className="divide-y divide-paper-100/[0.07] border-t border-paper-100/[0.08]">
-                    {items.map((it, i) => (
-                        <m.li
-                            key={it.name}
-                            initial={still ? false : { opacity: 0, x: 16 }}
-                            animate={introReady ? { opacity: 1, x: 0 } : undefined}
-                            transition={{ duration: 0.7, ease: ease.out, delay: 1.2 + i * 0.12 }}
-                            className="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-2 px-5 py-3.5"
-                        >
-                            <div className="flex min-w-0 items-baseline gap-3">
-                                <span className="truncate text-[0.95rem] text-paper-50">{it.name}</span>
-                                <span className="num hidden shrink-0 text-[0.7rem] text-paper-100/45 sm:inline">{it.period}</span>
-                            </div>
-                            <span className={cn('rounded-full px-2.5 py-1 font-mono text-[0.6rem] tracking-[0.1em] whitespace-nowrap uppercase', statusCls[it.status])}>{t(`home.desk.status.${it.status}`)}</span>
-                            <div className="col-span-2 h-1 overflow-hidden rounded-full bg-paper-100/[0.08]">
-                                <m.div
-                                    className={cn('h-full rounded-full', it.progress === 100 ? 'bg-saka-300' : 'bg-gradient-to-r from-saka-400 to-lime-400')}
-                                    initial={still ? false : { width: '6%' }}
-                                    animate={introReady ? { width: `${live(it.progress)}%` } : undefined}
-                                    transition={{ duration: tick ? 1.6 : 2, ease: ease.out, delay: tick ? 0 : 1.4 + i * 0.15 }}
-                                    style={{ width: still ? `${it.progress}%` : undefined }}
-                                />
-                            </div>
-                        </m.li>
-                    ))}
-                </ul>
-            </m.div>
-
-            {metric && (
-                <m.div
-                    initial={still ? false : { opacity: 0, y: 20, rotate: -2 }}
-                    animate={introReady ? { opacity: 1, y: 0, rotate: -3 } : undefined}
-                    transition={{ duration: 0.9, ease: ease.out, delay: 1.1 }}
-                    className="float-y absolute -top-8 -left-2 rounded-[var(--radius-lg)] bg-paper-50 px-4 py-3 text-ink-950 shadow-e4 sm:-top-6 sm:-left-4 sm:px-5 sm:py-4 md:-left-10"
-                >
-                    <Counter value={metric.value} decimals={metric.decimals} prefix={metric.prefix} suffix={metric.suffix} className="text-3xl font-medium" />
-                    <p className="mt-1 max-w-[16ch] text-xs leading-snug text-stone-600">{metric.label}</p>
-                </m.div>
-            )}
+                <figcaption className="relative z-[2] px-10 pb-9">
+                    <span aria-hidden="true" className="mb-5 block h-px w-full bg-paper-100/15" />
+                    <p className="serif-display max-w-[12ch] text-[clamp(1.6rem,1.2rem+1.2vw,2.35rem)] leading-[1.02] tracking-[-0.03em] text-paper-50">{t('home.cover.kicker')}</p>
+                </figcaption>
+            </m.figure>
         </div>
     );
 }
@@ -158,85 +120,113 @@ function ComplianceDesk({ metric }: { metric?: Metric }) {
 export function Hero({ content, stats }: { content: HeroContent; stats: Metric[] }) {
     const { nav, site } = usePage<SharedProps>().props;
     const { reduced, lowEnd, introReady } = useMotion();
-    const video = site.appearance?.hero_video;
-    const poster = site.appearance?.hero_poster;
+    const t = useT();
     const section = useRef<HTMLElement>(null);
     const { scrollYProgress } = useScroll({ target: section, offset: ['start start', 'end start'] });
-    const panelY = useTransform(scrollYProgress, [0, 1], [0, reduced || lowEnd ? 0 : -90]);
-    const copyY = useTransform(scrollYProgress, [0, 1], [0, reduced || lowEnd ? 0 : 50]);
-    const lastWord = content.headline[content.headline.length - 1]?.replace(/[.,]/g, '').split(' ').pop() ?? '';
+    const coverY = useTransform(scrollYProgress, [0, 1], [0, reduced || lowEnd ? 0 : -70]);
+    const coverR = useTransform(scrollYProgress, [0, 1], [0, reduced || lowEnd ? 0 : -2.5]);
+    const lastLine = content.headline[content.headline.length - 1] ?? '';
+    const emphasis = lastLine
+        .split(/\s+/)
+        .map((w) => w.replace(/[.,]/g, ''))
+        .filter(Boolean);
 
     return (
-        <section ref={section} data-tone="dark" data-section="hero" className="grain relative overflow-hidden bg-ink-950 text-paper-100">
-            {/* Latar: cahaya samudra, grid titik, dan garis lintang yang memudar ke bawah */}
+        <section ref={section} data-section="hero" className="relative overflow-hidden bg-paper-100 text-ink-950">
+            {/* Latar: kolom ledger sangat tipis dan cahaya lime lembut di belakang sampul */}
             <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-                <div className="absolute -top-1/3 right-[-10%] h-[85vh] w-[70vw] rounded-full bg-saka-600/40 blur-[120px] aurora" />
-                <div className="absolute bottom-[-30%] left-[-15%] h-[60vh] w-[50vw] rounded-full bg-lime-400/10 aurora-slow blur-[120px]" />
-                <div className="absolute inset-0 opacity-50 [background-image:radial-gradient(circle_at_1px_1px,rgb(244_247_245/0.08)_1px,transparent_1.4px)] [background-size:2rem_2rem] [mask-image:linear-gradient(to_bottom,#000_30%,transparent_95%)]" />
+                <div className="ledger-columns absolute inset-0 opacity-50 [mask-image:linear-gradient(to_bottom,transparent,#000_20%,#000_70%,transparent)]" />
+                <div className="absolute top-[8%] right-[-12%] h-[70vh] w-[50vw] rounded-full bg-lime-300/25 blur-[140px]" />
             </div>
 
-            <div className="container-site relative z-[2] pt-[calc(var(--header-h)+clamp(2.5rem,6vw,5rem))]">
-                <div className="grid items-center gap-x-10 gap-y-16 lg:grid-cols-12">
-                    <m.div style={{ y: copyY }} className="lg:col-span-7">
-                        {/* Eyebrow & lead tidak diberi opacity 0: tampil sejak render pertama agar LCP tidak menunggu animasi. */}
-                        <m.p
-                            className="mb-8 inline-flex items-center gap-2.5 rounded-full bg-paper-100/[0.06] py-2 pr-4 pl-3 font-mono text-[0.7rem] tracking-[0.12em] text-paper-100/80 uppercase ring-1 ring-paper-100/10"
-                            initial={reduced ? false : { y: 10 }}
+            <div className="container-site relative pt-[calc(var(--header-h)+clamp(2.5rem,5vw,4.5rem))] pb-[clamp(3.5rem,6vw,6rem)]">
+                {/* Baris kepala ala sampul majalah */}
+                <Rule strong />
+                <m.div
+                    className="flex items-center justify-between gap-6 py-3.5"
+                    initial={reduced ? false : { y: 8 }}
+                    animate={introReady ? { y: 0 } : undefined}
+                    transition={{ duration: 0.8, ease: ease.out }}
+                >
+                    <p className="eyebrow flex items-center gap-3 text-ink-950">
+                        <span aria-hidden="true" className="h-1.5 w-1.5 rotate-45 bg-lime-500" />
+                        {content.eyebrow}
+                    </p>
+                    <p className="eyebrow hidden md:block">{t('home.cover.masthead')}</p>
+                </m.div>
+                <Rule delay={0.15} />
+
+                <div className="grid gap-x-12 gap-y-14 pt-[clamp(2.5rem,5vw,4.5rem)] lg:grid-cols-12">
+                    <div className="lg:col-span-8">
+                        <SplitReveal
+                            lines={content.headline}
+                            as="h1"
+                            trigger="intro"
+                            delay={0.1}
+                            emphasis={emphasis}
+                            className="hero-headline serif-display text-[clamp(3.4rem,1.4rem+7.2vw,9.75rem)] leading-[0.92] tracking-[-0.045em]"
+                            lastLineClassName="pl-[0.9em] md:pl-[1.6em]"
+                        />
+
+                        <m.div
+                            initial={reduced ? false : { y: 16 }}
                             animate={introReady ? { y: 0 } : undefined}
-                            transition={{ duration: 0.8, ease: ease.out }}
+                            transition={{ duration: 0.9, ease: ease.out, delay: 0.45 }}
+                            className="mt-[clamp(2.5rem,4.5vw,4rem)] max-w-[44rem]"
                         >
-                            <span className="relative ml-1 flex h-2 w-2">
-                                {!reduced && <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-lime-400 opacity-70" />}
-                                <span className="relative inline-flex h-2 w-2 rounded-full bg-lime-400" />
-                            </span>
-                            {content.eyebrow}
-                        </m.p>
-                        <SplitReveal lines={content.headline} as="h1" trigger="intro" delay={0.1} className="display text-[clamp(2.75rem,1.1rem+4.7vw,6.25rem)] leading-[0.95]" emphasis={[lastWord]} />
-                        <m.div initial={reduced ? false : { y: 16 }} animate={introReady ? { y: 0 } : undefined} transition={{ duration: 0.9, ease: ease.out, delay: 0.5 }} className="mt-10">
-                            <p className="max-w-[46ch] text-body-lg text-paper-100/70">{content.lead}</p>
-                            <div className="mt-10 flex flex-wrap gap-3">
-                                <ButtonLink href={nav.routes.contact} size="lg" variant="accent" cta="hero">
+                            <p className="max-w-[48ch] text-body-lg text-stone-700">{content.lead}</p>
+                            <div className="mt-9 flex flex-wrap items-center gap-3">
+                                <ButtonLink href={nav.routes.contact} size="lg" variant="primary" cta="hero">
                                     {content.primary_cta}
                                 </ButtonLink>
-                                <ButtonLink href={nav.routes['cases.index']} size="lg" variant="outline" icon={false} magnetic={false} cta="hero_secondary" className="text-paper-100">
+                                <ButtonLink href={nav.routes['cases.index']} size="lg" variant="outline" icon={false} magnetic={false} cta="hero_secondary">
                                     {content.secondary_cta}
                                 </ButtonLink>
                             </div>
                         </m.div>
-                    </m.div>
-                    <m.div style={{ y: panelY }} className="lg:col-span-5">
-                        {video && !reduced && !lowEnd ? (
-                            <video className="aspect-[4/5] w-full rounded-[var(--radius-2xl)] object-cover ring-1 ring-paper-100/10" src={video} poster={poster ?? undefined} autoPlay muted loop playsInline preload="none" aria-hidden="true" />
-                        ) : poster ? (
-                            <img src={poster} alt="" className="aspect-[4/5] w-full rounded-[var(--radius-2xl)] object-cover ring-1 ring-paper-100/10" />
-                        ) : (
-                            <ComplianceDesk metric={stats[1]} />
-                        )}
+                    </div>
+
+                    <m.div style={{ y: coverY, rotate: coverR }} className="lg:col-span-4 lg:pt-4">
+                        <ReportCover brand={site.name} media={{ video: site.appearance?.hero_video, poster: site.appearance?.hero_poster }} />
                     </m.div>
                 </div>
 
-                {/* Angka pencapaian menempel di kaki hero */}
+                {/* Ikhtisar kinerja: angka diset seperti tabel laporan keuangan */}
                 {stats.length > 0 && (
-                    <dl className="mt-[clamp(3.5rem,7vw,6rem)] grid grid-cols-2 border-t border-paper-100/10 md:grid-cols-4">
-                        {stats.map((s, i) => (
-                            <m.div
-                                key={s.label}
-                                initial={reduced ? false : { opacity: 0, y: 16 }}
-                                animate={introReady ? { opacity: 1, y: 0 } : undefined}
-                                transition={{ duration: 0.8, ease: ease.out, delay: 0.7 + i * 0.08 }}
-                                className={cn('py-8 pr-4 md:py-10', i % 2 === 1 && 'pl-5 md:pl-0', 'md:border-l md:border-paper-100/10 md:pl-8 md:first:border-l-0 md:first:pl-0', i >= 2 && 'border-t border-paper-100/10 md:border-t-0')}
-                            >
-                                <dt className="sr-only">{s.label}</dt>
-                                <dd>
-                                    <span aria-hidden="true" className="grow-x mb-5 block h-[2px] w-10 rounded-full bg-gradient-to-r from-lime-300 to-saka-400" style={{ animationDelay: `${0.9 + i * 0.12}s` }} />
-                                    <Counter value={s.value} decimals={s.decimals} prefix={s.prefix} suffix={s.suffix} className="text-[clamp(1.75rem,3.4vw,3rem)] leading-none text-paper-50" />
-                                    <p aria-hidden="true" className="mt-3 max-w-[22ch] text-sm text-paper-100/55">
-                                        {s.label}
-                                    </p>
-                                </dd>
-                            </m.div>
-                        ))}
-                    </dl>
+                    <div className="mt-[clamp(4rem,7vw,6.5rem)]">
+                        <div className="flex items-baseline justify-between gap-6 pb-3">
+                            <h2 className="eyebrow text-ink-950">{t('home.highlights')}</h2>
+                            <p className="eyebrow hidden sm:block">{t('home.highlights_note')}</p>
+                        </div>
+                        <Rule strong delay={0.5} />
+                        <dl className="grid grid-cols-2 md:grid-cols-4">
+                            {stats.map((s, i) => (
+                                <m.div
+                                    key={s.label}
+                                    initial={reduced ? false : { opacity: 0, y: 14 }}
+                                    animate={introReady ? { opacity: 1, y: 0 } : undefined}
+                                    transition={{ duration: 0.9, ease: ease.out, delay: 0.7 + i * 0.09 }}
+                                    className={cn(
+                                        'flex flex-col-reverse justify-end border-ink-950/15 py-7 md:py-9',
+                                        i % 2 === 1 ? 'border-l pl-5 md:pl-8' : 'pr-5 md:pr-8',
+                                        i >= 2 && 'border-t md:border-t-0',
+                                        i === 2 && 'md:border-l md:pl-8',
+                                    )}
+                                >
+                                    <dt className="mt-4 flex items-baseline gap-3 text-[0.9rem] leading-snug text-stone-600">
+                                        <span className="num text-[0.7rem] text-[var(--site-accent-text)]" aria-hidden="true">
+                                            {String(i + 1).padStart(2, '0')}
+                                        </span>
+                                        <span className="max-w-[22ch]">{s.label}</span>
+                                    </dt>
+                                    <dd>
+                                        <Counter value={s.value} decimals={s.decimals} prefix={s.prefix} suffix={s.suffix} className="figure text-[clamp(2.4rem,1.4rem+3vw,4.5rem)] leading-none text-ink-950" />
+                                    </dd>
+                                </m.div>
+                            ))}
+                        </dl>
+                        <span aria-hidden="true" className="rule-double block text-ink-950/70" />
+                    </div>
                 )}
             </div>
         </section>

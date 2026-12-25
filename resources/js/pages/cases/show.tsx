@@ -113,7 +113,7 @@ export default function CaseShow({ caseStudy: c, next, preview }: { caseStudy: C
             )}
 
             {c.testimonial && (
-                <section data-tone="green" className="grain relative overflow-hidden bg-saka-800 text-paper-100">
+                <section data-tone="green" className="grain relative overflow-hidden bg-saka-950 text-paper-100">
                     <figure className="container-site section relative z-[2] max-w-5xl">
                         <span aria-hidden="true" className="display block text-[8rem] leading-[0.6] text-lime-400">“</span>
                         <SplitReveal as="blockquote" text={c.testimonial.quote} className="display mt-4 text-display-md" />

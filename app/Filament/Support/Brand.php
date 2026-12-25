@@ -13,15 +13,15 @@ final class Brand
     public static function colors(): array
     {
         return [
-            // Hijau Saka
+            // Moss Saka (chartreuse gelap)
             'primary' => [
-                50 => '#ecfdf4', 100 => '#d1fae4', 200 => '#a6f2cb', 300 => '#6be3a8', 400 => '#2fcb82',
-                500 => '#10ad69', 600 => '#078a54', 700 => '#076e45', 800 => '#08573a', 900 => '#074630', 950 => '#02281b',
+                50 => '#f6f9e8', 100 => '#ebf1cc', 200 => '#d6e39b', 300 => '#b8cd62', 400 => '#97b136',
+                500 => '#7a951f', 600 => '#56700f', 700 => '#47600e', 800 => '#3a4d10', 900 => '#2f3f10', 950 => '#1a2408',
             ],
-            // Netral hangat (stone) dengan ujung gelap bernuansa tinta hijau-hitam.
+            // Netral hangat (stone) dengan ujung gelap bernuansa tinta hitam pekat.
             'gray' => [
-                50 => '#f7f8f7', 100 => '#eef0ef', 200 => '#dde1df', 300 => '#c3c9c6', 400 => '#9aa29e',
-                500 => '#79817d', 600 => '#5d6561', 700 => '#3a4740', 800 => '#12211a', 900 => '#0b1712', 950 => '#060f0b',
+                50 => '#f8f8f6', 100 => '#efefec', 200 => '#dfdfda', 300 => '#c6c6bf', 400 => '#9e9e96',
+                500 => '#7d7d75', 600 => '#61615a', 700 => '#3e3e39', 800 => '#181a12', 900 => '#11130e', 950 => '#0a0b08',
             ],
             // Lime
             'danger' => Color::Red,

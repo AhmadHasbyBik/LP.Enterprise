@@ -1,6 +1,6 @@
 /*
  * Tema panel admin Saka — memakai token yang sama dengan situs publik (resources/css/tokens.css):
- * kertas & tinta, hijau saka, aksen lime, Geist untuk judul & UI, Fraunces miring untuk aksen, Geist Mono untuk angka.
+ * kertas & tinta netral, moss saka, aksen lime, Geist untuk judul & UI, Fraunces miring untuk aksen, Geist Mono untuk angka.
  */
 @import '../../../../vendor/filament/filament/resources/css/theme.css';
 @import '@fontsource-variable/geist';
@@ -11,21 +11,21 @@
 @source '../../../../resources/views/filament/**/*';
 
 :root {
-    --saka-paper: #f4f7f5;
-    --saka-paper-2: #e7ece9;
-    --saka-ink: #060f0b;
-    --saka-green: #078a54;
-    --saka-green-deep: #08573a;
+    --saka-paper: #f5f6f1;
+    --saka-paper-2: #e9ebe3;
+    --saka-ink: #0a0b08;
+    --saka-green: #56700f;
+    --saka-green-deep: #3a4d10;
     --saka-lime: #8fc514;
-    --saka-line: rgb(6 15 11 / 0.09);
-    --saka-muted: #5d6561;
+    --saka-line: rgb(10 11 8 / 0.09);
+    --saka-muted: #61615a;
     --saka-radius: 0.875rem;
     --saka-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .dark {
     --saka-line: rgb(255 255 255 / 0.08);
-    --saka-muted: #9aa29e;
+    --saka-muted: #9e9e96;
 }
 
 /* ───────── Dasar ───────── */
@@ -35,8 +35,8 @@
 }
 
 .dark .fi-body {
-    background-color: #060f0b;
-    background-image: radial-gradient(1200px 600px at 100% -10%, rgb(7 138 84 / 0.18), transparent 60%);
+    background-color: #0a0b08;
+    background-image: radial-gradient(1200px 600px at 100% -10%, rgb(86 112 15 / 0.18), transparent 60%);
 }
 
 ::selection {
@@ -75,7 +75,7 @@
         margin-inline-start: 0.75rem;
         border-radius: 1.25rem;
         box-shadow: 0 24px 48px -28px rgb(11 13 23 / 0.55), inset 0 0 0 1px rgb(255 255 255 / 0.06);
-        background-image: radial-gradient(120% 50% at 0% 0%, rgb(7 138 84 / 0.45), transparent 70%);
+        background-image: radial-gradient(120% 50% at 0% 0%, rgb(86 112 15 / 0.45), transparent 70%);
     }
 }
 
@@ -190,7 +190,7 @@
 }
 
 .fi-sidebar .fi-sidebar-item.fi-active > .fi-sidebar-item-btn {
-    background: linear-gradient(90deg, rgb(16 173 105 / 0.6), rgb(16 173 105 / 0.18));
+    background: linear-gradient(90deg, rgb(122 149 31 / 0.6), rgb(122 149 31 / 0.18));
     box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08);
     position: relative;
 }
@@ -236,14 +236,14 @@
 
 /* ───────── Topbar ───────── */
 .fi-topbar {
-    background: rgb(244 247 245 / 0.82) !important;
+    background: rgb(245 246 241 / 0.82) !important;
     backdrop-filter: saturate(1.3) blur(10px);
     box-shadow: none !important;
     border-bottom: 1px solid var(--saka-line);
 }
 
 .dark .fi-topbar {
-    background: rgb(6 15 11 / 0.82) !important;
+    background: rgb(10 11 8 / 0.82) !important;
 }
 
 .fi-global-search-field .fi-input-wrp {
@@ -258,7 +258,7 @@
 .fi-fo-repeater-item,
 .fi-modal-window {
     border-radius: var(--saka-radius);
-    box-shadow: 0 1px 0 rgb(6 15 11 / 0.03), 0 8px 24px -16px rgb(6 15 11 / 0.18);
+    box-shadow: 0 1px 0 rgb(10 11 8 / 0.03), 0 8px 24px -16px rgb(10 11 8 / 0.18);
     --tw-ring-color: var(--saka-line);
 }
 
@@ -275,7 +275,7 @@
 
 .fi-wi-stats-overview-stat:hover {
     transform: translateY(-2px);
-    box-shadow: 0 1px 0 rgb(6 15 11 / 0.03), 0 16px 32px -18px rgb(6 15 11 / 0.28);
+    box-shadow: 0 1px 0 rgb(10 11 8 / 0.03), 0 16px 32px -18px rgb(10 11 8 / 0.28);
 }
 
 .fi-wi-stats-overview-stat-label {
@@ -305,7 +305,7 @@
 }
 
 .fi-ta-row:hover {
-    background: rgb(7 138 84 / 0.035);
+    background: rgb(86 112 15 / 0.035);
 }
 
 .dark .fi-ta-row:hover {
@@ -343,7 +343,7 @@
     color: var(--saka-muted);
     padding: 0.6rem 0.8rem;
     border-radius: 0.6rem;
-    background: rgb(7 138 84 / 0.06);
+    background: rgb(86 112 15 / 0.06);
 }
 
 .saka-muted-note,
@@ -356,7 +356,7 @@
 .fi-no-notification {
     border-radius: var(--saka-radius) !important;
     border-inline-start: 3px solid var(--saka-green);
-    box-shadow: 0 18px 40px -20px rgb(6 15 11 / 0.45) !important;
+    box-shadow: 0 18px 40px -20px rgb(10 11 8 / 0.45) !important;
 }
 
 .fi-no-notification.fi-status-danger { border-inline-start-color: var(--saka-lime); }
@@ -392,7 +392,7 @@
 
 .fi-sidebar .saka-brand,
 .dark .saka-brand {
-    color: #f4f7f5;
+    color: #f5f6f1;
 }
 
 .saka-brand-mark {
@@ -425,17 +425,17 @@
 
 /* ───────── Ilustrasi kosong ───────── */
 .saka-empty { width: 11rem; height: auto; }
-.saka-empty-sheet { fill: #fbf9f4; stroke: rgb(6 15 11 / 0.12); }
-.saka-empty-lines { stroke: rgb(6 15 11 / 0.08); }
+.saka-empty-sheet { fill: #fafaf7; stroke: rgb(10 11 8 / 0.12); }
+.saka-empty-lines { stroke: rgb(10 11 8 / 0.08); }
 .saka-empty-margin { stroke: rgb(143 197 20 / 0.35); }
 .saka-empty-pillars { fill: var(--saka-green); }
 .saka-empty-accent { fill: var(--saka-lime); }
-.saka-empty-accent-inner { fill: #fbf9f4; }
+.saka-empty-accent-inner { fill: #fafaf7; }
 .saka-empty-accent-ring { stroke: var(--saka-lime); fill: none; }
-.dark .saka-empty-sheet { fill: #0b1712; stroke: rgb(255 255 255 / 0.12); }
+.dark .saka-empty-sheet { fill: #11130e; stroke: rgb(255 255 255 / 0.12); }
 .dark .saka-empty-lines { stroke: rgb(255 255 255 / 0.07); }
-.dark .saka-empty-pillars { fill: #2fcb82; }
-.dark .saka-empty-accent-inner { fill: #0b1712; }
+.dark .saka-empty-pillars { fill: #97b136; }
+.dark .saka-empty-accent-inner { fill: #11130e; }
 
 .fi-ta-empty-state-icon-bg {
     background: transparent !important;
@@ -468,7 +468,7 @@
     display: none;
     overflow: hidden;
     background: var(--saka-green-deep);
-    color: #f4f7f5;
+    color: #f5f6f1;
     padding: 3rem;
 }
 
@@ -497,7 +497,7 @@
 .saka-auth-ledger span {
     display: block;
     height: 1px;
-    background: rgb(244 247 245 / 0.08);
+    background: rgb(245 246 241 / 0.08);
     transform-origin: left;
     animation: saka-draw 1.4s var(--saka-ease) both;
     animation-delay: calc(var(--i) * 60ms);
@@ -532,8 +532,8 @@
 @keyframes saka-draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
 .saka-auth-copy { position: relative; z-index: 1; max-width: 28rem; }
-.saka-auth-logo { margin-bottom: 4rem; color: #f4f7f5; }
-.saka-auth-logo .saka-brand { color: #f4f7f5; }
+.saka-auth-logo { margin-bottom: 4rem; color: #f5f6f1; }
+.saka-auth-logo .saka-brand { color: #f5f6f1; }
 
 .saka-auth-eyebrow {
     font-family: 'Geist Mono Variable', ui-monospace, monospace;
@@ -560,7 +560,7 @@
 .saka-auth-caption {
     margin-top: 1.5rem;
     max-width: 34ch;
-    color: rgb(244 247 245 / 0.7);
+    color: rgb(245 246 241 / 0.7);
     line-height: 1.6;
 }
 
@@ -571,7 +571,7 @@
     align-items: center;
     gap: 0.75rem;
     font-size: 0.78rem;
-    color: rgb(244 247 245 / 0.55);
+    color: rgb(245 246 241 / 0.55);
 }
 
 .saka-auth-dot { width: 4px; height: 4px; border-radius: 999px; background: currentColor; }
@@ -602,7 +602,7 @@
     color: var(--saka-muted);
 }
 
-.dark .saka-auth { background: #060f0b; }
+.dark .saka-auth { background: #0a0b08; }
 
 @media (prefers-reduced-motion: reduce) {
     .saka-auth-ledger span, .saka-pillar, .saka-lintel, .saka-auth-panel { animation: none; }
@@ -640,7 +640,7 @@
 }
 
 .saka-serp-site { display: flex; gap: 0.6rem; align-items: center; font-size: 0.78rem; color: #202124; }
-.saka-serp-favicon { display: grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 999px; background: #f1f3f4; color: #078a54; }
+.saka-serp-favicon { display: grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 999px; background: #f1f3f4; color: #56700f; }
 .saka-serp-path { color: #4d5156; }
 .saka-serp-title { margin-top: 0.5rem; font-size: 1.15rem; line-height: 1.3; color: #1a0dab; }
 .saka-serp-desc { margin-top: 0.25rem; font-size: 0.85rem; line-height: 1.55; color: #4d5156; }
@@ -652,7 +652,7 @@
     background: #fff;
 }
 
-.dark .saka-social-card { background: #0b1712; }
+.dark .saka-social-card { background: #11130e; }
 
 .saka-social-card-image { aspect-ratio: 1.91 / 1; background: var(--saka-paper-2); }
 .saka-social-card-image img { width: 100%; height: 100%; object-fit: cover; }
@@ -683,7 +683,7 @@
 
 /* ───────── CRM: catatan & linimasa ───────── */
 .saka-note { display: flex; gap: 0.75rem; padding: 0.25rem 0; }
-.saka-note-icon { display: grid; place-items: center; flex: none; width: 2rem; height: 2rem; border-radius: 999px; background: rgb(7 138 84 / 0.1); color: var(--saka-green); }
+.saka-note-icon { display: grid; place-items: center; flex: none; width: 2rem; height: 2rem; border-radius: 999px; background: rgb(86 112 15 / 0.1); color: var(--saka-green); }
 .saka-note-icon svg { width: 1rem; height: 1rem; }
 .saka-note-call .saka-note-icon, .saka-note-whatsapp .saka-note-icon { background: rgb(58 154 98 / 0.12); color: #2c7a4d; }
 .saka-note-email .saka-note-icon { background: rgb(59 125 143 / 0.12); color: #3b7d8f; }
@@ -697,7 +697,7 @@
 .saka-timeline::before { content: ''; position: absolute; inset-block: 0.4rem; inset-inline-start: 0.3rem; width: 1px; background: var(--saka-line); }
 .saka-timeline-item { position: relative; }
 .saka-timeline-dot { position: absolute; inset-inline-start: -1.25rem; top: 0.35rem; width: 0.65rem; height: 0.65rem; border-radius: 999px; background: var(--saka-green); box-shadow: 0 0 0 3px var(--saka-paper); }
-.dark .saka-timeline-dot { box-shadow: 0 0 0 3px #060f0b; }
+.dark .saka-timeline-dot { box-shadow: 0 0 0 3px #0a0b08; }
 .saka-timeline-created .saka-timeline-dot { background: var(--saka-lime); }
 .saka-timeline-head { display: flex; flex-wrap: wrap; gap: 0.35rem; font-size: 0.9rem; }
 .saka-timeline-change { margin-top: 0.2rem; font-size: 0.82rem; }
@@ -715,7 +715,7 @@
 .saka-diff-table tr.is-changed .saka-diff-old { background: rgb(143 197 20 / 0.07); }
 .saka-diff-table tr.is-changed .saka-diff-new { background: rgb(58 154 98 / 0.09); }
 .saka-diff-attr { font-weight: 600; }
-.saka-diff-locale { margin-inline-start: 0.35rem; font-family: 'Geist Mono Variable', ui-monospace, monospace; font-size: 0.65rem; text-transform: uppercase; padding: 0.05rem 0.35rem; border-radius: 0.3rem; background: rgb(7 138 84 / 0.1); color: var(--saka-green); }
+.saka-diff-locale { margin-inline-start: 0.35rem; font-family: 'Geist Mono Variable', ui-monospace, monospace; font-size: 0.65rem; text-transform: uppercase; padding: 0.05rem 0.35rem; border-radius: 0.3rem; background: rgb(86 112 15 / 0.1); color: var(--saka-green); }
 .saka-diff-empty { color: var(--saka-muted); }
 
 /* ───────── Kanban ───────── */
@@ -738,7 +738,7 @@
     flex-direction: column;
     min-height: 24rem;
     border-radius: var(--saka-radius);
-    background: rgb(6 15 11 / 0.035);
+    background: rgb(10 11 8 / 0.035);
     border: 1px solid var(--saka-line);
     scroll-snap-align: start;
     --col: #3b7d8f;
@@ -746,10 +746,10 @@
 
 .dark .saka-kanban-col { background: rgb(255 255 255 / 0.025); }
 .saka-kanban-col--contacted { --col: #c98a1b; }
-.saka-kanban-col--negotiation { --col: #078a54; }
+.saka-kanban-col--negotiation { --col: #56700f; }
 .saka-kanban-col--won { --col: #3a9a62; }
 .saka-kanban-col--lost { --col: #8fc514; }
-.dark .saka-kanban-col--negotiation { --col: #6be3a8; }
+.dark .saka-kanban-col--negotiation { --col: #b8cd62; }
 
 .saka-kanban-head {
     position: sticky;
@@ -763,7 +763,7 @@
 
 .saka-kanban-head h2 { font-weight: 600; font-size: 0.92rem; }
 .saka-kanban-dot { width: 0.55rem; height: 0.55rem; border-radius: 999px; background: var(--col); }
-.saka-kanban-count { font-family: 'Geist Mono Variable', ui-monospace, monospace; font-size: 0.72rem; padding: 0.05rem 0.45rem; border-radius: 999px; background: rgb(6 15 11 / 0.07); }
+.saka-kanban-count { font-family: 'Geist Mono Variable', ui-monospace, monospace; font-size: 0.72rem; padding: 0.05rem 0.45rem; border-radius: 999px; background: rgb(10 11 8 / 0.07); }
 .dark .saka-kanban-count { background: rgb(255 255 255 / 0.08); }
 .saka-kanban-total { margin-inline-start: auto; font-family: 'Geist Mono Variable', ui-monospace, monospace; font-size: 0.72rem; color: var(--saka-muted); }
 
@@ -774,30 +774,30 @@
     border-radius: 0.7rem;
     background: #fff;
     border: 1px solid var(--saka-line);
-    box-shadow: 0 1px 2px rgb(6 15 11 / 0.05);
+    box-shadow: 0 1px 2px rgb(10 11 8 / 0.05);
     cursor: grab;
     transition: box-shadow 0.25s var(--saka-ease), transform 0.25s var(--saka-ease), border-color 0.2s;
 }
 
-.dark .saka-kanban-card { background: #0b1712; }
-.saka-kanban-card:hover { border-color: rgb(7 138 84 / 0.35); box-shadow: 0 10px 24px -16px rgb(6 15 11 / 0.35); }
+.dark .saka-kanban-card { background: #11130e; }
+.saka-kanban-card:hover { border-color: rgb(86 112 15 / 0.35); box-shadow: 0 10px 24px -16px rgb(10 11 8 / 0.35); }
 .saka-kanban-card.is-chosen { cursor: grabbing; }
 .saka-kanban-card.is-ghost { opacity: 0.35; border-style: dashed; border-color: var(--col); box-shadow: none; }
-.saka-kanban-card.is-dragging { transform: rotate(1.5deg); box-shadow: 0 24px 40px -18px rgb(6 15 11 / 0.45); }
+.saka-kanban-card.is-dragging { transform: rotate(1.5deg); box-shadow: 0 24px 40px -18px rgb(10 11 8 / 0.45); }
 
 .saka-kanban-card-top { display: flex; align-items: baseline; justify-content: space-between; gap: 0.5rem; }
 .saka-kanban-name { font-weight: 600; line-height: 1.3; }
 .saka-kanban-name:hover { text-decoration: underline; text-underline-offset: 3px; }
 .saka-kanban-age { flex: none; font-family: 'Geist Mono Variable', ui-monospace, monospace; font-size: 0.68rem; color: var(--saka-muted); }
 .saka-kanban-company { margin-top: 0.1rem; font-size: 0.82rem; color: var(--saka-muted); }
-.saka-kanban-service { margin-top: 0.5rem; display: inline-block; font-size: 0.72rem; padding: 0.1rem 0.5rem; border-radius: 999px; background: rgb(7 138 84 / 0.08); color: var(--saka-green); }
-.dark .saka-kanban-service { color: #a6f2cb; }
+.saka-kanban-service { margin-top: 0.5rem; display: inline-block; font-size: 0.72rem; padding: 0.1rem 0.5rem; border-radius: 999px; background: rgb(86 112 15 / 0.08); color: var(--saka-green); }
+.dark .saka-kanban-service { color: #d6e39b; }
 .saka-kanban-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin-top: 0.7rem; }
 .saka-kanban-value { font-family: 'Geist Mono Variable', ui-monospace, monospace; font-size: 0.75rem; font-weight: 600; white-space: nowrap; }
-.saka-kanban-assignee { display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 999px; background: var(--saka-ink); color: #f4f7f5; font-size: 0.6rem; font-weight: 600; }
+.saka-kanban-assignee { display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 999px; background: var(--saka-ink); color: #f5f6f1; font-size: 0.6rem; font-weight: 600; }
 .saka-kanban-actions { display: flex; align-items: center; gap: 0.15rem; margin-inline-start: auto; }
 .saka-kanban-icon { display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: 0.45rem; color: var(--saka-muted); }
-.saka-kanban-icon:hover, .saka-kanban-icon:focus-visible { background: rgb(7 138 84 / 0.08); color: var(--saka-green); }
+.saka-kanban-icon:hover, .saka-kanban-icon:focus-visible { background: rgb(86 112 15 / 0.08); color: var(--saka-green); }
 .saka-kanban-move select { font-size: 0.72rem; padding: 0.2rem 1.4rem 0.2rem 0.45rem; border-radius: 0.45rem; border: 1px solid var(--saka-line); background-color: transparent; color: var(--saka-muted); cursor: pointer; }
 .saka-kanban-empty { display: grid; place-items: center; min-height: 6rem; border: 1px dashed var(--saka-line); border-radius: 0.7rem; font-size: 0.8rem; color: var(--saka-muted); }
 .saka-kanban-more { padding: 0 1rem 1rem; font-size: 0.8rem; color: var(--saka-green); }
@@ -849,7 +849,7 @@
 
 .saka-visit-site:hover {
     border-color: var(--saka-green);
-    background: rgb(7 138 84 / 0.06);
+    background: rgb(86 112 15 / 0.06);
 }
 
 @media (min-width: 768px) {

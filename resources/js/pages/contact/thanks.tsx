@@ -22,7 +22,7 @@ export default function Thanks({ page }: { page: PageData<{ thank_you_title: str
     }, [flash.leadSubmitted]);
 
     return (
-        <section data-tone="green" className="grain relative flex min-h-[100svh] items-center overflow-hidden bg-saka-800 pt-[var(--header-h)] text-paper-100">
+        <section data-tone="green" className="grain relative flex min-h-[100svh] items-center overflow-hidden bg-saka-950 pt-[var(--header-h)] text-paper-100">
             <div className="container-site relative z-[2] grid-12 gap-y-12 py-20">
                 <div className="col-span-4 md:col-span-7">
                     <m.svg viewBox="0 0 64 64" className="mb-10 h-16 w-16 text-lime-400" aria-hidden="true" initial="hidden" animate="show">

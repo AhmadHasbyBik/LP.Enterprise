@@ -127,7 +127,7 @@ export function Footer() {
                 <Logo withWordmark={false} className="sr-only" />
                 <span
                     className="display block bg-gradient-to-b from-saka-500/45 via-saka-700/20 to-transparent bg-clip-text text-[28vw] leading-[0.8] tracking-[-0.06em] text-transparent"
-                    style={{ WebkitTextStroke: '1px rgb(244 247 245 / 0.16)', fontWeight: 700 }}
+                    style={{ WebkitTextStroke: '1px rgb(245 246 241 / 0.16)', fontWeight: 700 }}
                 >
                     saka
                 </span>

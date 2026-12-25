@@ -1,97 +1,61 @@
-import { m, useScroll, useTransform } from 'framer-motion';
-import type { MotionValue } from 'framer-motion';
-import { useRef } from 'react';
-import { useMotion } from '@/components/motion/motion-context';
+import { m } from 'framer-motion';
 import { Reveal, Stagger, staggerItem } from '@/components/motion/reveal';
-import { useTRaw } from '@/lib/i18n';
+import { SplitReveal } from '@/components/motion/split-reveal';
+import { useMotion } from '@/components/motion/motion-context';
+import { Chapter } from '@/components/sections/home/chapter';
+import { useT, useTRaw } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
 
 interface WhyProps {
+    chapter?: number;
     eyebrow: string;
     title: string;
     text: string;
     props: { title: string; text: string }[];
 }
 
-function Word({ word, progress, range }: { word: string; progress: MotionValue<number>; range: [number, number] }) {
-    const opacity = useTransform(progress, range, [0.16, 1]);
+const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI'];
 
-    return (
-        <m.span style={{ opacity }} className="inline">
-            {word}{' '}
-        </m.span>
-    );
-}
+/* Catatan pinggir (marginalia) di kaki setiap kolom. Dekoratif: aria-hidden. */
 
-/** Kalimat besar yang "menyala" kata demi kata mengikuti posisi gulir (hanya opacity: murah & halus). */
-function ScrollText({ text, className }: { text: string; className?: string }) {
+/** Paraf partner yang tergambar. */
+function SignatureNote() {
     const { reduced } = useMotion();
-    const ref = useRef<HTMLParagraphElement>(null);
-    const { scrollYProgress } = useScroll({ target: ref, offset: ['start 85%', 'end 45%'] });
-    const words = text.split(' ');
-
-    if (reduced) {
-        return <p className={className}>{text}</p>;
-    }
+    const t = useT();
 
     return (
-        <p ref={ref} className={className}>
-            <span className="sr-only">{text}</span>
-            <span aria-hidden="true">
-                {words.map((w, i) => (
-                    <Word key={i} word={w} progress={scrollYProgress} range={[i / words.length, Math.min(1, (i + 1.5) / words.length)]} />
-                ))}
-            </span>
-        </p>
-    );
-}
-
-/* Visual kecil di setiap kartu (dekoratif). */
-
-/** Partner turun tangan: dokumen dengan paraf yang tergambar dan cap inisial partner. */
-function SignatureVisual() {
-    const { reduced } = useMotion();
-
-    return (
-        <div className="relative flex h-32 items-center justify-center">
-            <div className="relative h-full w-[72%] rounded-[var(--radius-md)] bg-paper-50 p-4 shadow-e2 ring-1 ring-ink-950/[0.06]">
-                {[92, 78, 86, 54].map((w, i) => (
-                    <span key={i} className="mb-2 block h-1.5 rounded-full bg-ink-950/10" style={{ width: `${w}%` }} />
-                ))}
-                <svg viewBox="0 0 160 40" className="absolute right-4 bottom-2 h-9 w-32 text-saka-700" fill="none">
-                    <m.path
-                        d="M4 28 C 18 6, 26 34, 38 20 S 58 8, 64 24 S 84 34, 96 16 S 120 12, 126 24 L 154 22"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        initial={reduced ? false : { pathLength: 0 }}
-                        whileInView={{ pathLength: 1 }}
-                        viewport={{ once: true, amount: 0.8 }}
-                        transition={{ duration: 1.6, ease: 'easeInOut' }}
-                    />
-                </svg>
-            </div>
-            <span className="absolute top-1 right-[8%] grid h-12 w-12 rotate-[-8deg] place-items-center rounded-full border-2 border-lime-600 font-mono text-[0.7rem] font-medium text-lime-600">
-                AP
-            </span>
+        <div className="flex items-end gap-4">
+            <svg viewBox="0 0 160 40" className="h-9 w-32 text-ink-950" fill="none">
+                <m.path
+                    d="M4 28 C 18 6, 26 34, 38 20 S 58 8, 64 24 S 84 34, 96 16 S 120 12, 126 24 L 154 22"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                    strokeLinecap="round"
+                    initial={reduced ? false : { pathLength: 0 }}
+                    whileInView={{ pathLength: 1 }}
+                    viewport={{ once: true, amount: 0.8 }}
+                    transition={{ duration: 1.8, ease: 'easeInOut' }}
+                />
+            </svg>
+            <span className="pb-1 font-mono text-[0.65rem] tracking-[0.14em] text-stone-600 uppercase">{t('home.signature')}</span>
         </div>
     );
 }
 
-/** Biaya tetap: rincian biaya yang terkunci, tambahan Rp0. */
-function FeeVisual() {
+/** Rincian biaya dengan titik penuntun; baris terakhir "Rp0". */
+function FeeNote() {
     const rows = useTRaw<string[]>('home.fee') ?? [];
 
     return (
-        <ul className="flex h-32 flex-col justify-center gap-2.5 text-[0.8rem]">
+        <ul className="space-y-1.5 font-mono text-[0.7rem] tracking-[0.02em] text-stone-600">
             {rows.map((r, i) => {
                 const last = i === rows.length - 1;
 
                 return (
-                    <li key={r} className="flex items-baseline gap-2">
-                        <span className={last ? 'font-medium text-paper-50' : 'text-paper-100/70'}>{r}</span>
-                        <span className="mb-1 flex-1 border-b border-dashed border-paper-100/25" />
-                        <span className={cn('num text-xs', last ? 'rounded-full bg-lime-400 px-2 py-0.5 text-ink-950' : 'text-paper-100/80')}>{last ? 'Rp0' : '✓'}</span>
+                    <li key={r} className={cn('flex items-baseline', last && 'font-medium text-ink-950')}>
+                        <span>{r}</span>
+                        <span className="leader" />
+                        <span className="num">{last ? 'Rp0' : '✓'}</span>
                     </li>
                 );
             })}
@@ -99,63 +63,65 @@ function FeeVisual() {
     );
 }
 
-/** Respons 1×24 jam: surat masuk Jumat sore, dijawab hari kerja berikutnya. */
-function ReplyVisual() {
+/** Jejak waktu: surat masuk Jumat sore, dijawab hari kerja berikutnya. */
+function ReplyNote() {
     const lines = useTRaw<string[]>('home.reply') ?? [];
 
     return (
-        <div className="flex h-32 flex-col justify-center gap-2.5 text-[0.78rem]">
-            {lines[0] && <span className="max-w-[80%] self-start rounded-[var(--radius-md)] rounded-bl-[3px] bg-paper-50 px-3 py-2 text-stone-700 shadow-e1 ring-1 ring-ink-950/[0.06]">{lines[0]}</span>}
-            {lines[1] && <span className="max-w-[80%] self-end rounded-[var(--radius-md)] rounded-br-[3px] bg-saka-700 px-3 py-2 text-paper-50 shadow-e1">{lines[1]}</span>}
-            <span className="num self-center rounded-full bg-ink-950 px-3 py-1 text-[0.68rem] text-lime-300">≤ 24 h</span>
-        </div>
+        <ol className="relative space-y-2 border-l border-ink-950/20 pl-4 font-mono text-[0.7rem] tracking-[0.02em] text-stone-600">
+            {lines.map((l, i) => (
+                <li key={l} className="relative">
+                    <span className={cn('absolute top-[0.45em] -left-[1.32rem] h-2 w-2 rounded-full', i === lines.length - 1 ? 'bg-lime-500 ring-2 ring-ink-950' : 'border border-ink-950/40 bg-paper-100')} />
+                    <span className={i === lines.length - 1 ? 'text-ink-950' : undefined}>{l}</span>
+                </li>
+            ))}
+        </ol>
     );
 }
 
-export function Why({ eyebrow, title, text, props }: WhyProps) {
-    const visuals = [SignatureVisual, FeeVisual, ReplyVisual];
+/**
+ * Mengapa Saka, ditata seperti halaman pembuka laporan tahunan: pernyataan serif besar dengan
+ * tanda kutip menggantung, paragraf dua kolom berhuruf awal besar, lalu prinsip kerja dalam kolom
+ * bernomor Romawi yang dipisah garis rambut (bukan kartu).
+ */
+export function Why({ chapter, eyebrow, title, text, props }: WhyProps) {
+    const notes = [SignatureNote, FeeNote, ReplyNote];
 
     return (
         <section id="intro" data-section="intro" className="section relative">
             <div className="container-site">
-                <div className="grid gap-y-10 lg:grid-cols-12">
-                    <div className="lg:col-span-3">
-                        <p className="eyebrow eyebrow-dot">{eyebrow}</p>
-                    </div>
-                    <div className="lg:col-span-9">
-                        <ScrollText text={title} className="display text-display-lg" />
-                        <Reveal delay={0.1}>
-                            <p className="mt-10 max-w-[60ch] text-body-lg text-[var(--site-muted)]">{text}</p>
-                        </Reveal>
+                <Chapter number={chapter} label={eyebrow} />
+
+                <div className="mt-[clamp(2.5rem,5vw,4.5rem)] grid gap-y-10 lg:grid-cols-12 lg:gap-x-10">
+                    <div className="relative lg:col-span-10 lg:col-start-2">
+                        <span aria-hidden="true" className="serif-italic absolute top-[-0.08em] -left-[0.5em] hidden text-[clamp(4rem,7vw,7.5rem)] leading-none text-lime-500 lg:block">
+                            “
+                        </span>
+                        <SplitReveal text={title} className="serif-display text-[clamp(2rem,1.2rem+3.2vw,4.4rem)] leading-[1.06] tracking-[-0.03em] text-balance" />
                     </div>
                 </div>
 
-                <Stagger className="mt-[var(--spacing-section-sm)] grid gap-4 md:grid-cols-3 md:gap-5">
+                <div className="mt-[clamp(2.5rem,5vw,4.5rem)] grid gap-y-10 lg:grid-cols-12 lg:gap-x-10">
+                    <Reveal delay={0.1} className="lg:col-span-7 lg:col-start-6">
+                        <p className="drop-cap text-[1.0625rem] leading-[1.75] text-stone-700 md:columns-2 md:gap-10">{text}</p>
+                    </Reveal>
+                </div>
+
+                <Stagger as="ol" className="mt-[var(--spacing-section-sm)] grid border-t-[1.5px] border-ink-950 md:grid-cols-3">
                     {props.map((v, i) => {
-                        const Visual = visuals[i % visuals.length];
-                        const green = i === 1;
+                        const Note = notes[i % notes.length];
 
                         return (
-                            <m.article
-                                key={v.title}
-                                variants={staggerItem}
-                                data-tone={green ? 'green' : undefined}
-                                className={cn(
-                                    'spotlight group relative flex flex-col overflow-hidden rounded-[var(--radius-2xl)] p-7 transition-[transform,box-shadow] duration-500 ease-[var(--ease-saka-out)] hover:-translate-y-1 md:p-8',
-                                    green ? 'bg-saka-700 text-paper-50 shadow-[0_30px_60px_-30px_rgb(7_110_69/0.6)]' : 'bg-paper-50 shadow-e1 ring-1 ring-ink-950/[0.06] hover:shadow-e3',
-                                )}
-                            >
-                                <div className={cn('rounded-[var(--radius-xl)] p-5', green ? 'bg-saka-800/60 ring-1 ring-paper-100/10' : 'bg-paper-100 text-ink-950')}>
-                                    <Visual />
-                                </div>
-                                <span className={cn('num mt-8 text-xs', green ? 'text-lime-300' : 'text-saka-600')}>
-                                    {String(i + 1).padStart(2, '0')} / {String(props.length).padStart(2, '0')}
+                            <m.li key={v.title} variants={staggerItem} className={cn('group flex flex-col py-10 md:px-8 md:py-12 lg:px-10', i > 0 && 'border-t hairline md:border-t-0 md:border-l', i === 0 && 'md:pl-0 lg:pl-0', i === props.length - 1 && 'md:pr-0 lg:pr-0')}>
+                                <span aria-hidden="true" className="serif-italic text-[clamp(3.5rem,5vw,5rem)] leading-none text-lime-700 transition-transform duration-700 ease-[var(--ease-saka-out)] group-hover:-translate-y-1">
+                                    {ROMAN[i] ?? i + 1}
                                 </span>
-                                <h3 className="display mt-3 text-heading-lg">
-                                    {v.title}
-                                </h3>
-                                <p className={cn('mt-3', green ? 'text-saka-100' : 'text-[var(--site-muted)]')}>{v.text}</p>
-                            </m.article>
+                                <h3 className="mt-8 text-heading-md font-semibold tracking-[-0.02em]">{v.title}</h3>
+                                <p className="mt-3 max-w-[40ch] text-[var(--site-muted)]">{v.text}</p>
+                                <div aria-hidden="true" className="mt-auto pt-10">
+                                    <Note />
+                                </div>
+                            </m.li>
                         );
                     })}
                 </Stagger>

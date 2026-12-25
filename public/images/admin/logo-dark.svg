@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 168 48" role="img" aria-label="Saka">
-  <g fill="#afcfbd">
+  <g fill="#d5d8cc">
     <rect x="2" y="6" width="34" height="5" rx="1.2"/>
     <rect x="7" y="14" width="7" height="30" rx="1.2"/>
     <rect x="24" y="14" width="7" height="30" rx="1.2"/>
   </g>
-  <rect x="2" y="44" width="34" height="2" rx="1" fill="#f6703f"/>
-  <text x="46" y="37" font-family="'Fraunces Variable','Fraunces',Georgia,'Times New Roman',serif" font-size="36" font-weight="560" letter-spacing="-1.2" fill="#f3efe6">saka</text>
-  <circle cx="133" cy="35" r="3" fill="#f6703f"/>
+  <rect x="2" y="44" width="34" height="2" rx="1" fill="#c6f05e"/>
+  <text x="46" y="37" font-family="'Fraunces Variable','Fraunces',Georgia,'Times New Roman',serif" font-size="36" font-weight="560" letter-spacing="-1.2" fill="#f5f6f1">saka</text>
+  <circle cx="133" cy="35" r="3" fill="#c6f05e"/>
 </svg>

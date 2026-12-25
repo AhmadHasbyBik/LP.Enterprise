@@ -71,7 +71,7 @@ Brief tidak menyebut pesaing. Analisis memakai tiga **kategori** pesaing di pasa
 **Pembeda Saka di web:**
 1. **Editorial, bukan brosur.** Tipografi besar dan angka hasil nyata sebagai pahlawan visual, tanpa foto jabat tangan.
 2. **Bukti kuantitatif di mana-mana:** setiap layanan dan studi kasus menampilkan angka (restitusi, risiko yang dihindari, hari kerja).
-3. **Proses yang terlihat:** section proses dengan nomor tahap besar di kolom *sticky* yang berganti saat discroll; pembeli melihat *cara kerja*, bukan sekadar janji.
+3. **Proses yang terlihat:** section proses berbentuk tabel buku besar dengan empat tahap bernomor Romawi; pembeli melihat *cara kerja*, bukan sekadar janji.
 4. **Partner-led:** tim manajemen tampil dengan jabatan, kredensial, dan bio.
 5. **Akses langsung:** WhatsApp, formulir 3 langkah, SLA 1×24 jam.
 
@@ -81,7 +81,7 @@ Brief tidak menyebut pesaing. Analisis memakai tiga **kategori** pesaing di pasa
 
 ### Arah A — "Buku Besar Editorial" (*Editorial Ledger*)
 - **Mood:** majalah bisnis premium bertemu kertas kerja akuntan. Tenang, presisi, percaya diri.
-- **Palet:** Kertas `#f4f7f5`, Tinta hijau-hitam `#060f0b`, Hijau Saka emerald `#078a54`, aksen Lime `#8fc514`.
+- **Palet:** Kertas `#f5f6f1`, Tinta hitam pekat `#0a0b08`, Moss Saka `#56700f` (gelap: `#1a2408`), aksen Lime/chartreuse `#8fc514` / `#c6f05e`.
 - **Font:** *Geist* (judul rapat & UI) + *Fraunces* italic (aksen penekanan) + *Geist Mono* (angka & label).
 - **Treatment hero:** headline serif raksasa "Kepastian fiskal, dirancang." muncul per baris di atas garis-garis *ledger* tipis yang tergambar dari kiri ke kanan. Di sisi kanan, komposisi tiang (saka) berlapis dengan parallax dan angka yang menghitung naik. Grain halus.
 - **Kekuatan:** kredibel untuk direktur, sangat berbeda dari firma biru-korporat, memberi ruang bagi angka besar.
@@ -114,7 +114,7 @@ Brief tidak menyebut pesaing. Analisis memakai tiga **kategori** pesaing di pasa
 4. **Aksesibilitas:** kontras tinta di atas kertas ≥ 12:1; aksen dipakai untuk elemen besar atau dengan teks gelap.
 
 **Dipinjam dari arah lain:**
-- Dari **B**: *section* gelap penuh layar (tinta hijau-hitam) sebagai jeda dramatis (proses kerja, studi kasus, CTA), serta tipografi mono untuk angka dan label.
+- Dari **B**: *section* gelap penuh layar (tinta hitam pekat) sebagai jeda dramatis (proses kerja, studi kasus, CTA), serta tipografi mono untuk angka dan label.
 - Dari **C**: motif **tiang/saka** sebagai elemen struktural (logo, garis vertikal grid, komposisi hero, pemisah section), tanpa ornamen etnik.
 
 **Yang secara sadar dihindari:** gradien ungu-biru, glassmorphism, foto stok jabat tangan/gedung kaca, ikon emoji, animasi memantul.

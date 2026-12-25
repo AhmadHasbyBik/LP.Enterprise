@@ -330,7 +330,7 @@ export default function Contact({ page, services, needs, sizes, budgets, timelin
 
                     <aside className="col-span-4 space-y-10 md:col-span-4 md:col-start-9">
                         {site.whatsapp && (
-                            <Reveal className="rounded-[var(--radius-lg)] bg-saka-800 p-8 text-paper-100" >
+                            <Reveal className="rounded-[var(--radius-lg)] bg-saka-950 p-8 text-paper-100" >
                                 <WhatsAppIcon className="h-8 w-8 text-lime-300" />
                                 <p className="display mt-6 text-heading-lg">{t('contact.whatsapp')}</p>
                                 <p className="mt-2 text-sm text-saka-100">{t('contact.whatsapp_text')}</p>

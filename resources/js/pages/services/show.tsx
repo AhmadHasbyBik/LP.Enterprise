@@ -112,7 +112,7 @@ export default function ServiceShow({ service, cases, others, preview }: { servi
             </Block>
 
             {service.highlights.length > 0 && (
-                <section data-tone="green" data-section="service_proof" className="grain relative overflow-hidden bg-saka-800 text-paper-100">
+                <section data-tone="green" data-section="service_proof" className="grain relative overflow-hidden bg-saka-950 text-paper-100">
                     <div className="container-site relative z-[2] py-[var(--spacing-section-sm)]">
                         <p className="eyebrow mb-10">{t('services.proof')}</p>
                         <div className="grid gap-10 md:grid-cols-3">

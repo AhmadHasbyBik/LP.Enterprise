@@ -11,6 +11,8 @@ interface SplitRevealProps {
     as?: ElementType;
     className?: string;
     lineClassName?: string;
+    /** Kelas tambahan khusus baris terakhir (mis. baris bertakuk di headline editorial). */
+    lastLineClassName?: string;
     delay?: number;
     /** 'intro' = menunggu preloader; 'view' = saat masuk viewport. */
     trigger?: 'intro' | 'view';
@@ -23,7 +25,7 @@ interface SplitRevealProps {
  * Split-text reveal per baris & kata: setiap kata naik dari balik garis (overflow mask).
  * Teks lengkap tetap tersedia untuk pembaca layar (aria-label), potongan disembunyikan.
  */
-export function SplitReveal({ lines, text, as: Tag = 'h2', className, lineClassName, delay = 0, trigger = 'view', emphasis = [], id }: SplitRevealProps) {
+export function SplitReveal({ lines, text, as: Tag = 'h2', className, lineClassName, lastLineClassName, delay = 0, trigger = 'view', emphasis = [], id }: SplitRevealProps) {
     const { reduced, introReady } = useMotion();
     const content = lines ?? (text ? [text] : []);
     const full = content.join(' ');
@@ -51,11 +53,23 @@ export function SplitReveal({ lines, text, as: Tag = 'h2', className, lineClassN
     };
 
     if (reduced) {
+        // Tanpa animasi, tetapi kata penekanan tetap diberi aksen.
+        const isEmWord = (w: string) => emphasis.some((e) => w.toLowerCase().replace(/[.,]/g, '') === e.toLowerCase());
+
         return (
             <Tag id={id} className={className}>
                 {content.map((line, li) => (
-                    <span key={li} className={cn('block', lineClassName)}>
-                        {line}
+                    <span key={li} className={cn('block', lineClassName, li === content.length - 1 && lastLineClassName)}>
+                        {emphasis.length === 0
+                            ? line
+                            : line
+                                  .split(/\s+/)
+                                  .filter(Boolean)
+                                  .map((w, wi) => (
+                                      <span key={wi}>
+                                          {isEmWord(w) ? <span className="em-accent">{w}</span> : w}{' '}
+                                      </span>
+                                  ))}
                     </span>
                 ))}
             </Tag>
@@ -73,7 +87,7 @@ export function SplitReveal({ lines, text, as: Tag = 'h2', className, lineClassN
                 viewport={{ once: true, margin: '0px 0px -12% 0px' }}
             >
                 {content.map((line, li) => (
-                    <span key={li} className={cn('block', lineClassName)}>
+                    <span key={li} className={cn('block', lineClassName, li === content.length - 1 && lastLineClassName)}>
                         {line.split(/\s+/).filter(Boolean).map((w, wi) => renderWord(w, li, wi))}
                     </span>
                 ))}

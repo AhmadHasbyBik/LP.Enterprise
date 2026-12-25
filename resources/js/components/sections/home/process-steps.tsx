@@ -1,8 +1,8 @@
-import { AnimatePresence, m, useInView, useScroll, useSpring } from 'framer-motion';
-import { FileSearch, PenLine, Send, ShieldCheck } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { m } from 'framer-motion';
 import { useMotion } from '@/components/motion/motion-context';
+import { Reveal } from '@/components/motion/reveal';
 import { SplitReveal } from '@/components/motion/split-reveal';
+import { Chapter } from '@/components/sections/home/chapter';
 import { useT } from '@/lib/i18n';
 import { ease } from '@/lib/motion';
 import { cn } from '@/lib/utils';
@@ -12,101 +12,76 @@ interface Step {
     text: string;
 }
 
-const ICONS = [FileSearch, PenLine, Send, ShieldCheck];
-
-function StepCard({ step, index, total, active, onActive }: { step: Step; index: number; total: number; active: boolean; onActive: (i: number) => void }) {
-    const t = useT();
-    const ref = useRef<HTMLLIElement>(null);
-    // Aktif saat kartu melintasi pita tengah layar.
-    const inView = useInView(ref, { margin: '-45% 0px -45% 0px' });
-    const Icon = ICONS[index % ICONS.length];
-
-    useEffect(() => {
-        if (inView) {
-            onActive(index);
-        }
-    }, [inView, index, onActive]);
-
-    return (
-        <li
-            ref={ref}
-            aria-current={active ? 'step' : undefined}
-            className={cn(
-                'relative rounded-[var(--radius-2xl)] p-7 ring-1 transition-[background-color,opacity,box-shadow] duration-700 ease-[var(--ease-saka-out)] md:p-9',
-                active ? 'beam bg-paper-100/[0.07] opacity-100 shadow-[0_30px_80px_-40px_rgb(16_173_105/0.55)] ring-paper-100/15' : 'bg-paper-100/[0.025] opacity-85 ring-paper-100/[0.07] lg:opacity-40',
-            )}
-        >
-            <div className="flex items-center justify-between gap-4">
-                <span className={cn('grid h-12 w-12 place-items-center rounded-[var(--radius-lg)] transition-colors duration-700', active ? 'bg-lime-400 text-ink-950' : 'bg-paper-100/[0.08] text-paper-100/70')}>
-                    <Icon className="h-5 w-5" aria-hidden="true" />
-                </span>
-                <span className="num text-xs text-paper-100/50">
-                    {t('home.step')} {String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
-                </span>
-            </div>
-            <h3 className="display mt-8 text-display-md">{step.title}</h3>
-            <p className="mt-4 max-w-[52ch] text-body-lg text-paper-100/70">{step.text}</p>
-        </li>
-    );
-}
+const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI'];
 
 /**
- * Cara kerja: kolom kiri sticky (judul, nomor tahap besar, progres), kolom kanan kartu tahap.
- * Murni CSS sticky + IntersectionObserver: tanpa pin GSAP, sehingga tidak ada pin-spacer
- * yang bisa salah hitung dan menimpa section lain.
+ * Cara kerja sebagai tabel buku besar: garis tebal di atas, kolom tahap dipisah garis rambut,
+ * dan garis ganda penutup seperti baris total laporan keuangan. Kolom muncul berurutan dari
+ * kiri ke kanan saat masuk layar; tanpa sticky, tanpa scroll yang dibajak.
  */
-export function ProcessSteps({ eyebrow, title, steps }: { eyebrow: string; title: string; steps: Step[] }) {
+export function ProcessSteps({ chapter, eyebrow, title, steps }: { chapter?: number; eyebrow: string; title: string; steps: Step[] }) {
     const { reduced } = useMotion();
-    const [active, setActive] = useState(0);
-    const list = useRef<HTMLOListElement>(null);
-    const { scrollYProgress } = useScroll({ target: list, offset: ['start 55%', 'end 55%'] });
-    const progress = useSpring(scrollYProgress, { stiffness: 200, damping: 40, restDelta: 0.001 });
+    const t = useT();
+    const cols = steps.length >= 4 ? 'lg:grid-cols-4' : steps.length === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-2';
 
     return (
-        <section data-tone="dark" data-section="process" className="grain relative overflow-clip bg-ink-950 text-paper-100">
-            <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-                <div className="aurora absolute top-1/4 -left-[20%] h-[60vh] w-[50vw] rounded-full bg-saka-700/30 blur-[120px]" />
+        <section data-tone="dark" data-section="process" className="grain relative overflow-hidden bg-ink-950 text-paper-100">
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+                <div className="absolute -top-1/3 left-1/2 h-[70vh] w-[80vw] -translate-x-1/2 rounded-full bg-saka-500/20 blur-[140px]" />
+                <div className="ledger-lines absolute inset-0 opacity-20 [mask-image:linear-gradient(to_bottom,transparent,#000_30%,#000_70%,transparent)]" />
             </div>
+
             <div className="container-site section relative z-[2]">
-                <div className="grid gap-x-16 gap-y-12 lg:grid-cols-12">
-                    <div className="lg:col-span-5">
-                        <div className="lg:sticky lg:top-[calc(var(--header-h)+3rem)]">
-                            <p className="eyebrow eyebrow-dot mb-6">{eyebrow}</p>
-                            <SplitReveal text={title} className="display text-display-lg" />
-                            <div className="mt-12 hidden items-end gap-5 lg:flex">
-                                <span className="num relative block h-[clamp(5rem,10vw,9rem)] overflow-hidden text-[clamp(5rem,10vw,9rem)] leading-none text-lime-400">
-                                    <AnimatePresence mode="popLayout" initial={false}>
-                                        <m.span
-                                            key={active}
-                                            className="block"
-                                            initial={reduced ? false : { y: '100%' }}
-                                            animate={{ y: 0 }}
-                                            exit={reduced ? undefined : { y: '-100%' }}
-                                            transition={{ duration: 0.6, ease: ease.out }}
-                                        >
-                                            {String(active + 1).padStart(2, '0')}
-                                        </m.span>
-                                    </AnimatePresence>
-                                </span>
-                                <span className="num pb-3 text-sm text-paper-100/50">/ {String(steps.length).padStart(2, '0')}</span>
-                            </div>
-                            <div className="mt-8 hidden h-1 w-full max-w-sm overflow-hidden rounded-full bg-paper-100/10 lg:block">
-                                <m.div className="h-full origin-left rounded-full bg-gradient-to-r from-saka-400 to-lime-400" style={{ scaleX: reduced ? 1 : progress }} />
-                            </div>
-                            <ol className="mt-6 hidden gap-2 lg:flex" aria-hidden="true">
-                                {steps.map((s, i) => (
-                                    <li key={s.title} className={cn('rounded-full px-3 py-1 font-mono text-[0.68rem] tracking-[0.08em] uppercase transition-colors duration-500', i === active ? 'bg-paper-100 text-ink-950' : 'bg-paper-100/[0.06] text-paper-100/55')}>
-                                        {s.title}
-                                    </li>
-                                ))}
-                            </ol>
-                        </div>
-                    </div>
-                    <ol ref={list} className="space-y-5 lg:col-span-7 lg:space-y-6">
+                <Chapter number={chapter} label={eyebrow} aside={t('home.ledger')} />
+
+                <div className="mt-[clamp(2.5rem,5vw,4.5rem)] mb-[clamp(3rem,6vw,5.5rem)] grid gap-8 lg:grid-cols-12 lg:items-end">
+                    <SplitReveal text={title} className="serif-display text-[clamp(2.4rem,1.4rem+3.6vw,5.25rem)] leading-[1] tracking-[-0.04em] lg:col-span-8" />
+                </div>
+
+                <div className="relative">
+                    <m.span
+                        aria-hidden="true"
+                        className="block h-[1.5px] origin-left bg-paper-100"
+                        initial={reduced ? false : { scaleX: 0 }}
+                        whileInView={{ scaleX: 1 }}
+                        viewport={{ once: true, amount: 1 }}
+                        transition={{ duration: 1.6, ease: ease.out }}
+                    />
+                    <ol className={cn('grid', cols)}>
                         {steps.map((s, i) => (
-                            <StepCard key={s.title} step={s} index={i} total={steps.length} active={reduced || i === active} onActive={setActive} />
+                            <m.li
+                                key={s.title}
+                                initial={reduced ? false : { opacity: 0, y: 24 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{ once: true, amount: 0.3 }}
+                                transition={{ duration: 0.9, ease: ease.out, delay: 0.15 + i * 0.14 }}
+                                className={cn(
+                                    'group relative grid grid-cols-[4.5rem_1fr] gap-x-5 border-paper-100/[0.14] py-9 sm:grid-cols-[6rem_1fr] lg:flex lg:flex-col lg:px-8 lg:py-12',
+                                    i > 0 && 'border-t lg:border-t-0 lg:border-l',
+                                    i === 0 && 'lg:pl-0',
+                                    i === steps.length - 1 && 'lg:pr-0',
+                                )}
+                            >
+                                {/* Sorotan kolom saat hover (desktop) */}
+                                <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 hidden h-full origin-top scale-y-0 bg-gradient-to-b from-saka-500/15 to-transparent transition-transform duration-700 ease-[var(--ease-saka-out)] group-hover:scale-y-100 lg:block" />
+                                <div className="relative flex flex-col gap-3 lg:flex-row lg:items-baseline lg:justify-between">
+                                    <span aria-hidden="true" className="serif-italic text-[clamp(3rem,4.4vw,4.75rem)] leading-none text-lime-300">
+                                        {ROMAN[i] ?? i + 1}
+                                    </span>
+                                    <span className="num text-[0.7rem] tracking-[0.04em] text-paper-100/60 uppercase">
+                                        {t('home.step')} {String(i + 1).padStart(2, '0')}
+                                    </span>
+                                </div>
+                                <div className="relative lg:mt-14">
+                                    <h3 className="serif-display text-[clamp(1.75rem,1.3rem+1.3vw,2.5rem)] leading-[1.05] tracking-[-0.03em]">{s.title}</h3>
+                                    <p className="mt-4 text-[0.98rem] leading-[1.7] text-paper-100/70">{s.text}</p>
+                                </div>
+                            </m.li>
                         ))}
                     </ol>
+                    <Reveal y={0} delay={0.4}>
+                        <span aria-hidden="true" className="rule-double block text-paper-100/50" />
+                    </Reveal>
                 </div>
             </div>
         </section>

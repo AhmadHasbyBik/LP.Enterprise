@@ -7,6 +7,7 @@ import { SplitReveal } from '@/components/motion/split-reveal';
 import { PostCard } from '@/components/sections/cards';
 import { CtaBand } from '@/components/sections/cta-band';
 import { CasesShowcase } from '@/components/sections/home/cases-showcase';
+import { Chapter } from '@/components/sections/home/chapter';
 import { Hero } from '@/components/sections/home/hero';
 import { ProcessSteps } from '@/components/sections/home/process-steps';
 import { ServicesGrid } from '@/components/sections/home/services-grid';
@@ -59,6 +60,17 @@ export default function Home({ page, services, cases, clients, testimonials, pos
     const c = page.content;
     const { nav } = usePage<SharedProps>().props;
     const t = useT();
+    // Nomor bab (§ 01, § 02, …) mengikuti section yang benar-benar tampil (tanpa mutasi saat render).
+    const hasCases = cases.length > 0;
+    const hasTestimonials = testimonials.length > 0;
+    const ch = {
+        why: 1,
+        services: 2,
+        process: 3,
+        cases: hasCases ? 4 : undefined,
+        testimonials: hasTestimonials ? 4 + Number(hasCases) : undefined,
+        insights: posts.length > 0 ? 4 + Number(hasCases) + Number(hasTestimonials) : undefined,
+    };
 
     return (
         <>
@@ -77,8 +89,8 @@ export default function Home({ page, services, cases, clients, testimonials, pos
                                             <img src={cl.logo.src} alt={cl.logo.alt || cl.name} className="h-8 w-auto opacity-70 grayscale" loading="lazy" />
                                         ) : (
                                             <>
-                                                <span aria-hidden="true" className="h-2 w-2 rotate-45 bg-saka-600" />
-                                                <span className="display text-[clamp(1.25rem,2vw,1.625rem)] tracking-[-0.02em] text-ink-950/70">{cl.name.replace(/^(PT|CV)\s+/, '')}</span>
+                                                <span aria-hidden="true" className="h-2 w-2 rotate-45 bg-lime-500" />
+                                                <span className="serif-italic text-[clamp(1.35rem,2vw,1.75rem)] tracking-[-0.02em] text-ink-950/70">{cl.name.replace(/^(PT|CV)\s+/, '')}</span>
                                             </>
                                         )}
                                     </span>
@@ -90,39 +102,37 @@ export default function Home({ page, services, cases, clients, testimonials, pos
             )}
 
             <Deferred placeholder="60rem">
-                <Why eyebrow={c.intro.eyebrow} title={c.intro.title} text={c.intro.text} props={c.value_props} />
+                <Why chapter={ch.why} eyebrow={c.intro.eyebrow} title={c.intro.title} text={c.intro.text} props={c.value_props} />
             </Deferred>
 
             <Deferred>
-                <ServicesGrid eyebrow={c.services.eyebrow} title={c.services.title} text={c.services.text} services={services} />
+                <ServicesGrid chapter={ch.services} eyebrow={c.services.eyebrow} title={c.services.title} text={c.services.text} services={services} />
             </Deferred>
 
             <Deferred>
-                <ProcessSteps eyebrow={c.process.eyebrow} title={c.process.title} steps={c.process.steps} />
+                <ProcessSteps chapter={ch.process} eyebrow={c.process.eyebrow} title={c.process.title} steps={c.process.steps} />
             </Deferred>
 
             {cases.length > 0 && (
                 <Deferred>
-                    <CasesShowcase eyebrow={c.cases.eyebrow} title={c.cases.title} text={c.cases.text} cases={cases} />
+                    <CasesShowcase chapter={ch.cases} eyebrow={c.cases.eyebrow} title={c.cases.title} text={c.cases.text} cases={cases} />
                 </Deferred>
             )}
 
             {testimonials.length > 0 && (
                 <Deferred placeholder="40rem">
-                    <Testimonials eyebrow={c.testimonials.eyebrow} title={c.testimonials.title} items={testimonials} />
+                    <Testimonials chapter={ch.testimonials} eyebrow={c.testimonials.eyebrow} title={c.testimonials.title} items={testimonials} />
                 </Deferred>
             )}
 
             {/* Wawasan terbaru */}
             {posts.length > 0 && (
                 <Deferred>
-                    <section data-section="insights" className="section pt-0">
+                    <section data-section="insights" className="section">
                         <div className="container-site">
-                            <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
-                                <div>
-                                    <p className="eyebrow eyebrow-dot mb-6">{c.insights.eyebrow}</p>
-                                    <SplitReveal text={c.insights.title} className="display text-display-lg max-w-[20ch]" />
-                                </div>
+                            <Chapter number={ch.insights} label={c.insights.eyebrow} />
+                            <div className="mt-[clamp(2.5rem,5vw,4.5rem)] mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+                                <SplitReveal text={c.insights.title} className="serif-display max-w-[20ch] text-[clamp(2.4rem,1.4rem+3.6vw,5.25rem)] leading-[1] tracking-[-0.04em]" />
                                 <ArrowLink href={nav.routes['insights.index']}>{t('common.view_all')}</ArrowLink>
                             </div>
                             <Stagger className="grid gap-x-6 gap-y-12 md:grid-cols-3">

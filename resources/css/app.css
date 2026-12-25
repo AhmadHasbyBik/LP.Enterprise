@@ -19,10 +19,10 @@
         --site-bg: var(--color-paper-100);
         --site-fg: var(--color-ink-950);
         --site-muted: var(--color-stone-600);
-        --site-line: rgb(6 15 11 / 0.12);
+        --site-line: rgb(10 11 8 / 0.12);
         --site-accent: var(--color-saka-600);
-        --em-from: var(--color-saka-600);
-        --em-to: var(--color-saka-400);
+        --em-from: var(--color-saka-700);
+        --em-to: var(--color-lime-700);
         --header-h: 4.75rem;
         color-scheme: light;
     }
@@ -31,7 +31,7 @@
         --site-bg: var(--color-ink-950);
         --site-fg: var(--color-paper-100);
         --site-muted: var(--color-stone-300);
-        --site-line: rgb(244 247 245 / 0.14);
+        --site-line: rgb(245 246 241 / 0.14);
         --site-accent: var(--color-lime-400);
         --em-from: var(--color-lime-300);
         --em-to: var(--color-saka-300);
@@ -39,10 +39,10 @@
     }
 
     [data-tone='green'] {
-        --site-bg: var(--color-saka-800);
+        --site-bg: var(--color-saka-950);
         --site-fg: var(--color-paper-100);
         --site-muted: var(--color-saka-200);
-        --site-line: rgb(244 247 245 / 0.16);
+        --site-line: rgb(245 246 241 / 0.16);
         --site-accent: var(--color-lime-300);
         --em-from: var(--color-lime-300);
         --em-to: var(--color-saka-200);
@@ -399,7 +399,7 @@
 
 :root {
     --beam-color: rgb(173 224 47 / 0.9);
-    --spot-color: rgb(16 173 105 / 0.14);
+    --spot-color: rgb(122 149 31 / 0.14);
 }
 
 /* Cahaya aurora yang bergeser perlahan di latar gelap */
@@ -510,4 +510,83 @@
 @keyframes grow-x {
     from { transform: scaleX(0); }
     to { transform: scaleX(1); }
+}
+
+/* ───────── Beranda editorial ("laporan tahunan") ─────────
+ * Judul serif Fraunces tipis, garis rambut ala laporan keuangan, dan garis ganda penutup tabel. */
+@layer components {
+    /* Judul memakai opsz 144 (kontras tinggi ala majalah); angka memakai opsz otomatis agar
+     * tetap kokoh di ukuran sedang. */
+    .serif-display {
+        font-family: var(--font-serif);
+        font-variation-settings: 'opsz' 144;
+        font-weight: 320;
+        letter-spacing: -0.035em;
+        line-height: 0.98;
+    }
+
+    .serif-display em, .serif-italic {
+        font-family: var(--font-serif);
+        font-style: italic;
+        font-variation-settings: 'opsz' 144;
+        font-weight: 320;
+    }
+
+    /* Garis ganda penutup (seperti baris total di laporan keuangan) */
+    .rule-double {
+        height: 4px;
+        border-top: 1px solid currentColor;
+        border-bottom: 1px solid currentColor;
+    }
+
+    /* Titik penuntun antara label dan angka */
+    .leader {
+        flex: 1 1 auto;
+        min-width: 1.5rem;
+        height: 0;
+        margin-inline: 0.75rem;
+        border-bottom: 1px dotted color-mix(in srgb, currentColor 35%, transparent);
+        transform: translateY(-0.3em);
+    }
+
+    /* Huruf awal besar untuk paragraf pembuka */
+    .drop-cap::first-letter {
+        float: left;
+        margin: 0.08em 0.12em 0 0;
+        font-family: var(--font-serif);
+        font-weight: 300;
+        font-size: 4.1em;
+        line-height: 0.8;
+        color: var(--site-accent);
+    }
+
+    /* Angka gaya laporan: serif lining + tabular */
+    .figure {
+        font-family: var(--font-serif);
+        font-weight: 340;
+        font-variant-numeric: lining-nums tabular-nums;
+        letter-spacing: -0.04em;
+    }
+}
+
+/* Garis rambut yang tergambar dari kiri (dipakai via framer-motion atau kelas ini) */
+.draw-x {
+    transform-origin: left;
+    animation: grow-x var(--duration-cinematic) var(--ease-saka-out) both;
+}
+
+/* Aksen untuk teks kecil yang tetap ≥ 4,5:1 di setiap nada section */
+:root { --site-accent-text: var(--color-lime-700); }
+[data-tone='dark'] { --site-accent-text: var(--color-lime-400); }
+[data-tone='green'] { --site-accent-text: var(--color-lime-300); }
+
+/* Kata penekanan di headline hero: tinta hitam dengan sapuan stabilo lime (bukan teks bergradasi) */
+.hero-headline .em-accent {
+    color: var(--color-ink-950);
+    background-image: linear-gradient(transparent 58%, var(--color-lime-300) 58%, var(--color-lime-300) 86%, transparent 86%);
+    background-size: 100% 100%;
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+    animation: none;
+    padding-inline: 0.04em 0.1em;
 }

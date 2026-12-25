@@ -31,7 +31,7 @@ export function PageHero({ eyebrow, title, lead, tone = 'light', children, aside
     return (
         <section
             data-tone={tone === 'light' ? undefined : tone}
-            className={cn('grain relative overflow-hidden pt-[calc(var(--header-h)+clamp(2.5rem,6vw,6rem))] pb-[var(--spacing-section-sm)]', tone === 'dark' && 'bg-ink-950 text-paper-100', tone === 'green' && 'bg-saka-700 text-paper-100', className)}
+            className={cn('grain relative overflow-hidden pt-[calc(var(--header-h)+clamp(2.5rem,6vw,6rem))] pb-[var(--spacing-section-sm)]', tone === 'dark' && 'bg-ink-950 text-paper-100', tone === 'green' && 'bg-saka-950 text-paper-100', className)}
         >
             <div aria-hidden="true" className="pointer-events-none absolute inset-0">
                 {tone === 'light' ? (

@@ -11,7 +11,7 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-        <meta name="theme-color" content="#f4f7f5">
+        <meta name="theme-color" content="#f5f6f1">
         <meta name="color-scheme" content="light">
         <meta name="format-detection" content="telephone=no">
 
@@ -108,7 +108,7 @@
         @endif
         <x-inertia::app />
         <noscript>
-            <div style="padding:2rem;font-family:system-ui;background:#060f0b;color:#f4f7f5">
+            <div style="padding:2rem;font-family:system-ui;background:#0a0b08;color:#f5f6f1">
                 {{ app()->getLocale() === 'en' ? 'Please enable JavaScript for the best experience.' : 'Aktifkan JavaScript untuk pengalaman terbaik.' }}
             </div>
         </noscript>
