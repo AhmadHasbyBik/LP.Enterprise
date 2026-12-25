@@ -22,7 +22,7 @@ function Cell({ label, children, className }: { label: string; children: ReactNo
 }
 
 /** Panel proyek unggulan: gambar besar bertanda sudut, ringkasan, dan strip spesifikasi berisi angka utama. */
-function FeaturedCase({ item }: { item: CaseCardType }) {
+export function FeaturedCase({ item, sheet = 'SK—01', heading: Heading = 'h3' }: { item: CaseCardType; sheet?: string; heading?: 'h2' | 'h3' }) {
     const t = useT();
 
     return (
@@ -41,8 +41,11 @@ function FeaturedCase({ item }: { item: CaseCardType }) {
                     <span className="absolute top-5 left-5 ml-8 bg-signal-400 px-2.5 py-1.5 font-mono text-[0.64rem] tracking-[0.14em] text-ink-950 uppercase">{t('home.featured_case')}</span>
                 </div>
                 <div className="flex flex-col border-t border-ink-950/15 p-7 md:p-10 lg:col-span-5 lg:border-t-0 lg:border-l">
-                    <p className="font-mono text-[0.66rem] tracking-[0.16em] text-signal-600 uppercase">SK—01{item.year ? ` · ${item.year}` : ''}</p>
-                    <h3 className="display mt-4 text-[clamp(1.875rem,1.2rem+1.7vw,3rem)] leading-[1.02] tracking-[-0.02em]">{item.title}</h3>
+                    <p className="font-mono text-[0.66rem] tracking-[0.16em] text-signal-600 uppercase">
+                        {sheet}
+                        {item.year ? ` · ${item.year}` : ''}
+                    </p>
+                    <Heading className="display mt-4 text-[clamp(1.875rem,1.2rem+1.7vw,3rem)] leading-[1.02] tracking-[-0.02em]">{item.title}</Heading>
                     <p className="mt-5 text-[var(--site-muted)]">{item.summary}</p>
                     <span className="mt-auto flex items-center gap-3 pt-8 font-medium">
                         {t('common.read_more')}
@@ -85,14 +88,14 @@ function FeaturedCase({ item }: { item: CaseCardType }) {
 }
 
 /** Panel proyek ringkas: gambar, kode, judul, dan strip angka utama. */
-function ProjectPanel({ item, index }: { item: CaseCardType; index: number }) {
+export function ProjectPanel({ item, index, sizes = '(min-width:1024px) 44vw, (min-width:768px) 46vw, 92vw' }: { item: CaseCardType; index: number; sizes?: string }) {
     return (
         <Link href={item.url} className="group flex h-full flex-col bg-paper-50 ring-1 ring-ink-950/15 transition-shadow duration-500 hover:shadow-e3">
             <div className="relative overflow-hidden">
                 <Picture
                     image={item.image}
                     seed={item.id + 3}
-                    sizes="(min-width:1024px) 44vw, (min-width:768px) 46vw, 92vw"
+                    sizes={sizes}
                     className="aspect-[16/9]"
                     imgClassName="transition-transform duration-[1.2s] ease-[var(--ease-brand-out)] group-hover:scale-[1.05]"
                     alt={item.title}

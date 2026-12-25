@@ -5,7 +5,7 @@ import { cn } from '@/lib/utils';
  * garis rambut yang memanjang, dan kode lembar di ujung kanan. Dipakai semua section beranda
  * agar halaman terbaca sebagai satu set gambar.
  */
-export function SheetLabel({ index, label, className }: { index: number; label: string; className?: string }) {
+export function SheetLabel({ index, label, className, code, as: Tag = 'p' }: { index: number; label: string; className?: string; code?: string; as?: 'p' | 'h2' }) {
     const no = String(index).padStart(2, '0');
 
     return (
@@ -13,12 +13,12 @@ export function SheetLabel({ index, label, className }: { index: number; label: 
             <span aria-hidden="true" className="grid h-7 min-w-7 place-items-center bg-[var(--site-fg)] px-1.5 font-mono text-[0.7rem] font-medium text-[var(--site-bg)]">
                 {no}
             </span>
-            <p className="eyebrow shrink-0 text-[var(--site-fg)]">{label}</p>
-            <span aria-hidden="true" className="relative h-px flex-1 bg-[var(--site-line)]">
+            <Tag className="eyebrow min-w-0 truncate text-[var(--site-fg)] sm:shrink-0">{label}</Tag>
+            <span aria-hidden="true" className="relative h-px min-w-6 flex-1 bg-[var(--site-line)]">
                 <span className="absolute top-1/2 right-0 h-2 w-px -translate-y-1/2 bg-[var(--site-line)]" />
             </span>
             <span aria-hidden="true" className="hidden font-mono text-[0.68rem] tracking-[0.14em] text-[var(--site-muted)] uppercase sm:inline">
-                RB—{no}
+                {code ?? `RB—${no}`}
             </span>
         </div>
     );

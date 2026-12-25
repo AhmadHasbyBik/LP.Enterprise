@@ -72,9 +72,9 @@ export function Select({ options, placeholder, ...props }: SelectHTMLAttributes<
 /** Pilihan chip (checkbox/radio) besar yang ramah sentuh. */
 export function ChoiceChip({ checked, onChange, label, type = 'checkbox', name }: { checked: boolean; onChange: () => void; label: string; type?: 'checkbox' | 'radio'; name: string }) {
     return (
-        <label className={cn('relative flex min-h-12 cursor-pointer items-center gap-3 rounded-full border px-5 py-3 text-sm transition-all duration-300 select-none has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-signal-500', checked ? 'border-ink-950 bg-ink-950 text-paper-100' : 'hairline hover:border-ink-950')}>
+        <label className={cn('relative flex min-h-12 cursor-pointer items-center gap-3 rounded-[2px] border px-4 py-3 text-sm transition-all duration-300 select-none has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-signal-500', checked ? 'border-ink-950 bg-ink-950 text-paper-100' : 'hairline hover:border-ink-950')}>
             <input type={type} name={name} checked={checked} onChange={onChange} className="sr-only" />
-            <span className={cn('grid h-5 w-5 shrink-0 place-items-center rounded-full border transition-colors', checked ? 'border-signal-400 bg-signal-400 text-ink-950' : 'border-current/30')}>
+            <span className={cn('grid h-5 w-5 shrink-0 place-items-center border transition-colors', checked ? 'border-signal-400 bg-signal-400 text-ink-950' : 'border-current/30')}>
                 {checked && <Check className="h-3 w-3" strokeWidth={3} aria-hidden="true" />}
             </span>
             {label}

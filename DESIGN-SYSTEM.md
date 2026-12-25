@@ -116,11 +116,25 @@ Sudut dibuat tajam karena bahasa visualnya pelat baja dan gambar teknik. Elevasi
 |---|---|---|
 | Tombol / tautan tombol | `components/ui/button.tsx` | Varian `primary` (tinta → biru baja saat hover), `accent` (`signal-500`, teks tinta), `outline`, `ghost`, `light`; ukuran `md` (44 px) / `lg` (56 px); ikon panah bergeser saat hover; `cta="lokasi"` → event `cta_click` |
 | Eyebrow | `.eyebrow` / `.eyebrow-dot` | Selalu di atas judul section; titik memakai `--site-accent` |
-| Kartu layanan, kasus, artikel | `components/sections/cards.tsx` | Tilt 3D halus (desktop saja) |
-| Page hero | `components/sections/page-hero.tsx` | Judul split-reveal + panel seni generatif opsional |
+| Kartu layanan, kasus, artikel | `components/sections/cards.tsx` | `ServiceRow` (baris indeks berkode `LY—0x`), `CaseCard` (panel proyek beranda), `PostCard` (catatan lapangan berkode `CL—0x`, garis atas tebal, gambar bertanda siku) |
+| Page hero | `components/sections/page-hero.tsx` | Hero gelap bergaya lembar gambar: strip kepala (eyebrow · Rev. · status · kode lembar), breadcrumb mono, judul huruf besar sempit (judul pendek ≤ 32 karakter otomatis kapital raksasa), lead bergaris oranye, kotak detail `BlueprintArt` (`frame`, `plan`, `site`, `section`, `crane`, `truss`; tersembunyi < md) atau `aside`, dan kepala gambar `meta` berupa sel data |
+| Perangkat lembar | `components/sections/sheet.tsx` | `SheetLabel`, `CornerTicks`, `TitleBlock` (grid `dl` sel data), `SectionIntro`, `SheetFigure`, `Tag`, `ArrowBox`, `code('LY', n)` → `LY—03`, `dms()` koordinat |
+| Jadwal & tonggak | `components/sections/timeline.tsx` | Jadwal pelaksanaan: penggaris tahun, batang Gantt per tonggak (scaleX framer-motion), penanda belah ketupat oranye |
+| Tim, FAQ, peta | `team-card.tsx`, `faq-list.tsx`, `consent-map.tsx` | Kartu personel `PS-0x`, FAQ berkode `Q-0x` dengan baris terbuka bergaris oranye, placeholder peta berupa denah situasi (Google Maps baru dimuat setelah persetujuan) |
 | CTA band | `components/sections/cta-band.tsx` | Section `steel`, angka besar & garis grid, tombol utama + WhatsApp |
 | Formulir | `components/ui/form.tsx` | Field bergaris bawah (`.field`), label selalu terlihat, galat di bawah field (`aria-describedby`), target sentuh ≥ 44 px |
 | Rich text | `components/ui/rich-text.tsx` | `.prose-site`: H2 Archivo, bullet garis aksen, daftar bernomor mono, tabel bergaris rambut; sudah disanitasi di server |
+
+### Halaman dalam (bahasa lembar gambar)
+
+Semua halaman dalam memakai bahasa yang sama dengan beranda: setiap halaman adalah satu set lembar bernomor dengan prefiks sendiri, yaitu Layanan `LY`, Studi kasus `SK`, Tentang `TK`, Wawasan `CL`, Karier `KR`, Kontak `KT`, Legal `LG`, galat `ER`. Polanya:
+
+- **Indeks** (Layanan, Studi kasus, Lowongan): register bergaris seperti daftar gambar, dengan kolom no./judul/data/panah kotak; Layanan juga punya matriks cakupan industri × layanan.
+- **Detail layanan**: *method statement* dengan daftar isi lengket, pasal bernomor, jadwal Gantt tahap kerja, dan daftar dokumen serah terima `DOK-0x`.
+- **Detail kasus**: kepala gambar berisi data proyek, sel hasil `R-0x` dengan penggaris durasi, kolom tantangan → solusi, dan cerita lengkap memakai `.prose-sheet` (H2 bernomor `§ 01`).
+- **Artikel & legal**: `.prose-sheet` + daftar isi lengket bernomor dan persentase baca.
+- **Formulir** (Kontak, Lamaran): panel bergaris dengan strip hazard di atas, kepala formulir berkode `FR—0x`, indikator tahap tersegmentasi. Logika validasi, honeypot, dan persetujuan tidak berubah.
+- Strip hazard dipakai hemat: hanya di tepi bawah kepala gambar hero, CTA band, dan panel formulir.
 
 Status interaktif: *hover* (perubahan warna atau garis, 300 ms), *focus-visible* (outline `signal-500` 2 px, offset 3 px, tidak pernah dihilangkan), *disabled* (opasitas 50 %, tanpa pointer).
 
@@ -158,7 +172,7 @@ Stagger: kata 0,045–0,06 dtk; baris 0,1–0,12 dtk; kartu 0,08 dtk; balok rang
 
 ### Pembagian pustaka
 - **Framer Motion** (`LazyMotion` + `m.*`, mode *strict*): reveal, split-text, `pathLength` rangka hero, clip-reveal gambar, transisi halaman, magnetik, tilt.
-- **GSAP + ScrollTrigger**: **hanya** untuk animasi yang di-*scrub* (timeline Tentang). Dimuat dinamis lewat `lib/gsap.ts`; posisi trigger dihitung ulang otomatis (debounce) setiap kali tinggi halaman berubah, misalnya saat bagian `Deferred` atau gambar selesai dimuat.
+- **GSAP + ScrollTrigger**: saat ini tidak dipakai halaman mana pun (jadwal Tentang kini memakai `transform` framer-motion). `lib/gsap.ts` tetap tersedia dan dimuat dinamis bila suatu saat dibutuhkan animasi yang di-*scrub*.
 - **Jadwal proses tanpa pin**: section proses beranda memakai `useScroll` + `transform` (scaleX batang, translateX garis progres), bukan pin GSAP, sehingga tidak ada *pin-spacer* yang bisa salah hitung dan menimpa section lain.
 - **Lenis**: smooth scroll khusus roda mouse/trackpad (*fine pointer*). Layar sentuh memakai scroll bawaan.
 

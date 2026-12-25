@@ -114,6 +114,9 @@
         padding-block: var(--spacing-section);
     }
 
+    /* Section pertama setelah kepala lembar (page hero) di halaman dalam: jarak atas lebih rapat */
+    .section.section-first { padding-top: clamp(3.5rem, 2rem + 5vw, 7rem); }
+
     .eyebrow {
         @apply font-mono text-eyebrow font-medium uppercase;
         color: var(--site-muted);
@@ -297,6 +300,28 @@
 
     .prose-site table { width: 100%; font-size: 0.9em; border-collapse: collapse; }
     .prose-site th, .prose-site td { border-bottom: 1px solid var(--site-line); padding: 0.6em 0.4em; text-align: left; }
+
+    /* Rich text bergaya dokumen teknis: H2 bernomor pasal (§ 01) dengan garis rambut di atasnya */
+    .prose-sheet { counter-reset: sec; }
+    .prose-sheet h2 {
+        counter-increment: sec;
+        border-top: 1px solid var(--site-line);
+        padding-top: 1.4rem;
+    }
+    .prose-sheet h2::before {
+        content: '§ ' counter(sec, decimal-leading-zero);
+        display: block;
+        margin-bottom: 0.7rem;
+        font-family: var(--font-mono);
+        font-size: 0.68rem;
+        font-weight: 500;
+        font-stretch: 100%;
+        letter-spacing: 0.16em;
+        color: var(--site-accent);
+    }
+    .prose-sheet > h2:first-child { margin-top: 0; }
+    .prose-sheet img { border-radius: 0; }
+    .prose-sheet blockquote { border-left-width: 3px; background: color-mix(in srgb, var(--site-fg) 3%, transparent); padding: 1em 1.25em; }
 
     /* Field formulir */
     .field {
