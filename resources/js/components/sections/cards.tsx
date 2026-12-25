@@ -60,12 +60,13 @@ export function ServiceRow({ item, index }: { item: ServiceCardType; index: numb
     );
 }
 
-export function PostCard({ item, className, large = false }: { item: PostCardType; className?: string; large?: boolean }) {
+/** `sharp`: sudut tajam untuk beranda bergaya lembar gambar. */
+export function PostCard({ item, className, large = false, sharp = false }: { item: PostCardType; className?: string; large?: boolean; sharp?: boolean }) {
     const t = useT();
 
     return (
         <article className={cn('group relative', className)}>
-            <Picture image={item.image} seed={item.id + 11} sizes={large ? '(min-width:1024px) 60vw, 92vw' : '(min-width:1024px) 30vw, 92vw'} className={cn('rounded-[var(--radius-xl)]', large ? 'aspect-[16/10]' : 'aspect-[4/3]')} imgClassName="transition-transform duration-[1.2s] ease-[var(--ease-brand-out)] group-hover:scale-[1.04]" alt={item.title} />
+            <Picture image={item.image} seed={item.id + 11} sizes={large ? '(min-width:1024px) 60vw, 92vw' : '(min-width:1024px) 30vw, 92vw'} className={cn(sharp ? 'rounded-none' : 'rounded-[var(--radius-xl)]', large ? 'aspect-[16/10]' : 'aspect-[4/3]')} imgClassName="transition-transform duration-[1.2s] ease-[var(--ease-brand-out)] group-hover:scale-[1.04]" alt={item.title} />
             <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-[var(--site-muted)]">
                 {item.category && <span className="text-[var(--site-accent)] uppercase tracking-[0.12em]">{item.category.name}</span>}
                 {item.dateLabel && <time dateTime={item.date ?? undefined}>{item.dateLabel}</time>}

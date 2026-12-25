@@ -1,40 +1,34 @@
 import { m } from 'framer-motion';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useId, useState } from 'react';
 import { useMotion } from '@/components/motion/motion-context';
 import { Reveal } from '@/components/motion/reveal';
 import { useT } from '@/lib/i18n';
 import { ease } from '@/lib/motion';
 import { cn } from '@/lib/utils';
 import type { Testimonial } from '@/types';
+import { CornerTicks, SheetLabel } from './sheet-label';
 
 const INTERVAL = 7000;
 
-function Controls({ index, total, go, prev, next }: { index: number; total: number; go: (d: number) => void; prev: string; next: string }) {
-    return (
-        <div className="flex items-center gap-3">
-            <button type="button" onClick={() => go(-1)} className="grid h-12 w-12 place-items-center rounded-full bg-paper-100/10 transition-colors hover:bg-paper-50 hover:text-ink-950" aria-label={prev}>
-                <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            </button>
-            <button type="button" onClick={() => go(1)} className="grid h-12 w-12 place-items-center rounded-full bg-paper-100/10 transition-colors hover:bg-paper-50 hover:text-ink-950" aria-label={next}>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </button>
-            <span className="num ml-2 text-sm text-steel-100">
-                {String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
-            </span>
-        </div>
-    );
-}
+const initials = (name: string) =>
+    name
+        .split(' ')
+        .slice(0, 2)
+        .map((p) => p[0])
+        .join('');
 
 /**
- * Testimoni dalam kartu biru baja. Semua kutipan ditumpuk di sel grid yang sama, sehingga tinggi kartu
- * = kutipan terpanjang dan tidak pernah melompat saat berganti (auto-advance, berhenti saat hover/fokus).
+ * Testimoni bergaya tabel revisi gambar kerja: kutipan besar dalam bingkai bertanda sudut,
+ * dan deretan tab (satu per klien) di bawahnya dengan garis progres auto-advance.
+ * Semua kutipan ditumpuk di sel grid yang sama, sehingga tinggi bingkai tidak melompat.
  */
 export function Testimonials({ eyebrow, title, items }: { eyebrow: string; title: string; items: Testimonial[] }) {
     const [index, setIndex] = useState(0);
     const [paused, setPaused] = useState(false);
     const { reduced } = useMotion();
     const t = useT();
+    const uid = useId();
     const auto = !paused && !reduced && items.length > 1;
 
     useEffect(() => {
@@ -52,62 +46,79 @@ export function Testimonials({ eyebrow, title, items }: { eyebrow: string; title
     }
 
     const go = (d: number) => setIndex((i) => (i + d + items.length) % items.length);
+    const btn = 'grid h-12 w-12 place-items-center border border-paper-100/25 transition-colors duration-300 hover:border-signal-400 hover:bg-signal-400 hover:text-ink-950';
 
     return (
-        <section data-section="testimonials" className="pt-[var(--spacing-section)] pb-[var(--spacing-section-sm)]">
-            <div className="container-site">
-                <Reveal>
-                    <div
-                        data-tone="steel"
-                        className="grain relative overflow-hidden rounded-[var(--radius-2xl)] bg-steel-800 text-paper-50"
-                        onPointerEnter={() => setPaused(true)}
-                        onPointerLeave={() => setPaused(false)}
-                        onFocus={() => setPaused(true)}
-                        onBlur={() => setPaused(false)}
-                    >
-                        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-                            <div className="aurora absolute -top-1/2 -right-1/4 h-[120%] w-[70%] rounded-full bg-steel-500/40 blur-[100px]" />
-                            <span className="display absolute -top-[0.18em] right-[4%] text-[clamp(12rem,24vw,22rem)] leading-none text-signal-400/90">”</span>
+        <section data-tone="dark" data-section="testimonials" className="grain relative overflow-hidden bg-ink-950 text-paper-100">
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+                <div className="absolute inset-0 [background-image:linear-gradient(to_bottom,rgb(243_244_246/0.035)_1px,transparent_1px),linear-gradient(to_right,rgb(243_244_246/0.035)_1px,transparent_1px)] [background-size:1.5rem_1.5rem] [mask-image:radial-gradient(ellipse_at_70%_40%,#000,transparent_75%)]" />
+            </div>
+            <div className="container-site section relative z-[2]" onPointerEnter={() => setPaused(true)} onPointerLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}>
+                <SheetLabel index={6} label={eyebrow} />
+
+                <div className="mt-[clamp(2.5rem,5vw,4.5rem)] grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-x-10">
+                    <div className="flex flex-col lg:col-span-4">
+                        <h2 className="display text-display-md text-balance">{title}</h2>
+                        <div className="mt-8 flex items-center gap-2 lg:mt-auto">
+                            <button type="button" onClick={() => go(-1)} className={btn} aria-label={t('common.prev')}>
+                                <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                            </button>
+                            <button type="button" onClick={() => go(1)} className={btn} aria-label={t('common.next')}>
+                                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                            </button>
+                            <span className="num ml-3 text-sm text-paper-100/60">
+                                {String(index + 1).padStart(2, '0')} / {String(items.length).padStart(2, '0')}
+                            </span>
                         </div>
-                        <div className="relative z-[2] grid gap-12 p-7 md:p-12 lg:grid-cols-12 lg:p-16">
-                            <div className="flex flex-col lg:col-span-4">
-                                <p className="eyebrow eyebrow-dot mb-5">{eyebrow}</p>
-                                <h2 className="font-display text-heading-lg font-semibold tracking-tight text-balance" style={{ fontStretch: '82%' }}>
-                                    {title}
-                                </h2>
-                                <div className="mt-auto hidden pt-10 lg:block">
-                                    <Controls index={index} total={items.length} go={go} prev={t('common.prev')} next={t('common.next')} />
-                                </div>
-                            </div>
-                            <div className="grid lg:col-span-8" aria-live="polite">
+                    </div>
+
+                    <Reveal className="lg:col-span-8">
+                        <div className="relative border border-paper-100/15 bg-ink-900/60 p-7 md:p-12 lg:p-14">
+                            <CornerTicks className="-m-px text-signal-400" size="h-4 w-4" />
+                            <span aria-hidden="true" className="display absolute top-6 right-7 text-[5.5rem] leading-[0.7] text-signal-400 md:top-10 md:right-12">
+                                ”
+                            </span>
+                            <div className="grid" aria-live={auto ? 'off' : 'polite'}>
                                 {items.map((item, i) => {
                                     const on = i === index;
 
                                     return (
                                         <m.figure
                                             key={item.id}
+                                            id={`${uid}-panel-${i}`}
+                                            role={items.length > 1 ? 'tabpanel' : undefined}
+                                            aria-labelledby={items.length > 1 ? `${uid}-tab-${i}` : undefined}
                                             aria-hidden={!on}
                                             className={cn('[grid-area:1/1]', !on && 'pointer-events-none')}
                                             initial={false}
-                                            animate={{ opacity: on ? 1 : 0, y: on ? 0 : 14 }}
-                                            transition={{ duration: reduced ? 0 : 0.7, ease: ease.out }}
+                                            animate={{
+                                                opacity: on ? 1 : 0,
+                                                y: on ? 0 : 12,
+                                            }}
+                                            transition={{
+                                                duration: reduced ? 0 : 0.7,
+                                                ease: ease.out,
+                                            }}
                                         >
-                                            <blockquote className="display text-[clamp(1.6rem,1.1rem+1.9vw,2.9rem)] leading-[1.12] text-balance" style={{ fontWeight: 520 }}>
+                                            <p aria-hidden="true" className="font-mono text-[0.64rem] tracking-[0.16em] text-paper-100/50 uppercase">
+                                                {t('home.quote')} {String(i + 1).padStart(2, '0')}
+                                            </p>
+                                            <blockquote className="display mt-6 pr-10 text-[clamp(1.5rem,1.05rem+1.7vw,2.6rem)] leading-[1.14] text-balance" style={{ fontWeight: 520 }}>
                                                 {item.quote}
                                             </blockquote>
-                                            <figcaption className="mt-10 flex items-center gap-4">
-                                                <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-signal-400 font-mono text-sm font-medium text-ink-950">
-                                                    {item.name
-                                                        .split(' ')
-                                                        .slice(0, 2)
-                                                        .map((p) => p[0])
-                                                        .join('')}
-                                                </span>
+                                            <figcaption className="mt-10 flex items-center gap-4 border-t border-paper-100/15 pt-6">
+                                                {item.photo ? (
+                                                    <img src={item.photo.src} alt="" className="h-12 w-12 shrink-0 object-cover grayscale" loading="lazy" />
+                                                ) : (
+                                                    <span aria-hidden="true" className="grid h-12 w-12 shrink-0 place-items-center bg-signal-400 font-mono text-sm font-medium text-ink-950">
+                                                        {initials(item.name)}
+                                                    </span>
+                                                )}
                                                 <span>
                                                     <span className="block font-medium">{item.name}</span>
-                                                    <span className="block text-sm text-steel-100">
+                                                    <span className="block text-sm text-paper-100/60">
                                                         {item.role}
-                                                        {item.company ? `, ${item.company}` : ''}
+                                                        {item.company && !item.role.includes(item.company) ? `, ${item.company}` : ''}
                                                     </span>
                                                 </span>
                                             </figcaption>
@@ -115,24 +126,65 @@ export function Testimonials({ eyebrow, title, items }: { eyebrow: string; title
                                     );
                                 })}
                             </div>
-                            <div className="lg:hidden">
-                                <Controls index={index} total={items.length} go={go} prev={t('common.prev')} next={t('common.next')} />
-                            </div>
                         </div>
-                        {/* Progres auto-advance */}
-                        <div className="relative z-[2] flex gap-1.5 px-7 pb-7 md:px-12 md:pb-10 lg:px-16" aria-hidden="true">
-                            {items.map((item, i) => (
-                                <button key={item.id} type="button" tabIndex={-1} onClick={() => setIndex(i)} className="h-1 flex-1 overflow-hidden rounded-full bg-paper-100/15">
-                                    <span
-                                        key={i === index ? `on-${index}` : 'off'}
-                                        className={cn('block h-full origin-left rounded-full bg-paper-50', i < index ? 'scale-x-100' : i === index ? (auto ? 'animate-[testimonial-progress_linear_forwards]' : 'scale-x-100 opacity-60') : 'scale-x-0')}
-                                        style={i === index && auto ? { animationDuration: `${INTERVAL}ms` } : undefined}
-                                    />
+                    </Reveal>
+                </div>
+
+                {/* Tabel revisi: satu tab per klien, garis atas = progres auto-advance */}
+                {items.length > 1 && (
+                    <div
+                        role="tablist"
+                        aria-label={eyebrow}
+                        className="-mx-[var(--spacing-gutter)] mt-10 flex snap-x snap-mandatory overflow-x-auto px-[var(--spacing-gutter)] [scrollbar-width:none] lg:mx-0 lg:grid lg:grid-cols-[repeat(var(--n),minmax(0,1fr))] lg:overflow-visible lg:px-0"
+                        style={{ ['--n' as string]: items.length }}
+                    >
+                        {items.map((item, i) => {
+                            const on = i === index;
+
+                            return (
+                                <button
+                                    key={item.id}
+                                    id={`${uid}-tab-${i}`}
+                                    type="button"
+                                    role="tab"
+                                    aria-selected={on}
+                                    aria-controls={`${uid}-panel-${i}`}
+                                    tabIndex={on ? 0 : -1}
+                                    onClick={() => setIndex(i)}
+                                    onKeyDown={(e) => {
+                                        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+                                            e.preventDefault();
+                                            const n = (i + (e.key === 'ArrowRight' ? 1 : -1) + items.length) % items.length;
+                                            setIndex(n);
+                                            document.getElementById(`${uid}-tab-${n}`)?.focus();
+                                        }
+                                    }}
+                                    className={cn(
+                                        'relative min-w-[13.5rem] shrink-0 snap-start border-t border-r border-b border-paper-100/15 px-4 pt-5 pb-4 text-left transition-colors duration-300 first:border-l lg:min-w-0',
+                                        on ? 'bg-paper-100/[0.06] text-paper-50' : 'text-paper-100/55 hover:bg-paper-100/[0.03] hover:text-paper-100/85',
+                                    )}
+                                >
+                                    <span aria-hidden="true" className="absolute inset-x-0 -top-px h-[3px] overflow-hidden bg-transparent">
+                                        <span
+                                            key={on ? `on-${index}-${auto}` : 'off'}
+                                            className={cn('block h-full origin-left bg-signal-400', on ? (auto ? 'animate-[testimonial-progress_linear_forwards]' : 'scale-x-100') : 'scale-x-0')}
+                                            style={
+                                                on && auto
+                                                    ? {
+                                                          animationDuration: `${INTERVAL}ms`,
+                                                      }
+                                                    : undefined
+                                            }
+                                        />
+                                    </span>
+                                    <span className="num block text-[0.68rem] text-signal-300">{String(i + 1).padStart(2, '0')}</span>
+                                    <span className="mt-2 block truncate text-sm font-medium">{item.name}</span>
+                                    <span className="block truncate text-xs opacity-75">{item.company ?? item.role}</span>
                                 </button>
-                            ))}
-                        </div>
+                            );
+                        })}
                     </div>
-                </Reveal>
+                )}
             </div>
         </section>
     );

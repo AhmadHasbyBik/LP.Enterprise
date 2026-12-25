@@ -104,7 +104,7 @@ Sudut dibuat tajam karena bahasa visualnya pelat baja dan gambar teknik. Elevasi
 
 - **Ikon:** `lucide-react`, garis 1,5–2 px, ukuran 16/20/24. Ikon layanan dipilih admin dari daftar terkurasi (`ICONS` di `ContentBlocks`), mis. `DraftingCompass`, `Factory`, `Building2`, `Zap`, `Route`, `Hammer`. Tanpa emoji dan tanpa ikon berwarna penuh.
 - **Logo:** portal baja (dua kolom + balok) dengan satu pengaku diagonal oranye (`components/ui/logo.tsx`), wordmark "RANGKA" huruf besar sempit. Pengaku mengikuti `--site-accent`.
-- **Visual hero:** `FrameVisual` di `sections/home/hero.tsx`: rangka gedung bertingkat tergambar lantai demi lantai di atas grid cetak biru, pengaku silang oranye, simpul, dan garis ukur (`+22.400`).
+- **Visual hero:** `Drawing` di `sections/home/hero.tsx`: gambar tampak kawasan proyek selebar kontainer (gudang rangka portal, gedung kantor dengan pengaku silang oranye, crane menara, cold storage rangka batang) lengkap dengan as grid bergelembung, garis ukur bentang, tanda elevasi, dan skala batang. Empat angka pencapaian tampil sebagai keterangan bergaris penunjuk ke titik pada gambar; di desktop kursor menampilkan garis bidik dan koordinat X/Z.
 - **Seni generatif:** `components/art/generative-art.tsx`, varian `frame` (rangka portal), `truss` (rangka batang atap), `plan` (denah kolom), `grid`; empat palet dari token. Dipakai saat gambar konten belum diunggah.
 - **Ilustrasi contoh:** `database/seeders/assets/*.jpg` adalah adegan konstruksi vektor datar (biru kobalt, abu dingin, oranye keselamatan). Ini **placeholder** bertanda **GANTI**: ganti dengan foto proyek nyata.
 - **Foto:** proyek dan tim nyata, cahaya alami, APD lengkap di setiap foto lokasi. **Hindari** foto stok helm & jabat tangan, render 3D mengilap, dan foto yang memperlihatkan pelanggaran K3.
@@ -132,7 +132,9 @@ Status interaktif: *hover* (perubahan warna atau garis, 300 ms), *focus-visible*
 1. **Bermakna, bukan dekoratif.** Gerak menuntun mata ke angka, judul, dan CTA, dan meniru cara gambar kerja dibuat: garis ditarik, rangka berdiri lantai demi lantai. Tidak ada animasi memantul atau berputar.
 2. **Masuk perlahan, keluar cepat.** Kurva utama `ease-brand-out` = `cubic-bezier(0.16, 1, 0.3, 1)` (expo-out).
 3. **Konten tidak pernah menunggu animasi.** Teks lead dan CTA hero tampil sejak render pertama (hanya bergeser 10–16 px). Opasitas 0 tidak dipakai pada elemen LCP.
-4. **Satu momen besar per layar.** Hero gelap memakai split-text dan panel "dasbor proyek": rangka gedung dengan crane yang tergambar, daftar proyek berjalan beserta progresnya, dan angka pencapaian di kaki hero. Kalimat "Mengapa Rangka" menyala kata demi kata saat digulir, dan section proses memakai kolom kiri *sticky* yang berganti tahap. Section lain cukup memakai reveal halus.
+4. **Satu momen besar per layar.** Hero gelap memakai judul huruf besar sempit raksasa dan gambar tampak yang tergambar garis demi garis, dengan angka pencapaian sebagai keterangan bergaris penunjuk. Section proses berupa jadwal induk (Gantt): batang tiap tahap terisi dan garis progres oranye bergerak mengikuti gulir. Section lain cukup memakai reveal halus.
+
+   Beranda disusun sebagai satu set lembar gambar: setiap section diawali `SheetLabel` (nomor lembar, label, kode `RB—0x`), sudut tajam 0–2 px, dan `CornerTicks` (tanda siku) pada panel utama. Mengapa = lembar spesifikasi bernomor raksasa bergaris luar; Layanan = bento asimetris; Studi kasus = panel proyek dengan strip spesifikasi; Testimoni = bingkai kutipan + tabel revisi (tab per klien).
 5. **Gulir tidak pernah dibajak.** Tidak ada section yang dipin atau digulir horizontal oleh scroll vertikal: halaman selalu bergerak sesuai roda/jari. Header berupa pil terang yang selalu terlihat (tidak disembunyikan saat menggulir dan tidak berganti warna per section); yang berubah hanya bayangan dan garis progres baca di tepi bawahnya.
 
 ### Token
@@ -157,7 +159,7 @@ Stagger: kata 0,045–0,06 dtk; baris 0,1–0,12 dtk; kartu 0,08 dtk; balok rang
 ### Pembagian pustaka
 - **Framer Motion** (`LazyMotion` + `m.*`, mode *strict*): reveal, split-text, `pathLength` rangka hero, clip-reveal gambar, transisi halaman, magnetik, tilt.
 - **GSAP + ScrollTrigger**: **hanya** untuk animasi yang di-*scrub* (timeline Tentang). Dimuat dinamis lewat `lib/gsap.ts`; posisi trigger dihitung ulang otomatis (debounce) setiap kali tinggi halaman berubah, misalnya saat bagian `Deferred` atau gambar selesai dimuat.
-- **Sticky + IntersectionObserver**: section proses beranda memakai CSS `position: sticky` dan `useInView`, bukan pin GSAP, sehingga tidak ada *pin-spacer* yang bisa salah hitung dan menimpa section lain.
+- **Jadwal proses tanpa pin**: section proses beranda memakai `useScroll` + `transform` (scaleX batang, translateX garis progres), bukan pin GSAP, sehingga tidak ada *pin-spacer* yang bisa salah hitung dan menimpa section lain.
 - **Lenis**: smooth scroll khusus roda mouse/trackpad (*fine pointer*). Layar sentuh memakai scroll bawaan.
 
 ### Preloader & transisi halaman
@@ -193,8 +195,8 @@ Lihat bagian 6 di [BRAND-DIRECTION.md](BRAND-DIRECTION.md). Ringkasnya: "Anda", 
 ## Animasi (pembaruan visual)
 
 - `.aurora` / `.aurora-slow`: cahaya latar yang bergeser perlahan (hero, CTA, page hero, testimoni, proses).
-- `.beam`: garis cahaya oranye berputar di tepi dasbor proyek hero dan kartu tahap aktif.
+- `.beam`: garis cahaya oranye berputar di tepi panel (tidak lagi dipakai di beranda).
 - `.spotlight`: sorotan kobalt mengikuti kursor di kartu (alasan, layanan, studi kasus); dipasang lewat `lib/spotlight.ts`.
 - `.btn-shine`: kilau menyapu tombol saat hover. `.float-y`: chip metrik melayang. `.grow-x`: garis aksen angka hero.
-- Hero: paralaks halus saat digulir dan progres proyek yang terus bergerak.
+- Hero: gambar tampak tergambar garis demi garis, garis penunjuk angka turun berurutan, beban crane berayun pelan, garis bidik + koordinat mengikuti kursor (desktop).
 - Semua animasi mati otomatis untuk `prefers-reduced-motion` dan perangkat lemah.

@@ -72,7 +72,7 @@ Brief tidak menyebut pesaing. Analisis memakai empat **kategori** pesaing di pas
 **Pembeda Rangka di web:**
 1. **Gambar kerja, bukan brosur.** Tipografi tegas dan gambar teknik (rangka, garis ukur, grid) menggantikan foto stok helm dan jabat tangan.
 2. **Bukti kuantitatif di mana-mana:** setiap layanan dan studi kasus menampilkan angka (bulan, m², jam kerja tanpa LTI, % pekerjaan tambah).
-3. **Proses yang terlihat:** Survei → Rancang → Bangun → Serahkan, dengan nomor tahap besar di kolom *sticky* yang berganti saat discroll.
+3. **Proses yang terlihat:** Survei → Rancang → Bangun → Serahkan, disajikan sebagai jadwal induk (Gantt) yang terisi saat discroll.
 4. **K3 sebagai bukti, bukan slogan:** jam kerja tanpa kecelakaan hilang waktu dan sertifikasi tampil berdampingan dengan hasil proyek.
 5. **Akses langsung:** formulir 3 langkah, WhatsApp, balasan 1×24 jam kerja, survei lokasi awal.
 

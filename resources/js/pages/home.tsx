@@ -10,6 +10,7 @@ import { CasesShowcase } from '@/components/sections/home/cases-showcase';
 import { Hero } from '@/components/sections/home/hero';
 import { ProcessSteps } from '@/components/sections/home/process-steps';
 import { ServicesGrid } from '@/components/sections/home/services-grid';
+import { SheetLabel } from '@/components/sections/home/sheet-label';
 import { Testimonials } from '@/components/sections/home/testimonials';
 import { Why } from '@/components/sections/home/why';
 import { ArrowLink } from '@/components/ui/button';
@@ -68,17 +69,22 @@ export default function Home({ page, services, cases, clients, testimonials, pos
             {clients.length > 0 && (
                 <Deferred placeholder="9rem">
                     <section data-section="clients" className="border-b hairline">
-                        <div className="container-site flex flex-col items-center gap-6 py-10 md:flex-row md:gap-10">
-                            <p className="eyebrow shrink-0">{c.clients.eyebrow}</p>
-                            <Marquee speed={45} label={c.clients.eyebrow} className="w-full min-w-0 md:w-auto md:flex-1">
+                        <div className="container-site flex flex-col items-stretch md:flex-row">
+                            <p className="eyebrow flex shrink-0 items-center gap-3 border-b hairline py-5 text-[var(--site-fg)] md:border-r md:border-b-0 md:py-9 md:pr-10">
+                                <span aria-hidden="true" className="h-2 w-2 bg-signal-500" />
+                                {c.clients.eyebrow}
+                            </p>
+                            <Marquee speed={45} label={c.clients.eyebrow} className="w-full min-w-0 self-center py-7 md:w-auto md:flex-1 md:py-0">
                                 {clients.map((cl) => (
                                     <span key={cl.id} className="mx-7 flex items-center gap-3 whitespace-nowrap md:mx-10">
                                         {cl.logo ? (
                                             <img src={cl.logo.src} alt={cl.logo.alt || cl.name} className="h-8 w-auto opacity-70 grayscale" loading="lazy" />
                                         ) : (
                                             <>
-                                                <span aria-hidden="true" className="h-2 w-2 rotate-45 bg-steel-600" />
-                                                <span className="display text-[clamp(1.25rem,2vw,1.625rem)] tracking-[-0.02em] text-ink-950/70">{cl.name.replace(/^(PT|CV)\s+/, '')}</span>
+                                                <span aria-hidden="true" className="font-mono text-[0.7rem] text-signal-600">
+                                                    +
+                                                </span>
+                                                <span className="display text-[clamp(1.125rem,1.8vw,1.5rem)] tracking-[-0.01em] text-ink-950/75 uppercase [font-stretch:70%]">{cl.name.replace(/^(PT|CV)\s+/, '')}</span>
                                             </>
                                         )}
                                     </span>
@@ -116,11 +122,11 @@ export default function Home({ page, services, cases, clients, testimonials, pos
             {/* Wawasan terbaru */}
             {posts.length > 0 && (
                 <Deferred>
-                    <section data-section="insights" className="section pt-0">
+                    <section data-section="insights" className="section">
                         <div className="container-site">
-                            <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+                            <SheetLabel index={7} label={c.insights.eyebrow} />
+                            <div className="mt-[clamp(2.5rem,5vw,4.5rem)] mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
                                 <div>
-                                    <p className="eyebrow eyebrow-dot mb-6">{c.insights.eyebrow}</p>
                                     <SplitReveal text={c.insights.title} className="display text-display-lg max-w-[20ch]" />
                                 </div>
                                 <ArrowLink href={nav.routes['insights.index']}>{t('common.view_all')}</ArrowLink>
@@ -128,7 +134,7 @@ export default function Home({ page, services, cases, clients, testimonials, pos
                             <Stagger className="grid gap-x-6 gap-y-12 md:grid-cols-3">
                                 {posts.slice(0, 3).map((p) => (
                                     <m.div key={p.id} variants={staggerItem}>
-                                        <PostCard item={p} />
+                                        <PostCard item={p} sharp />
                                     </m.div>
                                 ))}
                             </Stagger>
@@ -138,7 +144,7 @@ export default function Home({ page, services, cases, clients, testimonials, pos
             )}
 
             <Deferred>
-                <CtaBand eyebrow={c.cta.eyebrow} title={c.cta.title} text={c.cta.text} button={c.cta.button} whatsappLabel={c.cta.whatsapp} location="home_cta" />
+                <CtaBand eyebrow={c.cta.eyebrow} title={c.cta.title} text={c.cta.text} button={c.cta.button} whatsappLabel={c.cta.whatsapp} location="home_cta" sharp />
             </Deferred>
         </>
     );
