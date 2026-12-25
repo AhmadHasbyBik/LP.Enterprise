@@ -24,12 +24,12 @@ export function LanguageSwitcher({ className }: { className?: string }) {
                     <span key={code} className="flex items-center gap-1">
                         {i > 0 && <span aria-hidden="true" className="opacity-40">/</span>}
                         {active ? (
-                            <span aria-current="true" className="rounded-full px-1.5 py-1 font-semibold">
+                            <span aria-current="true" className="rounded-[2px] px-1.5 py-1 font-semibold ring-1 ring-current/25">
                                 <span aria-hidden="true">{labels[code].short}</span>
                                 <span className="sr-only">{labels[code].name}</span>
                             </span>
                         ) : (
-                            <Link href={href} hrefLang={code} lang={code} className="rounded-full px-1.5 py-1 opacity-60 transition-opacity hover:opacity-100" aria-label={t('a11y.switch_to', { lang: labels[code].name })}>
+                            <Link href={href} hrefLang={code} lang={code} className="rounded-[2px] px-1.5 py-1 opacity-60 transition-opacity hover:opacity-100" aria-label={t('a11y.switch_to', { lang: labels[code].name })}>
                                 {labels[code].short}
                             </Link>
                         )}

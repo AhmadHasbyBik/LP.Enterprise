@@ -135,7 +135,7 @@ Status interaktif: *hover* (perubahan warna atau garis, 300 ms), *focus-visible*
 4. **Satu momen besar per layar.** Hero gelap memakai judul huruf besar sempit raksasa dan gambar tampak yang tergambar garis demi garis, dengan angka pencapaian sebagai keterangan bergaris penunjuk. Section proses berupa jadwal induk (Gantt): batang tiap tahap terisi dan garis progres oranye bergerak mengikuti gulir. Section lain cukup memakai reveal halus.
 
    Beranda disusun sebagai satu set lembar gambar: setiap section diawali `SheetLabel` (nomor lembar, label, kode `RB—0x`), sudut tajam 0–2 px, dan `CornerTicks` (tanda siku) pada panel utama. Mengapa = lembar spesifikasi bernomor raksasa bergaris luar; Layanan = bento asimetris; Studi kasus = panel proyek dengan strip spesifikasi; Testimoni = bingkai kutipan + tabel revisi (tab per klien).
-5. **Gulir tidak pernah dibajak.** Tidak ada section yang dipin atau digulir horizontal oleh scroll vertikal: halaman selalu bergerak sesuai roda/jari. Header berupa pil terang yang selalu terlihat (tidak disembunyikan saat menggulir dan tidak berganti warna per section); yang berubah hanya bayangan dan garis progres baca di tepi bawahnya.
+5. **Gulir tidak pernah dibajak.** Tidak ada section yang dipin atau digulir horizontal oleh scroll vertikal: halaman selalu bergerak sesuai roda/jari. Header berupa bilah terang bersudut tajam (2 px) berbingkai garis rambut dengan tanda siku di keempat sudut, selalu terlihat (tidak disembunyikan saat menggulir dan tidak berganti warna per section); yang berubah hanya bayangan dan garis progres baca di tepi bawahnya.
 
 ### Token
 
