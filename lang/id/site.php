@@ -73,6 +73,12 @@ return [
             'delivered' => 'Terkirim',
         ],
         'track' => ['Dijemput di gudang', 'Tiba di hub Surabaya', 'Dalam perjalanan', 'Diterima · e-POD'],
+        'modes' => ['road' => 'Darat', 'sea' => 'Laut', 'air' => 'Udara'],
+        'eta' => 'ETA',
+        'service_tabs' => 'Pilih layanan',
+        'stop' => 'Titik',
+        'before_after' => 'Hasil utama',
+        'quote_of' => 'Kutipan :current dari :total',
     ],
     'services' => [
         'problem' => 'Masalah yang kami selesaikan',

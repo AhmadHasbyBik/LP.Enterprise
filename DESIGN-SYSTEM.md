@@ -14,13 +14,13 @@ Sistem desain untuk situs publik dan panel admin. Arah visual ada di [BRAND-DIRE
 
 | Token | Hex | Peran |
 |---|---|---|
-| `ink-950` | `#0B0D17` | Tinta biru-hitam malam: teks utama, latar section gelap, tombol primer, preloader |
-| `paper-100` | `#EFF1F6` | Latar utama ("kabut", putih kebiruan) |
-| `paper-50` | `#F9FAFC` | Kartu, permukaan terangkat, kartu pelacakan hero |
-| `paper-200` | `#E2E5EE` | Blok sekunder, placeholder gambar, trek bilah progres |
-| `ocean-600` | `#2F3BCC` | Biru samudra ultramarin, **warna merek**: teks aksen di latar terang, tautan artikel, bilah progres, `primary` admin |
-| `ocean-700` | `#2630A6` | Latar section `ocean` (statistik, CTA band), panel peta hero, hover tombol primer |
-| `ocean-800` / `900` | `#1F2783` / `#1A2063` | Bukti layanan, tirai transisi halaman, panel login admin |
+| `ink-950` | `#0E0A1A` | Tinta ungu-hitam malam: teks utama, latar section gelap, tombol primer, preloader |
+| `paper-100` | `#F2F0F7` | Latar utama ("kabut", putih keunguan/lavender) |
+| `paper-50` | `#FAF9FC` | Kartu, permukaan terangkat, kartu pelacakan hero |
+| `paper-200` | `#E5E2EE` | Blok sekunder, placeholder gambar, trek bilah progres |
+| `violet-600` | `#5429C4` | Ungu Arus (violet), **warna merek**: teks aksen di latar terang, tautan artikel, bilah progres, `primary` admin |
+| `violet-700` | `#4721A6` | Latar section `ocean` (statistik, CTA band), panel peta hero, hover tombol primer |
+| `violet-800` / `900` | `#3A1B85` / `#2D1766` | Bukti layanan, tirai transisi halaman, panel login admin |
 | `cargo-400` | `#FFCA1F` | Kuning kargo: sorot judul, seleksi teks, titik asal logo, kiriman bergerak, kartu metrik, tombol aksen |
 | `cargo-500` | `#F5B400` | Batang preloader, garis tirai, aksen admin |
 | `cargo-300` | `#FFD84A` | Aksen di section `ocean`, tautan di section gelap |
@@ -36,20 +36,20 @@ Setiap section dapat diberi `data-tone="dark"` atau `data-tone="ocean"`. Variabe
 
 | Variabel | Terang (default) | `dark` | `ocean` |
 |---|---|---|---|
-| `--site-bg` | paper-100 | ink-950 | ocean-700 |
+| `--site-bg` | paper-100 | ink-950 | violet-700 |
 | `--site-fg` | ink-950 | paper-100 | paper-50 |
-| `--site-muted` | stone-600 | stone-300 | ocean-100 |
-| `--site-accent` | **ocean-600** | **cargo-400** | **cargo-300** |
+| `--site-muted` | stone-600 | stone-300 | violet-100 |
+| `--site-accent` | **violet-600** | **cargo-400** | **cargo-300** |
 | `--site-line` | tinta 12 % | kabut 13 % | kabut 18 % |
 
 Komponen memakai variabel semantik (`text-[var(--site-muted)]`), bukan warna mentah, agar tetap benar di nada apa pun. Varian Tailwind `on-dark:` tersedia untuk pengecualian. Pola pemakaian: `dark` untuk proses beranda, visi Tentang, layanan, hasil studi kasus, karier, menu ponsel, footer, dan 404; `ocean` untuk statistik beranda, CTA band, bukti layanan, testimoni studi kasus, dan halaman terima kasih.
 
 ### Aturan kontras (WCAG 2.2 AA)
 - Teks isi: tinta di atas kabut (±17:1).
-- **Aksen berganti warna menurut latar.** Di latar terang `--site-accent` adalah `ocean-600` (±7,1:1, AAA); di section gelap dan `ocean` menjadi kuning (`cargo-400` ±12,6:1 di atas tinta, `cargo-300` ±7,4:1 di atas `ocean-700`). Karena itu titik eyebrow, garis bullet, dan garis kutipan berubah sendiri dari biru ke kuning.
+- **Aksen berganti warna menurut latar.** Di latar terang `--site-accent` adalah `violet-600` (±8:1 di atas `paper-50`, ±7,5:1 di atas `paper-100`, AAA); di section gelap dan `ocean` menjadi kuning (`cargo-400` ±12,6:1 di atas tinta, `cargo-300` ±7,4:1 di atas `violet-700`). Karena itu titik eyebrow, garis bullet, dan garis kutipan berubah sendiri dari ungu ke kuning.
 - **Kuning tidak pernah menjadi warna teks di latar terang.** `cargo-400` di atas kabut hanya ±1,35:1 dan `cargo-500` ±1,6:1. Di latar terang kuning hanya dipakai sebagai **latar dengan teks tinta** (±12,6:1): sorot `.display em`, chip status, kartu metrik, tombol aksen, seleksi teks.
-- Jangan menaruh teks putih di atas kuning (±1,5:1). Teks putih/kabut di atas `ocean-600…800` aman (≥ 8:1).
-- Cincin fokus memakai `ocean-600` di latar terang (≥ 7:1) dan berganti ke `cargo-400` di section `dark`/`ocean`, sehingga kontras non-teks 3:1 terpenuhi di semua tone.
+- Jangan menaruh teks putih di atas kuning (±1,5:1). Teks putih/kabut di atas `violet-600…800` aman (≥ 8:1).
+- Cincin fokus memakai `violet-600` di latar terang (≥ 7:1) dan berganti ke `cargo-400` di section `dark`/`ocean`, sehingga kontras non-teks 3:1 terpenuhi di semua tone.
 - Target Lighthouse Accessibility: 100 di beranda, detail layanan, dan artikel.
 
 ---
@@ -106,7 +106,7 @@ Sudut dibuat membulat karena bahasa visualnya label paket, kontainer, dan antarm
 
 - **Ikon:** `lucide-react`, garis 1,5–2 px, ukuran 16/20/24. Ikon layanan dipilih admin dari daftar terkurasi (`ICONS` di `ContentBlocks`): `Truck`, `Ship`, `Warehouse`, `Plane`, `FileCheck2`, `Snowflake`, serta `Container`, `Forklift`, `Route`, `PackageCheck`, `Thermometer`, `MapPinned`. Tanpa emoji dan tanpa ikon berwarna penuh.
 - **Logo:** jalur rute yang berbelok dari titik asal kuning kargo menuju kepala panah tujuan (`components/ui/logo.tsx`), wordmark "arus" huruf kecil. Garis mengikuti `currentColor`; titik asal selalu `cargo-400` dengan garis tepi tinta/kabut.
-- **Visual hero:** `RouteVisual` di `sections/home/hero.tsx`: panel ultramarin dengan grid titik, peta hub (MES, JKT, SUB, BPN, UPG, DPS) yang rutenya tergambar satu per satu, kiriman kuning bergerak di sepanjang rute, kartu pelacakan melayang (nomor resi, chip "Dalam perjalanan", JKT → SUB, bilah progres) dan kartu metrik OTIF kuning. Dua lapis parallax saat discroll.
+- **Visual hero:** `NetworkPanorama` di `sections/home/hero.tsx`: judul di tengah, lalu panorama lebar peta jaringan Nusantara (15 hub dari MES sampai DJJ) di panel kaca gelap yang menjembatani hero gelap dan section terang di bawahnya. Rute dibedakan per moda (darat bergradasi ungu→kuning, laut bertitik, udara putus-putus), segmen kiriman bercahaya mengalir di sepanjang rute (CSS `stroke-dashoffset`), cincin hub utama berdenyut, dan tiga kartu status kiriman melayang. Angka pencapaian menempel di kaki panel sebagai pita angka. Parallax ringan saat digulir.
 - **Seni generatif:** `components/art/generative-art.tsx`, varian `routes` (peta hub dengan satu rute kuning), `containers` (tumpukan kontainer, satu kuning), `lanes` (lajur jalan dengan marka kuning), `grid` (grid titik dengan blok dan garis putus-putus); empat palet dari token. Dipakai saat gambar konten belum diunggah.
 - **Ilustrasi contoh:** `database/seeders/assets/*.jpg` adalah adegan logistik vektor datar (pelabuhan, truk, gudang, rantai dingin, kargo udara, kepabeanan). Ini **placeholder** bertanda **GANTI**: ganti dengan foto operasi nyata.
 - **Foto:** armada, gudang, hub, dan tim nyata, cahaya alami, rompi dan sepatu keselamatan di setiap foto gudang dan pelabuhan; nomor polisi dan label pelanggan disamarkan. **Hindari** foto stok jabat tangan, globe bergaris, render 3D truk, dan foto muatan berlebih atau tumpukan yang tidak aman.
@@ -116,15 +116,15 @@ Sudut dibuat membulat karena bahasa visualnya label paket, kontainer, dan antarm
 
 | Komponen | Berkas | Catatan |
 |---|---|---|
-| Tombol / tautan tombol | `components/ui/button.tsx` | Varian `primary` (tinta → ultramarin saat hover; di section gelap kabut → kuning), `accent` (kuning kargo, teks tinta), `outline`, `ghost`, `light` (kabut → kuning); ukuran `md` (44 px) / `lg` (56 px); ikon panah bergeser saat hover; `cta="hero"` → event `cta_click` |
+| Tombol / tautan tombol | `components/ui/button.tsx` | Varian `primary` (tinta → ungu saat hover; di section gelap kabut → kuning), `accent` (kuning kargo, teks tinta), `outline`, `ghost`, `light` (kabut → kuning); ukuran `md` (44 px) / `lg` (56 px); ikon panah bergeser saat hover; `cta="hero"` → event `cta_click` |
 | Eyebrow | `.eyebrow` / `.eyebrow-dot` | Selalu di atas judul section; titik memakai `--site-accent` |
 | Kartu layanan, kasus, artikel | `components/sections/cards.tsx` | Tilt 3D halus (desktop saja) |
 | Page hero | `components/sections/page-hero.tsx` | Judul split-reveal + panel seni generatif opsional; nada `light`/`dark`/`ocean` |
 | CTA band | `components/sections/cta-band.tsx` | Section `ocean`, tumpukan kontainer berkerut dengan satu kontainer kuning, tombol utama + WhatsApp |
 | Formulir | `components/ui/form.tsx` | 3 langkah; field bergaris bawah (`.field`) dengan label mengambang yang tetap terlihat, galat di bawah field (`aria-describedby`), chip pilihan kuning bertanda tinta, target sentuh ≥ 44 px |
-| Rich text | `components/ui/rich-text.tsx` | `.prose-site`: H2 Bricolage, bullet garis aksen, daftar bernomor mono (01, 02…), tautan ultramarin, tabel bergaris rambut; sudah disanitasi di server |
+| Rich text | `components/ui/rich-text.tsx` | `.prose-site`: H2 Bricolage, bullet garis aksen, daftar bernomor mono (01, 02…), tautan ungu, tabel bergaris rambut; sudah disanitasi di server |
 
-Status interaktif: *hover* (perubahan warna atau garis, 300 ms), *focus-visible* (outline 2 px, offset 3 px: `ocean-600` di latar terang, `cargo-400` di latar gelap; tidak pernah dihilangkan), *disabled* (opasitas 50 %, tanpa pointer).
+Status interaktif: *hover* (perubahan warna atau garis, 300 ms), *focus-visible* (outline 2 px, offset 3 px: `violet-600` di latar terang, `cargo-400` di latar gelap; tidak pernah dihilangkan), *disabled* (opasitas 50 %, tanpa pointer).
 
 ---
 
@@ -134,7 +134,7 @@ Status interaktif: *hover* (perubahan warna atau garis, 300 ms), *focus-visible*
 1. **Bermakna, bukan dekoratif.** Gerak menuntun mata ke angka, judul, dan CTA, dan meniru cara barang bergerak: rute tergambar, kiriman mengalir antar-hub, progres terisi. Tidak ada animasi memantul atau berputar.
 2. **Masuk perlahan, keluar cepat.** Kurva utama `ease-brand-out` = `cubic-bezier(0.16, 1, 0.3, 1)` (expo-out).
 3. **Konten tidak pernah menunggu animasi.** Teks lead dan CTA hero tampil sejak render pertama (hanya bergeser 10–16 px). Opasitas 0 tidak dipakai pada elemen LCP.
-4. **Satu momen besar per layar.** Hero gelap "pusat kendali" memakai split-text, peta rute yang tergambar, dan daftar kiriman langsung. Kalimat "Mengapa Arus" menyala kata demi kata saat digulir, dan section proses memakai kolom kiri *sticky* yang berganti tahap. Section lain cukup memakai reveal halus.
+4. **Satu momen besar per layar.** Hero gelap "pusat kendali" memakai split-text dan panorama jaringan yang tergambar. "Mengapa Arus" berupa grid bento (ubin pelacakan langsung besar, ubin metrik OTIF kuning, ubin SLA ungu, ubin satu kontrak), layanan berupa pemilih moda bertab, dan proses berupa jalur rute bergelombang dengan kiriman yang bergerak mengikuti gulir. Studi kasus memakai rel geser horizontal (snap) dan testimoni berupa tumpukan kartu. Section lain cukup memakai reveal halus.
 5. **Gulir tidak pernah dibajak.** Tidak ada section yang dipin atau digulir horizontal oleh scroll vertikal: halaman selalu bergerak sesuai roda/jari. Header berupa pil terang yang selalu terlihat (tidak disembunyikan saat menggulir dan tidak berganti warna per section); yang berubah hanya bayangan dan garis progres baca di tepi bawahnya.
 
 ### Token
@@ -159,11 +159,11 @@ Stagger: kata 0,045–0,06 dtk; baris 0,1–0,12 dtk; kartu 0,08 dtk; rute hero 
 ### Pembagian pustaka
 - **Framer Motion** (`LazyMotion` + `m.*`, mode *strict*): reveal, split-text, `pathLength` rute hero, clip-reveal gambar, transisi halaman, magnetik, tilt. Kiriman yang bergerak memakai SVG `animateMotion` bawaan (tanpa JS per frame).
 - **GSAP + ScrollTrigger**: **hanya** untuk animasi yang di-*scrub* (timeline Tentang). Dimuat dinamis lewat `lib/gsap.ts`; posisi trigger dihitung ulang otomatis (debounce) setiap kali tinggi halaman berubah, misalnya saat bagian `Deferred` atau gambar selesai dimuat.
-- **Sticky + IntersectionObserver**: section proses beranda memakai CSS `position: sticky` dan `useInView`, bukan pin GSAP, sehingga tidak ada *pin-spacer* yang bisa salah hitung dan menimpa section lain.
+- **Scroll-linked tanpa pin**: jalur rute section proses beranda memakai `useScroll` + `pathLength` framer-motion dan posisi kiriman dihitung dari `getPointAtLength` (tabel titik sekali hitung), bukan pin GSAP, sehingga tidak ada *pin-spacer* yang bisa salah hitung dan menimpa section lain. Rel geser studi kasus adalah gulir horizontal bawaan (jari, trackpad, atau tombol), bukan gulir vertikal yang dibajak.
 - **Lenis**: smooth scroll khusus roda mouse/trackpad (*fine pointer*). Layar sentuh memakai scroll bawaan.
 
 ### Preloader & transisi halaman
-Preloader hanya untuk kunjungan pertama per sesi: tiga batang berdiri (tengah kuning kargo) di samping wordmark "arus", dengan hitungan 000→100 di atas tinta malam. Versi statisnya ada di `app.blade.php` dan tampil sejak HTML tiba, lalu diambil alih komponen React di frame yang sama. Hitungan selesai ±0,8 dtk sejak navigasi, ditutup tirai 0,5 dtk. Transisi antarhalaman memakai tirai `ocean-800` dengan wordmark dan garis kuning di tepi bawah. Preloader bisa dimatikan di **Admin → Pengaturan → Tampilan**.
+Preloader hanya untuk kunjungan pertama per sesi: tiga batang berdiri (tengah kuning kargo) di samping wordmark "arus", dengan hitungan 000→100 di atas tinta malam. Versi statisnya ada di `app.blade.php` dan tampil sejak HTML tiba, lalu diambil alih komponen React di frame yang sama. Hitungan selesai ±0,8 dtk sejak navigasi, ditutup tirai 0,5 dtk. Transisi antarhalaman memakai tirai `violet-800` dengan wordmark dan garis kuning di tepi bawah. Preloader bisa dimatikan di **Admin → Pengaturan → Tampilan**.
 
 ### Reduced motion & perangkat lemah
 - `prefers-reduced-motion: reduce` → semua reveal tampil langsung, peta rute hero tergambar utuh tanpa kiriman bergerak, split-text menjadi teks biasa, tanpa preloader, parallax, Lenis, kursor, atau marquee bergerak (CSS juga memotong durasi animasi menjadi 0,01 ms).
@@ -181,12 +181,12 @@ Preloader hanya untuk kunjungan pertama per sesi: tiga batang berdiri (tengah ku
 ## 8. Panel admin (Filament)
 
 Tema admin mengikuti sistem yang sama dengan nada yang lebih tenang (variabel `--ar-*`):
-- Sidebar tinta malam (`--ar-ink`) berupa panel membulat yang melayang di desktop, grup navigasi selalu terbuka (tanpa tombol chevron), scrollbar tipis tanpa tombol panah, item aktif bergradasi samudra dengan indikator kuning kargo (`--ar-accent`); latar kabut (`--ar-paper`); judul halaman Bricolage 88 %; label grup, kepala tabel, label statistik, dan tab bahasa Martian Mono; angka statistik Bricolage.
+- Sidebar tinta malam (`--ar-ink`) berupa panel membulat yang melayang di desktop, grup navigasi selalu terbuka (tanpa tombol chevron), scrollbar tipis tanpa tombol panah, item aktif bergradasi ungu dengan indikator kuning kargo (`--ar-accent`); latar kabut (`--ar-paper`); judul halaman Bricolage 88 %; label grup, kepala tabel, label statistik, dan tab bahasa Martian Mono; angka statistik Bricolage.
 - Permukaan memakai garis rambut (bukan bayangan tebal), radius 12 px (`--ar-radius`); kartu statistik dengan sparkline 8 minggu.
-- Login dua kolom: panel ultramarin tua (`--ar-primary-deep`) dengan grid titik dan peta hub (MES, JKT, SUB, BPN, UPG, DPS): rute tergambar, garis kuning mengalir di sepanjang rute, cincin hub berdenyut; formulir di kanan. Semua animasi berhenti pada `prefers-reduced-motion`.
+- Login dua kolom: panel ungu tua (`--ar-primary-deep`) dengan grid titik dan peta hub (MES, JKT, SUB, BPN, UPG, DPS): rute tergambar, garis kuning mengalir di sepanjang rute, cincin hub berdenyut; formulir di kanan. Semua animasi berhenti pada `prefers-reduced-motion`.
 - Empty state memakai ilustrasi lembar manifes dan kotak paket berlakban kuning, dengan kalimat ajakan, bukan "No records found".
-- Palet Filament (`Brand.php`): `primary` = biru samudra ultramarin, `gray` = abu kabut dengan ujung tinta malam, `warning` = kuning kargo, `danger` = merah `#D92D20` (dibedakan dari kuning aksen), `success` = `#12A36D`, `info` = `#0E8FB3`.
-- Warna status prospek: Baru (info/biru laut), Dihubungi (warning/kuning), Negosiasi (primary/ultramarin), Deal (success/hijau), Batal (danger/merah).
+- Palet Filament (`Brand.php`): `primary` = ungu Arus (violet), `gray` = abu kabut dengan ujung tinta malam, `warning` = kuning kargo, `danger` = merah `#D92D20` (dibedakan dari kuning aksen), `success` = `#12A36D`, `info` = `#0E8FB3`.
+- Warna status prospek: Baru (info/biru laut), Dihubungi (warning/kuning), Negosiasi (primary/ungu), Deal (success/hijau), Batal (danger/merah).
 
 ## 9. Suara & penulisan
 

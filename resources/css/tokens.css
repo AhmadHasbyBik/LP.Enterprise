@@ -4,31 +4,31 @@
  */
 @theme {
     /* ---------- Warna merek ---------- */
-    /* Tinta biru-hitam malam (pusat kendali) */
-    --color-ink-950: #0b0d17;
-    --color-ink-900: #121527;
-    --color-ink-800: #1b1f36;
-    --color-ink-700: #272c48;
-    --color-ink-600: #383e5e;
+    /* Tinta ungu-hitam malam (pusat kendali) */
+    --color-ink-950: #0e0a1a;
+    --color-ink-900: #161127;
+    --color-ink-800: #211a38;
+    --color-ink-700: #2e2649;
+    --color-ink-600: #3e355e;
 
-    /* Kabut: latar "kertas" putih kebiruan */
-    --color-paper-50: #f9fafc;
-    --color-paper-100: #eff1f6;
-    --color-paper-200: #e2e5ee;
-    --color-paper-300: #cdd2df;
+    /* Kabut: latar "kertas" putih keunguan (lavender tipis) */
+    --color-paper-50: #faf9fc;
+    --color-paper-100: #f2f0f7;
+    --color-paper-200: #e5e2ee;
+    --color-paper-300: #d0cbdf;
 
-    /* Biru samudra ultramarin: warna merek */
-    --color-ocean-50: #eef0ff;
-    --color-ocean-100: #dfe3ff;
-    --color-ocean-200: #c2c9ff;
-    --color-ocean-300: #9aa4ff;
-    --color-ocean-400: #6d79f7;
-    --color-ocean-500: #4652e6;
-    --color-ocean-600: #2f3bcc; /* teks aksen: ≥ 7:1 di atas kabut (WCAG AAA) */
-    --color-ocean-700: #2630a6;
-    --color-ocean-800: #1f2783;
-    --color-ocean-900: #1a2063;
-    --color-ocean-950: #10133d;
+    /* Ungu Arus (violet): warna merek */
+    --color-violet-50: #f3efff;
+    --color-violet-100: #e7dfff;
+    --color-violet-200: #d0c1ff;
+    --color-violet-300: #b198ff;
+    --color-violet-400: #8f6cf8;
+    --color-violet-500: #7246e8;
+    --color-violet-600: #5429c4; /* teks aksen: 8:1 di atas paper-50, 7,5:1 di atas kabut (WCAG AAA) */
+    --color-violet-700: #4721a6;
+    --color-violet-800: #3a1b85;
+    --color-violet-900: #2d1766;
+    --color-violet-950: #1b0e40;
 
     /* Kuning kargo: aksen (selalu dengan teks tinta di atasnya) */
     --color-cargo-50: #fffbea;
@@ -100,11 +100,11 @@
     --radius-2xl: 32px;
 
     /* ---------- Elevasi ---------- */
-    --shadow-e1: 0 1px 2px rgb(11 13 23 / 0.06), 0 1px 1px rgb(11 13 23 / 0.04);
-    --shadow-e2: 0 4px 12px -2px rgb(11 13 23 / 0.08), 0 2px 4px -2px rgb(11 13 23 / 0.06);
-    --shadow-e3: 0 18px 40px -12px rgb(11 13 23 / 0.18), 0 6px 12px -6px rgb(11 13 23 / 0.08);
-    --shadow-e4: 0 40px 80px -24px rgb(11 13 23 / 0.32);
-    --shadow-ring: 0 0 0 1px rgb(11 13 23 / 0.08);
+    --shadow-e1: 0 1px 2px rgb(14 10 26 / 0.06), 0 1px 1px rgb(14 10 26 / 0.04);
+    --shadow-e2: 0 4px 12px -2px rgb(14 10 26 / 0.08), 0 2px 4px -2px rgb(14 10 26 / 0.06);
+    --shadow-e3: 0 18px 40px -12px rgb(14 10 26 / 0.18), 0 6px 12px -6px rgb(14 10 26 / 0.08);
+    --shadow-e4: 0 40px 80px -24px rgb(14 10 26 / 0.32);
+    --shadow-ring: 0 0 0 1px rgb(14 10 26 / 0.08);
 
     /* ---------- Motion ---------- */
     --ease-brand-out: cubic-bezier(0.16, 1, 0.3, 1);

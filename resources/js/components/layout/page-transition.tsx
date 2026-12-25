@@ -73,7 +73,7 @@ export function PageTransition() {
     return (
         <m.div
             aria-hidden="true"
-            className="pointer-events-none fixed inset-0 z-[90] flex items-center justify-center bg-ocean-800"
+            className="pointer-events-none fixed inset-0 z-[90] flex items-center justify-center bg-violet-800"
             initial={{ clipPath: 'inset(100% 0% 0% 0%)' }}
             animate={controls}
         >

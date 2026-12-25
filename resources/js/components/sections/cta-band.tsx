@@ -17,7 +17,7 @@ interface CtaBandProps {
     whatsappLabel?: string;
 }
 
-/** Kartu CTA di akhir halaman: panel samudra membulat dengan tumpukan kontainer (satu kuning kargo) dan jalur rute. */
+/** Kartu CTA di akhir halaman: panel ungu membulat dengan tumpukan kontainer (satu kuning kargo) dan jalur rute. */
 export function CtaBand({ eyebrow, title, text, button, href, location, whatsappLabel }: CtaBandProps) {
     const { nav, site } = usePage<SharedProps>().props;
     const t = useT();
@@ -25,12 +25,12 @@ export function CtaBand({ eyebrow, title, text, button, href, location, whatsapp
     return (
         <section data-section={location} className="py-[var(--spacing-section-sm)]">
             <div className="container-site">
-                <div data-tone="ocean" className="grain relative overflow-hidden rounded-[var(--radius-2xl)] bg-ocean-700 text-paper-50 md:rounded-[2.5rem]">
+                <div data-tone="ocean" className="grain relative overflow-hidden rounded-[var(--radius-2xl)] bg-violet-700 text-paper-50 md:rounded-[2.5rem]">
                     <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-                        <div className="aurora absolute -right-1/4 -bottom-1/2 h-[140%] w-[80%] rounded-full bg-ocean-500/45 blur-[110px]" />
+                        <div className="aurora absolute -right-1/4 -bottom-1/2 h-[140%] w-[80%] rounded-full bg-violet-500/45 blur-[110px]" />
                         <svg viewBox="0 0 600 400" preserveAspectRatio="none" className="absolute inset-0 h-full w-full opacity-40" fill="none">
                             <path d="M-20 330 C 140 300, 200 120, 360 150 S 560 60, 640 40" stroke="#ffca1f" strokeWidth="1.5" strokeDasharray="6 8" vectorEffect="non-scaling-stroke" />
-                            <path d="M-20 380 C 180 360, 260 240, 420 250 S 600 180, 640 170" stroke="#c2c9ff" strokeWidth="1" strokeDasharray="3 7" vectorEffect="non-scaling-stroke" />
+                            <path d="M-20 380 C 180 360, 260 240, 420 250 S 600 180, 640 170" stroke="#d0c1ff" strokeWidth="1" strokeDasharray="3 7" vectorEffect="non-scaling-stroke" />
                         </svg>
                     </div>
                     <div aria-hidden="true" className="absolute right-[5%] bottom-0 hidden w-[24%] items-end gap-2 md:flex">
@@ -41,7 +41,7 @@ export function CtaBand({ eyebrow, title, text, button, href, location, whatsapp
                                         key={j}
                                         className={cn(
                                             'block h-12 rounded-[var(--radius-sm)] bg-[repeating-linear-gradient(90deg,transparent_0_10px,rgb(0_0_0/0.14)_10px_13px)] lg:h-14',
-                                            i === 1 && j === n - 2 ? 'bg-cargo-400' : j % 2 ? 'bg-ocean-600' : 'bg-ocean-500/70',
+                                            i === 1 && j === n - 2 ? 'bg-cargo-400' : j % 2 ? 'bg-violet-600' : 'bg-violet-500/70',
                                         )}
                                     />
                                 ))}
@@ -54,7 +54,7 @@ export function CtaBand({ eyebrow, title, text, button, href, location, whatsapp
                             <SplitReveal text={title} className="display text-display-lg" />
                             {text && (
                                 <Reveal delay={0.2}>
-                                    <p className="mt-6 max-w-[48ch] text-body-lg text-ocean-100">{text}</p>
+                                    <p className="mt-6 max-w-[48ch] text-body-lg text-violet-100">{text}</p>
                                 </Reveal>
                             )}
                             <Reveal delay={0.3} className="mt-10 flex flex-wrap items-center gap-3">

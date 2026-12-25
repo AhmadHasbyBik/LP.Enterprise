@@ -4,8 +4,8 @@
     "description": "Logistik terintegrasi B2B: darat, laut, udara, gudang, kepabeanan, dan rantai dingin.",
     "start_url": "/",
     "display": "browser",
-    "background_color": "#eff1f6",
-    "theme_color": "#2f3bcc",
+    "background_color": "#f2f0f7",
+    "theme_color": "#5429c4",
     "icons": [
         {
             "src": "/images/icon-192.png",

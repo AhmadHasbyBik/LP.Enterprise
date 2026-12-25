@@ -11,7 +11,7 @@ export function TeamCard({ member }: { member: TeamMember }) {
 
     return (
         <article className="group relative">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-[var(--radius-md)] bg-ocean-800 text-paper-100">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[var(--radius-md)] bg-violet-800 text-paper-100">
                 {member.photo ? (
                     <Picture image={member.photo} sizes="(min-width:1024px) 25vw, 50vw" className="absolute inset-0" imgClassName="grayscale transition-[filter,transform] duration-700 group-hover:scale-[1.03] group-hover:grayscale-0" />
                 ) : (
@@ -39,7 +39,7 @@ export function TeamCard({ member }: { member: TeamMember }) {
                     )}
                 >
                     <p className="translate-y-4 transition-transform duration-700 ease-[var(--ease-brand-out)] group-hover:translate-y-0">{member.bio}</p>
-                    {member.credentials && <p className="mt-4 font-mono text-[0.7rem] tracking-[0.08em] text-ocean-200 uppercase">{member.credentials}</p>}
+                    {member.credentials && <p className="mt-4 font-mono text-[0.7rem] tracking-[0.08em] text-violet-200 uppercase">{member.credentials}</p>}
                 </div>
             </div>
             <div className="mt-4 flex items-start justify-between gap-3">

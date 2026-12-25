@@ -114,10 +114,10 @@ export default function CareerShow({ job, preview }: { job: JobDetail; preview?:
                     <div className="col-span-4 md:col-span-7 md:col-start-6">
                         <AnimatePresence mode="wait">
                             {flash.applied ? (
-                                <m.div key="done" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: ease.out }} className="rounded-[var(--radius-lg)] bg-ocean-800 p-10" role="status">
+                                <m.div key="done" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: ease.out }} className="rounded-[var(--radius-lg)] bg-violet-800 p-10" role="status">
                                     <CheckCircle2 className="h-10 w-10 text-cargo-400" aria-hidden="true" />
                                     <p className="display mt-6 text-heading-lg">{t('careers.applied')}</p>
-                                    <p className="mt-3 text-ocean-100">{t('careers.applied_text')}</p>
+                                    <p className="mt-3 text-violet-100">{t('careers.applied_text')}</p>
                                     <Link href={nav.routes['insights.index']} className="link-underline-static mt-6 inline-block">
                                         {t('nav.insights')} →
                                     </Link>

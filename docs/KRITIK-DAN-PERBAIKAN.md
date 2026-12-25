@@ -17,7 +17,7 @@ Semua temuan di bawah **sudah diperbaiki**.
 | 7 | SaaS | Indikator langkah formulir Kontak berdesakan di ponsel | Header progres ditumpuk vertikal di ponsel; janji respons "1 hari kerja" diberi warna aksen |
 | 8 | SaaS | Banner cookie menutupi ±40 % layar ponsel | Versi ringkas di ponsel (judul disembunyikan, teks lebih kecil, tombol tetap 44 px) |
 | 9 | Juri | Gambar dengan efek clip-reveal tidak pernah muncul | Bug: elemen ter-*clip* 100 % tidak terdeteksi IntersectionObserver. Pengamat dipindah ke pembungkus tanpa clip; hero memakai pemicu langsung |
-| 10 | SaaS | Kontras teks aksen kecil (eyebrow, kategori artikel) hanya 4,3:1 | Teks aksen kecil memakai `ocean-600` (`#2f3bcc`, ≥ 7:1 di atas kabut); kuning kargo tidak dipakai sebagai teks di latar terang. Lighthouse Accessibility kini 100 |
+| 10 | SaaS | Kontras teks aksen kecil (eyebrow, kategori artikel) hanya 4,3:1 | Teks aksen kecil memakai `violet-600` (`#5429c4`, ≥ 7:1 di atas kabut); kuning kargo tidak dipakai sebagai teks di latar terang. Lighthouse Accessibility kini 100 |
 | 11 | SaaS | Pembaca layar membaca angka counter dua kali / atribut ARIA tidak valid | Nilai akhir disediakan sebagai teks `sr-only`; angka animasi disembunyikan dari pembaca layar |
 | 12 | SaaS | Urutan heading melompat (H1 → H3) di detail layanan | Judul section "Proses" menjadi H2 |
 | 13 | Juri | Layar kosong sampai JavaScript selesai dimuat (±3 dtk di simulasi 4G lambat) sebelum preloader muncul | Preloader kini berupa HTML statis yang tampil sejak byte pertama, lalu diambil alih React tanpa kedipan. Total durasi ±1,3 dtk termasuk tirai keluar |

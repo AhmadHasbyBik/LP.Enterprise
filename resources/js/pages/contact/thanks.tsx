@@ -22,7 +22,7 @@ export default function Thanks({ page }: { page: PageData<{ thank_you_title: str
     }, [flash.leadSubmitted]);
 
     return (
-        <section data-tone="ocean" className="grain relative flex min-h-[100svh] items-center overflow-hidden bg-ocean-700 pt-[var(--header-h)] text-paper-100">
+        <section data-tone="ocean" className="grain relative flex min-h-[100svh] items-center overflow-hidden bg-violet-700 pt-[var(--header-h)] text-paper-100">
             <div className="container-site relative z-[2] grid-12 gap-y-12 py-20">
                 <div className="col-span-4 md:col-span-7">
                     <m.svg viewBox="0 0 64 64" className="mb-10 h-16 w-16 text-cargo-400" aria-hidden="true" initial="hidden" animate="show">
@@ -30,7 +30,7 @@ export default function Thanks({ page }: { page: PageData<{ thank_you_title: str
                         <m.path d="M20 33l8 8 16-18" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" variants={{ hidden: { pathLength: 0 }, show: { pathLength: 1, transition: { duration: 0.6, delay: 0.7, ease: ease.out } } }} />
                     </m.svg>
                     <SplitReveal as="h1" text={c.thank_you_title || t('contact.thanks_title')} trigger="intro" className="display text-display-lg" />
-                    <p className="mt-6 max-w-[48ch] text-body-lg text-ocean-100">{c.thank_you_text}</p>
+                    <p className="mt-6 max-w-[48ch] text-body-lg text-violet-100">{c.thank_you_text}</p>
                     <div className="mt-10 flex flex-wrap gap-3">
                         <ButtonLink href={nav.routes.home} variant="light">
                             {t('contact.thanks_home')}

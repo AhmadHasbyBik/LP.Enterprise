@@ -35,7 +35,7 @@ export function Field({ label, error, hint, required, className, children }: Fie
         <div className={cn('group relative', className)}>
             <label htmlFor={id} className="mb-1 block text-sm font-medium text-[var(--site-muted)] transition-colors group-focus-within:text-[var(--site-fg)]">
                 {label}
-                {required && <span aria-hidden="true" className="ml-0.5 text-ocean-600">*</span>}
+                {required && <span aria-hidden="true" className="ml-0.5 text-violet-600">*</span>}
             </label>
             {children({ id, 'aria-invalid': !!error, 'aria-describedby': describedBy, required })}
             {hint && !error && (
@@ -72,7 +72,7 @@ export function Select({ options, placeholder, ...props }: SelectHTMLAttributes<
 /** Pilihan chip (checkbox/radio) besar yang ramah sentuh. */
 export function ChoiceChip({ checked, onChange, label, type = 'checkbox', name }: { checked: boolean; onChange: () => void; label: string; type?: 'checkbox' | 'radio'; name: string }) {
     return (
-        <label className={cn('relative flex min-h-12 cursor-pointer items-center gap-3 rounded-full border px-5 py-3 text-sm transition-all duration-300 select-none has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ocean-600', checked ? 'border-ink-950 bg-ink-950 text-paper-100' : 'hairline hover:border-ink-950')}>
+        <label className={cn('relative flex min-h-12 cursor-pointer items-center gap-3 rounded-full border px-5 py-3 text-sm transition-all duration-300 select-none has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-violet-600', checked ? 'border-ink-950 bg-ink-950 text-paper-100' : 'hairline hover:border-ink-950')}>
             <input type={type} name={name} checked={checked} onChange={onChange} className="sr-only" />
             <span className={cn('grid h-5 w-5 shrink-0 place-items-center rounded-full border transition-colors', checked ? 'border-cargo-400 bg-cargo-400 text-ink-950' : 'border-current/30')}>
                 {checked && <Check className="h-3 w-3" strokeWidth={3} aria-hidden="true" />}

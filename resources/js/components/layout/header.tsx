@@ -62,7 +62,7 @@ export function Header() {
                     <div
                         className={cn(
                             'pointer-events-auto relative flex h-[3.75rem] items-center justify-between gap-4 rounded-full pr-2 pl-5 text-ink-950 ring-1 backdrop-blur-xl backdrop-saturate-150 transition-[background-color,box-shadow] duration-500 md:pl-6',
-                            scrolled || open ? 'bg-paper-50/[0.94] shadow-[0_18px_40px_-18px_rgb(11_13_23/0.35)] ring-ink-950/[0.08]' : 'bg-paper-50/[0.94] shadow-[0_10px_30px_-18px_rgb(11_13_23/0.45)] ring-paper-50/20',
+                            scrolled || open ? 'bg-paper-50/[0.94] shadow-[0_18px_40px_-18px_rgb(14_10_26/0.35)] ring-ink-950/[0.08]' : 'bg-paper-50/[0.94] shadow-[0_10px_30px_-18px_rgb(14_10_26/0.45)] ring-paper-50/20',
                         )}
                     >
                         <Link href={nav.routes.home} className="relative z-10 shrink-0" aria-label={t('a11y.home')}>
@@ -114,7 +114,7 @@ export function Header() {
                                                             {nav.services.map((s) => (
                                                                 <li key={s.href}>
                                                                     <Link href={s.href} className="group flex items-center gap-3 rounded-[var(--radius-lg)] p-3 transition-colors hover:bg-paper-100 focus-visible:bg-paper-100">
-                                                                        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-[var(--radius-md)] bg-ocean-50 text-ocean-700 transition-colors duration-300 group-hover:bg-ocean-600 group-hover:text-paper-50">
+                                                                        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-[var(--radius-md)] bg-violet-50 text-violet-700 transition-colors duration-300 group-hover:bg-violet-600 group-hover:text-paper-50">
                                                                             <DynamicIcon name={s.icon} className="h-[1.125rem] w-[1.125rem]" />
                                                                         </span>
                                                                         <span className="text-sm leading-snug font-medium">{s.title}</span>
@@ -161,7 +161,7 @@ export function Header() {
                         {/* Indikator posisi baca: garis tipis di tepi bawah pil (transform saja, tanpa re-render). */}
                         {!reduced && (
                             <span aria-hidden="true" className="pointer-events-none absolute inset-x-6 -bottom-px h-[2px] overflow-hidden rounded-full">
-                                <m.span className="block h-full w-full origin-left bg-gradient-to-r from-ocean-500 to-cargo-400" style={{ scaleX: progress, opacity: scrolled ? 1 : 0 }} />
+                                <m.span className="block h-full w-full origin-left bg-gradient-to-r from-violet-500 to-cargo-400" style={{ scaleX: progress, opacity: scrolled ? 1 : 0 }} />
                             </span>
                         )}
                     </div>

@@ -14,7 +14,7 @@ interface SplitRevealProps {
     delay?: number;
     /** 'intro' = menunggu preloader; 'view' = saat masuk viewport. */
     trigger?: 'intro' | 'view';
-    /** Kata yang diberi aksen (sorot kuning kargo). */
+    /** Kata yang diberi aksen (sorot kuning kargo); hanya kemunculan terakhirnya yang disorot. */
     emphasis?: string[];
     id?: string;
 }
@@ -28,11 +28,14 @@ export function SplitReveal({ lines, text, as: Tag = 'h2', className, lineClassN
     const content = lines ?? (text ? [text] : []);
     const full = content.join(' ');
     const animate = trigger === 'intro' ? (introReady ? 'show' : 'hidden') : undefined;
+    const norm = (w: string) => w.toLowerCase().replace(/[.,]/g, '');
+    const allWords = content.flatMap((line) => line.split(/\s+/).filter(Boolean));
+    const emIndex = allWords.map(norm).findLastIndex((w) => emphasis.some((e) => w === e.toLowerCase()));
     let wordIndex = 0;
 
     const renderWord = (word: string, li: number, wi: number): ReactNode => {
-        const isEm = emphasis.some((e) => word.toLowerCase().replace(/[.,]/g, '') === e.toLowerCase());
         const i = wordIndex++;
+        const isEm = i === emIndex;
 
         return (
             <span key={`${li}-${wi}`} className="inline-block overflow-hidden pb-[0.12em] -mb-[0.12em] align-top">

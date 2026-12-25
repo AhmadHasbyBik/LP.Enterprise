@@ -33,8 +33,8 @@ class LeadChart extends ChartWidget
                 [
                     'label' => 'Masuk',
                     'data' => LeadStats::weekly(fn ($q) => $q, $weeks),
-                    'borderColor' => '#2f3bcc',
-                    'backgroundColor' => 'rgba(47, 59, 204, 0.10)',
+                    'borderColor' => '#5429c4',
+                    'backgroundColor' => 'rgba(84, 41, 196, 0.10)',
                     'fill' => true,
                     'tension' => 0.35,
                     'pointRadius' => 0,

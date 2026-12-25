@@ -13,10 +13,10 @@ function rng(seed: number) {
 }
 
 const palettes = [
-    { bg: '#2630a6', line: '#eff1f6', soft: '#4652e6', c: '#ffca1f', box: ['#4652e6', '#6d79f7', '#1f2783'] },
-    { bg: '#0b0d17', line: '#cdd2df', soft: '#272c48', c: '#ffca1f', box: ['#2f3bcc', '#383e5e', '#1b1f36'] },
-    { bg: '#eff1f6', line: '#1f2783', soft: '#c2c9ff', c: '#f5b400', box: ['#2f3bcc', '#9aa4ff', '#cdd2df'] },
-    { bg: '#10133d', line: '#c2c9ff', soft: '#1f2783', c: '#ffd84a', box: ['#4652e6', '#2630a6', '#6d79f7'] },
+    { bg: '#4721a6', line: '#f2f0f7', soft: '#7246e8', c: '#ffca1f', box: ['#7246e8', '#8f6cf8', '#3a1b85'] },
+    { bg: '#0e0a1a', line: '#d0cbdf', soft: '#2e2649', c: '#ffca1f', box: ['#5429c4', '#3e355e', '#211a38'] },
+    { bg: '#f2f0f7', line: '#3a1b85', soft: '#d0c1ff', c: '#f5b400', box: ['#5429c4', '#b198ff', '#d0cbdf'] },
+    { bg: '#1b0e40', line: '#d0c1ff', soft: '#3a1b85', c: '#ffd84a', box: ['#7246e8', '#4721a6', '#8f6cf8'] },
 ];
 
 type Variant = 'routes' | 'containers' | 'lanes' | 'grid';

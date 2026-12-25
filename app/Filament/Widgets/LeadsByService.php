@@ -45,7 +45,7 @@ class LeadsByService extends ChartWidget
             'datasets' => [[
                 'label' => 'Prospek',
                 'data' => $data,
-                'backgroundColor' => '#2f3bcc',
+                'backgroundColor' => '#5429c4',
                 'hoverBackgroundColor' => '#f5b400',
                 'borderRadius' => 4,
                 'barThickness' => 14,

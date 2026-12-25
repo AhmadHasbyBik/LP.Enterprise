@@ -24,7 +24,7 @@ export default function ServicesIndex({ page, services }: { page: PageData<{ int
                                 <Link href={s.url} className="group relative flex h-full flex-col overflow-hidden rounded-[var(--radius-lg)] bg-paper-50 p-8 ring-1 ring-ink-950/6 transition-[background-color,color,box-shadow] duration-500 hover:bg-ink-950 hover:text-paper-100 hover:shadow-e4 md:p-10">
                                     <div className="flex items-start justify-between">
                                         <span className="num text-sm text-[var(--site-muted)] group-hover:text-paper-100/60">{String(i + 1).padStart(2, '0')}</span>
-                                        <span className="grid h-14 w-14 place-items-center rounded-full bg-ocean-50 text-ocean-700 transition-colors duration-500 group-hover:bg-cargo-500 group-hover:text-ink-950">
+                                        <span className="grid h-14 w-14 place-items-center rounded-full bg-violet-50 text-violet-700 transition-colors duration-500 group-hover:bg-cargo-500 group-hover:text-ink-950">
                                             <DynamicIcon name={s.icon} className="h-6 w-6" />
                                         </span>
                                     </div>

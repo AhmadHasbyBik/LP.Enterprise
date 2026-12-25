@@ -112,14 +112,14 @@ export default function ServiceShow({ service, cases, others, preview }: { servi
             </Block>
 
             {service.highlights.length > 0 && (
-                <section data-tone="ocean" data-section="service_proof" className="grain relative overflow-hidden bg-ocean-800 text-paper-100">
+                <section data-tone="ocean" data-section="service_proof" className="grain relative overflow-hidden bg-violet-800 text-paper-100">
                     <div className="container-site relative z-[2] py-[var(--spacing-section-sm)]">
                         <p className="eyebrow mb-10">{t('services.proof')}</p>
                         <div className="grid gap-10 md:grid-cols-3">
                             {service.highlights.map((h, i) => (
                                 <Reveal key={h.label} delay={i * 0.08} className="border-l border-paper-100/15 pl-6">
                                     <Counter value={h.value} decimals={h.decimals} prefix={h.prefix} suffix={h.suffix} className="text-[clamp(2.5rem,6vw,5rem)] leading-none" />
-                                    <p className="mt-4 text-sm text-ocean-100">{h.label}</p>
+                                    <p className="mt-4 text-sm text-violet-100">{h.label}</p>
                                 </Reveal>
                             ))}
                         </div>

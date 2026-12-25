@@ -69,7 +69,7 @@ export default function About({ page, team, recognition }: { page: PageData<Abou
                             <m.div key={v.title} variants={staggerItem} className="bg-paper-100 p-8">
                                 <span aria-hidden="true" className="flex h-16 items-end gap-1.5">
                                     {Array.from({ length: i + 1 }, (_, k) => (
-                                        <span key={k} className={k === i ? 'block w-2.5 bg-cargo-500' : 'block w-2.5 bg-ocean-700'} style={{ height: `${40 + k * 18}%` }} />
+                                        <span key={k} className={k === i ? 'block w-2.5 bg-cargo-500' : 'block w-2.5 bg-violet-700'} style={{ height: `${40 + k * 18}%` }} />
                                     ))}
                                 </span>
                                 <h3 className="display mt-8 text-heading-lg">{v.title}</h3>

@@ -77,7 +77,7 @@ export default function Home({ page, services, cases, clients, testimonials, pos
                                             <img src={cl.logo.src} alt={cl.logo.alt || cl.name} className="h-8 w-auto opacity-70 grayscale" loading="lazy" />
                                         ) : (
                                             <>
-                                                <span aria-hidden="true" className="h-2 w-2 rotate-45 bg-ocean-600" />
+                                                <span aria-hidden="true" className="h-2 w-2 rotate-45 bg-violet-600" />
                                                 <span className="display text-[clamp(1.25rem,2vw,1.625rem)] tracking-[-0.02em] text-ink-950/70">{cl.name.replace(/^(PT|CV)\s+/, '')}</span>
                                             </>
                                         )}
@@ -90,7 +90,7 @@ export default function Home({ page, services, cases, clients, testimonials, pos
             )}
 
             <Deferred placeholder="60rem">
-                <Why eyebrow={c.intro.eyebrow} title={c.intro.title} text={c.intro.text} props={c.value_props} />
+                <Why eyebrow={c.intro.eyebrow} title={c.intro.title} text={c.intro.text} props={c.value_props} metric={c.stats?.[1]} />
             </Deferred>
 
             <Deferred>

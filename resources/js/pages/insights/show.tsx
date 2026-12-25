@@ -143,7 +143,7 @@ export default function InsightShow({ post, related, preview }: { post: PostDeta
                         <RichText html={post.body} />
                         {post.authorDetail && (
                             <div className="mt-16 flex items-start gap-5 rounded-[var(--radius-md)] bg-paper-50 p-6 ring-1 ring-ink-950/6">
-                                <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-ocean-700 font-mono text-paper-100">{post.authorDetail.initials}</span>
+                                <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-violet-700 font-mono text-paper-100">{post.authorDetail.initials}</span>
                                 <div>
                                     <p className="eyebrow mb-1">{t('insights.written_by')}</p>
                                     <p className="font-medium">{post.authorDetail.name}</p>

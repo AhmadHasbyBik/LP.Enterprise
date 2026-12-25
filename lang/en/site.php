@@ -73,6 +73,12 @@ return [
             'delivered' => 'Delivered',
         ],
         'track' => ['Picked up at warehouse', 'Arrived at Surabaya hub', 'Out for delivery', 'Received · e-POD'],
+        'modes' => ['road' => 'Road', 'sea' => 'Sea', 'air' => 'Air'],
+        'eta' => 'ETA',
+        'service_tabs' => 'Choose a service',
+        'stop' => 'Stop',
+        'before_after' => 'Headline result',
+        'quote_of' => 'Quote :current of :total',
     ],
     'services' => [
         'problem' => 'The problem we solve',

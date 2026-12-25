@@ -113,11 +113,11 @@ export default function CaseShow({ caseStudy: c, next, preview }: { caseStudy: C
             )}
 
             {c.testimonial && (
-                <section data-tone="ocean" className="grain relative overflow-hidden bg-ocean-700 text-paper-100">
+                <section data-tone="ocean" className="grain relative overflow-hidden bg-violet-700 text-paper-100">
                     <figure className="container-site section relative z-[2] max-w-5xl">
                         <span aria-hidden="true" className="display block text-[8rem] leading-[0.6] text-cargo-400">“</span>
                         <SplitReveal as="blockquote" text={c.testimonial.quote} className="display mt-4 text-display-md" />
-                        <figcaption className="mt-10 text-ocean-100">
+                        <figcaption className="mt-10 text-violet-100">
                             <span className="block font-medium text-paper-100">{c.testimonial.name}</span>
                             {c.testimonial.role}
                         </figcaption>

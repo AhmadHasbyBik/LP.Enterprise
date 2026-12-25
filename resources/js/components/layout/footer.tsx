@@ -126,8 +126,8 @@ export function Footer() {
             <div aria-hidden="true" className="pointer-events-none relative z-[1] -mb-[0.18em] select-none overflow-hidden text-center">
                 <Logo withWordmark={false} className="sr-only" />
                 <span
-                    className="display block bg-gradient-to-b from-ocean-500/45 via-ocean-700/20 to-transparent bg-clip-text text-[34vw] leading-[0.78] tracking-[-0.06em] text-transparent"
-                    style={{ WebkitTextStroke: '1px rgb(239 241 246 / 0.12)', fontStretch: '90%', fontWeight: 800 }}
+                    className="display block bg-gradient-to-b from-violet-500/45 via-violet-700/20 to-transparent bg-clip-text text-[34vw] leading-[0.78] tracking-[-0.06em] text-transparent"
+                    style={{ WebkitTextStroke: '1px rgb(242 240 247 / 0.12)', fontStretch: '90%', fontWeight: 800 }}
                 >
                     arus
                 </span>

@@ -74,7 +74,7 @@ Brief tidak menyebut pesaing. Analisis memakai empat **kategori** pesaing di pas
 1. **Peta jaringan, bukan foto stok.** Rute, hub, dan kiriman yang bergerak menggantikan foto truk generik, globe bergaris, dan jabat tangan.
 2. **Bukti kuantitatif di mana-mana:** setiap layanan dan studi kasus menampilkan angka (OTIF, lead time, biaya per kiriman, akurasi picking, hari clearance).
 3. **Visibilitas yang terlihat:** kartu pelacakan dengan nomor resi, status "Dalam perjalanan", dan progres rute di hero meniru pengalaman dasbor klien.
-4. **Proses yang terlihat:** Petakan → Rancang → Jalankan → Tinjau, dengan nomor tahap besar di kolom *sticky* yang berganti saat discroll.
+4. **Proses yang terlihat:** Petakan → Rancang → Jalankan → Tinjau, digambar sebagai jalur rute dengan empat titik henti, dan sebuah kiriman bergerak di sepanjang jalur saat digulir.
 5. **Akses langsung:** formulir 3 langkah, WhatsApp, balasan 1×24 jam kerja, pusat kendali 24/7.
 
 ---
@@ -83,9 +83,9 @@ Brief tidak menyebut pesaing. Analisis memakai empat **kategori** pesaing di pas
 
 ### Arah A — "Peta Rute" (*Route Map*)
 - **Mood:** layar pusat kendali dan label pengiriman: jernih, bergerak, terukur.
-- **Palet:** Kabut `#EFF1F6`, Tinta malam `#0B0D17`, Biru samudra ultramarin `#2F3BCC`, aksen Kuning kargo `#FFCA1F` (selalu dengan teks tinta).
+- **Palet:** Kabut `#F2F0F7`, Tinta malam `#0E0A1A`, Ungu Arus (violet) `#5429C4`, aksen Kuning kargo `#FFCA1F` (selalu dengan teks tinta).
 - **Font:** *Bricolage Grotesque* (display, dipadatkan ±88 %, tebal, ukuran optik besar) + *Instrument Sans* (UI & isi) + *Martian Mono* (angka, kode hub, label).
-- **Treatment hero:** headline "Bergerak tepat, terlacak penuh." muncul per baris di atas garis lintang-bujur yang tergambar; kata terakhir disorot blok kuning seperti label paket. Di kanan, panel ultramarin berisi peta hub (MES, JKT, SUB, BPN, UPG, DPS): rute tergambar, kiriman kuning bergerak di sepanjang rute, kartu pelacakan dan kartu metrik OTIF melayang.
+- **Treatment hero:** headline "Bergerak tepat, terlacak penuh." muncul per baris di atas garis lintang-bujur yang tergambar; kata terakhir disorot blok kuning seperti label paket. Di kanan, panel ungu berisi peta hub (MES, JKT, SUB, BPN, UPG, DPS): rute tergambar, kiriman kuning bergerak di sepanjang rute, kartu pelacakan dan kartu metrik OTIF melayang.
 - **Kekuatan:** langsung terbaca sebagai "logistik yang terlacak" tanpa klise, kredibel untuk direksi dan pengadaan, memberi ruang bagi angka besar.
 - **Risiko:** bisa terasa seperti produk perangkat lunak. Diatasi dengan foto armada, gudang, dan pelabuhan nyata, serta motif fisik (tumpukan kontainer, marka jalur).
 
@@ -113,13 +113,13 @@ Brief tidak menyebut pesaing. Analisis memakai empat **kategori** pesaing di pas
 1. **Kredibilitas untuk pembeli utama (P1 & P2).** Bahasa visual peta jaringan dan kartu pelacakan berbicara seperti laporan OTIF dan dasbor yang memang mereka baca.
 2. **Pembeda paling tajam** dari grup besar yang korporat, forwarder lokal yang serba template, dan platform digital yang serba mockup.
 3. **Ruang paling besar untuk angka**, aset persuasi utama 3PL (OTIF, lead time, volume, luas gudang).
-4. **Aksesibilitas:** tinta di atas kabut ±17:1; teks aksen di latar terang memakai `ocean-600` (±7,1:1, AAA). Kuning kargo tidak pernah dipakai sebagai warna teks di latar terang, hanya sebagai latar dengan teks tinta (±12,6:1).
+4. **Aksesibilitas:** tinta di atas kabut ±17:1; teks aksen di latar terang memakai `violet-600` (±7,1:1, AAA). Kuning kargo tidak pernah dipakai sebagai warna teks di latar terang, hanya sebagai latar dengan teks tinta (±12,6:1).
 
 **Dipinjam dari arah lain:**
-- Dari **B**: *section* gelap tinta malam dan ultramarin penuh layar sebagai jeda dramatis, motif **tumpukan kontainer** di CTA band, serta pendekatan **foto armada, gudang, dan pelabuhan nyata** setelah pemotretan tersedia. Ilustrasi vektor yang ada sekarang hanya pengganti sementara.
+- Dari **B**: *section* gelap tinta malam dan ungu Arus penuh layar sebagai jeda dramatis, motif **tumpukan kontainer** di CTA band, serta pendekatan **foto armada, gudang, dan pelabuhan nyata** setelah pemotretan tersedia. Ilustrasi vektor yang ada sekarang hanya pengganti sementara.
 - Dari **C**: potongan UI produk (kartu pelacakan, chip status, bilah progres) sebagai **bukti visibilitas**, tetapi sebagai elemen kecil, bukan mockup dasbor penuh.
 
-**Yang secara sadar dihindari:** foto stok jabat tangan, globe dengan garis bercahaya, pesawat di atas peta dunia, render 3D truk mengilap, gradien ungu-biru, glassmorphism, ikon emoji, animasi memantul, teks kuning di atas latar terang.
+**Yang secara sadar dihindari:** foto stok jabat tangan, globe dengan garis bercahaya, pesawat di atas peta dunia, render 3D truk mengilap, gradien pelangi ungu-biru ala startup, glassmorphism berlebihan (kaca hanya untuk kartu status dan panel di atas latar gelap), ikon emoji, animasi memantul, teks kuning di atas latar terang.
 
 ---
 

@@ -18,8 +18,8 @@
         --site-bg: var(--color-paper-100);
         --site-fg: var(--color-ink-950);
         --site-muted: var(--color-stone-600);
-        --site-line: rgb(11 13 23 / 0.12);
-        --site-accent: var(--color-ocean-600);
+        --site-line: rgb(14 10 26 / 0.12);
+        --site-accent: var(--color-violet-600);
         --header-h: 4.75rem;
         color-scheme: light;
     }
@@ -28,16 +28,16 @@
         --site-bg: var(--color-ink-950);
         --site-fg: var(--color-paper-100);
         --site-muted: var(--color-stone-300);
-        --site-line: rgb(239 241 246 / 0.13);
+        --site-line: rgb(242 240 247 / 0.13);
         --site-accent: var(--color-cargo-400);
         color-scheme: dark;
     }
 
     [data-tone='ocean'] {
-        --site-bg: var(--color-ocean-700);
+        --site-bg: var(--color-violet-700);
         --site-fg: var(--color-paper-50);
-        --site-muted: var(--color-ocean-100);
-        --site-line: rgb(239 241 246 / 0.18);
+        --site-muted: var(--color-violet-100);
+        --site-line: rgb(242 240 247 / 0.18);
         --site-accent: var(--color-cargo-300);
         color-scheme: dark;
     }
@@ -72,7 +72,7 @@
     }
 
     :focus-visible {
-        outline: 2px solid var(--color-ocean-600);
+        outline: 2px solid var(--color-violet-600);
         outline-offset: 3px;
         border-radius: 2px;
     }
@@ -277,7 +277,7 @@
     }
 
     .prose-site a {
-        color: var(--color-ocean-600);
+        color: var(--color-violet-600);
         text-decoration: underline;
         text-underline-offset: 0.2em;
         text-decoration-thickness: 1px;
@@ -409,7 +409,7 @@
 
 :root {
     --beam-color: rgb(255 202 31 / 0.9);
-    --spot-color: rgb(70 82 230 / 0.14);
+    --spot-color: rgb(114 70 232 / 0.14);
 }
 
 /* Cahaya aurora yang bergeser perlahan di latar gelap */
@@ -520,4 +520,38 @@
 @keyframes grow-x {
     from { transform: scaleX(0); }
     to { transform: scaleX(1); }
+}
+
+/* ───────── Beranda Arus: jaringan yang mengalir ─────────
+ * Segmen kiriman yang melintasi rute peta (pathLength=100 pada path), cincin hub berdenyut,
+ * dan rel gulir horizontal tanpa scrollbar. Semua dimatikan oleh aturan reduced-motion di atas. */
+.route-comet {
+    stroke-dasharray: 7 200;
+    stroke-dashoffset: 7;
+    animation: route-comet 5s linear infinite both;
+}
+
+@keyframes route-comet {
+    from { stroke-dashoffset: 7; }
+    to { stroke-dashoffset: -100; }
+}
+
+.hub-pulse {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: hub-pulse 2.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@keyframes hub-pulse {
+    from { transform: scale(1); opacity: 0.9; }
+    to { transform: scale(3.2); opacity: 0; }
+}
+
+.rail {
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+}
+
+.rail::-webkit-scrollbar {
+    display: none;
 }
