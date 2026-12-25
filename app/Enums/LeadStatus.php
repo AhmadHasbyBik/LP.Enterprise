@@ -17,11 +17,11 @@ enum LeadStatus: string implements HasColor, HasIcon, HasLabel
     public function getLabel(): string
     {
         return match ($this) {
-            self::New => 'Baru',
-            self::Contacted => 'Dihubungi',
-            self::Negotiation => 'Negosiasi',
-            self::Won => 'Deal',
-            self::Lost => 'Batal',
+            self::New => __('Baru'),
+            self::Contacted => __('Dihubungi'),
+            self::Negotiation => __('Negosiasi'),
+            self::Won => __('Deal'),
+            self::Lost => __('Batal'),
         };
     }
 

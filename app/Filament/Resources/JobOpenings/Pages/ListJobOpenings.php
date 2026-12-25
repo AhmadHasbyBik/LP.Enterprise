@@ -12,6 +12,6 @@ class ListJobOpenings extends ListRecords
 
     protected function getHeaderActions(): array
     {
-        return [CreateAction::make()->label('Buka lowongan')];
+        return [CreateAction::make()->label(__('Buka lowongan'))];
     }
 }

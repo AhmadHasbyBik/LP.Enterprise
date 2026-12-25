@@ -2,8 +2,10 @@
 
 namespace App\Filament\Pages;
 
+use App\Filament\Concerns\TranslatesPageLabels;
 use App\Support\ContentCache;
 use App\Support\DatabaseDump;
+use App\Support\Edition;
 use App\Support\Settings;
 use App\Support\SitemapGenerator;
 use BackedEnum;
@@ -25,7 +27,7 @@ use UnitEnum;
  */
 class SystemTools extends Page
 {
-    use HasPageShield;
+    use HasPageShield, TranslatesPageLabels;
 
     protected string $view = 'filament.pages.system-tools';
 
@@ -45,7 +47,7 @@ class SystemTools extends Page
 
     public function getSubheading(): ?string
     {
-        return 'Pemeliharaan situs tanpa perlu membuka terminal.';
+        return __('Pemeliharaan situs tanpa perlu membuka terminal.');
     }
 
     /** @return array<int, array{label: string, value: string, ok: bool|null}> */
@@ -63,14 +65,14 @@ class SystemTools extends Page
         $backups = DatabaseDump::list();
 
         return [
-            ['label' => 'Versi PHP', 'value' => PHP_VERSION, 'ok' => version_compare(PHP_VERSION, '8.3.0', '>=')],
-            ['label' => 'Versi Laravel', 'value' => app()->version(), 'ok' => null],
-            ['label' => 'Mode', 'value' => app()->environment().(config('app.debug') ? ' · debug AKTIF' : ''), 'ok' => app()->isProduction() ? ! config('app.debug') : null],
-            ['label' => 'Tautan storage', 'value' => is_link(public_path('storage')) || is_dir(public_path('storage')) ? 'Tersedia' : 'Belum dibuat (php artisan storage:link)', 'ok' => is_link(public_path('storage')) || is_dir(public_path('storage'))],
-            ['label' => 'Sitemap', 'value' => is_file($sitemap) ? 'Diperbarui '.now()->setTimestamp(filemtime($sitemap))->diffForHumans() : 'Belum dibuat', 'ok' => is_file($sitemap)],
-            ['label' => 'Antrean tertunda', 'value' => $pending === null ? '—' : (string) $pending, 'ok' => $pending === null ? null : $pending < 50],
-            ['label' => 'Job gagal', 'value' => $failed === null ? '—' : (string) $failed, 'ok' => $failed === null ? null : $failed === 0],
-            ['label' => 'Cadangan terakhir', 'value' => $backups ? now()->setTimestamp($backups[0]['time'])->diffForHumans() : 'Belum ada', 'ok' => $backups && $backups[0]['time'] > now()->subDays(2)->timestamp],
+            ['label' => __('Versi PHP'), 'value' => PHP_VERSION, 'ok' => version_compare(PHP_VERSION, '8.3.0', '>=')],
+            ['label' => __('Versi Laravel'), 'value' => app()->version(), 'ok' => null],
+            ['label' => 'Mode', 'value' => app()->environment().(config('app.debug') ? __(' · debug AKTIF') : ''), 'ok' => app()->isProduction() ? ! config('app.debug') : null],
+            ['label' => __('Tautan storage'), 'value' => is_link(public_path('storage')) || is_dir(public_path('storage')) ? __('Tersedia') : __('Belum dibuat (php artisan storage:link)'), 'ok' => is_link(public_path('storage')) || is_dir(public_path('storage'))],
+            ['label' => 'Sitemap', 'value' => is_file($sitemap) ? __('Diperbarui :waktu', ['waktu' => now()->setTimestamp(filemtime($sitemap))->diffForHumans()]) : __('Belum dibuat'), 'ok' => is_file($sitemap)],
+            ['label' => __('Antrean tertunda'), 'value' => $pending === null ? '—' : (string) $pending, 'ok' => $pending === null ? null : $pending < 50],
+            ['label' => __('Job gagal'), 'value' => $failed === null ? '—' : (string) $failed, 'ok' => $failed === null ? null : $failed === 0],
+            ['label' => __('Cadangan terakhir'), 'value' => $backups ? now()->setTimestamp($backups[0]['time'])->diffForHumans() : __('Belum ada'), 'ok' => $backups && $backups[0]['time'] > now()->subDays(2)->timestamp],
         ];
     }
 
@@ -80,45 +82,45 @@ class SystemTools extends Page
         return collect(DatabaseDump::list())->take(10)->map(fn (array $b) => [
             'name' => $b['name'],
             'size' => Number::fileSize($b['size'], 1),
-            'time' => now()->setTimestamp($b['time'])->timezone('Asia/Jakarta')->translatedFormat('d M Y, H:i').' WIB',
+            'time' => Edition::stamp(now()->setTimestamp($b['time']), 'd M Y, H:i'),
         ])->all();
     }
 
     public function sitemapAction(): Action
     {
         return Action::make('sitemap')
-            ->label('Buat ulang sitemap')
+            ->label(__('Buat ulang sitemap'))
             ->icon(Heroicon::OutlinedMap)
             ->action(function (): void {
                 $count = SitemapGenerator::generate();
-                Notification::make()->title('Sitemap diperbarui')->body("{$count} URL (ID & EN) tercatat di sitemap.xml.")->success()->send();
+                Notification::make()->title(__('Sitemap diperbarui'))->body(__(':jumlah URL (ID & EN) tercatat di sitemap.xml.', ['jumlah' => $count]))->success()->send();
             });
     }
 
     public function clearCacheAction(): Action
     {
         return Action::make('clearCache')
-            ->label('Bersihkan cache')
+            ->label(__('Bersihkan cache'))
             ->icon(Heroicon::OutlinedArrowPath)
             ->color('gray')
             ->requiresConfirmation()
-            ->modalHeading('Bersihkan cache situs?')
-            ->modalDescription('Konten, pengaturan, dan tampilan akan dimuat ulang dari basis data. Aman dilakukan kapan saja.')
-            ->modalSubmitActionLabel('Bersihkan')
+            ->modalHeading(__('Bersihkan cache situs?'))
+            ->modalDescription(__('Konten, pengaturan, dan tampilan akan dimuat ulang dari basis data. Aman dilakukan kapan saja.'))
+            ->modalSubmitActionLabel(__('Bersihkan'))
             ->action(function (): void {
                 ContentCache::flush();
                 Settings::flush();
                 Cache::flush();
                 Artisan::call('view:clear');
 
-                Notification::make()->title('Cache dibersihkan')->success()->send();
+                Notification::make()->title(__('Cache dibersihkan'))->success()->send();
             });
     }
 
     public function backupAction(): Action
     {
         return Action::make('backup')
-            ->label('Cadangkan & unduh basis data')
+            ->label(__('Cadangkan & unduh basis data'))
             ->icon(Heroicon::OutlinedCircleStack)
             ->color('gray')
             ->action(function (): ?BinaryFileResponse {
@@ -127,12 +129,12 @@ class SystemTools extends Page
                     DatabaseDump::prune();
                 } catch (Throwable $e) {
                     report($e);
-                    Notification::make()->title('Cadangan gagal')->body($e->getMessage())->danger()->send();
+                    Notification::make()->title(__('Cadangan gagal'))->body($e->getMessage())->danger()->send();
 
                     return null;
                 }
 
-                activity('sistem')->causedBy(auth()->user())->log('Mengunduh cadangan basis data');
+                activity('sistem')->causedBy(auth()->user())->log(__('Mengunduh cadangan basis data'));
 
                 return response()->download($file);
             });
@@ -144,12 +146,12 @@ class SystemTools extends Page
         $path = DatabaseDump::path($name);
 
         if (! $path) {
-            Notification::make()->title('Berkas tidak ditemukan')->danger()->send();
+            Notification::make()->title(__('Berkas tidak ditemukan'))->danger()->send();
 
             return null;
         }
 
-        activity('sistem')->causedBy(auth()->user())->log('Mengunduh cadangan '.$name);
+        activity('sistem')->causedBy(auth()->user())->log(__('Mengunduh cadangan :berkas', ['berkas' => $name]));
 
         return response()->download($path);
     }

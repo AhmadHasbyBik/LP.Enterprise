@@ -2,6 +2,7 @@
 
 namespace App\Filament\Support;
 
+use App\Support\Edition;
 use App\Support\Localized;
 use App\Support\Settings;
 use Closure;
@@ -41,15 +42,15 @@ final class SeoSection
         $schema = [
             Translatable::tabs(fn (string $locale) => [
                 TextInput::make("seo.title.{$locale}")
-                    ->label('Judul SEO')
-                    ->placeholder('Kosongkan untuk memakai judul konten')
+                    ->label(__('Judul SEO'))
+                    ->placeholder(__('Kosongkan untuk memakai judul konten'))
                     ->maxLength(90)
                     ->live(debounce: 400)
                     ->hint(fn (?string $state): string => mb_strlen((string) $state).' / '.self::TITLE_MAX)
                     ->hintColor(fn (?string $state): string => mb_strlen((string) $state) > self::TITLE_MAX ? 'danger' : 'gray'),
                 Textarea::make("seo.description.{$locale}")
-                    ->label('Deskripsi meta')
-                    ->placeholder('Kosongkan untuk memakai ringkasan')
+                    ->label(__('Deskripsi meta'))
+                    ->placeholder(__('Kosongkan untuk memakai ringkasan'))
                     ->rows(3)
                     ->maxLength(300)
                     ->live(debounce: 400)
@@ -59,16 +60,16 @@ final class SeoSection
                     ->viewData(fn (Get $get, ?Model $record): array => self::previewData($get, $record, $locale, $titleField, $descriptionField, $route, $url)),
             ], 'seo-locales'),
             Toggle::make('seo.noindex')
-                ->label('Sembunyikan dari mesin pencari (noindex)')
-                ->helperText('Aktifkan untuk halaman yang tidak ingin muncul di Google.'),
+                ->label(__('Sembunyikan dari mesin pencari (noindex)'))
+                ->helperText(__('Aktifkan untuk halaman yang tidak ingin muncul di Google.')),
         ];
 
         if ($withOgImage) {
-            $schema[] = MediaField::image('og', 'Gambar berbagi (Open Graph)', helperText: 'Ukuran ideal 1200×630 px. Jika kosong, gambar sampul dipakai.', aspectRatio: '1.91:1');
+            $schema[] = MediaField::image('og', __('Gambar berbagi (Open Graph)'), helperText: __('Ukuran ideal 1200×630 px. Jika kosong, gambar sampul dipakai.'), aspectRatio: '1.91:1');
         }
 
-        return Section::make('SEO & berbagi')
-            ->description('Judul dan deskripsi untuk Google serta pratinjau saat tautan dibagikan.')
+        return Section::make(__('SEO & berbagi'))
+            ->description(__('Judul dan deskripsi untuk Google serta pratinjau saat tautan dibagikan.'))
             ->icon(Heroicon::OutlinedMagnifyingGlass)
             ->collapsible()
             ->schema($schema);
@@ -84,7 +85,7 @@ final class SeoSection
         $title = $pick("seo.title.{$locale}")
             ?? $pick("{$titleField}.{$locale}")
             ?? $pick("{$titleField}.".Translatable::default())
-            ?? 'Judul halaman';
+            ?? __('Judul halaman');
 
         $suffix = Settings::get('seo_title_suffix') ?: (' — '.(Settings::get('brand_name') ?: config('app.name')));
 
@@ -96,7 +97,7 @@ final class SeoSection
             if ($url) {
                 $link = $url($get, $locale, $record);
             } elseif ($route) {
-                $slug = $pick("slug.{$locale}") ?? Str::slug((string) ($pick("{$titleField}.{$locale}") ?? $pick("{$titleField}.id") ?? 'slug'));
+                $slug = $pick("slug.{$locale}") ?? Str::slug((string) ($pick("{$titleField}.{$locale}") ?? $pick("{$titleField}.".Translatable::default()) ?? 'slug'));
                 $link = Localized::route($route, ['slug' => $slug ?: 'slug'], $locale);
             } else {
                 $link = url('/');
@@ -123,7 +124,7 @@ final class SeoSection
             'socialTitle' => $title,
             'description' => Str::limit(trim(preg_replace('/\s+/', ' ', (string) $description)), 160),
             'url' => $link,
-            'host' => parse_url((string) $link, PHP_URL_HOST) ?: 'aruslogistik.co.id',
+            'host' => parse_url((string) $link, PHP_URL_HOST) ?: Edition::pick('aruslogistik.co.id', 'www.example.com'),
             'breadcrumb' => trim((string) parse_url((string) $link, PHP_URL_PATH), '/'),
             'image' => $image,
             'titleLength' => mb_strlen($title.$suffix),

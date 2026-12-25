@@ -21,7 +21,7 @@ class EditStaticPage extends EditRecord
         /** @var Page $page */
         $page = $this->getRecord();
 
-        return 'Halaman: '.(Page::KEYS[$page->key] ?? $page->key);
+        return __('Halaman: :nama', ['nama' => __(Page::KEYS[$page->key] ?? $page->key)]);
     }
 
     protected function afterTranslationsFilled(array $data): array
@@ -43,7 +43,7 @@ class EditStaticPage extends EditRecord
 
         foreach (Translatable::locales() as $locale => $name) {
             $actions[] = Action::make("open_{$locale}")
-                ->label('Lihat ('.strtoupper($locale).')')
+                ->label(__('Lihat').' ('.strtoupper($locale).')')
                 ->icon(Heroicon::OutlinedArrowTopRightOnSquare)
                 ->color('gray')
                 ->url(fn (): ?string => StaticPageResource::publicUrl($this->getRecord(), $locale), shouldOpenInNewTab: true);

@@ -43,7 +43,7 @@ export default function CareersIndex({ page, jobs }: { page: PageData<CareersCon
                                 items={[
                                     { label: t('careers.openings'), value: <span className="num text-[clamp(1.6rem,2.8vw,2.6rem)] leading-none text-cargo-400">{jobs.length}</span>, accent: true },
                                     { label: t('careers.department'), value: <span className="num text-[clamp(1.6rem,2.8vw,2.6rem)] leading-none">{departments.length}</span> },
-                                    { label: t('careers.location'), value: <span className="block truncate text-[1.05rem] font-medium">{uniq(jobs.map((j) => j.location)).join(' · ')}</span> },
+                                    { label: t('careers.location'), value: <span className="block truncate text-[1.05rem] font-medium">{uniq(jobs.map((j) => j.location?.replace(/, [A-Z]{2}$/, '') ?? null)).join(' · ')}</span> },
                                     { label: t('careers.mode'), value: <span className="block truncate text-[1.05rem] font-medium">{uniq(jobs.map((j) => j.mode)).join(' · ')}</span> },
                                 ]}
                             />

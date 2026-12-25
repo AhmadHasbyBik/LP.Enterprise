@@ -4,6 +4,7 @@ namespace App\Filament\Widgets;
 
 use App\Models\Lead;
 use App\Models\Service;
+use App\Support\Edition;
 use BezhanSalleh\FilamentShield\Traits\HasWidgetShield;
 use Filament\Widgets\ChartWidget;
 
@@ -16,13 +17,19 @@ class LeadsByService extends ChartWidget
 
     protected static ?int $sort = 4;
 
-    protected ?string $heading = 'Prospek per layanan';
-
-    protected ?string $description = '90 hari terakhir';
-
     protected int|string|array $columnSpan = ['default' => 'full', 'xl' => 2];
 
     protected ?string $maxHeight = '300px';
+
+    public function getHeading(): string
+    {
+        return __('Prospek per layanan');
+    }
+
+    public function getDescription(): string
+    {
+        return __('90 hari terakhir');
+    }
 
     protected function getData(): array
     {
@@ -33,17 +40,17 @@ class LeadsByService extends ChartWidget
             ->pluck('aggregate', 'service_id');
 
         $services = Service::query()->orderBy('sort')->get();
-        $labels = $services->map(fn (Service $s) => str($s->getTranslation('title', 'id', false))->limit(28)->toString())->all();
+        $labels = $services->map(fn (Service $s) => str($s->getTranslation('title', Edition::locale(), false))->limit(28)->toString())->all();
         $data = $services->map(fn (Service $s) => (int) ($counts[$s->id] ?? 0))->all();
 
         if ($counts->has('')) {
-            $labels[] = 'Belum memilih';
+            $labels[] = __('Belum memilih');
             $data[] = (int) $counts[''];
         }
 
         return [
             'datasets' => [[
-                'label' => 'Prospek',
+                'label' => __('Prospek'),
                 'data' => $data,
                 'backgroundColor' => '#5429c4',
                 'hoverBackgroundColor' => '#f5b400',

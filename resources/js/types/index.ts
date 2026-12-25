@@ -221,6 +221,8 @@ export interface PageData<C = Record<string, any>> {
 export interface SharedProps {
     locale: Locale;
     defaultLocale: Locale;
+    /** Edisi situs (SITE_EDITION): 'id' = Indonesia, 'intl' = internasional. */
+    edition: 'id' | 'intl';
     site: SiteData;
     nav: NavData;
     t: Record<string, any>;

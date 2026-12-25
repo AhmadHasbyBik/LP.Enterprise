@@ -2,12 +2,14 @@
 
 namespace App\Filament\Resources\Posts;
 
+use App\Filament\Concerns\TranslatesLabels;
 use App\Filament\Resources\Posts\Pages\CreatePost;
 use App\Filament\Resources\Posts\Pages\EditPost;
 use App\Filament\Resources\Posts\Pages\ListPosts;
 use App\Filament\Resources\Posts\Schemas\PostForm;
 use App\Filament\Resources\Posts\Tables\PostsTable;
 use App\Models\Post;
+use App\Support\Edition;
 use BackedEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
@@ -20,6 +22,8 @@ use UnitEnum;
 
 class PostResource extends Resource
 {
+    use TranslatesLabels;
+
     protected static ?string $model = Post::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedNewspaper;
@@ -66,14 +70,14 @@ class PostResource extends Resource
 
     public static function getGlobalSearchResultTitle(Model $record): string|Htmlable
     {
-        return (string) $record->getTranslation('title', 'id', false);
+        return (string) $record->getTranslation('title', Edition::locale(), false);
     }
 
     public static function getGlobalSearchResultDetails(Model $record): array
     {
         return [
-            'Kategori' => $record->category?->getTranslation('name', 'id', false) ?? '—',
-            'Status' => $record->isScheduled() ? 'Terjadwal' : $record->status?->getLabel(),
+            __('Kategori') => $record->category?->getTranslation('name', Edition::locale(), false) ?? '—',
+            'Status' => $record->isScheduled() ? __('Terjadwal') : $record->status?->getLabel(),
         ];
     }
 

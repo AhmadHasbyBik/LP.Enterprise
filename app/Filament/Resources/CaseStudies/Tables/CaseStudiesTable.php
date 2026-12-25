@@ -6,6 +6,7 @@ use App\Filament\Support\Columns;
 use App\Filament\Support\EmptyState;
 use App\Filament\Support\Publishing;
 use App\Models\Service;
+use App\Support\Edition;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
@@ -30,7 +31,7 @@ class CaseStudiesTable
             ->columns([
                 Stack::make([
                     SpatieMediaLibraryImageColumn::make('cover')
-                        ->label('Sampul')
+                        ->label(__('Sampul'))
                         ->collection('cover')
                         ->conversion('md')
                         ->imageWidth('100%')
@@ -39,21 +40,21 @@ class CaseStudiesTable
                         ->extraImgAttributes(['class' => 'ar-card-cover', 'loading' => 'lazy']),
                     Stack::make([
                         TextColumn::make('client_name')
-                            ->label('Klien')
+                            ->label(__('Klien'))
                             ->searchable()
                             ->size('xs')
                             ->color('gray')
                             ->extraAttributes(['class' => 'ar-card-eyebrow']),
-                        Columns::translated('title', 'Judul', withEnglish: false, limit: 90)
+                        Columns::translated('title', __('Judul'), withSecondary: false, limit: 90)
                             ->extraAttributes(['class' => 'ar-card-title']),
                         Split::make([
                             Publishing::statusColumn(),
                             IconColumn::make('is_featured')
-                                ->label('Unggulan')
+                                ->label(__('Unggulan'))
                                 ->icon(fn (bool $state): ?string => $state ? 'heroicon-s-star' : null)
                                 ->color('warning')
-                                ->tooltip('Unggulan'),
-                            TextColumn::make('year')->label('Tahun')->color('gray')->size('xs')->alignEnd(),
+                                ->tooltip(__('Unggulan')),
+                            TextColumn::make('year')->label(__('Tahun'))->color('gray')->size('xs')->alignEnd(),
                         ]),
                     ])->space(2)->extraAttributes(['class' => 'ar-card-body']),
                 ])->space(3),
@@ -61,9 +62,9 @@ class CaseStudiesTable
             ->filters([
                 Publishing::statusFilter(),
                 SelectFilter::make('service_id')
-                    ->label('Layanan')
-                    ->options(fn (): array => Service::query()->orderBy('sort')->get()->mapWithKeys(fn (Model $s) => [$s->id => $s->getTranslation('title', 'id', false)])->all()),
-                TernaryFilter::make('is_featured')->label('Unggulan'),
+                    ->label(__('Layanan'))
+                    ->options(fn (): array => Service::query()->orderBy('sort')->get()->mapWithKeys(fn (Model $s) => [$s->id => $s->getTranslation('title', Edition::locale(), false)])->all()),
+                TernaryFilter::make('is_featured')->label(__('Unggulan')),
             ])
             ->recordActions([EditAction::make()])
             ->toolbarActions([BulkActionGroup::make([DeleteBulkAction::make()])])
@@ -71,7 +72,7 @@ class CaseStudiesTable
             ->defaultPaginationPageOption(12)
             ->extraAttributes(['class' => 'ar-card-grid'])
             ->emptyStateIcon(EmptyState::illustration('media'))
-            ->emptyStateHeading('Belum ada studi kasus')
-            ->emptyStateDescription('Ceritakan hasil kerja untuk klien, lengkap dengan angka.');
+            ->emptyStateHeading(__('Belum ada studi kasus'))
+            ->emptyStateDescription(__('Ceritakan hasil kerja untuk klien, lengkap dengan angka.'));
     }
 }

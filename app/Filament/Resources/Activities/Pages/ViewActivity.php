@@ -12,7 +12,7 @@ class ViewActivity extends ViewRecord
 
     public function getTitle(): string|Htmlable
     {
-        return 'Detail aktivitas';
+        return __('Detail aktivitas');
     }
 
     public function getSubheading(): string|Htmlable|null

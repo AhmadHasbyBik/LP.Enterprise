@@ -1,7 +1,7 @@
 {{-- Pratinjau hasil Google & kartu sosial (diperbarui saat mengetik). --}}
 <div class="ar-seo-preview" wire:key="seo-preview-{{ $locale }}">
     <div class="ar-seo-preview-block">
-        <p class="ar-seo-preview-label">Pratinjau Google</p>
+        <p class="ar-seo-preview-label">{{ __('Pratinjau Google') }}</p>
         <div class="ar-serp">
             <div class="ar-serp-site">
                 <span class="ar-serp-favicon" aria-hidden="true">
@@ -13,15 +13,15 @@
                 </span>
             </div>
             <p class="ar-serp-title">{{ $seoTitle }}</p>
-            <p class="ar-serp-desc">{{ $description ?: 'Tambahkan deskripsi meta agar hasil pencarian lebih menarik.' }}</p>
+            <p class="ar-serp-desc">{{ $description ?: __('Tambahkan deskripsi meta agar hasil pencarian lebih menarik.') }}</p>
         </div>
         @if ($titleLength > 60)
-            <p class="ar-seo-preview-warn">Judul lengkap {{ $titleLength }} karakter; Google kemungkinan memotongnya.</p>
+            <p class="ar-seo-preview-warn">{{ __('Judul lengkap :jumlah karakter; Google kemungkinan memotongnya.', ['jumlah' => $titleLength]) }}</p>
         @endif
     </div>
 
     <div class="ar-seo-preview-block">
-        <p class="ar-seo-preview-label">Kartu media sosial</p>
+        <p class="ar-seo-preview-label">{{ __('Kartu media sosial') }}</p>
         <div class="ar-social-card">
             <div class="ar-social-card-image">
                 @if ($image)

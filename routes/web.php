@@ -11,20 +11,21 @@ use App\Http\Controllers\Site\PreviewController;
 use App\Http\Controllers\Site\SeoController;
 use App\Http\Controllers\Site\ServiceController;
 use App\Http\Middleware\SetLocale;
+use App\Support\Edition;
 use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------
 | Situs publik multibahasa
 |--------------------------------------------------------------------------
-| Bahasa Indonesia (default) tanpa prefix, bahasa lain memakai prefix: /en/...
+| Bahasa default tanpa prefix, bahasa lain memakai prefix: /en/... (edisi internasional: Inggris di "/", Indonesia di "/id").
 | Path tiap rute diambil dari config/site.php → routes.
 */
 
 Route::get('robots.txt', [SeoController::class, 'robots'])->name('robots');
 Route::get('sitemap.xml', [SeoController::class, 'sitemap'])->name('sitemap');
 
-Route::get('pratinjau/{type}/{id}/{locale?}', PreviewController::class)
+Route::get(Edition::slug('pratinjau').'/{type}/{id}/{locale?}', PreviewController::class)
     ->middleware('signed')
     ->whereIn('locale', config('site.locales'))
     ->name('preview');

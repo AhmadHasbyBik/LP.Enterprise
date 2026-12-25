@@ -11,6 +11,6 @@ class ListStaticPages extends ListRecords
 
     public function getSubheading(): ?string
     {
-        return 'Teks setiap halaman situs dalam dua bahasa. Halaman detail (layanan, artikel, dll.) dikelola di menunya masing-masing.';
+        return __('Teks setiap halaman situs dalam dua bahasa. Halaman detail (layanan, artikel, dll.) dikelola di menunya masing-masing.');
     }
 }

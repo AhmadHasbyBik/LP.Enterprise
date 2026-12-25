@@ -20,30 +20,33 @@ class ListLeads extends ListRecords
 {
     protected static string $resource = LeadResource::class;
 
-    protected ?string $subheading = 'Semua calon klien dari formulir situs, WhatsApp, referensi, dan acara.';
+    public function getSubheading(): ?string
+    {
+        return __('Semua calon klien dari formulir situs, WhatsApp, referensi, dan acara.');
+    }
 
     protected function getHeaderActions(): array
     {
         return [
             Action::make('board')
-                ->label('Papan prospek')
+                ->label(__('Papan prospek'))
                 ->icon(Heroicon::OutlinedViewColumns)
                 ->color('gray')
                 ->url(fn (): string => LeadBoard::getUrl())
                 ->visible(fn (): bool => LeadBoard::canAccess()),
             ExportAction::make()
-                ->label('Ekspor')
+                ->label(__('Ekspor'))
                 ->icon(Heroicon::OutlinedArrowDownTray)
                 ->color('gray')
                 ->exporter(LeadExporter::class)
                 ->formats([ExportFormat::Xlsx, ExportFormat::Csv]),
-            CreateAction::make()->label('Tambah prospek'),
+            CreateAction::make()->label(__('Tambah prospek')),
         ];
     }
 
     public function getTabs(): array
     {
-        $tabs = ['all' => Tab::make('Semua')->badge(Lead::query()->count())];
+        $tabs = ['all' => Tab::make(__('Semua'))->badge(Lead::query()->count())];
 
         foreach ([LeadStatus::New, LeadStatus::Contacted, LeadStatus::Negotiation, LeadStatus::Won, LeadStatus::Lost] as $status) {
             $tabs[$status->value] = Tab::make($status->getLabel())

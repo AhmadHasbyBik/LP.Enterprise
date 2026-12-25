@@ -1,0 +1,26 @@
+{
+    "name": "Arus Logistics, Inc.",
+    "short_name": "Arus",
+    "description": "Integrated B2B logistics: road, ocean, air, warehousing, customs brokerage and cold chain.",
+    "start_url": "/",
+    "display": "browser",
+    "background_color": "#f2f0f7",
+    "theme_color": "#5429c4",
+    "icons": [
+        {
+            "src": "/images/icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "/images/icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        },
+        {
+            "src": "/favicon.svg",
+            "sizes": "any",
+            "type": "image/svg+xml"
+        }
+    ]
+}

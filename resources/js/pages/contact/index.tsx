@@ -15,7 +15,7 @@ import { WhatsAppIcon } from '@/components/ui/whatsapp-icon';
 import { track } from '@/lib/analytics';
 import { useT, useTRaw } from '@/lib/i18n';
 import { ease } from '@/lib/motion';
-import { cityToHub } from '@/lib/network';
+import { useNetwork } from '@/lib/network';
 import { cn } from '@/lib/utils';
 import type { Faq, PageData, SharedProps } from '@/types';
 
@@ -62,7 +62,8 @@ function readUtm(): Record<string, string> {
 export default function Contact({ page, services, needs, sizes, budgets, timelines, faqs, preselect, formStartedAt }: Props) {
     const t = useT();
     const steps = useTRaw<string[]>('contact.steps') ?? ['1', '2', '3'];
-    const { site, nav } = usePage<SharedProps>().props;
+    const { site, nav, edition } = usePage<SharedProps>().props;
+    const { cityToHub } = useNetwork();
     const [step, setStep] = useState(0);
     const [dir, setDir] = useState(1);
     const [local, setLocal] = useState<Record<string, string>>({});
@@ -317,7 +318,7 @@ export default function Contact({ page, services, needs, sizes, budgets, timelin
                                                         {(p) => <TextInput {...p} type="email" autoComplete="email" value={form.data.email} onChange={(e) => form.setData('email', e.target.value)} />}
                                                     </Field>
                                                     <Field label={t('contact.fields.phone')} error={errors.phone} required>
-                                                        {(p) => <TextInput {...p} type="tel" inputMode="tel" autoComplete="tel" placeholder="0812…" value={form.data.phone} onChange={(e) => form.setData('phone', e.target.value)} />}
+                                                        {(p) => <TextInput {...p} type="tel" inputMode="tel" autoComplete="tel" placeholder={edition === 'intl' ? '+1 404 555 0126' : '0812…'} value={form.data.phone} onChange={(e) => form.setData('phone', e.target.value)} />}
                                                     </Field>
                                                     <label className="flex items-start gap-3 text-sm sm:col-span-2">
                                                         <input type="checkbox" checked={form.data.consent} onChange={(e) => form.setData('consent', e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0 accent-violet-600" aria-invalid={!!errors.consent} />
@@ -385,7 +386,7 @@ export default function Contact({ page, services, needs, sizes, budgets, timelin
                                         <span aria-hidden="true" className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-violet-50 text-violet-700">
                                             <Phone className="h-4 w-4" />
                                         </span>
-                                        <a href={`tel:${site.phone.replace(/\s/g, '')}`} className="link-underline font-medium" data-cta-location="contact_aside">
+                                        <a href={`tel:${site.phone.replace(/[^\d+]/g, '')}`} className="link-underline font-medium" data-cta-location="contact_aside">
                                             {site.phone}
                                         </a>
                                     </li>
@@ -453,7 +454,7 @@ export default function Contact({ page, services, needs, sizes, budgets, timelin
                                             </span>
                                         </p>
                                         {b.phone && (
-                                            <a href={`tel:${b.phone.replace(/\s/g, '')}`} className="mt-2 ml-6 text-sm text-paper-100/85 hover:text-cargo-300" data-cta-location="branch">
+                                            <a href={`tel:${b.phone.replace(/[^\d+]/g, '')}`} className="mt-2 ml-6 text-sm text-paper-100/85 hover:text-cargo-300" data-cta-location="branch">
                                                 {b.phone}
                                             </a>
                                         )}

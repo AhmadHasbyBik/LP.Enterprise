@@ -141,7 +141,7 @@ final class ContentBlocks
             ->label(self::label($key))
             ->reorderableWithDragAndDrop()
             ->collapsible()
-            ->addActionLabel('Tambah')
+            ->addActionLabel(__('Tambah'))
             ->defaultItems(0);
 
         if (! is_array($first)) {

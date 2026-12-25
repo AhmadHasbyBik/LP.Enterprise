@@ -8,7 +8,7 @@ import { SplitReveal } from '@/components/motion/split-reveal';
 import { ButtonLink } from '@/components/ui/button';
 import { useT } from '@/lib/i18n';
 import { ease } from '@/lib/motion';
-import { H, HUBS, MODE_STYLE, ROUTES, W, routePath } from '@/lib/network';
+import { H, MODE_STYLE, W, useNetwork } from '@/lib/network';
 import { cn } from '@/lib/utils';
 import type { Metric, SharedProps } from '@/types';
 
@@ -20,17 +20,18 @@ interface HeroContent {
     secondary_cta: string;
 }
 
-/* Kartu status yang melayang di atas peta; posisi dalam persen dari kanvas peta. */
+/* Kartu status yang melayang di atas peta; posisi dalam persen dari kanvas peta. leg = ruas story ke berapa. */
 const CHIPS = [
-    { id: 'ARS-2612-0481', from: 'JKT', to: 'SUB', status: 'in_transit', progress: 68, x: 5, y: 62, align: 'left', delay: 1.4, mx: 25, my: 5, mAlign: 'left' },
-    { id: 'ARS-2612-0476', from: 'SUB', to: 'UPG', status: 'at_hub', progress: 42, x: 34, y: 7, align: 'center', delay: 1.6, mx: 50, my: 5, mAlign: 'center' },
-    { id: 'ARS-2612-0459', from: 'UPG', to: 'SOQ', status: 'delivered', progress: 100, x: 97, y: 71, align: 'right', delay: 1.8, mx: 75, my: 58, mAlign: 'right' },
+    { id: 'ARS-2612-0481', leg: 0, status: 'in_transit', progress: 68, x: 5, y: 62, align: 'left', delay: 1.4, mx: 25, my: 5, mAlign: 'left' },
+    { id: 'ARS-2612-0476', leg: 1, status: 'at_hub', progress: 42, x: 34, y: 7, align: 'center', delay: 1.6, mx: 50, my: 5, mAlign: 'center' },
+    { id: 'ARS-2612-0459', leg: 2, status: 'delivered', progress: 100, x: 97, y: 71, align: 'right', delay: 1.8, mx: 75, my: 58, mAlign: 'right' },
 ] as const;
 
 /** Panorama jaringan langsung: rute tergambar, kiriman mengalir, kartu status melayang (dekoratif). */
 function NetworkPanorama() {
     const { reduced, lowEnd, introReady } = useMotion();
     const t = useT();
+    const { hubs, routes, story } = useNetwork();
     const still = reduced || lowEnd;
     const [tick, setTick] = useState(0);
 
@@ -67,13 +68,13 @@ function NetworkPanorama() {
                 </defs>
 
                 {/* Lintasan rute (dasar) */}
-                {ROUTES.map((r, i) => {
+                {routes.map((r, i) => {
                     const s = MODE_STYLE[r.mode];
 
                     return (
                         <m.path
                             key={`r${i}`}
-                            d={routePath(r.from, r.to, r.bend)}
+                            d={r.path}
                             stroke={s.stroke}
                             strokeWidth={s.width}
                             strokeLinecap="round"
@@ -91,13 +92,13 @@ function NetworkPanorama() {
 
                 {/* Kiriman mengalir: segmen pendek bercahaya yang melintasi rute */}
                 {!still &&
-                    ROUTES.map((r, i) => {
+                    routes.map((r, i) => {
                         const s = MODE_STYLE[r.mode];
 
                         return (
                             <path
                                 key={`c${i}`}
-                                d={routePath(r.from, r.to, r.bend)}
+                                d={r.path}
                                 pathLength={100}
                                 stroke={s.comet}
                                 strokeWidth={r.mode === 'air' ? 2 : 3}
@@ -112,7 +113,7 @@ function NetworkPanorama() {
                     })}
 
                 {/* Hub */}
-                {Object.entries(HUBS).map(([name, [x, y, kind]], i) => (
+                {Object.entries(hubs).map(([name, [x, y, kind]], i) => (
                     <m.g
                         key={name}
                         initial={still ? false : { opacity: 0, scale: 0.4 }}
@@ -171,7 +172,7 @@ function NetworkPanorama() {
                             <span className={cn('rounded-full px-2 py-0.5 font-mono text-[0.58rem] tracking-[0.1em] whitespace-nowrap uppercase', statusCls[c.status])}>{t(`home.status.${c.status}`)}</span>
                         </div>
                         <p className="mt-2 font-display text-[1.05rem] font-semibold tracking-tight text-paper-50">
-                            {c.from} <span className="text-paper-100/35">→</span> {c.to}
+                            {story[c.leg]} <span className="text-paper-100/35">→</span> {story[c.leg + 1]}
                         </p>
                         <div className="mt-2.5 h-1 overflow-hidden rounded-full bg-paper-100/10">
                             <m.div

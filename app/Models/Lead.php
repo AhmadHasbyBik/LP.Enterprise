@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Enums\LeadSource;
 use App\Enums\LeadStatus;
+use App\Support\Edition;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -31,6 +32,28 @@ class Lead extends Model
         'supply_chain_review' => ['id' => 'Kajian rantai pasok', 'en' => 'Supply chain review'],
         'other' => ['id' => 'Lainnya', 'en' => 'Other'],
     ];
+
+    /**
+     * Pilihan formulir (kunci → label) untuk 'needs', 'company_sizes', 'budgets', atau 'timelines'.
+     * Edisi internasional memakai label di lang/intl/{en,id}/site.php → contact.
+     *
+     * @return array<string, string>
+     */
+    public static function options(string $group, ?string $locale = null): array
+    {
+        $locale ??= Edition::locale();
+
+        if (Edition::isIntl()) {
+            return trans("site.contact.{$group}", [], $locale);
+        }
+
+        return match ($group) {
+            'needs' => array_map(fn (array $labels): string => $labels[$locale], self::NEEDS),
+            'company_sizes' => self::COMPANY_SIZES,
+            'budgets' => self::BUDGETS,
+            'timelines' => self::TIMELINES,
+        };
+    }
 
     protected $fillable = [
         'name', 'email', 'phone', 'company', 'position', 'company_size', 'service_id', 'needs', 'budget',
@@ -86,14 +109,16 @@ class Lead extends Model
         }
 
         $number = preg_replace('/\D+/', '', $this->phone);
-        $number = str_starts_with($number, '0') ? '62'.substr($number, 1) : $number;
+        $number = ! Edition::isIntl() && str_starts_with($number, '0') ? '62'.substr($number, 1) : $number;
 
         return 'https://wa.me/'.$number.($text ? '?text='.rawurlencode($text) : '');
     }
 
-    public function needsLabels(string $locale = 'id'): array
+    public function needsLabels(?string $locale = null): array
     {
-        return collect($this->needs ?? [])->map(fn ($n) => self::NEEDS[$n][$locale] ?? $n)->all();
+        $labels = self::options('needs', $locale);
+
+        return collect($this->needs ?? [])->map(fn ($n) => $labels[$n] ?? $n)->all();
     }
 
     public function getActivitylogOptions(): LogOptions

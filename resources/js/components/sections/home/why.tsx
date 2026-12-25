@@ -6,6 +6,7 @@ import { useMotion } from '@/components/motion/motion-context';
 import { Reveal, Stagger, staggerItem } from '@/components/motion/reveal';
 import { useT, useTRaw } from '@/lib/i18n';
 import { ease } from '@/lib/motion';
+import { useNetwork } from '@/lib/network';
 import { cn } from '@/lib/utils';
 import type { Metric } from '@/types';
 
@@ -49,6 +50,7 @@ function LiveTrack() {
     const { reduced, lowEnd } = useMotion();
     const steps = useTRaw<string[]>('home.track') ?? [];
     const t = useT();
+    const { story } = useNetwork();
     const still = reduced || lowEnd;
     const d = 'M40 210 C 150 210 170 70 300 92 S 470 190 560 56';
 
@@ -76,9 +78,9 @@ function LiveTrack() {
                 />
                 <path d={d} stroke="rgb(242 240 247 / 0.35)" strokeWidth={1.5} strokeDasharray="2 8" strokeLinecap="round" />
                 {[
-                    [40, 210, 'JKT'],
-                    [300, 92, 'SUB'],
-                    [560, 56, 'UPG'],
+                    [40, 210, story[0]],
+                    [300, 92, story[1]],
+                    [560, 56, story[2]],
                 ].map(([x, y, n], i) => (
                     <g key={n}>
                         <circle cx={x} cy={y} r={16} fill="#7246e8" fillOpacity={0.25} />

@@ -2,7 +2,7 @@ import { m } from 'framer-motion';
 import { useId } from 'react';
 import { useMotion } from '@/components/motion/motion-context';
 import { ease } from '@/lib/motion';
-import { H, HUBS, MODE_STYLE, ROUTES, W, routePath } from '@/lib/network';
+import { H, MODE_STYLE, W, useNetwork } from '@/lib/network';
 import { cn } from '@/lib/utils';
 
 interface NetworkMapProps {
@@ -14,11 +14,12 @@ interface NetworkMapProps {
 }
 
 /**
- * Peta jaringan Nusantara versi halaman dalam: rute tergambar saat masuk viewport, kiriman
+ * Peta jaringan versi halaman dalam: rute tergambar saat masuk viewport, kiriman
  * bercahaya mengalir, hub yang disorot berdenyut kuning. Murni dekoratif (aria-hidden).
  */
 export function NetworkMap({ highlight = [], className, labels = 'all' }: NetworkMapProps) {
     const { reduced, lowEnd } = useMotion();
+    const { hubs, routes } = useNetwork();
     const still = reduced || lowEnd;
     const uid = useId().replace(/:/g, '');
     const hot = new Map(highlight.map((h) => [h.code, h.label]));
@@ -41,13 +42,13 @@ export function NetworkMap({ highlight = [], className, labels = 'all' }: Networ
             </defs>
 
             <m.g initial={still ? false : 'hidden'} whileInView="show" viewport={{ once: true, amount: 0.3 }}>
-                {ROUTES.map((r, i) => {
+                {routes.map((r, i) => {
                     const s = MODE_STYLE[r.mode];
 
                     return (
                         <m.path
                             key={`r${i}`}
-                            d={routePath(r.from, r.to, r.bend)}
+                            d={r.path}
                             stroke={s.stroke}
                             strokeWidth={s.width}
                             strokeLinecap="round"
@@ -57,7 +58,7 @@ export function NetworkMap({ highlight = [], className, labels = 'all' }: Networ
                     );
                 })}
 
-                {Object.entries(HUBS).map(([name, [x, y, kind]], i) => {
+                {Object.entries(hubs).map(([name, [x, y, kind]], i) => {
                     const isHot = hot.has(name);
                     const label = hot.get(name);
                     const showLabel = labels === 'all' || isHot;
@@ -83,13 +84,13 @@ export function NetworkMap({ highlight = [], className, labels = 'all' }: Networ
             </m.g>
 
             {!still &&
-                ROUTES.map((r, i) => {
+                routes.map((r, i) => {
                     const s = MODE_STYLE[r.mode];
 
                     return (
                         <path
                             key={`c${i}`}
-                            d={routePath(r.from, r.to, r.bend)}
+                            d={r.path}
                             pathLength={100}
                             stroke={s.comet}
                             strokeWidth={r.mode === 'air' ? 2 : 3}

@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\TeamMembers;
 
+use App\Filament\Concerns\TranslatesLabels;
 use App\Filament\Resources\TeamMembers\Pages\CreateTeamMember;
 use App\Filament\Resources\TeamMembers\Pages\EditTeamMember;
 use App\Filament\Resources\TeamMembers\Pages\ListTeamMembers;
@@ -9,6 +10,7 @@ use App\Filament\Support\Columns;
 use App\Filament\Support\MediaField;
 use App\Filament\Support\Translatable;
 use App\Models\TeamMember;
+use App\Support\Edition;
 use BackedEnum;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
@@ -31,6 +33,8 @@ use UnitEnum;
 
 class TeamMemberResource extends Resource
 {
+    use TranslatesLabels;
+
     protected static ?string $model = TeamMember::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedUserGroup;
@@ -57,36 +61,36 @@ class TeamMemberResource extends Resource
             ->columns(['default' => 1, 'lg' => 3])
             ->components([
                 Group::make([
-                    Section::make('Profil')
+                    Section::make(__('Profil'))
                         ->icon(Heroicon::OutlinedIdentification)
                         ->schema([
                             Grid::make(['default' => 1, 'md' => 2])->schema([
-                                TextInput::make('name')->label('Nama lengkap')->required()->maxLength(160),
-                                TextInput::make('credentials')->label('Kredensial')->placeholder('CA, BKP C, M.Ak.')->maxLength(160),
+                                TextInput::make('name')->label(__('Nama lengkap'))->required()->maxLength(160),
+                                TextInput::make('credentials')->label(__('Kredensial'))->placeholder(Edition::pick('CA, BKP C, M.Ak.', 'CPA, CFE'))->maxLength(160),
                             ]),
                             Translatable::tabs(fn (string $locale, bool $required) => [
-                                TextInput::make("position.{$locale}")->label('Jabatan')->required($required)->maxLength(160),
-                                Textarea::make("bio.{$locale}")->label('Biografi singkat')->rows(5)->maxLength(1500),
+                                TextInput::make("position.{$locale}")->label(__('Jabatan'))->required($required)->maxLength(160),
+                                Textarea::make("bio.{$locale}")->label(__('Biografi singkat'))->rows(5)->maxLength(1500),
                             ], 'team'),
                         ]),
-                    Section::make('Kontak')
+                    Section::make(__('Kontak'))
                         ->icon(Heroicon::OutlinedAtSymbol)
                         ->columns(['default' => 1, 'md' => 2])
                         ->schema([
                             TextInput::make('email')->label('Email')->email()->maxLength(160),
-                            TextInput::make('linkedin_url')->label('URL LinkedIn')->url()->maxLength(255),
+                            TextInput::make('linkedin_url')->label(__('URL LinkedIn'))->url()->maxLength(255),
                         ]),
                 ])->columnSpan(['lg' => 2]),
                 Group::make([
-                    Section::make('Tampilan')
+                    Section::make(__('Tampilan'))
                         ->icon(Heroicon::OutlinedEye)
                         ->schema([
-                            Toggle::make('is_visible')->label('Tampilkan di situs')->default(true),
-                            Toggle::make('is_leadership')->label('Tim manajemen / partner'),
+                            Toggle::make('is_visible')->label(__('Tampilkan di situs'))->default(true),
+                            Toggle::make('is_leadership')->label(__('Tim manajemen / partner')),
                         ]),
-                    Section::make('Foto')
+                    Section::make(__('Foto'))
                         ->icon(Heroicon::OutlinedCamera)
-                        ->schema([MediaField::image('photo', 'Foto profil', aspectRatio: '4:5')]),
+                        ->schema([MediaField::image('photo', __('Foto profil'), aspectRatio: '4:5')]),
                 ])->columnSpan(['lg' => 1]),
             ]);
     }
@@ -98,22 +102,22 @@ class TeamMemberResource extends Resource
             ->defaultSort('sort')
             ->columns([
                 SpatieMediaLibraryImageColumn::make('photo')->label('')->collection('photo')->conversion('thumb')->circular()->imageSize(44),
-                TextColumn::make('name')->label('Nama')->searchable()->sortable()->weight('medium')
+                TextColumn::make('name')->label(__('Nama'))->searchable()->sortable()->weight('medium')
                     ->description(fn (TeamMember $record): ?string => $record->credentials),
-                Columns::translated('position', 'Jabatan', withEnglish: false),
-                TextColumn::make('is_leadership')->label('Peran')->badge()
-                    ->formatStateUsing(fn (bool $state): string => $state ? 'Partner' : 'Tim')
+                Columns::translated('position', __('Jabatan'), withSecondary: false),
+                TextColumn::make('is_leadership')->label(__('Peran'))->badge()
+                    ->formatStateUsing(fn (bool $state): string => $state ? __('Partner') : __('Tim'))
                     ->color(fn (bool $state): string => $state ? 'primary' : 'gray'),
-                ToggleColumn::make('is_visible')->label('Tampil'),
+                ToggleColumn::make('is_visible')->label(__('Tampil')),
             ])
             ->filters([
-                TernaryFilter::make('is_leadership')->label('Tim manajemen'),
-                TernaryFilter::make('is_visible')->label('Tampil di situs'),
+                TernaryFilter::make('is_leadership')->label(__('Tim manajemen')),
+                TernaryFilter::make('is_visible')->label(__('Tampil di situs')),
             ])
             ->recordActions([EditAction::make()])
             ->toolbarActions([BulkActionGroup::make([DeleteBulkAction::make()])])
-            ->emptyStateHeading('Belum ada anggota tim')
-            ->emptyStateDescription('Tampilkan partner dan tim yang menangani klien.');
+            ->emptyStateHeading(__('Belum ada anggota tim'))
+            ->emptyStateDescription(__('Tampilkan partner dan tim yang menangani klien.'));
     }
 
     public static function getPages(): array

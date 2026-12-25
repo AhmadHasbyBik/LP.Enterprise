@@ -23,7 +23,7 @@ class ViewLead extends ViewRecord
     {
         $record = $this->getRecord();
 
-        return trim(($record->company ?: 'Tanpa perusahaan').' · masuk '.$record->created_at?->diffForHumans());
+        return trim(__(':perusahaan · masuk :waktu', ['perusahaan' => $record->company ?: __('Tanpa perusahaan'), 'waktu' => $record->created_at?->diffForHumans()]));
     }
 
     protected function getHeaderActions(): array

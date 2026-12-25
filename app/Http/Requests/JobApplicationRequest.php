@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use App\Http\Requests\Concerns\GuardsSpam;
+use App\Support\Edition;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rules\File;
 
@@ -32,7 +33,7 @@ class JobApplicationRequest extends FormRequest
         return [
             'name' => ['required', 'string', 'min:2', 'max:120'],
             'email' => ['required', 'email:rfc', 'max:150'],
-            'phone' => ['required', 'string', 'regex:/^\+?\d{8,16}$/'],
+            'phone' => ['required', 'string', 'regex:'.Edition::pick('/^\+?\d{8,16}$/', '/^\+?\d{7,15}$/')],
             'linkedin_url' => ['nullable', 'url:https', 'max:250'],
             'portfolio_url' => ['nullable', 'url:http,https', 'max:250'],
             'cover_letter' => ['nullable', 'string', 'max:4000'],

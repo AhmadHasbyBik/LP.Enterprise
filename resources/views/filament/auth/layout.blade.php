@@ -4,6 +4,7 @@
 
     $livewire ??= null;
     $renderHookScopes = $livewire?->getRenderHookScopes();
+    $hub = \App\Support\Edition::pick(...); // kode hub di peta per edisi
 @endphp
 
 <x-filament-panels::layout.base :livewire="$livewire">
@@ -29,27 +30,27 @@
                 <path class="ar-route-flow" style="--i: 5" d="M270 330 Q300 370 300 400"/>
                 <path class="ar-route" pathLength="1" style="--i: 6" d="M150 300 Q220 200 320 200"/>
                 <path class="ar-route-flow" style="--i: 6" d="M150 300 Q220 200 320 200"/>
-                <g class="ar-hub" style="--i: 0"><circle class="ar-hub-ring" cx="70" cy="150" r="12"/><circle class="ar-hub-dot" cx="70" cy="150" r="5"/><text class="ar-hub-label" x="82" y="138">MES</text></g>
-                <g class="ar-hub" style="--i: 1"><circle class="ar-hub-ring" cx="150" cy="300" r="12"/><circle class="ar-hub-dot" cx="150" cy="300" r="5"/><text class="ar-hub-label" x="162" y="288">JKT</text></g>
-                <g class="ar-hub" style="--i: 2"><circle class="ar-hub-ring" cx="270" cy="330" r="12"/><circle class="ar-hub-dot" cx="270" cy="330" r="5"/><text class="ar-hub-label" x="282" y="318">SUB</text></g>
-                <g class="ar-hub" style="--i: 3"><circle class="ar-hub-ring" cx="320" cy="200" r="12"/><circle class="ar-hub-dot" cx="320" cy="200" r="5"/><text class="ar-hub-label" x="332" y="188">BPN</text></g>
-                <g class="ar-hub" style="--i: 4"><circle class="ar-hub-ring" cx="400" cy="290" r="12"/><circle class="ar-hub-dot" cx="400" cy="290" r="5"/><text class="ar-hub-label" x="412" y="278">UPG</text></g>
-                <g class="ar-hub" style="--i: 5"><circle class="ar-hub-ring" cx="300" cy="400" r="12"/><circle class="ar-hub-dot" cx="300" cy="400" r="5"/><text class="ar-hub-label" x="312" y="388">DPS</text></g>
+                <g class="ar-hub" style="--i: 0"><circle class="ar-hub-ring" cx="70" cy="150" r="12"/><circle class="ar-hub-dot" cx="70" cy="150" r="5"/><text class="ar-hub-label" x="82" y="138">{{ $hub('MES', 'SEA') }}</text></g>
+                <g class="ar-hub" style="--i: 1"><circle class="ar-hub-ring" cx="150" cy="300" r="12"/><circle class="ar-hub-dot" cx="150" cy="300" r="5"/><text class="ar-hub-label" x="162" y="288">{{ $hub('JKT', 'LAX') }}</text></g>
+                <g class="ar-hub" style="--i: 2"><circle class="ar-hub-ring" cx="270" cy="330" r="12"/><circle class="ar-hub-dot" cx="270" cy="330" r="5"/><text class="ar-hub-label" x="282" y="318">{{ $hub('SUB', 'DFW') }}</text></g>
+                <g class="ar-hub" style="--i: 3"><circle class="ar-hub-ring" cx="320" cy="200" r="12"/><circle class="ar-hub-dot" cx="320" cy="200" r="5"/><text class="ar-hub-label" x="332" y="188">{{ $hub('BPN', 'CHI') }}</text></g>
+                <g class="ar-hub" style="--i: 4"><circle class="ar-hub-ring" cx="400" cy="290" r="12"/><circle class="ar-hub-dot" cx="400" cy="290" r="5"/><text class="ar-hub-label" x="412" y="278">{{ $hub('UPG', 'NYC') }}</text></g>
+                <g class="ar-hub" style="--i: 5"><circle class="ar-hub-ring" cx="300" cy="400" r="12"/><circle class="ar-hub-dot" cx="300" cy="400" r="5"/><text class="ar-hub-label" x="312" y="388">{{ $hub('DPS', 'MIA') }}</text></g>
             </svg>
 
             <div class="ar-auth-copy">
                 <div class="ar-auth-logo">@include('filament.components.brand-logo')</div>
-                <p class="ar-auth-eyebrow">Panel admin</p>
+                <p class="ar-auth-eyebrow">{{ __('Panel admin') }}</p>
                 <blockquote class="ar-auth-quote">
-                    Setiap kiriman,<br><em>terlihat.</em>
+                    {{ __('Setiap kiriman,') }}<br><em>{{ __('terlihat.') }}</em>
                 </blockquote>
-                <p class="ar-auth-caption">Dari order masuk hingga bukti terima, data di sini menjaga setiap kiriman tepat waktu, aman, dan terlacak.</p>
+                <p class="ar-auth-caption">{{ __('Dari order masuk hingga bukti terima, data di sini menjaga setiap kiriman tepat waktu, aman, dan terlacak.') }}</p>
             </div>
 
             <div class="ar-auth-meta">
                 <span>&copy; {{ now()->year }} {{ \App\Support\Settings::get('company_name', config('app.name')) }}</span>
                 <span class="ar-auth-dot"></span>
-                <span>Akses terbatas untuk tim internal</span>
+                <span>{{ __('Akses terbatas untuk tim internal') }}</span>
             </div>
         </aside>
 
@@ -61,7 +62,7 @@
                 {{ $slot }}
             </div>
 
-            <p class="ar-auth-footnote">Butuh akses? Hubungi administrator situs.</p>
+            <p class="ar-auth-footnote">{{ __('Butuh akses? Hubungi administrator situs.') }}</p>
 
             {{ FilamentView::renderHook(PanelsRenderHook::SIMPLE_LAYOUT_END, scopes: $renderHookScopes) }}
         </main>

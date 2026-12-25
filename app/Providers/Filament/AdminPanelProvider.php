@@ -7,6 +7,7 @@ use App\Filament\Pages\Dashboard;
 use App\Filament\Support\Brand;
 use App\Filament\Support\EmptyState;
 use App\Models\User;
+use App\Support\Edition;
 use BezhanSalleh\FilamentShield\FilamentShieldPlugin;
 use Filament\Auth\MultiFactor\App\AppAuthentication;
 use Filament\FontProviders\LocalFontProvider;
@@ -68,13 +69,13 @@ class AdminPanelProvider extends PanelProvider
             ->globalSearchFieldKeyBindingSuffix()
             ->globalSearchDebounce('350ms')
             ->navigationGroups([
-                NavigationGroup::make('Dasbor'),
+                NavigationGroup::make(__('Dasbor')),
                 NavigationGroup::make('CRM'),
-                NavigationGroup::make('Konten'),
+                NavigationGroup::make(__('Konten')),
                 NavigationGroup::make('Media'),
-                NavigationGroup::make('Karier'),
-                NavigationGroup::make('Pengaturan'),
-                NavigationGroup::make('Sistem'),
+                NavigationGroup::make(__('Karier')),
+                NavigationGroup::make(__('Pengaturan')),
+                NavigationGroup::make(__('Sistem')),
             ])
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')
@@ -85,12 +86,12 @@ class AdminPanelProvider extends PanelProvider
             ->widgets([])
             ->plugins([
                 FilamentShieldPlugin::make()
-                    ->navigationGroup('Pengaturan')
-                    ->navigationLabel('Peran & Izin')
+                    ->navigationGroup(__('Pengaturan'))
+                    ->navigationLabel(__('Peran & Izin'))
                     ->navigationIcon(Heroicon::OutlinedShieldCheck)
                     ->activeNavigationIcon(Heroicon::ShieldCheck)
-                    ->modelLabel('Peran')
-                    ->pluralModelLabel('Peran')
+                    ->modelLabel(__('Peran'))
+                    ->pluralModelLabel(Edition::pick('Peran', 'Roles'))
                     ->navigationSort(20),
             ])
             ->middleware([
@@ -105,7 +106,7 @@ class AdminPanelProvider extends PanelProvider
                 DispatchServingFilamentEvent::class,
             ])
             ->renderHook(PanelsRenderHook::SCRIPTS_AFTER, fn (): string => Blade::render("@vite('resources/js/filament/kanban.ts')"))
-            ->renderHook(PanelsRenderHook::USER_MENU_BEFORE, fn (): string => Blade::render('<a href="{{ url(\'/\') }}" target="_blank" rel="noopener" class="ar-visit-site"><x-filament::icon icon="heroicon-o-arrow-top-right-on-square" class="h-4 w-4" /><span>Lihat situs</span></a>'))
+            ->renderHook(PanelsRenderHook::USER_MENU_BEFORE, fn (): string => Blade::render('<a href="{{ url(\'/\') }}" target="_blank" rel="noopener" class="ar-visit-site"><x-filament::icon icon="heroicon-o-arrow-top-right-on-square" class="h-4 w-4" /><span>{{ __(\'Lihat situs\') }}</span></a>'))
             ->authMiddleware([
                 Authenticate::class,
             ]);
@@ -124,8 +125,8 @@ class AdminPanelProvider extends PanelProvider
         Table::configureUsing(function (Table $table): void {
             $table
                 ->emptyStateIcon(EmptyState::illustration())
-                ->emptyStateHeading('Belum ada data')
-                ->emptyStateDescription('Data yang Anda tambahkan akan tampil di sini.')
+                ->emptyStateHeading(__('Belum ada data'))
+                ->emptyStateDescription(__('Data yang Anda tambahkan akan tampil di sini.'))
                 ->striped(false)
                 ->paginationPageOptions([10, 25, 50, 100])
                 ->defaultPaginationPageOption(25);

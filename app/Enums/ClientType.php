@@ -16,10 +16,10 @@ enum ClientType: string implements HasColor, HasIcon, HasLabel
     public function getLabel(): string
     {
         return match ($this) {
-            self::Client => 'Klien',
-            self::Partner => 'Mitra',
-            self::Certification => 'Sertifikasi',
-            self::Award => 'Penghargaan',
+            self::Client => __('Klien'),
+            self::Partner => __('Mitra'),
+            self::Certification => __('Sertifikasi'),
+            self::Award => __('Penghargaan'),
         };
     }
 

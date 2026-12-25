@@ -10,14 +10,15 @@ const labels: Record<string, { short: string; name: string }> = {
 
 /** Pengalih bahasa: menuju halaman padanan (hreflang) atau beranda bahasa tujuan. */
 export function LanguageSwitcher({ className }: { className?: string }) {
-    const { locale, seo, nav } = usePage<SharedProps>().props;
+    const { locale, defaultLocale, seo } = usePage<SharedProps>().props;
     const t = useT();
-    const homeFallback: Record<string, string> = { id: '/', en: '/en' };
+    // Bahasa utama (tanpa prefix URL) selalu ditampilkan lebih dulu.
+    const codes = Object.keys(labels).sort((a, b) => Number(b === defaultLocale) - Number(a === defaultLocale));
 
     return (
         <nav aria-label={t('nav.language')} className={cn('flex items-center gap-1 font-mono text-xs', className)}>
-            {Object.keys(labels).map((code, i) => {
-                const href = seo?.urls?.[code as 'id' | 'en'] ?? homeFallback[code] ?? nav.routes.home;
+            {codes.map((code, i) => {
+                const href = seo?.urls?.[code as 'id' | 'en'] ?? (code === defaultLocale ? '/' : `/${code}`);
                 const active = code === locale;
 
                 return (

@@ -10,12 +10,15 @@ class ListUsers extends ListRecords
 {
     protected static string $resource = UserResource::class;
 
-    protected ?string $subheading = 'Kelola akun tim dan peran aksesnya.';
+    public function getSubheading(): ?string
+    {
+        return __('Kelola akun tim dan peran aksesnya.');
+    }
 
     protected function getHeaderActions(): array
     {
         return [
-            CreateAction::make()->label('Tambah pengguna'),
+            CreateAction::make()->label(__('Tambah pengguna')),
         ];
     }
 }

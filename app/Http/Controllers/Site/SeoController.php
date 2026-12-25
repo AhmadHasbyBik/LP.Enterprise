@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Site;
 
 use App\Http\Controllers\Controller;
+use App\Support\Edition;
 use App\Support\SitemapGenerator;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\File;
@@ -12,7 +13,7 @@ class SeoController extends Controller
     public function robots(): Response
     {
         $lines = app()->isProduction()
-            ? ['User-agent: *', 'Disallow: /admin', 'Disallow: /pratinjau', 'Disallow: /livewire', 'Disallow: /*?q=', 'Allow: /', '', 'Sitemap: '.url('sitemap.xml')]
+            ? ['User-agent: *', 'Disallow: /admin', 'Disallow: /'.Edition::slug('pratinjau'), 'Disallow: /livewire', 'Disallow: /*?q=', 'Allow: /', '', 'Sitemap: '.url('sitemap.xml')]
             : ['User-agent: *', 'Disallow: /'];
 
         return response(implode("\n", $lines)."\n", 200, ['Content-Type' => 'text/plain; charset=UTF-8']);

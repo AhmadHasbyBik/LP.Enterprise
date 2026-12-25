@@ -38,10 +38,10 @@ class ContentOverview extends Widget
 
         return [
             'rows' => [
-                ['label' => 'Artikel', 'url' => PostResource::getUrl('index')] + $count(Post::class),
-                ['label' => 'Layanan', 'url' => ServiceResource::getUrl('index')] + $count(Service::class),
-                ['label' => 'Studi kasus', 'url' => CaseStudyResource::getUrl('index')] + $count(CaseStudy::class),
-                ['label' => 'Lowongan', 'url' => JobOpeningResource::getUrl('index')] + $count(JobOpening::class),
+                ['label' => ucfirst(PostResource::getPluralModelLabel()), 'url' => PostResource::getUrl('index')] + $count(Post::class),
+                ['label' => ucfirst(ServiceResource::getPluralModelLabel()), 'url' => ServiceResource::getUrl('index')] + $count(Service::class),
+                ['label' => ucfirst(CaseStudyResource::getPluralModelLabel()), 'url' => CaseStudyResource::getUrl('index')] + $count(CaseStudy::class),
+                ['label' => ucfirst(JobOpeningResource::getPluralModelLabel()), 'url' => JobOpeningResource::getUrl('index')] + $count(JobOpening::class),
             ],
             'popular' => Post::query()->published()->orderByDesc('views')->limit(4)->get(),
         ];

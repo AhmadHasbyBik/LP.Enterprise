@@ -16,14 +16,14 @@ class ListClients extends ListRecords
 
     protected function getHeaderActions(): array
     {
-        return [CreateAction::make()->label('Tambah entri')];
+        return [CreateAction::make()->label(__('Tambah entri'))];
     }
 
     public function getTabs(): array
     {
         $counts = Client::query()->selectRaw('type, count(*) as total')->groupBy('type')->pluck('total', 'type');
 
-        $tabs = ['all' => Tab::make('Semua')->badge((string) $counts->sum())];
+        $tabs = ['all' => Tab::make(__('Semua'))->badge((string) $counts->sum())];
 
         foreach (ClientType::cases() as $type) {
             $tabs[$type->value] = Tab::make($type->getLabel())

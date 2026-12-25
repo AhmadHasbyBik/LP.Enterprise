@@ -138,7 +138,7 @@ class Present
             'id' => $c->id,
             'name' => $c->name,
             'slug' => $c->slugFor(),
-            'url' => Localized::route('insights.index', ['kategori' => $c->slugFor()]),
+            'url' => Localized::route('insights.index', [Localized::categoryParam() => $c->slugFor()]),
         ];
     }
 
@@ -152,7 +152,7 @@ class Present
             'category' => $p->category ? self::category($p->category) : null,
             'readingTime' => $p->reading_time,
             'date' => $p->published_at?->toIso8601String(),
-            'dateLabel' => $p->published_at?->translatedFormat('j F Y'),
+            'dateLabel' => $p->published_at?->translatedFormat(config('site.date_formats')[app()->getLocale()]),
             'author' => $p->author?->name,
             'image' => $p->image('cover'),
             'featured' => $p->is_featured,
@@ -181,7 +181,7 @@ class Present
             'type' => $j->employmentLabel(),
             'mode' => $j->workModeLabel(),
             'summary' => $j->summary,
-            'closesAt' => $j->closes_at?->translatedFormat('j F Y'),
+            'closesAt' => $j->closes_at?->translatedFormat(config('site.date_formats')[app()->getLocale()]),
             'url' => Localized::route('careers.show', ['slug' => $j->slugFor()]),
         ];
     }
@@ -209,7 +209,7 @@ class Present
 
         $html = preg_replace_callback('/<h([23])([^>]*)>(.*?)<\/h\1>/is', function ($m) use (&$toc, &$used) {
             $text = trim(html_entity_decode(strip_tags($m[3])));
-            $id = Str::slug($text) ?: 'bagian';
+            $id = Str::slug($text) ?: Edition::pick('bagian', 'section');
             $base = $id;
             $i = 2;
 

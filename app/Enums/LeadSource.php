@@ -17,11 +17,11 @@ enum LeadSource: string implements HasColor, HasIcon, HasLabel
     public function getLabel(): string
     {
         return match ($this) {
-            self::Website => 'Formulir situs',
+            self::Website => __('Formulir situs'),
             self::Whatsapp => 'WhatsApp',
-            self::Referral => 'Referensi',
-            self::Event => 'Acara',
-            self::Other => 'Lainnya',
+            self::Referral => __('Referensi'),
+            self::Event => __('Acara'),
+            self::Other => __('Lainnya'),
         };
     }
 

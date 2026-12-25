@@ -4,6 +4,7 @@ namespace App\Http\Requests;
 
 use App\Http\Requests\Concerns\GuardsSpam;
 use App\Models\Lead;
+use App\Support\Edition;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -44,7 +45,7 @@ class ContactRequest extends FormRequest
             // Langkah 3 — data diri
             'name' => ['required', 'string', 'min:2', 'max:120'],
             'email' => ['required', 'email:rfc', 'max:150'],
-            'phone' => ['required', 'string', 'regex:/^\+?\d{8,16}$/'],
+            'phone' => ['required', 'string', 'regex:'.Edition::pick('/^\+?\d{8,16}$/', '/^\+?\d{7,15}$/')],
             'position' => ['nullable', 'string', 'max:120'],
             'consent' => ['accepted'],
             // Atribusi

@@ -2,12 +2,13 @@
 
 namespace App\Filament\Resources\Media;
 
+use App\Support\Edition;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Number;
 use Throwable;
 
 /**
- * Label Indonesia untuk tipe model & koleksi media (dipakai Pustaka Media dan Log aktivitas).
+ * Label untuk tipe model & koleksi media (dipakai Pustaka Media dan Log aktivitas).
  */
 final class ModelLabels
 {
@@ -49,12 +50,12 @@ final class ModelLabels
 
         $basename = class_basename($class);
 
-        return self::MODELS[$basename] ?? $basename;
+        return trans_choice(self::MODELS[$basename] ?? $basename, 1);
     }
 
     public static function collection(?string $name): string
     {
-        return self::COLLECTIONS[$name] ?? (string) $name;
+        return __(self::COLLECTIONS[$name] ?? (string) $name);
     }
 
     /** Judul ringkas untuk sebuah model (judul terjemahan, nama, atau ID). */
@@ -71,7 +72,7 @@ final class ModelLabels
                 }
 
                 $value = method_exists($model, 'isTranslatableAttribute') && $model->isTranslatableAttribute($attribute)
-                    ? $model->getTranslation($attribute, 'id', true)
+                    ? $model->getTranslation($attribute, Edition::locale(), true)
                     : $model->getAttribute($attribute);
 
                 if (filled($value) && is_scalar($value)) {

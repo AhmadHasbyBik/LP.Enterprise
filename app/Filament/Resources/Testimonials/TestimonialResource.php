@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Testimonials;
 
+use App\Filament\Concerns\TranslatesLabels;
 use App\Filament\Resources\Testimonials\Pages\CreateTestimonial;
 use App\Filament\Resources\Testimonials\Pages\EditTestimonial;
 use App\Filament\Resources\Testimonials\Pages\ListTestimonials;
@@ -9,6 +10,7 @@ use App\Filament\Support\Columns;
 use App\Filament\Support\MediaField;
 use App\Filament\Support\Translatable;
 use App\Models\Testimonial;
+use App\Support\Edition;
 use BackedEnum;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
@@ -32,6 +34,8 @@ use UnitEnum;
 
 class TestimonialResource extends Resource
 {
+    use TranslatesLabels;
+
     protected static ?string $model = Testimonial::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedChatBubbleBottomCenterText;
@@ -58,36 +62,36 @@ class TestimonialResource extends Resource
             ->columns(['default' => 1, 'lg' => 3])
             ->components([
                 Group::make([
-                    Section::make('Kutipan')
+                    Section::make(__('Kutipan'))
                         ->icon(Heroicon::OutlinedChatBubbleLeftRight)
                         ->schema([
                             Translatable::tabs(fn (string $locale, bool $required) => [
-                                Textarea::make("quote.{$locale}")->label('Kutipan')->rows(4)->maxLength(800)->required($required),
-                                TextInput::make("author_role.{$locale}")->label('Jabatan pemberi testimoni')->maxLength(160),
+                                Textarea::make("quote.{$locale}")->label(__('Kutipan'))->rows(4)->maxLength(800)->required($required),
+                                TextInput::make("author_role.{$locale}")->label(__('Jabatan pemberi testimoni'))->maxLength(160),
                             ], 'testimonial'),
                             Grid::make(['default' => 1, 'md' => 2])->schema([
-                                TextInput::make('author_name')->label('Nama')->required()->maxLength(160),
-                                TextInput::make('company')->label('Perusahaan')->maxLength(160),
+                                TextInput::make('author_name')->label(__('Nama'))->required()->maxLength(160),
+                                TextInput::make('company')->label(__('Perusahaan'))->maxLength(160),
                             ]),
                         ]),
                 ])->columnSpan(['lg' => 2]),
                 Group::make([
-                    Section::make('Tampilan')
+                    Section::make(__('Tampilan'))
                         ->icon(Heroicon::OutlinedEye)
                         ->schema([
                             ToggleButtons::make('rating')
-                                ->label('Penilaian')
+                                ->label(__('Penilaian'))
                                 ->options([1 => '1', 2 => '2', 3 => '3', 4 => '4', 5 => '5'])
                                 ->icons(array_fill_keys([1, 2, 3, 4, 5], 'heroicon-s-star'))
                                 ->default(5)
                                 ->inline()
                                 ->required(),
-                            Toggle::make('is_featured')->label('Unggulan'),
-                            Toggle::make('is_visible')->label('Tampilkan di situs')->default(true),
+                            Toggle::make('is_featured')->label(__('Unggulan')),
+                            Toggle::make('is_visible')->label(__('Tampilkan di situs'))->default(true),
                         ]),
-                    Section::make('Foto')
+                    Section::make(__('Foto'))
                         ->icon(Heroicon::OutlinedCamera)
-                        ->schema([MediaField::image('photo', 'Foto', aspectRatio: '1:1')]),
+                        ->schema([MediaField::image('photo', __('Foto'), aspectRatio: '1:1')]),
                 ])->columnSpan(['lg' => 1]),
             ]);
     }
@@ -99,24 +103,24 @@ class TestimonialResource extends Resource
             ->defaultSort('sort')
             ->columns([
                 SpatieMediaLibraryImageColumn::make('photo')->label('')->collection('photo')->conversion('thumb')->circular()->imageSize(40),
-                TextColumn::make('author_name')->label('Nama')->searchable()->weight('medium')
+                TextColumn::make('author_name')->label(__('Nama'))->searchable()->weight('medium')
                     ->description(fn (Testimonial $record): ?string => $record->company),
-                Columns::translated('quote', 'Kutipan', withEnglish: false, limit: 90),
-                TextColumn::make('rating')->label('Nilai')
+                Columns::translated('quote', __('Kutipan'), withSecondary: false, limit: 90),
+                TextColumn::make('rating')->label(Edition::pick('Nilai', 'Rating'))
                     ->formatStateUsing(fn (?int $state): string => str_repeat('★', (int) $state).str_repeat('☆', 5 - (int) $state))
                     ->color('warning')
                     ->sortable(),
-                ToggleColumn::make('is_featured')->label('Unggulan'),
-                ToggleColumn::make('is_visible')->label('Tampil'),
+                ToggleColumn::make('is_featured')->label(__('Unggulan')),
+                ToggleColumn::make('is_visible')->label(__('Tampil')),
             ])
             ->filters([
-                TernaryFilter::make('is_featured')->label('Unggulan'),
-                TernaryFilter::make('is_visible')->label('Tampil di situs'),
+                TernaryFilter::make('is_featured')->label(__('Unggulan')),
+                TernaryFilter::make('is_visible')->label(__('Tampil di situs')),
             ])
             ->recordActions([EditAction::make()])
             ->toolbarActions([BulkActionGroup::make([DeleteBulkAction::make()])])
-            ->emptyStateHeading('Belum ada testimoni')
-            ->emptyStateDescription('Kutipan klien memperkuat kepercayaan calon klien.');
+            ->emptyStateHeading(__('Belum ada testimoni'))
+            ->emptyStateDescription(__('Kutipan klien memperkuat kepercayaan calon klien.'));
     }
 
     public static function getPages(): array

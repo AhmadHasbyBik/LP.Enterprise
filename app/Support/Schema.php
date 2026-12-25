@@ -41,7 +41,7 @@ class Schema
                 'contactType' => 'customer service',
                 'telephone' => Settings::get('phone'),
                 'email' => Settings::get('email'),
-                'availableLanguage' => ['Indonesian', 'English'],
+                'availableLanguage' => Edition::isIntl() ? ['English', 'Indonesian'] : ['Indonesian', 'English'],
             ]),
         ]);
     }
@@ -55,9 +55,9 @@ class Schema
             '@context' => 'https://schema.org',
             '@type' => 'LocalBusiness',
             '@id' => url('/').'#branch-'.($i + 1),
-            'name' => Settings::get('brand_name').' — '.($b['name'][$locale] ?? $b['name']['id'] ?? ''),
+            'name' => Settings::get('brand_name').' — '.($b['name'][$locale] ?? $b['name'][config('site.default_locale')] ?? ''),
             'parentOrganization' => ['@id' => self::organizationId()],
-            'image' => asset('images/og-default.jpg'),
+            'image' => asset(Edition::pick('images/og-default.jpg', 'images/og-default-en.jpg')),
             'telephone' => $b['phone'] ?? Settings::get('phone'),
             'email' => $b['email'] ?? Settings::get('email'),
             'url' => Localized::route('contact'),
@@ -67,7 +67,7 @@ class Schema
                 'addressLocality' => $b['city'] ?? null,
                 'addressRegion' => $b['province'] ?? null,
                 'postalCode' => $b['postal_code'] ?? null,
-                'addressCountry' => 'ID',
+                'addressCountry' => config('site.country'),
             ],
             'geo' => isset($b['lat'], $b['lng']) ? ['@type' => 'GeoCoordinates', 'latitude' => (float) $b['lat'], 'longitude' => (float) $b['lng']] : null,
             'hasMap' => $b['maps_url'] ?? null,
@@ -104,7 +104,7 @@ class Schema
             'serviceType' => $service->title,
             'url' => $url,
             'provider' => ['@id' => self::organizationId()],
-            'areaServed' => ['@type' => 'Country', 'name' => 'Indonesia'],
+            'areaServed' => ['@type' => 'Country', 'name' => config('site.country_name')],
             'audience' => ['@type' => 'BusinessAudience', 'name' => implode(', ', (array) $service->industries)],
         ];
     }
@@ -193,7 +193,7 @@ class Schema
                     'addressLocality' => $job->location ?: ($branch['city'] ?? null),
                     'addressRegion' => $branch['province'] ?? null,
                     'postalCode' => $branch['postal_code'] ?? null,
-                    'addressCountry' => 'ID',
+                    'addressCountry' => config('site.country'),
                 ]),
             ],
             'jobLocationType' => $job->work_mode === 'remote' ? 'TELECOMMUTE' : null,
